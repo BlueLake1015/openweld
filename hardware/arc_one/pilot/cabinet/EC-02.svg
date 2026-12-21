@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1400 990">
+<rect x="0" y="0" width="1400" height="990" fill="white"/>
+<rect x="0" y="0" width="1400" height="66" fill="#123544"/>
+<text font-family="DejaVu Sans" x="55" y="43" font-size="21" fill="white" font-weight="700" text-anchor="start">OPENWELD     /     ARC ONE     +     ELECTRICAL REVIEW</text>
+<text font-family="DejaVu Sans" x="1180" y="43" font-size="21" fill="#8de1c7" font-weight="700" text-anchor="start">EC-02     /     07</text>
+<text font-family="DejaVu Sans" x="55" y="125" font-size="38" fill="#153346" font-weight="700" text-anchor="start">Duet motion reference</text>
+<text font-family="DejaVu Sans" x="55" y="167" font-size="18" fill="#153346" font-weight="400" text-anchor="start">J numbers are schematic references. Motor-side polarity, terminal order and cable ratings require validation.</text>
+<text font-family="DejaVu Sans" x="55" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">ID</text>
+<text font-family="DejaVu Sans" x="190" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">SOURCE</text>
+<text font-family="DejaVu Sans" x="604" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">SIGNAL / INTERFACE</text>
+<text font-family="DejaVu Sans" x="885" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">DESTINATION</text>
+<text font-family="DejaVu Sans" x="1200" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">STATUS</text>
+<rect x="42" y="232.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="257.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W201</text>
+<text font-family="DejaVu Sans" x="190" y="257.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J24.1</text>
+<rect x="462" y="250.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="251.0" r="4" fill="#236658"/><circle cx="575" cy="251.0" r="4" fill="#236658"/>
+<rect x="812" y="250.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="251.0" r="4" fill="#236658"/><circle cx="858" cy="251.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="257.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_2_A2</text>
+<text font-family="DejaVu Sans" x="885" y="257.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-X / A2</text>
+<text font-family="DejaVu Sans" x="1200" y="257.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="296.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W202</text>
+<text font-family="DejaVu Sans" x="190" y="296.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J24.2</text>
+<rect x="462" y="289.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="290.5" r="4" fill="#236658"/><circle cx="575" cy="290.5" r="4" fill="#236658"/>
+<rect x="812" y="289.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="290.5" r="4" fill="#236658"/><circle cx="858" cy="290.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="296.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_2_A1</text>
+<text font-family="DejaVu Sans" x="885" y="296.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-X / A1</text>
+<text font-family="DejaVu Sans" x="1200" y="296.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="311.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="336.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W203</text>
+<text font-family="DejaVu Sans" x="190" y="336.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J24.3</text>
+<rect x="462" y="329.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="330.0" r="4" fill="#236658"/><circle cx="575" cy="330.0" r="4" fill="#236658"/>
+<rect x="812" y="329.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="330.0" r="4" fill="#236658"/><circle cx="858" cy="330.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="336.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_2_B2</text>
+<text font-family="DejaVu Sans" x="885" y="336.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-X / B2</text>
+<text font-family="DejaVu Sans" x="1200" y="336.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="375.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W204</text>
+<text font-family="DejaVu Sans" x="190" y="375.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J24.4</text>
+<rect x="462" y="368.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="369.5" r="4" fill="#236658"/><circle cx="575" cy="369.5" r="4" fill="#236658"/>
+<rect x="812" y="368.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="369.5" r="4" fill="#236658"/><circle cx="858" cy="369.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="375.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_2_B1</text>
+<text font-family="DejaVu Sans" x="885" y="375.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-X / B1</text>
+<text font-family="DejaVu Sans" x="1200" y="375.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="390.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="415.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W205</text>
+<text font-family="DejaVu Sans" x="190" y="415.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J26.1</text>
+<rect x="462" y="408.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="409.0" r="4" fill="#236658"/><circle cx="575" cy="409.0" r="4" fill="#236658"/>
+<rect x="812" y="408.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="409.0" r="4" fill="#236658"/><circle cx="858" cy="409.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="415.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_0_A2</text>
+<text font-family="DejaVu Sans" x="885" y="415.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y1 / A2</text>
+<text font-family="DejaVu Sans" x="1200" y="415.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="454.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W206</text>
+<text font-family="DejaVu Sans" x="190" y="454.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J26.2</text>
+<rect x="462" y="447.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="448.5" r="4" fill="#236658"/><circle cx="575" cy="448.5" r="4" fill="#236658"/>
+<rect x="812" y="447.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="448.5" r="4" fill="#236658"/><circle cx="858" cy="448.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="454.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_0_A1</text>
+<text font-family="DejaVu Sans" x="885" y="454.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y1 / A1</text>
+<text font-family="DejaVu Sans" x="1200" y="454.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="469.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="494.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W207</text>
+<text font-family="DejaVu Sans" x="190" y="494.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J26.3</text>
+<rect x="462" y="487.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="488.0" r="4" fill="#236658"/><circle cx="575" cy="488.0" r="4" fill="#236658"/>
+<rect x="812" y="487.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="488.0" r="4" fill="#236658"/><circle cx="858" cy="488.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="494.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_0_B2</text>
+<text font-family="DejaVu Sans" x="885" y="494.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y1 / B2</text>
+<text font-family="DejaVu Sans" x="1200" y="494.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="533.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W208</text>
+<text font-family="DejaVu Sans" x="190" y="533.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J26.4</text>
+<rect x="462" y="526.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="527.5" r="4" fill="#236658"/><circle cx="575" cy="527.5" r="4" fill="#236658"/>
+<rect x="812" y="526.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="527.5" r="4" fill="#236658"/><circle cx="858" cy="527.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="533.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_0_B1</text>
+<text font-family="DejaVu Sans" x="885" y="533.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y1 / B1</text>
+<text font-family="DejaVu Sans" x="1200" y="533.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="548.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="573.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W209</text>
+<text font-family="DejaVu Sans" x="190" y="573.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J25.1</text>
+<rect x="462" y="566.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="567.0" r="4" fill="#236658"/><circle cx="575" cy="567.0" r="4" fill="#236658"/>
+<rect x="812" y="566.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="567.0" r="4" fill="#236658"/><circle cx="858" cy="567.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="573.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_1_A2</text>
+<text font-family="DejaVu Sans" x="885" y="573.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y2 / A2</text>
+<text font-family="DejaVu Sans" x="1200" y="573.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="612.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W210</text>
+<text font-family="DejaVu Sans" x="190" y="612.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J25.2</text>
+<rect x="462" y="605.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="606.5" r="4" fill="#236658"/><circle cx="575" cy="606.5" r="4" fill="#236658"/>
+<rect x="812" y="605.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="606.5" r="4" fill="#236658"/><circle cx="858" cy="606.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="612.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_1_A1</text>
+<text font-family="DejaVu Sans" x="885" y="612.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y2 / A1</text>
+<text font-family="DejaVu Sans" x="1200" y="612.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="627.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="652.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W211</text>
+<text font-family="DejaVu Sans" x="190" y="652.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J25.3</text>
+<rect x="462" y="645.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="646.0" r="4" fill="#236658"/><circle cx="575" cy="646.0" r="4" fill="#236658"/>
+<rect x="812" y="645.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="646.0" r="4" fill="#236658"/><circle cx="858" cy="646.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="652.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_1_B2</text>
+<text font-family="DejaVu Sans" x="885" y="652.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y2 / B2</text>
+<text font-family="DejaVu Sans" x="1200" y="652.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="691.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W212</text>
+<text font-family="DejaVu Sans" x="190" y="691.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J25.4</text>
+<rect x="462" y="684.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="685.5" r="4" fill="#236658"/><circle cx="575" cy="685.5" r="4" fill="#236658"/>
+<rect x="812" y="684.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="685.5" r="4" fill="#236658"/><circle cx="858" cy="685.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="691.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_1_B1</text>
+<text font-family="DejaVu Sans" x="885" y="691.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Y2 / B1</text>
+<text font-family="DejaVu Sans" x="1200" y="691.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="706.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="731.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W213</text>
+<text font-family="DejaVu Sans" x="190" y="731.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J37.1</text>
+<rect x="462" y="724.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="725.0" r="4" fill="#236658"/><circle cx="575" cy="725.0" r="4" fill="#236658"/>
+<rect x="812" y="724.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="725.0" r="4" fill="#236658"/><circle cx="858" cy="725.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="731.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_5_A2</text>
+<text font-family="DejaVu Sans" x="885" y="731.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Z / A2</text>
+<text font-family="DejaVu Sans" x="1200" y="731.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="770.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W214</text>
+<text font-family="DejaVu Sans" x="190" y="770.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J37.2</text>
+<rect x="462" y="763.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="764.5" r="4" fill="#236658"/><circle cx="575" cy="764.5" r="4" fill="#236658"/>
+<rect x="812" y="763.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="764.5" r="4" fill="#236658"/><circle cx="858" cy="764.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="770.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_5_A1</text>
+<text font-family="DejaVu Sans" x="885" y="770.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Z / A1</text>
+<text font-family="DejaVu Sans" x="1200" y="770.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="785.0" width="1316" height="39.5" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="810.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W215</text>
+<text font-family="DejaVu Sans" x="190" y="810.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J37.3</text>
+<rect x="462" y="803.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="804.0" r="4" fill="#236658"/><circle cx="575" cy="804.0" r="4" fill="#236658"/>
+<rect x="812" y="803.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="804.0" r="4" fill="#236658"/><circle cx="858" cy="804.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="810.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_5_B2</text>
+<text font-family="DejaVu Sans" x="885" y="810.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Z / B2</text>
+<text font-family="DejaVu Sans" x="1200" y="810.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<text font-family="DejaVu Sans" x="55" y="849.5" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W216</text>
+<text font-family="DejaVu Sans" x="190" y="849.5" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J37.4</text>
+<rect x="462" y="842.5" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="843.5" r="4" fill="#236658"/><circle cx="575" cy="843.5" r="4" fill="#236658"/>
+<rect x="812" y="842.5" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="843.5" r="4" fill="#236658"/><circle cx="858" cy="843.5" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="849.5" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DRIVER_5_B1</text>
+<text font-family="DejaVu Sans" x="885" y="849.5" font-size="17" fill="#153346" font-weight="400" text-anchor="start">M-Z / B1</text>
+<text font-family="DejaVu Sans" x="1200" y="849.5" font-size="15" fill="#236658" font-weight="700" text-anchor="start">OEM MAP</text>
+<rect x="42" y="890" width="1316" height="2" fill="#315769"/>
+<text font-family="DejaVu Sans" x="55" y="930" font-size="18" fill="#a43e2d" font-weight="700" text-anchor="start">CONCEPT A     /     NO ENERGIZATION OR FABRICATION RELEASE</text>
+<text font-family="DejaVu Sans" x="55" y="959" font-size="15" fill="#153346" font-weight="400" text-anchor="start">Source reference    Duet 3 6HC v1.02     •     Arc One 6e87e99     •     OW-MON A     •     OW-ISO A</text>
+</svg>

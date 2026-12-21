@@ -1,0 +1,4 @@
+(version 1)
+(rule "Bench output area keep-away"
+  (condition "((A.NetName == '/A1' || A.NetName == '/A2' || A.NetName == '/B1' || A.NetName == '/B2') && !(B.NetName == '/A1' || B.NetName == '/A2' || B.NetName == '/B1' || B.NetName == '/B2'))")
+  (constraint clearance (min 5.5mm)))

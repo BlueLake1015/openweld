@@ -1,0 +1,72 @@
+id,sheet,from,signal,to,status
+W101,Cell interfaces,S1 / profiler,GigE,IPC1 / sensor NIC,REVIEW
+W102,Cell interfaces,Position latch,Exposure ID + pose,IPC1 / register,OPEN
+W103,Cell interfaces,PS1 / iWave,OEM interface,IF1 / RI FB PRO/i,OPEN
+W104,Cell interfaces,IF1 / copper,PROFINET,PLC1 / IO controller,OPEN
+W105,Cell interfaces,PLC1 / status export,40-byte feedback,IPC1 / file review,OPEN
+W106,Cell interfaces,OW-MON / Pico,USB CDC,IPC1 / log input,BENCH
+W107,Cell interfaces,C1 / Duet J46,Ethernet,Network design open,HOLD
+W108,Cell interfaces,LinuxCNC simulator,Offset counts,Memory pins only,SIM ONLY
+W201,Duet motion reference,C1 J24.1,DRIVER_2_A2,M-X / A2,OEM MAP
+W202,Duet motion reference,C1 J24.2,DRIVER_2_A1,M-X / A1,OEM MAP
+W203,Duet motion reference,C1 J24.3,DRIVER_2_B2,M-X / B2,OEM MAP
+W204,Duet motion reference,C1 J24.4,DRIVER_2_B1,M-X / B1,OEM MAP
+W205,Duet motion reference,C1 J26.1,DRIVER_0_A2,M-Y1 / A2,OEM MAP
+W206,Duet motion reference,C1 J26.2,DRIVER_0_A1,M-Y1 / A1,OEM MAP
+W207,Duet motion reference,C1 J26.3,DRIVER_0_B2,M-Y1 / B2,OEM MAP
+W208,Duet motion reference,C1 J26.4,DRIVER_0_B1,M-Y1 / B1,OEM MAP
+W209,Duet motion reference,C1 J25.1,DRIVER_1_A2,M-Y2 / A2,OEM MAP
+W210,Duet motion reference,C1 J25.2,DRIVER_1_A1,M-Y2 / A1,OEM MAP
+W211,Duet motion reference,C1 J25.3,DRIVER_1_B2,M-Y2 / B2,OEM MAP
+W212,Duet motion reference,C1 J25.4,DRIVER_1_B1,M-Y2 / B1,OEM MAP
+W213,Duet motion reference,C1 J37.1,DRIVER_5_A2,M-Z / A2,OEM MAP
+W214,Duet motion reference,C1 J37.2,DRIVER_5_A1,M-Z / A1,OEM MAP
+W215,Duet motion reference,C1 J37.3,DRIVER_5_B2,M-Z / B2,OEM MAP
+W216,Duet motion reference,C1 J37.4,DRIVER_5_B1,M-Z / B1,OEM MAP
+W301,Homing and reserved output,C1 J21.2,IO_2_IN,LS-X / signal,REVIEW
+W302,Homing and reserved output,C1 J21.3,GND,LS-X / return,REVIEW
+W303,Homing and reserved output,C1 J32.2,IO_6_IN,LS-Y1 / signal,HOLD
+W304,Homing and reserved output,C1 J32.3,GND,LS-Y1 / return,REVIEW
+W305,Homing and reserved output,C1 J33.2,IO_7_IN,LS-Y2 / signal,HOLD
+W306,Homing and reserved output,C1 J33.3,GND,LS-Y2 / return,REVIEW
+W307,Homing and reserved output,C1 J18.2,IO_5_IN,LS-Z / signal,REVIEW
+W308,Homing and reserved output,C1 J18.3,GND,LS-Z / return,REVIEW
+W309,Homing and reserved output,C1 J20.4,IO_1_OUT,No connection,BLOCKED
+W401,Auxiliary inputs,XFB.01 / auxiliary,SAFE_FB,FB-A J4.1,REVIEW
+W402,Auxiliary inputs,XFB.02 / auxiliary,KEY_LIVE,FB-A J4.2,REVIEW
+W403,Auxiliary inputs,XFB.03 / auxiliary,DOOR,FB-A J4.3,REVIEW
+W404,Auxiliary inputs,XFB.04 / auxiliary,GAS,FB-A J4.4,REVIEW
+W405,Auxiliary inputs,XFB.05 / auxiliary,FUME,FB-B J4.1,REVIEW
+W406,Auxiliary inputs,XFB.06 / auxiliary,K1_FB,FB-B J4.2,REVIEW
+W407,Auxiliary inputs,XFB.07 / auxiliary,K2_FB,FB-B J4.3,REVIEW
+W408,Auxiliary inputs,XFB.08 / common A,DI_COM A,FB-A J4.5,REVIEW
+W409,Auxiliary inputs,XFB.09 / common B,DI_COM B,FB-B J4.5,REVIEW
+W410,Auxiliary inputs,FB-B J4.4,DI4,Spare,BLOCKED
+W501,Monitor logic harnesses,FB-A J8.1,GND_A,OW-MON J1.1,BENCH
+W502,Monitor logic harnesses,FB-A J8.2,3V3,OW-MON J1.2,BENCH
+W503,Monitor logic harnesses,FB-A J8.3,SAFE_FB,OW-MON J1.3,BENCH
+W504,Monitor logic harnesses,FB-A J8.4,KEY_LIVE,OW-MON J1.4,BENCH
+W505,Monitor logic harnesses,FB-A J8.5,DOOR,OW-MON J1.5,BENCH
+W506,Monitor logic harnesses,FB-A J8.6,GAS,OW-MON J1.6,BENCH
+W507,Monitor logic harnesses,FB-B J8.1,GND_B,OW-MON J2.1,BENCH
+W508,Monitor logic harnesses,FB-B J8.2,3V3,OW-MON J2.2,BENCH
+W509,Monitor logic harnesses,FB-B J8.3,FUME,OW-MON J2.3,BENCH
+W510,Monitor logic harnesses,FB-B J8.4,K1_FB,OW-MON J2.4,BENCH
+W511,Monitor logic harnesses,FB-B J8.5,K2_FB,OW-MON J2.5,BENCH
+W601,Isolated output fixture,Fixture P1.1,V33,OW-ISO J1.1,BENCH
+W602,Isolated output fixture,Fixture P1.2,REQ_A,OW-ISO J1.2,BENCH
+W603,Isolated output fixture,Fixture P1.3,REQ_B,OW-ISO J1.3,BENCH
+W604,Isolated output fixture,Fixture P1.4,GND,OW-ISO J1.4,BENCH
+W605,Isolated output fixture,OW-ISO J2.1,A1,Dummy load A / 1,BENCH
+W606,Isolated output fixture,OW-ISO J2.2,A2,Dummy load A / 2,BENCH
+W607,Isolated output fixture,OW-ISO J3.1,B1,Dummy load B / 1,BENCH
+W608,Isolated output fixture,OW-ISO J3.2,B2,Dummy load B / 2,BENCH
+W701,Protection design register,Supply and PE,Bonding / isolation,Cabinet power design,OPEN
+W702,Protection design register,E-stop and guards,Protective inputs,SR1 / independent logic,OPEN
+W703,Protection design register,SR1 / stop function,Motion stop,Drive final elements,OPEN
+W704,Protection design register,ZB1 / retention,Gravity load,Load verification,OPEN
+W705,Protection design register,SR1 / arc inhibit,Independent stop,PS1 / OEM review,OPEN
+W706,Protection design register,SR1 / laser inhibit,Laser emission,S1 / option review,OPEN
+W707,Protection design register,EX1 / extraction,Flow proof,Risk assessment,OPEN
+W708,Protection design register,Reset station,Restart prevention,SR1 / monitored reset,OPEN
+W709,Protection design register,Final elements,Feedback monitoring,SR1 / diagnostics,OPEN

@@ -11,3 +11,6 @@ V09,Process hazards,Assess laser reflections arc radiation fumes fire and spatte
 V10,Cabinet,Review ratings protection bonding EMC and cable segregation,Released electrical drawings and signed electrical test record,OPEN
 V11,Tracking,Held-out arc-on recordings with seam truth and traceable timestamps,Error dropout false-root and recovery performance by joint type,OPEN
 V12,Weld quality,Qualify process and inspect coupons against agreed criteria,Approved procedure and signed weld inspection records,OPEN
+V13,Duet Y endstops,Resolve duplicate definitions and verify both ordered switch-driver pairings,Installed firmware and independent polarity plus open-wire and stopping evidence,HOLD
+V14,OW-ISO,Check LED current and both load pairs on an isolated dummy fixture,Independent test of sequencing overlap open-wire stuck requests and failed shunts,OPEN
+V15,Motion integration,Validate synchronized producer deadlines actual position and latched fault stop policy,Measured control timing and physical stop records with no automatic restart,OPEN

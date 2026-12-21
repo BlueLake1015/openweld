@@ -1,5 +1,9 @@
 # OpenWeld
 
+> **Arc One commissioning hold** — The stock Y endstop configuration overwrites the first switch assignment in the referenced firmware. Keep the system off hardware until the [homing and cabinet review](hardware/arc_one/pilot/cabinet/README.md) is resolved.
+
+[LinuxCNC motion simulation](motion/README.md) · [Isolated test PCB](hardware/arc_one/pilot/outputs/README.md) · [Seven cabinet sheets](hardware/arc_one/pilot/cabinet/cabinet-review.pdf) · [Validation register](hardware/arc_one/pilot/validation.csv)
+
 **An open, teachable robotic TIG welding cell built on the [PAROL6](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm) 6-axis arm.**
 
 OpenWeld adds what a maintained open-source arm needs in order to weld real joints:

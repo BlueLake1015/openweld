@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1400 990">
+<rect x="0" y="0" width="1400" height="990" fill="white"/>
+<rect x="0" y="0" width="1400" height="66" fill="#123544"/>
+<text font-family="DejaVu Sans" x="55" y="43" font-size="21" fill="white" font-weight="700" text-anchor="start">OPENWELD     /     ARC ONE     +     ELECTRICAL REVIEW</text>
+<text font-family="DejaVu Sans" x="1180" y="43" font-size="21" fill="#8de1c7" font-weight="700" text-anchor="start">EC-05     /     07</text>
+<text font-family="DejaVu Sans" x="55" y="125" font-size="38" fill="#153346" font-weight="700" text-anchor="start">Monitor logic harnesses</text>
+<text font-family="DejaVu Sans" x="55" y="167" font-size="18" fill="#153346" font-weight="400" text-anchor="start">J8 logic on two TaktFlow boards. Separate returns join on the Pico. Never apply field voltage here.</text>
+<text font-family="DejaVu Sans" x="55" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">ID</text>
+<text font-family="DejaVu Sans" x="190" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">SOURCE</text>
+<text font-family="DejaVu Sans" x="604" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">SIGNAL / INTERFACE</text>
+<text font-family="DejaVu Sans" x="885" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">DESTINATION</text>
+<text font-family="DejaVu Sans" x="1200" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">STATUS</text>
+<rect x="42" y="232.0" width="1316" height="57.45454545454545" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="257.0" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W501</text>
+<text font-family="DejaVu Sans" x="190" y="257.0" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-A J8.1</text>
+<rect x="462" y="250.0" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="251.0" r="4" fill="#236658"/><circle cx="575" cy="251.0" r="4" fill="#236658"/>
+<rect x="812" y="250.0" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="251.0" r="4" fill="#236658"/><circle cx="858" cy="251.0" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="257.0" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">GND_A</text>
+<text font-family="DejaVu Sans" x="885" y="257.0" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J1.1</text>
+<text font-family="DejaVu Sans" x="1200" y="257.0" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<text font-family="DejaVu Sans" x="55" y="314.45454545454544" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W502</text>
+<text font-family="DejaVu Sans" x="190" y="314.45454545454544" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-A J8.2</text>
+<rect x="462" y="307.45454545454544" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="308.45454545454544" r="4" fill="#236658"/><circle cx="575" cy="308.45454545454544" r="4" fill="#236658"/>
+<rect x="812" y="307.45454545454544" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="308.45454545454544" r="4" fill="#236658"/><circle cx="858" cy="308.45454545454544" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="314.45454545454544" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">3V3</text>
+<text font-family="DejaVu Sans" x="885" y="314.45454545454544" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J1.2</text>
+<text font-family="DejaVu Sans" x="1200" y="314.45454545454544" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<rect x="42" y="346.9090909090909" width="1316" height="57.45454545454545" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="371.9090909090909" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W503</text>
+<text font-family="DejaVu Sans" x="190" y="371.9090909090909" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-A J8.3</text>
+<rect x="462" y="364.9090909090909" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="365.9090909090909" r="4" fill="#236658"/><circle cx="575" cy="365.9090909090909" r="4" fill="#236658"/>
+<rect x="812" y="364.9090909090909" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="365.9090909090909" r="4" fill="#236658"/><circle cx="858" cy="365.9090909090909" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="371.9090909090909" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">SAFE_FB</text>
+<text font-family="DejaVu Sans" x="885" y="371.9090909090909" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J1.3</text>
+<text font-family="DejaVu Sans" x="1200" y="371.9090909090909" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<text font-family="DejaVu Sans" x="55" y="429.3636363636364" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W504</text>
+<text font-family="DejaVu Sans" x="190" y="429.3636363636364" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-A J8.4</text>
+<rect x="462" y="422.3636363636364" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="423.3636363636364" r="4" fill="#236658"/><circle cx="575" cy="423.3636363636364" r="4" fill="#236658"/>
+<rect x="812" y="422.3636363636364" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="423.3636363636364" r="4" fill="#236658"/><circle cx="858" cy="423.3636363636364" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="429.3636363636364" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">KEY_LIVE</text>
+<text font-family="DejaVu Sans" x="885" y="429.3636363636364" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J1.4</text>
+<text font-family="DejaVu Sans" x="1200" y="429.3636363636364" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<rect x="42" y="461.8181818181818" width="1316" height="57.45454545454545" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="486.8181818181818" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W505</text>
+<text font-family="DejaVu Sans" x="190" y="486.8181818181818" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-A J8.5</text>
+<rect x="462" y="479.8181818181818" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="480.8181818181818" r="4" fill="#236658"/><circle cx="575" cy="480.8181818181818" r="4" fill="#236658"/>
+<rect x="812" y="479.8181818181818" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="480.8181818181818" r="4" fill="#236658"/><circle cx="858" cy="480.8181818181818" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="486.8181818181818" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">DOOR</text>
+<text font-family="DejaVu Sans" x="885" y="486.8181818181818" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J1.5</text>
+<text font-family="DejaVu Sans" x="1200" y="486.8181818181818" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<text font-family="DejaVu Sans" x="55" y="544.2727272727273" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W506</text>
+<text font-family="DejaVu Sans" x="190" y="544.2727272727273" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-A J8.6</text>
+<rect x="462" y="537.2727272727273" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="538.2727272727273" r="4" fill="#236658"/><circle cx="575" cy="538.2727272727273" r="4" fill="#236658"/>
+<rect x="812" y="537.2727272727273" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="538.2727272727273" r="4" fill="#236658"/><circle cx="858" cy="538.2727272727273" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="544.2727272727273" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">GAS</text>
+<text font-family="DejaVu Sans" x="885" y="544.2727272727273" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J1.6</text>
+<text font-family="DejaVu Sans" x="1200" y="544.2727272727273" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<rect x="42" y="576.7272727272727" width="1316" height="57.45454545454545" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="601.7272727272727" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W507</text>
+<text font-family="DejaVu Sans" x="190" y="601.7272727272727" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-B J8.1</text>
+<rect x="462" y="594.7272727272727" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="595.7272727272727" r="4" fill="#236658"/><circle cx="575" cy="595.7272727272727" r="4" fill="#236658"/>
+<rect x="812" y="594.7272727272727" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="595.7272727272727" r="4" fill="#236658"/><circle cx="858" cy="595.7272727272727" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="601.7272727272727" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">GND_B</text>
+<text font-family="DejaVu Sans" x="885" y="601.7272727272727" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J2.1</text>
+<text font-family="DejaVu Sans" x="1200" y="601.7272727272727" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<text font-family="DejaVu Sans" x="55" y="659.1818181818182" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W508</text>
+<text font-family="DejaVu Sans" x="190" y="659.1818181818182" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-B J8.2</text>
+<rect x="462" y="652.1818181818182" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="653.1818181818182" r="4" fill="#236658"/><circle cx="575" cy="653.1818181818182" r="4" fill="#236658"/>
+<rect x="812" y="652.1818181818182" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="653.1818181818182" r="4" fill="#236658"/><circle cx="858" cy="653.1818181818182" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="659.1818181818182" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">3V3</text>
+<text font-family="DejaVu Sans" x="885" y="659.1818181818182" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J2.2</text>
+<text font-family="DejaVu Sans" x="1200" y="659.1818181818182" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<rect x="42" y="691.6363636363636" width="1316" height="57.45454545454545" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="716.6363636363636" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W509</text>
+<text font-family="DejaVu Sans" x="190" y="716.6363636363636" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-B J8.3</text>
+<rect x="462" y="709.6363636363636" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="710.6363636363636" r="4" fill="#236658"/><circle cx="575" cy="710.6363636363636" r="4" fill="#236658"/>
+<rect x="812" y="709.6363636363636" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="710.6363636363636" r="4" fill="#236658"/><circle cx="858" cy="710.6363636363636" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="716.6363636363636" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">FUME</text>
+<text font-family="DejaVu Sans" x="885" y="716.6363636363636" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J2.3</text>
+<text font-family="DejaVu Sans" x="1200" y="716.6363636363636" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<text font-family="DejaVu Sans" x="55" y="774.0909090909091" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W510</text>
+<text font-family="DejaVu Sans" x="190" y="774.0909090909091" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-B J8.4</text>
+<rect x="462" y="767.0909090909091" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="768.0909090909091" r="4" fill="#236658"/><circle cx="575" cy="768.0909090909091" r="4" fill="#236658"/>
+<rect x="812" y="767.0909090909091" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="768.0909090909091" r="4" fill="#236658"/><circle cx="858" cy="768.0909090909091" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="774.0909090909091" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">K1_FB</text>
+<text font-family="DejaVu Sans" x="885" y="774.0909090909091" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J2.4</text>
+<text font-family="DejaVu Sans" x="1200" y="774.0909090909091" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<rect x="42" y="806.5454545454545" width="1316" height="57.45454545454545" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="831.5454545454545" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W511</text>
+<text font-family="DejaVu Sans" x="190" y="831.5454545454545" font-size="17" fill="#153346" font-weight="700" text-anchor="start">FB-B J8.5</text>
+<rect x="462" y="824.5454545454545" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="825.5454545454545" r="4" fill="#236658"/><circle cx="575" cy="825.5454545454545" r="4" fill="#236658"/>
+<rect x="812" y="824.5454545454545" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="825.5454545454545" r="4" fill="#236658"/><circle cx="858" cy="825.5454545454545" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="831.5454545454545" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">K2_FB</text>
+<text font-family="DejaVu Sans" x="885" y="831.5454545454545" font-size="17" fill="#153346" font-weight="400" text-anchor="start">OW-MON J2.5</text>
+<text font-family="DejaVu Sans" x="1200" y="831.5454545454545" font-size="15" fill="#236658" font-weight="700" text-anchor="start">BENCH</text>
+<rect x="42" y="890" width="1316" height="2" fill="#315769"/>
+<text font-family="DejaVu Sans" x="55" y="930" font-size="18" fill="#a43e2d" font-weight="700" text-anchor="start">CONCEPT A     /     NO ENERGIZATION OR FABRICATION RELEASE</text>
+<text font-family="DejaVu Sans" x="55" y="959" font-size="15" fill="#153346" font-weight="400" text-anchor="start">Source reference    Duet 3 6HC v1.02     •     Arc One 6e87e99     •     OW-MON A     •     OW-ISO A</text>
+</svg>

@@ -45,6 +45,8 @@ The generator checked two 6.5 mm carriage bores in the original STEP solid 1240 
 
 ## 4. Motion correction and timing
 
+An additional [LinuxCNC motion simulation](../../motion/README.md) now exercises the offset planner with both lead times. The independent [OW-ISO output PCB](../../hardware/arc_one/pilot/outputs/README.md) is bench-only. The [cabinet review](../../hardware/arc_one/pilot/cabinet/README.md) identifies a duplicate Y endstop configuration that blocks physical homing. The Duet and LinuxCNC paths are alternatives.
+
 In [RepRapFirmware 3.5.4](https://github.com/Duet3D/RepRapFirmware/blob/0690b443365cab95abfb03db182718df672b3c5c/src/Movement/DDA.cpp#L1091), the routine that advances corrections into queued moves explicitly returns zero for axes other than Z. The proposed lateral strategy computes the next Y target before committing its segment. It does not rely on re-writing queued Y moves. [LinuxCNC external offsets](https://www.linuxcnc.org/docs/stable/html/motion/external-offsets.html) are a possible alternative if the controller architecture changes. No LinuxCNC hardware or HAL component is installed.
 
 The simulated deadline is target arrival minus one station period minus a provisional 0.5 s queue horizon. Processing uses declared recording times. The horizon has not been measured on the Duet. The no-output simulator checks position, velocity, acceleration, lateness and correction size. Actual trajectory execution needs measured machine feedback, a bounded scheduler, queue observation and an independently validated response to stale data. The recorded replay uses the original carriage poses. It cannot verify that a motor followed the corrected target.

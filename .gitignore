@@ -10,3 +10,4 @@ run_*.json
 /tracking_runs/
 /build/
 /hardware/arc_one/pilot/monitor/*.kicad_prl
+/hardware/arc_one/pilot/outputs/*.kicad_prl

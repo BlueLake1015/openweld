@@ -1,0 +1,226 @@
+[
+  {
+    "fixture_V": 3.135,
+    "request_A": "0",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "0",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 7.00787
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "0",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "1",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 7.00787,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "1",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "1",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 7.00787,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "Z",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "Z",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 7.00787
+  },
+  {
+    "fixture_V": 3.135,
+    "request_A": "Z",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "0",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "0",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 7.60068
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "0",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "1",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 7.60068,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "1",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "1",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 7.60068,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "Z",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "Z",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 7.60068
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "Z",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "0",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "0",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 8.19425
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "0",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "1",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 8.19425,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "1",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "1",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 8.19425,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "Z",
+    "request_B": "0",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "Z",
+    "request_B": "1",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 8.19425
+  },
+  {
+    "fixture_V": 3.465,
+    "request_A": "Z",
+    "request_B": "Z",
+    "Q3_open": false,
+    "model_LED_A_mA": 0.0,
+    "model_LED_B_mA": 0.0
+  },
+  {
+    "fixture_V": 3.3,
+    "request_A": "1",
+    "request_B": "1",
+    "Q3_open": true,
+    "model_LED_A_mA": 7.60101,
+    "model_LED_B_mA": 0.0
+  }
+]

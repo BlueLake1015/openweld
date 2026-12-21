@@ -1,0 +1,49 @@
+{
+  "drivers": {
+    "X": [
+      "0.2"
+    ],
+    "Y": [
+      "0.0",
+      "0.1"
+    ],
+    "Z": [
+      "0.5"
+    ]
+  },
+  "switch_assignments": {
+    "X": [
+      [
+        "!io2.in"
+      ]
+    ],
+    "Y": [
+      [
+        "!io6.in"
+      ],
+      [
+        "!io7.in"
+      ]
+    ],
+    "Z": [
+      [
+        "!io5.in"
+      ]
+    ]
+  },
+  "effective": {
+    "X": [
+      "!io2.in"
+    ],
+    "Y": [
+      "!io7.in"
+    ],
+    "Z": [
+      "!io5.in"
+    ]
+  },
+  "holds": [
+    "Y later endstop assignment replaces earlier one",
+    "Y driver count differs from effective switch count"
+  ]
+}

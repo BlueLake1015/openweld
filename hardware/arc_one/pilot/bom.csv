@@ -18,3 +18,6 @@ HA-HB,2,Monitor logic harness,review,short keyed cable and continuity check
 SR1,1,Safety controller and monitored final elements,unspecified,hazard analysis plus safe stop requirements
 ZB1,1,Vertical load retention,unspecified,verify under power loss with payload
 EX1,1,Fume extraction and flow proving,unspecified,measure capture at torch under worst case
+OW-ISO,1,Isolated output diagnostic board A,bench only,no production or welder interface
+ISO-U1-U2,2,Panasonic AQY212EH DIP4,bench only,confirm polarity pin spacing leakage and timing
+ISO-Q1-Q4,4,Diodes DMG2302UK SOT23,bench only,confirm land pattern and temperature range

@@ -1,0 +1,73 @@
+<export><nets>
+    <net code="1" name="/A1" class="Default">
+      <node ref="J2" pin="1" pinfunction="OUT_1_1" pintype="passive" />
+      <node ref="U1" pin="4" pinfunction="SW_A_4" pintype="passive" />
+    </net>
+    <net code="2" name="/A2" class="Default">
+      <node ref="J2" pin="2" pinfunction="OUT_2_2" pintype="passive" />
+      <node ref="U1" pin="3" pinfunction="SW_B_3" pintype="passive" />
+    </net>
+    <net code="3" name="/ANODE_A" class="Default">
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive" />
+      <node ref="U1" pin="1" pinfunction="LED+_1" pintype="passive" />
+    </net>
+    <net code="4" name="/ANODE_B" class="Default">
+      <node ref="R6" pin="2" pinfunction="2_2" pintype="passive" />
+      <node ref="U2" pin="1" pinfunction="LED+_1" pintype="passive" />
+    </net>
+    <net code="5" name="/B1" class="Default">
+      <node ref="J3" pin="1" pinfunction="OUT_1_1" pintype="passive" />
+      <node ref="U2" pin="4" pinfunction="SW_A_4" pintype="passive" />
+    </net>
+    <net code="6" name="/B2" class="Default">
+      <node ref="J3" pin="2" pinfunction="OUT_2_2" pintype="passive" />
+      <node ref="U2" pin="3" pinfunction="SW_B_3" pintype="passive" />
+    </net>
+    <net code="7" name="/GATE_A" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G_1" pintype="passive" />
+      <node ref="Q3" pin="3" pinfunction="D_3" pintype="passive" />
+      <node ref="R2" pin="2" pinfunction="2_2" pintype="passive" />
+    </net>
+    <net code="8" name="/GATE_B" class="Default">
+      <node ref="Q2" pin="1" pinfunction="G_1" pintype="passive" />
+      <node ref="Q4" pin="3" pinfunction="D_3" pintype="passive" />
+      <node ref="R5" pin="2" pinfunction="2_2" pintype="passive" />
+    </net>
+    <net code="9" name="/GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive" />
+      <node ref="J1" pin="4" pinfunction="GND_4" pintype="passive" />
+      <node ref="Q1" pin="2" pinfunction="S_2" pintype="passive" />
+      <node ref="Q2" pin="2" pinfunction="S_2" pintype="passive" />
+      <node ref="Q3" pin="2" pinfunction="S_2" pintype="passive" />
+      <node ref="Q4" pin="2" pinfunction="S_2" pintype="passive" />
+      <node ref="R1" pin="2" pinfunction="2_2" pintype="passive" />
+      <node ref="R4" pin="2" pinfunction="2_2" pintype="passive" />
+    </net>
+    <net code="10" name="/REQ_A" class="Default">
+      <node ref="J1" pin="2" pinfunction="REQ_A_2" pintype="passive" />
+      <node ref="Q4" pin="1" pinfunction="G_1" pintype="passive" />
+      <node ref="R1" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="R2" pin="1" pinfunction="1_1" pintype="passive" />
+    </net>
+    <net code="11" name="/REQ_B" class="Default">
+      <node ref="J1" pin="3" pinfunction="REQ_B_3" pintype="passive" />
+      <node ref="Q3" pin="1" pinfunction="G_1" pintype="passive" />
+      <node ref="R4" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="R5" pin="1" pinfunction="1_1" pintype="passive" />
+    </net>
+    <net code="12" name="/SINK_A" class="Default">
+      <node ref="Q1" pin="3" pinfunction="D_3" pintype="passive" />
+      <node ref="U1" pin="2" pinfunction="LED-_2" pintype="passive" />
+    </net>
+    <net code="13" name="/SINK_B" class="Default">
+      <node ref="Q2" pin="3" pinfunction="D_3" pintype="passive" />
+      <node ref="U2" pin="2" pinfunction="LED-_2" pintype="passive" />
+    </net>
+    <net code="14" name="/V33" class="Default">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="J1" pin="1" pinfunction="3V3_1" pintype="passive" />
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive" />
+      <node ref="R6" pin="1" pinfunction="1_1" pintype="passive" />
+    </net>
+  </nets>
+</export>

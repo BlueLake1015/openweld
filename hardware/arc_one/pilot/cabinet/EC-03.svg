@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 1400 990">
+<rect x="0" y="0" width="1400" height="990" fill="white"/>
+<rect x="0" y="0" width="1400" height="66" fill="#123544"/>
+<text font-family="DejaVu Sans" x="55" y="43" font-size="21" fill="white" font-weight="700" text-anchor="start">OPENWELD     /     ARC ONE     +     ELECTRICAL REVIEW</text>
+<text font-family="DejaVu Sans" x="1180" y="43" font-size="21" fill="#8de1c7" font-weight="700" text-anchor="start">EC-03     /     07</text>
+<text font-family="DejaVu Sans" x="55" y="125" font-size="38" fill="#153346" font-weight="700" text-anchor="start">Homing and reserved output</text>
+<text font-family="DejaVu Sans" x="55" y="167" font-size="18" fill="#153346" font-weight="400" text-anchor="start">HOLD    The second Y assignment supersedes the first. Verify both pairs and polarities. Keep J20.4 disconnected.</text>
+<text font-family="DejaVu Sans" x="55" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">ID</text>
+<text font-family="DejaVu Sans" x="190" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">SOURCE</text>
+<text font-family="DejaVu Sans" x="604" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">SIGNAL / INTERFACE</text>
+<text font-family="DejaVu Sans" x="885" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">DESTINATION</text>
+<text font-family="DejaVu Sans" x="1200" y="220" font-size="15" fill="#527687" font-weight="700" text-anchor="start">STATUS</text>
+<rect x="42" y="232" width="1316" height="60" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="257" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W301</text>
+<text font-family="DejaVu Sans" x="190" y="257" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J21.2</text>
+<rect x="462" y="250" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="251" r="4" fill="#236658"/><circle cx="575" cy="251" r="4" fill="#236658"/>
+<rect x="812" y="250" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="251" r="4" fill="#236658"/><circle cx="858" cy="251" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="257" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">IO_2_IN</text>
+<text font-family="DejaVu Sans" x="885" y="257" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-X / signal</text>
+<text font-family="DejaVu Sans" x="1200" y="257" font-size="15" fill="#236658" font-weight="700" text-anchor="start">REVIEW</text>
+<text font-family="DejaVu Sans" x="55" y="317" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W302</text>
+<text font-family="DejaVu Sans" x="190" y="317" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J21.3</text>
+<rect x="462" y="310" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="311" r="4" fill="#236658"/><circle cx="575" cy="311" r="4" fill="#236658"/>
+<rect x="812" y="310" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="311" r="4" fill="#236658"/><circle cx="858" cy="311" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="317" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">GND</text>
+<text font-family="DejaVu Sans" x="885" y="317" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-X / return</text>
+<text font-family="DejaVu Sans" x="1200" y="317" font-size="15" fill="#236658" font-weight="700" text-anchor="start">REVIEW</text>
+<rect x="42" y="352" width="1316" height="60" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="377" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W303</text>
+<text font-family="DejaVu Sans" x="190" y="377" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J32.2</text>
+<rect x="462" y="370" width="113" height="2" fill="#a43e2d"/>
+<circle cx="462" cy="371" r="4" fill="#a43e2d"/><circle cx="575" cy="371" r="4" fill="#a43e2d"/>
+<rect x="812" y="370" width="46" height="2" fill="#a43e2d"/>
+<circle cx="812" cy="371" r="4" fill="#a43e2d"/><circle cx="858" cy="371" r="4" fill="#a43e2d"/>
+<text font-family="DejaVu Sans" x="694" y="377" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">IO_6_IN</text>
+<text font-family="DejaVu Sans" x="885" y="377" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-Y1 / signal</text>
+<text font-family="DejaVu Sans" x="1200" y="377" font-size="15" fill="#a43e2d" font-weight="700" text-anchor="start">HOLD</text>
+<text font-family="DejaVu Sans" x="55" y="437" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W304</text>
+<text font-family="DejaVu Sans" x="190" y="437" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J32.3</text>
+<rect x="462" y="430" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="431" r="4" fill="#236658"/><circle cx="575" cy="431" r="4" fill="#236658"/>
+<rect x="812" y="430" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="431" r="4" fill="#236658"/><circle cx="858" cy="431" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="437" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">GND</text>
+<text font-family="DejaVu Sans" x="885" y="437" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-Y1 / return</text>
+<text font-family="DejaVu Sans" x="1200" y="437" font-size="15" fill="#236658" font-weight="700" text-anchor="start">REVIEW</text>
+<rect x="42" y="472" width="1316" height="60" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="497" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W305</text>
+<text font-family="DejaVu Sans" x="190" y="497" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J33.2</text>
+<rect x="462" y="490" width="113" height="2" fill="#a43e2d"/>
+<circle cx="462" cy="491" r="4" fill="#a43e2d"/><circle cx="575" cy="491" r="4" fill="#a43e2d"/>
+<rect x="812" y="490" width="46" height="2" fill="#a43e2d"/>
+<circle cx="812" cy="491" r="4" fill="#a43e2d"/><circle cx="858" cy="491" r="4" fill="#a43e2d"/>
+<text font-family="DejaVu Sans" x="694" y="497" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">IO_7_IN</text>
+<text font-family="DejaVu Sans" x="885" y="497" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-Y2 / signal</text>
+<text font-family="DejaVu Sans" x="1200" y="497" font-size="15" fill="#a43e2d" font-weight="700" text-anchor="start">HOLD</text>
+<text font-family="DejaVu Sans" x="55" y="557" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W306</text>
+<text font-family="DejaVu Sans" x="190" y="557" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J33.3</text>
+<rect x="462" y="550" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="551" r="4" fill="#236658"/><circle cx="575" cy="551" r="4" fill="#236658"/>
+<rect x="812" y="550" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="551" r="4" fill="#236658"/><circle cx="858" cy="551" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="557" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">GND</text>
+<text font-family="DejaVu Sans" x="885" y="557" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-Y2 / return</text>
+<text font-family="DejaVu Sans" x="1200" y="557" font-size="15" fill="#236658" font-weight="700" text-anchor="start">REVIEW</text>
+<rect x="42" y="592" width="1316" height="60" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="617" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W307</text>
+<text font-family="DejaVu Sans" x="190" y="617" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J18.2</text>
+<rect x="462" y="610" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="611" r="4" fill="#236658"/><circle cx="575" cy="611" r="4" fill="#236658"/>
+<rect x="812" y="610" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="611" r="4" fill="#236658"/><circle cx="858" cy="611" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="617" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">IO_5_IN</text>
+<text font-family="DejaVu Sans" x="885" y="617" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-Z / signal</text>
+<text font-family="DejaVu Sans" x="1200" y="617" font-size="15" fill="#236658" font-weight="700" text-anchor="start">REVIEW</text>
+<text font-family="DejaVu Sans" x="55" y="677" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W308</text>
+<text font-family="DejaVu Sans" x="190" y="677" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J18.3</text>
+<rect x="462" y="670" width="113" height="2" fill="#236658"/>
+<circle cx="462" cy="671" r="4" fill="#236658"/><circle cx="575" cy="671" r="4" fill="#236658"/>
+<rect x="812" y="670" width="46" height="2" fill="#236658"/>
+<circle cx="812" cy="671" r="4" fill="#236658"/><circle cx="858" cy="671" r="4" fill="#236658"/>
+<text font-family="DejaVu Sans" x="694" y="677" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">GND</text>
+<text font-family="DejaVu Sans" x="885" y="677" font-size="17" fill="#153346" font-weight="400" text-anchor="start">LS-Z / return</text>
+<text font-family="DejaVu Sans" x="1200" y="677" font-size="15" fill="#236658" font-weight="700" text-anchor="start">REVIEW</text>
+<rect x="42" y="712" width="1316" height="60" fill="#f1f6f7"/>
+<text font-family="DejaVu Sans" x="55" y="737" font-size="16" fill="#153346" font-weight="400" text-anchor="start">W309</text>
+<text font-family="DejaVu Sans" x="190" y="737" font-size="17" fill="#153346" font-weight="700" text-anchor="start">C1 J20.4</text>
+<rect x="462" y="730" width="113" height="2" fill="#a43e2d"/>
+<circle cx="462" cy="731" r="4" fill="#a43e2d"/><circle cx="575" cy="731" r="4" fill="#a43e2d"/>
+<rect x="812" y="730" width="46" height="2" fill="#a43e2d"/>
+<circle cx="812" cy="731" r="4" fill="#a43e2d"/><circle cx="858" cy="731" r="4" fill="#a43e2d"/>
+<text font-family="DejaVu Sans" x="694" y="737" font-size="16" fill="#153346" font-weight="400" text-anchor="middle">IO_1_OUT</text>
+<text font-family="DejaVu Sans" x="885" y="737" font-size="17" fill="#153346" font-weight="400" text-anchor="start">No connection</text>
+<text font-family="DejaVu Sans" x="1200" y="737" font-size="15" fill="#a43e2d" font-weight="700" text-anchor="start">BLOCKED</text>
+<rect x="42" y="890" width="1316" height="2" fill="#315769"/>
+<text font-family="DejaVu Sans" x="55" y="930" font-size="18" fill="#a43e2d" font-weight="700" text-anchor="start">CONCEPT A     /     NO ENERGIZATION OR FABRICATION RELEASE</text>
+<text font-family="DejaVu Sans" x="55" y="959" font-size="15" fill="#153346" font-weight="400" text-anchor="start">Source reference    Duet 3 6HC v1.02     •     Arc One 6e87e99     •     OW-MON A     •     OW-ISO A</text>
+</svg>

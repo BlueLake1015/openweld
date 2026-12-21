@@ -1,0 +1,19 @@
+{
+  "source_solids": 1257,
+  "cabinet_conflicts": [],
+  "variants": {
+    "30": {
+      "static_conflicts": [],
+      "swept_box_candidates": []
+    },
+    "60": {
+      "static_conflicts": [],
+      "swept_box_candidates": []
+    }
+  },
+  "additional_conflicts": [],
+  "original_conflicts": [],
+  "additional_solids": 36,
+  "scope": "30 mm assembly, static source pose, simplified devices and routes. X sweep is bounding boxes for added head parts only.",
+  "roundtrip_solids": 1293
+}

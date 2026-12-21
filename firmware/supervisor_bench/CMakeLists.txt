@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+cmake_minimum_required(VERSION 3.13)
+include($ENV{PICO_SDK_PATH}/pico_sdk_init.cmake)
+project(ow_sup_bench C CXX ASM)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
+add_executable(ow_sup_bench main.cpp ../weld_supervisor/src/wis_core.cpp)
+target_include_directories(ow_sup_bench PRIVATE ../weld_supervisor/src)
+target_link_libraries(ow_sup_bench pico_stdlib hardware_adc)
+pico_enable_stdio_usb(ow_sup_bench 1)
+pico_enable_stdio_uart(ow_sup_bench 0)
+pico_add_extra_outputs(ow_sup_bench)

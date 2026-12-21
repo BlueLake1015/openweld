@@ -1,0 +1,4 @@
+(footprint "RV" (version 20211014) (generator pcbnew) (layer "F.Cu") (attr smd)
+(pad "1" smd rect (at 0 -0.8) (size 1.1 0.85) (layers "F.Cu" "F.Paste" "F.Mask"))
+(pad "2" smd rect (at 0 0.8) (size 1.1 0.85) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

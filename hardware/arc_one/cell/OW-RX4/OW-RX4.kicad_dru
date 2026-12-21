@@ -1,0 +1,4 @@
+(version 1)
+(rule "Field to logic separation"
+ (condition "((A.NetName == '/FGND' || A.NetName == '/F5V' || A.NetName == '/F*_A' || A.NetName == '/F*_B') && (B.NetName == '/LGND' || B.NetName == '/L3V3' || B.NetName == '/RX*' || B.NetName == '/OUT*'))")
+ (constraint clearance (min 6mm)))

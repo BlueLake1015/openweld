@@ -1,0 +1,69 @@
+sheet,wire,from,function,to,status
+LC-01,W101,CNC1 TB3.2,CH0 STEP-,X drive interface,HOLD
+LC-01,W102,CNC1 TB3.3,CH0 STEP+,X drive interface,HOLD
+LC-01,W103,CNC1 TB3.4,CH0 DIR-,X drive interface,HOLD
+LC-01,W104,CNC1 TB3.5,CH0 DIR+,X drive interface,HOLD
+LC-01,W105,CNC1 TB3.8,CH1 STEP-,Y1 drive interface,HOLD
+LC-01,W106,CNC1 TB3.9,CH1 STEP+,Y1 drive interface,HOLD
+LC-01,W107,CNC1 TB3.10,CH1 DIR-,Y1 drive interface,HOLD
+LC-01,W108,CNC1 TB3.11,CH1 DIR+,Y1 drive interface,HOLD
+LC-01,W109,CNC1 TB3.14,CH2 STEP-,Y2 drive interface,HOLD
+LC-01,W110,CNC1 TB3.15,CH2 STEP+,Y2 drive interface,HOLD
+LC-01,W111,CNC1 TB3.16,CH2 DIR-,Y2 drive interface,HOLD
+LC-01,W112,CNC1 TB3.17,CH2 DIR+,Y2 drive interface,HOLD
+LC-01,W113,CNC1 TB3.20,CH3 STEP-,Z drive interface,HOLD
+LC-01,W114,CNC1 TB3.21,CH3 STEP+,Z drive interface,HOLD
+LC-01,W115,CNC1 TB3.22,CH3 DIR-,Z drive interface,HOLD
+LC-01,W116,CNC1 TB3.23,CH3 DIR+,Z drive interface,HOLD
+LC-02,W201,ENC-X,QA0,CNC1 TB1.1,REVIEW
+LC-02,W202,ENC-X,/QA0,CNC1 TB1.2,REVIEW
+LC-02,W203,ENC-X,QB0,CNC1 TB1.4,REVIEW
+LC-02,W204,ENC-X,/QB0,CNC1 TB1.5,REVIEW
+LC-02,W205,ENC-Y1,QA1,CNC1 TB1.9,REVIEW
+LC-02,W206,ENC-Y1,/QA1,CNC1 TB1.10,REVIEW
+LC-02,W207,ENC-Y1,QB1,CNC1 TB1.12,REVIEW
+LC-02,W208,ENC-Y1,/QB1,CNC1 TB1.13,REVIEW
+LC-02,W209,ENC-Y2,QA2,CNC1 TB1.17,REVIEW
+LC-02,W210,ENC-Y2,/QA2,CNC1 TB1.18,REVIEW
+LC-02,W211,ENC-Y2,QB2,CNC1 TB1.20,REVIEW
+LC-02,W212,ENC-Y2,/QB2,CNC1 TB1.21,REVIEW
+LC-02,W213,ENC-Z,QA3,CNC1 TB2.1,REVIEW
+LC-02,W214,ENC-Z,/QA3,CNC1 TB2.2,REVIEW
+LC-02,W215,ENC-Z,QB3,CNC1 TB2.4,REVIEW
+LC-02,W216,ENC-Z,/QB3,CNC1 TB2.5,REVIEW
+LC-03,W301,Fixture XA B / A,Differential XA,RX4 J1.1 / .2,BENCH
+LC-03,W302,RX4 J5.1,Logic XA,CAP1 GP2,BENCH
+LC-03,W303,Fixture XB B / A,Differential XB,RX4 J2.1 / .2,BENCH
+LC-03,W304,RX4 J6.1,Logic XB,CAP1 GP3,BENCH
+LC-03,W305,Fixture YA B / A,Differential YA,RX4 J3.1 / .2,BENCH
+LC-03,W306,RX4 J7.1,Logic YA,CAP1 GP4,BENCH
+LC-03,W307,Fixture YB B / A,Differential YB,RX4 J4.1 / .2,BENCH
+LC-03,W308,RX4 J8.1,Logic YB,CAP1 GP5,BENCH
+LC-03,W309,Logic supply,3.3 V / LGND,RX4 J9.1 / .2,BENCH
+LC-03,W310,Field supply,5 V / FGND,RX4 J10.1 / .2,BENCH
+LC-03,W311,Strobe / gate,Conditioner open,CAP1 GP6 / GP7,HOLD
+LC-04,W401,IPC1 motion NIC,HostMot2,CNC1 7I95T,REVIEW
+LC-04,W402,IPC1 sensor NIC,GigE,S1 profiler,REVIEW
+LC-04,W403,SYNC1,Exposure ID,IPC1 acquisition,OPEN
+LC-04,W404,PLC1,PROFINET,IF1 / PS1,HOLD
+LC-04,W405,PLC1 status,40 byte export,IPC1 review,REVIEW
+LC-04,W406,SR1 status,Auxiliary copy,FB1 / FB2,OPEN
+LC-04,W407,Controller abort,Request only,Stop integration,HOLD
+LC-04,W408,OW-SUP J5,Open links,No connection,BLOCKED
+LC-05,W501,Emergency devices,Emergency stop,SR1 and final stages,HOLD
+LC-05,W502,Interlocked access,Guard status,SR1 and lock logic,HOLD
+LC-05,W503,Vertical load,Retention feedback,Independent restraint,HOLD
+LC-05,W504,Weld permission,OEM stop path,PS1 equipment,HOLD
+LC-05,W505,Laser inhibit,OEM verification,S1 equipment,HOLD
+LC-05,W506,Extractor,Proven flow,Process interlock,HOLD
+LC-05,W507,Collision device,Trip,Motion and process,HOLD
+LC-05,W508,Reset station,Manual reset,Restart interlock,HOLD
+LC-05,W509,Final devices,State feedback,SR1 monitoring,HOLD
+LC-06,W601,Incoming service,Site disconnect,Electrical review,HOLD
+LC-06,W602,Bonding system,PE continuity,Exposed conductive parts,HOLD
+LC-06,W603,Process branch,PS1 and cooler,Welder supply,HOLD
+LC-06,W604,Motion branch,Drive supplies,Four drives and Z hold,HOLD
+LC-06,W605,Auxiliary branch,24 V DC,Control and field loads,HOLD
+LC-06,W606,Logic branch,5 V DC,CNC1 and encoders,HOLD
+LC-06,W607,Extraction branch,Run-on policy,EX1 and flow proof,HOLD
+LC-06,W608,Measurement bench,Separate supplies,Inert fixtures only,BENCH

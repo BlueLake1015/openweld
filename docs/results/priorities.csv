@@ -1,0 +1,37 @@
+id,work_package,engineering_result,remaining_evidence
+P01,Encoder interface,OW-RX4 four-channel isolated receiver layout and review plots,Verify signals termination EMC and physical fixture
+P02,Supervisor,OW-SUP carrier and compiled diagnostic firmware,Validate physical input chain and independent final elements
+P03,Protection,Ten protective functions and offline trace checks,Qualified safety design and validation
+P04,Power,Energy domains and partial load schedule,Service data protection coordination bonding heat rise
+P05,Cabinet,Six selected architecture drawings and 68 interface rows,Installable terminal and wiring release
+P06,Y endstops,Legacy defect reproduced and review candidate tested,Physical pairing polarity squaring and stop proof
+P07,Scanner protection,Window carrier keeper and air-knife envelope,Optical thermal and gas interaction tests
+P08,Collision,CrashBox family flagged,Exact variant CAD and physical stop validation
+P09,Assembly,Combined STEP with source geometry and 36 additions,Actual torch and devices cables doors full sweep
+P10,BOM,38 equipment lines and 44 grouped board lines,35 unpriced equipment rows and detailed base-machine procurement
+P11,Controller,LinuxCNC plus 7I95T selected for development,Drive levels and real-time host qualification
+P12,Motion,Closed Y simulation and recorded Y/Z dual planner,Real feedback and drives with actual timing
+P13,Acquisition,ROS source recorder and offline registration,Working camera and common hardware exposure clock
+P14,Power source,Read-only process-image audit,OEM program and tested bidirectional PLC link
+P15,Firmware,Pico diagnostic builds plus LinuxCNC simulation,Complete device integration
+P16,HIL,Host loop and quadrature playback,Physical hardware loop
+P17,Arc light,Outlier and model rejection with reflection trials,Held-out arc-on glare data
+P18,Zero gap,Visible-line height and intensity experiments,Unmarked stainless detection and physical trials
+P19,More joints,Fillet corner lap and V profiles tested synthetically,Physical views and material range
+P20,Height,Metric Z correction and LinuxCNC planner simulation,Independent Z feedback and arc-length validation
+P21,Curves,Curved paths represented as Y and Z versus X,General curves beyond monotonic X and orientation planning
+P22,Endpoints,Contiguous seam detection with flat margins,Real endpoints and partial visibility
+P23,Tacks,Tested obstruction rejection,Tack classification and qualified response
+P24,Multipass,No release,Pass geometry and qualified adaptive process recipes
+P25,HMI,Local console and CSV export,Industrial controls permissions and live status
+P26,Teach,Station stepping in review only,Physical pendant and safe jog mode
+P27,Jobs,Example job selection and review import,Approved recipe storage and revision control
+P28,Traceability,Review reports and sample trace exports,Measured production history and workpiece identity
+P29,Calibration,OW-G01 coupon signed gauge checks and translation fit,Independent physical references and uncertainty
+P30,Service,Design guides and reproducible checks,As-built installation and service manuals
+P31,Prototype,Digital assembly only,Procure build and inspect
+P32,Safety tests,Commissioning holds remain,Independent assessment and site tests
+P33,Accuracy,Simulations only,Traceable physical error distributions
+P34,Welding qualification,No release,Approved process and coupon inspection
+P35,Endurance,No release,Thermal EMC duty cycle and endurance records
+P36,Acceptance,Open evidence register,FAT and applicable compliance assessment

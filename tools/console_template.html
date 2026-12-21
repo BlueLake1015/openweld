@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld • Cell review</title>
+<style>
+*{box-sizing:border-box}body{--ink:#172e3c;--mint:#006e65;--pale:#eaf1f3;background:#f1f5f6;color:var(--ink);font:15px/1.45 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}header{background:#112e3f;color:white}header div,main{max-width:1280px;margin:auto;padding:17px 3%}.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{letter-spacing:.13em;color:#82ecd0}small,.tag{font-weight:650;font-size:12px;letter-spacing:.065em;text-transform:uppercase}.tag{color:#ffd69c;border:1px solid #aa8660;padding:5px 10px;border-radius:4px}h1{font-size:30px;margin:6px 0 3px;letter-spacing:-.03em}p{margin:0 0 15px;color:#516b76}nav{justify-content:flex-start;border-bottom:1px solid #c8d6dd;margin-bottom:18px}button,.pick,select{cursor:pointer;background:white;color:var(--ink);font:inherit;border:1px solid #c7d4da;border-radius:7px;padding:10px 15px}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600}nav button.active{border-color:var(--mint);color:var(--mint)}button:disabled{opacity:.5;cursor:default}button:hover,.pick:hover{background:#e2eeef}.main{background:var(--mint);color:white;border-color:var(--mint)}.main:hover{background:#005750}section,.tile{background:white;border:1px solid #d5e0e5;border-radius:12px;padding:20px;margin-top:14px}h2{font-size:18px;margin:0 0 10px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile b{font-size:24px;display:block;margin:4px 0 0}.tile small,th{color:#476370}.tile{padding:14px 18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:15px}svg{width:100%;display:block;touch-action:pan-y}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600}.track{flex:1;min-width:100px;accent-color:var(--mint)}.num{color:#006e65;font-size:17px;font-weight:650}.note{border-left:4px solid #d78731;padding:10px 15px;margin-top:18px;background:#fff7e8;color:#784317}.pick input{width:1px;opacity:0;position:absolute}.pick:focus-within{outline:2px solid teal}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid #dce5e8}tr:last-child td{border-bottom:0}th{font-size:13px}#error{color:#a53629;font-weight:650}.scroll{overflow-x:auto}#events tr td:last-child{font-weight:650;color:#a14919}.jobs{display:flex;gap:10px;flex-wrap:wrap}label{display:flex;gap:9px;align-items:center}.chart{padding:18px 12px}.chart h2{padding-left:12px}.readout{padding:6px 13px}.readout span{font-size:13px;color:#45616d}footer{margin:20px 0;color:#526b76;font-size:13px}button:focus-visible,input:focus-visible{outline:3px solid #07958e}#name{max-width:500px;overflow-wrap:anywhere}
+@media(max-width:850px){.pair{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:20px}button,.pick,select{padding:9px 10px}section{padding:13px}nav{gap:3px}.chart h2{margin-bottom:5px}h1{font-size:24px}.row{gap:9px}.tile{padding:10px}main{padding:12px}}
+</style>
+<header><div class="row"><b>OPENWELD &nbsp; / &nbsp; ARC ONE</b><span class="tag">Offline only · Commissioning hold</span></div></header>
+<main><h1>Cell review</h1><p>Inspect a simulated pass or import an OpenWeld metric review. No connection to machinery.</p>
+<nav><button class="active" data-page="track">Path replay</button><button data-page="faults">Fault trials</button><button data-page="checks">Commissioning</button></nav>
+<div id="track"><div class="row"><div class="jobs"><label>Job <select id="jobs"></select></label><label class="pick">Import JSON<input id="upload" type="file" accept=".json"></label></div><button id="save">Export trace CSV</button></div>
+<div role="alert" id="error"></div><div class="tiles">
+<div class="tile"><small>Seam interval · X</small><b id="extent"></b></div>
+<div class="tile"><small>Sensor lead</small><b id="lead"></b></div>
+<div class="tile"><small>Largest Y change</small><b id="ym"></b></div>
+<div class="tile"><small>Largest Z change</small><b id="zm"></b></div></div>
+<section><div class="row"><b id="name"></b><div class="legend"><span style="color:#5d718a">– – Pre-scan</span><span style="color:#b24b0a">● Measurement</span><span style="color:#00786e">━ Target</span></div></div>
+<div class="pair"><div class="chart"><h2>Lateral Y · mm</h2><svg id="y" viewBox="0 0 500 248" aria-label="Lateral position by station"></svg><div class="readout row" id="yr"></div></div>
+<div class="chart"><h2>Height Z · mm</h2><svg id="z" viewBox="0 0 500 248" aria-label="Height by station"></svg><div class="readout row" id="zr"></div></div></div>
+<div class="row"><button id="prev" aria-label="Previous station">◀</button><button id="play" class="main">Play</button><button id="next" aria-label="Next station">▶</button><input id="pos" type="range" min="0" class="track" aria-label="Station"><b id="at"></b></div>
+<div class="row" style="margin-top:15px"><span id="time"></span><span id="margin"></span></div>
+</section>
+<div class="note">A target is a computed position. Physical Y/Z tracking, arc visibility and weld quality are unverified. An invisible zero-gap joint cannot be located from a flat height profile.</div></div>
+<div hidden id="faults"><div class="row"><h2>Controller simulations</h2><label>Lead <select id="variant"><option>30</option><option>60</option></select> mm</label></div><section class="scroll"><table><thead><tr><th>Injected event</th><th>Virtual tick</th><th>Code</th><th>Stop request delay</th></tr></thead><tbody id="events"></tbody></table></section>
+<div class="note">Simulated faults only. The request freezes the correction count. No actual stop or braking distance was measured.</div></div>
+<div hidden id="checks"><h2>Physical evidence still needed</h2><p id="count"></p><section class="scroll"><table><thead><tr><th>ID</th><th>Item</th><th>Required evidence</th><th>Status</th></tr></thead><tbody id="register"></tbody></table></section></div>
+<footer>Read-only engineering tool · All built-in recordings are synthetic · No G-code, fieldbus or actuator output</footer></main>
+<script>
+const data=__DATA__, $=x=>document.getElementById(x), pages=['track','faults','checks'];
+const titles={groove:'V-groove',fillet:'Fillet',corner:'Outside corner',lap:'Lap joint',contrast:'Visible butt line'};
+let jobs=Object.entries(data.jobs).map(([k,v])=>({name:titles[k],record:v,source:'Synthetic'})),active,rows,timer=null;
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{pause();for(let x of pages)$(x).hidden=x!==b.dataset.page;document.querySelectorAll('nav button').forEach(a=>a.classList.toggle('active',a===b))};
+function tabulate(id,items){$(id).replaceChildren(); for(let item of items){let tr=document.createElement('tr');for(let value of item){let td=document.createElement('td');td.textContent=value;tr.append(td)}$(id).append(tr)}}
+function faults(){tabulate('events',data.faults.filter(r=>r.stop_request&&r.lead_mm===$('variant').value*1).map(r=>[r.case,r.tick,r.fault,r.detection_ms+' ms']))}
+$('variant').onchange=faults;faults();tabulate('register',data.checks.map(r=>[r.id,r.scope,r.required_evidence,r.status]));$('count').textContent=data.checks.length+' entries · Source snapshot, no approval controls';
+function draw(svg,axis,readout){
+ const at=+$('pos').value;
+ let keys=['baseline_yz_mm','measured_yz_mm','target_yz_mm'],values=rows.flatMap(r=>keys.map(k=>r[k][axis]));
+ const min=Math.min(...values)-.05,max=Math.max(...values)+.05,X=i=>72+407*i/(rows.length-1),Y=v=>212-190*(v-min)/(max-min);
+ let html='';
+ for(let k=0;k<5;k++){let v=min+k*(max-min)/4,j=Math.round(k*(rows.length-1)/4);
+ html+='<path d="M72 '+Y(v)+'H479" stroke="#dbe4e9"/><text font-size="12" text-anchor="end" fill="#466377" x="65" y="'+(Y(v)+4)+'">'+v.toFixed(2)+'</text><text x="'+X(j)+'" y="235" text-anchor="middle" fill="#466377" font-size="12">'+rows[j].x_mm+'</text>'}
+ for(let k of [0,2])html+='<polyline points="'+rows.map((r,i)=>X(i)+','+Y(r[keys[k]][axis])).join(' ')+'" fill="none" stroke="'+(k?'#00786e':'#5d718a')+'" stroke-width="2.6" '+(k?'':'stroke-dasharray="6 4"')+'/>';
+ html+='<path d="M'+X(at)+' 14V215" stroke="#486c7e" stroke-dasharray="3 3"/>';
+ rows.forEach((r,i)=>{if(i%3===0||i===at)html+='<circle cx="'+X(i)+'" cy="'+Y(r.measured_yz_mm[axis])+'" r="'+(i===at?5:1.9)+'" fill="#d86616"/>'});
+ svg.innerHTML=html;readout.innerHTML=keys.map((k,i)=>'<div><span>'+['Plan','Measured','Target'][i]+'</span><div class="num">'+rows[at][k][axis].toFixed(3)+'</div></div>').join('');
+}
+function update(){const i=+$('pos').value,r=rows[i];draw($('y'),0,$('yr'));draw($('z'),1,$('zr'));$('at').textContent='X '+r.x_mm+' mm · '+(i+1)+' / '+rows.length;$('time').textContent='Modeled arrival '+r.due_s.toFixed(3)+' s';$('margin').textContent='Queue margin '+r.margin_s.toFixed(3)+' s';$('prev').disabled=i===0;$('next').disabled=i===rows.length-1}
+function select(i){pause();active=jobs[i];const r=active.record;rows=r.targets;$('name').textContent=active.source+' · '+active.name;$('extent').textContent=r.first_x_mm+'–'+r.last_x_mm+' mm';$('lead').textContent=r.lead_mm+' mm';['ym','zm'].forEach((el,k)=>$(el).textContent=Math.max(...rows.map(p=>Math.abs(p.target_yz_mm[k]-p.baseline_yz_mm[k]))).toFixed(3)+' mm');$('pos').max=rows.length-1;$('pos').value=Math.floor(rows.length/2);update()}
+function add(j){$('jobs').add(new Option(j.name,$('jobs').length))}
+jobs.forEach(add);$('jobs').onchange=()=>select(+$('jobs').value);select(0);
+$('pos').oninput=()=>{pause();update()};for(let [id,by] of [['prev',-1],['next',1]])$(id).onclick=()=>{pause();$('pos').value=+$('pos').value+by;update()};
+$('play').onclick=()=>{if(timer){pause();return}if(+$('pos').value===rows.length-1)$('pos').value=0;update();$('play').textContent='Pause';timer=setInterval(()=>{$('pos').value=+$('pos').value+1;update();if(+$('pos').value===rows.length-1)pause()},120)};
+$('upload').onchange=async e=>{pause();const f=e.target.files[0];if(!f)return;try{
+ if(f.size>1000000)throw Error();const v=JSON.parse(await f.text()),rr=v.targets;
+ if(v.schema!=='openweld.metric.review.v1'||v.simulation_only!==true||![30,60].includes(v.lead_mm)||!Object.hasOwn(titles,v.joint)||!Array.isArray(rr)||rr.length<5||rr.length>91||v.first_x_mm!==rr[0].x_mm||v.last_x_mm!==rr.at(-1).x_mm)throw Error();
+ for(let [i,r] of rr.entries()){
+ if(!Number.isInteger(r.x_mm)||r.x_mm<145||r.x_mm>235||r.x_mm!==v.first_x_mm+i||!Number.isFinite(r.margin_s)||r.margin_s<=0||!Number.isFinite(r.due_s)||r.due_s<=0)throw Error();
+ for(let key of ['baseline_yz_mm','measured_yz_mm','target_yz_mm'])if(!Array.isArray(r[key])||r[key].length!==2||!r[key].every((v,k)=>Number.isFinite(v)&&Math.abs(v-[290,100][k])<=5))throw Error()}
+ const item={record:v,name:f.name,source:'Imported review'};jobs.push(item);add(item);$('jobs').value=jobs.length-1;select(jobs.length-1);$('error').textContent='';
+ }catch{$('error').textContent='File rejected. Load an openweld.metric.review.v1 simulation report.'}finally{e.target.value=''}};
+$('save').onclick=()=>{const title='x_mm,plan_y_mm,plan_z_mm,measurement_y_mm,measurement_z_mm,target_y_mm,target_z_mm,due_s,margin_s';const csv=[title,...rows.map(r=>[r.x_mm,...r.baseline_yz_mm,...r.measured_yz_mm,...r.target_yz_mm,r.due_s,r.margin_s].join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='review-'+active.record.joint+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+</script></html>

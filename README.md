@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One cell engineering package** · [Design decisions and remaining work](docs/build/11-cell-review.md) · [Combined STEP](cad/arc_one/cell/OpenWeld-cell.step.zip) · [KiCad boards](hardware/arc_one/cell/README.md) · [Offline console](docs/results/metric/console.html) · [Priority ledger](docs/results/priorities.csv)
+
+![Integrated layout](cad/arc_one/cell/assembly.png)
+
 > **Arc One commissioning hold** — The stock Y endstop configuration overwrites the first switch assignment in the referenced firmware. Keep the system off hardware until the [homing and cabinet review](hardware/arc_one/pilot/cabinet/README.md) is resolved.
 
 [Two-way motion and calibration bench](docs/build/10-feedback-bench.md) · [Passive encoder recorder](firmware/recorder/) · [Calibration coupon drawing](cad/arc_one/out/OW-G01.pdf) · [STEP model](cad/arc_one/out/OW-G01.step)
@@ -56,7 +60,7 @@ openweld track demo --reflections 1 --burst 5 --out tracking_runs/reflected
 | | State |
 |---|---|
 | **Simulated results** | **Done.** See [docs/results/simulated_results.md](docs/results/simulated_results.md): model cross-checks, reach and loads, thermal, 10-cycle repeatable dry run, full simulated arc cycle, fault injection, calibration Monte Carlo. |
-| **Firmware logic** | Host-tested: 55 tests including a 10 000-sequence fuzz test. Not yet compiled for or flashed onto an RP2040. |
+| **Firmware logic** | 55 WIS tests include a 10,000-sequence fuzz test. The Pico SDK diagnostic firmware was cross-compiled. No device was flashed. |
 | **Physical results** | **Not yet performed.** No hardware was available. The procedures and blank records are in [docs/results/physical_results.md](docs/results/physical_results.md) and [docs/build/04-validation.md](docs/build/04-validation.md). |
 | **PAROL6 API integration** | Adapter written against PAROL6-python-API @ `6f17f41` and tested against a signature-faithful fake client. Real-API and hardware integration is commissioning step C4. |
 

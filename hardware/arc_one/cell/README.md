@@ -1,5 +1,7 @@
 # Arc One cell engineering studies
 
+[System architecture](../../../docs/build/11-cell-review.md) · [Equipment](equipment.csv) · [Board BOM](board-bom.csv) · [Interfaces](interfaces.pdf) · [Safety requirements](functions.csv)
+
 **Bench review only.** Both boards are new designs. Neither has been fabricated or commissioned. They belong to independent low-voltage test setups. They provide no safe stop function, rated insulation claim, welder enable or field power distribution. The [homing hold](../pilot/cabinet/README.md) remains open.
 
 | Board | Design | Outputs |

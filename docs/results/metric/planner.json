@@ -1,0 +1,62 @@
+{
+  "contrast-review.json": {
+    "simulation_only": true,
+    "samples": 28667,
+    "rms_yz_mm": [
+      0.000681464045,
+      0.000679077218
+    ],
+    "peak_yz_mm": [
+      0.00129864278,
+      0.00125278086
+    ]
+  },
+  "corner-review.json": {
+    "simulation_only": true,
+    "samples": 28667,
+    "rms_yz_mm": [
+      0.000678642889,
+      0.000690049903
+    ],
+    "peak_yz_mm": [
+      0.00129272057,
+      0.00125339611
+    ]
+  },
+  "fillet-review.json": {
+    "simulation_only": true,
+    "samples": 28667,
+    "rms_yz_mm": [
+      0.000679672143,
+      0.000689774008
+    ],
+    "peak_yz_mm": [
+      0.00128841015,
+      0.00125255521
+    ]
+  },
+  "groove-review.json": {
+    "simulation_only": true,
+    "samples": 28667,
+    "rms_yz_mm": [
+      0.000686515261,
+      0.000679898369
+    ],
+    "peak_yz_mm": [
+      0.0013036097,
+      0.00125075511
+    ]
+  },
+  "lap-review.json": {
+    "simulation_only": true,
+    "samples": 28667,
+    "rms_yz_mm": [
+      0.000700964349,
+      0.000682553088
+    ],
+    "peak_yz_mm": [
+      0.00142209777,
+      0.00125659628
+    ]
+  }
+}

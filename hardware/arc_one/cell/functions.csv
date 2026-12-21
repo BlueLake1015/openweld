@@ -1,0 +1,11 @@
+id,initiator,required_outcome,evidence,owner,status
+SF01,Emergency stop,Stop hazardous motion and remove arc and laser permissions with vertical load retained,Independent channels monitored elements time and distance measurements,Machine safety,HOLD
+SF02,Guard open or access fault,Prevent hazardous access until safe state and prevent automatic restart,Door locking and stopping tests from all access points,Machine safety,HOLD
+SF03,Loss of mains or drive energy,Restrain Z and inhibit unintended restart,Brake or restraint selection and loaded loss-of-power record,Mechanical,HOLD
+SF04,Welding control loss or process abort,Independently remove arc authorization and confirm de-energized condition,OEM-approved stop path plus measured current decay and contact feedback,Welding integrator,HOLD
+SF05,Laser access or control loss,Contain radiation and independently inhibit emission,Installed laser option and measurement of accessible radiation,Laser safety,HOLD
+SF06,Extractor loss,Inhibit new welds and implement assessed shutdown and ventilation run-on,Flow proof loss test and exposure measurements,Industrial hygiene,HOLD
+SF07,Collision or axis disagreement,Stop before further damaging travel and inhibit restart,Crash device coverage encoder disagreement braking and clearance,Controls,HOLD
+SF08,Fault cleared or power restored,Require monitored manual reset followed by a separate deliberate start,Stuck reset stale start and interrupted job tests,Machine safety,HOLD
+SF09,Maintenance access,Isolate verify and control all residual energy including gravity,Site-specific isolation and verification record,Site electrical,HOLD
+SF10,Stale or unknown seam data,Abort the simulated job and define independent protective response where required,Measure sensor watchdog producer latency stop propagation and recovery,Controls,HOLD

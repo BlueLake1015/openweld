@@ -1,0 +1,39 @@
+id,scope,qty,maker,part,description,decision,net_eur_each,evidence_or_open_item
+GAN1,cell,1,Arc One,6e87e99,Base mechanics and enclosure,Reference,,Reconcile full assembly against local suppliers before costing
+IPC1,cell,1,Open,PREEMPT_RT,Industrial LinuxCNC host with independent motion and profile NICs,RFQ,,Measure latency and throughput under load
+CNC1,cell,1,Mesa,7I95T,Step direction and position interface,Selected,318.49,https://www.welectron.com/Mesa-Electronics-7i95T-6-Axis-STEP-DIR-Encoder-Ethernet-Controller_1
+D1-D4,cell,4,Leadshine,EM542S,Stepper drives,Candidate HOLD,,https://www.leadshine.com/product-detail/stepper-drive/stepper/EM542S.html
+BUF1,cell,1,Open,Unspecified,Drive interface compatibility review,HOLD,,Verify loading and levels before choosing direct interface or buffer
+ENC1-4,cell,4,Open,RS-422 incremental,Independent X Y1 Y2 Z measurement,HOLD,,Confirm line count reference index length accuracy ingress protection and brackets
+LS1-4,cell,4,Open,Unspecified,Independent X Y1 Y2 Z reference switches,HOLD,,Verify polarities and independent squaring
+PS1,cell,1,Fronius,iWave 300i DC automated,TIG power supply and automation options,RFQ,,https://www.fronius.com/en/welding/products/robotic-welding/iwave-automated
+IF1,cell,1,Fronius,RI FB PRO/i + RI MOD/i CC ProfiNet,Copper system order reference 4.044.016,RFQ,,Confirm GSDML revision configuration module scope and licensing
+PLC1,cell,1,Siemens,6ES7214-1AG40-0XB0,CPU 1214C process PLC only,Candidate,,https://sieportal.siemens.com/en-se/products-services/detail/6ES72141AG400XB0
+T1,cell,1,Fronius,TTBi W R family,Machine torch and appropriate cooling,RFQ,,https://manuals.fronius.com/html/4204260434/en-US.html
+CB1,cell,1,Fronius,CrashBox/i TIG/PAP,Collision protection candidate,HOLD,,Confirm gantry adaptation TCP change load envelope and stopping function
+GAS1,cell,1,Open,Unspecified,Gas train flow proof and hoses,RFQ,,Process and local supplier review
+S1,cell,1,Micro-Epsilon,LLT3000-25/BL,Profile measurement head with OEM cables,HOLD,,Confirm hardware inhibit configuration standoff window and driver
+SYNC1,cell,1,Open,Unspecified,Profile identity and exposure position latch,HOLD,,Verify clock and lost-frame behavior with OEM
+SR1,cell,1,Pilz,772100,PNOZ m B0 candidate base only,HOLD,1260.50,https://www.demir-int.com/en/manufacturer/pilz/plc-processors/496465/pilz-pnoz-m-b0-ident.no.-772100
+SAFE1,cell,1,Open,Unspecified,Emergency devices guards reset expansion and monitored final elements,HOLD,,Risk-based evaluation and stopping tests
+ZB1,cell,1,Open,Unspecified,Vertical restraint and monitoring,HOLD,,Loaded axis and loss of power characterization
+EX1,cell,1,Open,Unspecified,Fume extraction and proof system,HOLD,,Site airflow and occupational review
+CAB1,cell,1,Open,1000x1200x350 layout,Enclosure mounting plate trunking and cooling,Concept,,Validate space ingress protection and heat rise
+AUX1,cell,1,Mean Well,NDR-120-24,24 V auxiliary supply only,Candidate,,https://www.meanwell.com/Upload/PDF/NDR-120/NDR-120-SPEC.PDF
+AUX2,cell,1,Open,5 V supply,Dedicated motion I/O logic supply,HOLD,,Board plus encoder load including voltage drop
+DRVPS,cell,1,Open,Unspecified,Drive supplies and regeneration management,HOLD,,Actual motor and brake measurements needed
+ELEC1,cell,1,Open,Unspecified,Disconnect protection bonding EMC wiring and terminals,HOLD,,Site electrical study
+S01B,mechanical,1,OpenWeld,S01B,Sensor plate with shield mounting holes,Concept,,cad/arc_one/cell/S01B-plate.step
+S02,mechanical,2,OpenWeld,S02,Sensor stand-offs,Concept,,cad/arc_one/out/OW-S02.step
+S03,mechanical,1,OpenWeld,S03,Window frame,Concept,,cad/arc_one/cell/S03-window-frame.step
+S04,mechanical,1,OpenWeld,S04,Replaceable window,HOLD,,Approve with sensor vendor before procurement
+S05,mechanical,1,OpenWeld,S05,Window keeper,Concept,,cad/arc_one/cell/S05-keeper.step
+S06,mechanical,1,Open,Unspecified,Air knife and supply,Envelope only,,Gas shielding interactions and pressure limits
+G01,bench,1,OpenWeld,OW-G01,Metrology coupon,Concept,,cad/arc_one/out/OW-G01.step
+FX1,bench,1,OpenWeld,FX-riser,Coupon support,Concept,,cad/arc_one/cell/FX-riser.step
+FB1-FB2,bench,2,TaktFlow,a90f2dd,Four-input isolated boards,Unbuilt,,See aggregated parts
+OW-RX4,bench,1,OpenWeld,Rev A,Four differential quadrature channels,Unbuilt,,See aggregated parts
+OW-SUP,bench,1,OpenWeld,Rev A,Input and WIS diagnostic board,Unbuilt,,Alternative to OW-MON
+OW-ISO,bench,1,OpenWeld,Rev A,Standalone dummy-load fixture,Unbuilt,,No connection to OW-SUP
+MC1-MC2,bench,2,Raspberry Pi,SC0917,Pico H recorder and supervisor,Candidate,4.03,https://www.welectron.com/Raspberry-Pi-Pico-H
+FIX1,bench,1,Open,Unspecified,Separate supplies conditioned strobe gate and load witnesses,HOLD,,Verify independent test signals

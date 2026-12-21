@@ -1,0 +1,101 @@
+{
+  "review_only": true,
+  "pricing": {
+    "currency": "EUR excluding VAT",
+    "priced_lines": 3,
+    "unpriced_ids": [
+      "GAN1",
+      "IPC1",
+      "D1-D4",
+      "BUF1",
+      "ENC1-4",
+      "LS1-4",
+      "PS1",
+      "IF1",
+      "PLC1",
+      "T1",
+      "CB1",
+      "GAS1",
+      "S1",
+      "SYNC1",
+      "SAFE1",
+      "ZB1",
+      "EX1",
+      "CAB1",
+      "AUX1",
+      "AUX2",
+      "DRVPS",
+      "ELEC1",
+      "S01B",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "G01",
+      "FX1",
+      "FB1-FB2",
+      "OW-RX4",
+      "OW-SUP",
+      "OW-ISO",
+      "FIX1"
+    ],
+    "priced_subtotals": {
+      "cell": "1578.99",
+      "bench": "8.06"
+    },
+    "partial_sum": "1587.05",
+    "total": null
+  },
+  "loads": {
+    "24V": {
+      "known_A": 0.5,
+      "known_W": 12.0,
+      "unknown": [
+        "PLC1 with peripherals",
+        "SR1 with expansion and final elements",
+        "Auxiliary sensors and valves"
+      ]
+    },
+    "5V": {
+      "known_A": 0.5,
+      "known_W": 2.5,
+      "unknown": [
+        "Encoders and accessories"
+      ]
+    },
+    "3V3_BENCH": {
+      "known_A": 0.0148,
+      "known_W": 0.04884,
+      "unknown": []
+    },
+    "5V_BENCH": {
+      "known_A": 0.018,
+      "known_W": 0.09,
+      "unknown": []
+    },
+    "USB_BENCH": {
+      "known_A": 0.0,
+      "known_W": 0.0,
+      "unknown": [
+        "Pico carriers and peripherals"
+      ]
+    },
+    "DRIVE": {
+      "known_A": 0.0,
+      "known_W": 0.0,
+      "unknown": [
+        "D1 through D4"
+      ]
+    },
+    "SITE": {
+      "known_A": 0.0,
+      "known_W": 0.0,
+      "unknown": [
+        "PS1 and cooling",
+        "Extraction plus fans",
+        "Power supplies and host"
+      ]
+    }
+  }
+}

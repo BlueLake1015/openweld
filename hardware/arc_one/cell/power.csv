@@ -1,0 +1,14 @@
+rail,load,qty,volts,amps_each,evidence
+24V,LLT3000-25/BL,1,24,0.5,OEM nominal current allocation
+24V,PLC1 with peripherals,1,24,,pending configuration
+24V,SR1 with expansion and final elements,1,24,,pending configuration
+24V,Auxiliary sensors and valves,1,24,,unknown
+5V,CNC1,1,5,0.5,Mesa maximum without external loads
+5V,Encoders and accessories,4,5,,unknown
+3V3_BENCH,ISO1430 logic,4,3.3,0.0037,TI test condition 12 Mbps and 15 pF
+5V_BENCH,ISO1430 field,4,5,0.0045,TI driver disabled
+USB_BENCH,Pico carriers and peripherals,2,5,,unknown
+DRIVE,D1 through D4,4,,,Motor data and regeneration study required
+SITE,PS1 and cooling,1,,,Exact regional configuration unknown
+SITE,Extraction plus fans,1,,,Unknown
+SITE,Power supplies and host,1,,,Unknown

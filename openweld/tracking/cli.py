@@ -19,6 +19,13 @@ SCHEMA = "openweld.arc_one.dry_plan.v1"
 def add_tracking(sub):
     root = sub.add_parser("track", help="Arc One offline and online tracking (no hardware)")
     commands = root.add_subparsers(dest="action", required=True)
+    metric = commands.add_parser("metric", help="review two registered X/Y/Z passes, offline only")
+    metric.add_argument("--input", type=Path, required=True)
+    metric.add_argument("--out", type=Path, required=True)
+    metric.add_argument("--setup", type=Path, help="scanCONTROL setup for two JSONL recordings")
+    metric.add_argument("--follow", type=Path)
+    metric.add_argument("--joint", choices=["groove", "lap", "fillet", "corner"])
+    metric.set_defaults(fn=run)
     head = commands.add_parser("calibrate-head", help="estimate offsets from OW-G01 recordings")
     for flag in ("input", "setup", "out"):
         head.add_argument("--" + flag, type=Path, required=True)
@@ -136,7 +143,22 @@ def measurements(a, setup, expected=None):
 
 def run(a):
     try:
-        if a.action == "calibrate-head":
+        if a.action == "metric":
+            from .metric import analyze, load_scans
+
+            if a.setup and a.follow and a.joint:
+                setup = Setup(**yaml.safe_load(a.setup.read_text()))
+                record = analyze(load_scans(setup, a.joint, a.input, a.follow))
+            elif a.setup or a.follow or a.joint:
+                raise ValueError("--setup, --follow and --joint are required together")
+            else:
+                with (gzip.open if a.input.suffix == ".gz" else open)(
+                    a.input, "rt", encoding="utf-8"
+                ) as f:
+                    record = analyze(json.load(f))
+            write(a.out, record)
+            result = {k: v for k, v in record.items() if k != "targets"}
+        elif a.action == "calibrate-head":
             from .head_gauge import review
 
             setup = Setup(**yaml.safe_load(a.setup.read_text()))

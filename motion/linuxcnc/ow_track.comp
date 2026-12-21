@@ -1,0 +1,32 @@
+component ow_track "OpenWeld one-pass Y offset generator for LinuxCNC simulation";
+license "GPLv2";
+option singleton yes;
+pin in bit begin-pass;
+pin in bit sample-valid;
+pin in bit axes-homed;
+pin in bit offset-limited;
+pin in float x-position;
+pin in float lead-mm;
+pin in float correction-mm;
+pin in float applied-mm;
+pin in u32 sequence;
+pin in u32 source-heartbeat;
+pin out u32 acknowledged;
+pin out s32 y-counts;
+pin out u32 fault-code;
+pin out bit finished;
+function _;
+;;
+#include "ow_offset.h"
+static ow_pass pass;
+FUNCTION(_) {
+    if (!pass.active && !begin_pass && !pass.fault) return;
+    if (period != 1000000 && !pass.fault) pass.fault = OW_CLOCK;
+    ow_input sample = {x_position,lead_mm,correction_mm,applied_mm,
+                       sequence,source_heartbeat,begin_pass && sample_valid,axes_homed,offset_limited};
+    ow_tick(&pass, sample);
+    y_counts=pass.counts;
+    acknowledged=pass.ack;
+    fault_code=pass.fault;
+    finished=pass.done;
+}

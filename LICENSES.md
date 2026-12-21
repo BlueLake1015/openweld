@@ -6,6 +6,7 @@ The following third-party exceptions take precedence over the licence of a paren
 |---|---|---|
 | `openweld/tracking/_weldscan/{profiles,synthetic}.py` | MIT | Unmodified from [Josh Kaura, weldscan](https://github.com/joshkaura/Robotics-Research/tree/d7f525d8baf1b440f93126b8ea34fb955e338529/src/weldscan). [Copyright and licence](openweld/tracking/_weldscan/LICENSE). |
 | `openweld/tracking/arc_one_config.g.txt` | CC0-1.0 | Unmodified [Arc One configuration](https://github.com/vishnu-ramasamy/arcResearch/blob/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne/repRapFiles/config.g) from Vishnu Ramasamy. [Terms](openweld/tracking/ARCONELICENSE). |
+| `motion/`, `third_party/linuxcnc/` | GPL-2.0-only | Standalone simulator and component. [LinuxCNC v2.9.4](https://github.com/LinuxCNC/linuxcnc/tree/b8ccac8f835c0610233fdf799255c63f2b9738ac/src/emc/motion) axis and simple_tp sources are unmodified. [Terms](third_party/linuxcnc/COPYING.more). The Python reporting tool runs a separate process. |
 | `third_party/scancontrol/` | Apache-2.0 | Unmodified packages, README and [licence](third_party/scancontrol/LICENSE) from [SAM XL](https://github.com/sam-xl/scancontrol/tree/bd3d6a4157977b28b0a7050e1004553c412e7c76). Vendor SDK excluded. |
 | `hardware/arc_one/pilot/` | CERN-OHL-S-2.0 | OpenWeld electronics and interface study. Generator code is Apache-2.0. |
 | `firmware/monitor/` | Apache-2.0 | Original USB feedback monitor sources. Pico SDK and TinyUSB dependencies are external. |

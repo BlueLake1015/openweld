@@ -1,0 +1,1 @@
+#define EMCMOT_MAX_AXIS 9

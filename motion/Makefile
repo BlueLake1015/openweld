@@ -1,0 +1,21 @@
+CC ?= cc
+CFLAGS ?= -O2 -Wall -Wextra -std=c11
+UPSTREAM = ../third_party/linuxcnc
+BUILD = ../build/motion
+.PHONY: all test
+all: $(BUILD)/replay
+$(BUILD)/replay: sim/replay.c linuxcnc/ow_offset.h $(wildcard sim/shim/*.h) $(wildcard $(UPSTREAM)/*.[ch])
+	mkdir -p $(BUILD)
+	$(CC) $(CFLAGS) -Isim/shim -Ilinuxcnc -I$(UPSTREAM) sim/replay.c $(UPSTREAM)/simple_tp.c -lm -o $@
+test: all
+	$(CC) $(CFLAGS) -Ilinuxcnc sim/test_offset.c -o $(BUILD)/test_offset
+	$(BUILD)/test_offset
+
+# Optional build-only check. No install or HAL connection.
+HALCOMPILE ?= halcompile
+LCNC_INCLUDE ?= /usr/include/linuxcnc
+.PHONY: hal-check
+hal-check:
+	mkdir -p $(BUILD)
+	$(HALCOMPILE) --preprocess --outfile=$(BUILD)/ow_track.c linuxcnc/ow_track.comp
+	$(CC) -std=gnu11 -I$(LCNC_INCLUDE) -Ilinuxcnc -DRTAPI -D_GNU_SOURCE -DUSPACE -fPIC -shared $(BUILD)/ow_track.c -o $(BUILD)/ow_track.so -lm

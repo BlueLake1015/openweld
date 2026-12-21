@@ -4,3 +4,4 @@ openweld/tracking/_weldscan/*.py text eol=lf
 hardware/arc_one/electrical/upstream/** -text
 hardware/arc_one/electrical/review/** -text
 third_party/scancontrol/** -text
+third_party/linuxcnc/** -text

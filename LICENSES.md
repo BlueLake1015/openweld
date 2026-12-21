@@ -1,0 +1,35 @@
+# Licences
+
+The following third-party exceptions take precedence over the licence of a parent directory.
+
+| Path | Licence | Notes |
+|---|---|---|
+| `openweld/tracking/_weldscan/{profiles,synthetic}.py` | MIT | Unmodified from [Josh Kaura, weldscan](https://github.com/joshkaura/Robotics-Research/tree/d7f525d8baf1b440f93126b8ea34fb955e338529/src/weldscan). [Copyright and licence](openweld/tracking/_weldscan/LICENSE). |
+| `openweld/tracking/arc_one_config.g.txt` | CC0-1.0 | Unmodified [Arc One configuration](https://github.com/vishnu-ramasamy/arcResearch/blob/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne/repRapFiles/config.g) from Vishnu Ramasamy. [Terms](openweld/tracking/ARCONELICENSE). |
+| `third_party/scancontrol/` | Apache-2.0 | Unmodified packages, README and [licence](third_party/scancontrol/LICENSE) from [SAM XL](https://github.com/sam-xl/scancontrol/tree/bd3d6a4157977b28b0a7050e1004553c412e7c76). Vendor SDK excluded. |
+| `hardware/arc_one/pilot/` | CERN-OHL-S-2.0 | OpenWeld electronics and interface study. Generator code is Apache-2.0. |
+| `firmware/monitor/` | Apache-2.0 | Original USB feedback monitor sources. Pico SDK and TinyUSB dependencies are external. |
+| `cad/arc_one/out/sensor-fit-*.step` | CERN-OHL-S-2.0 for OpenWeld parts | Reference carriage parts from [Arc One](https://github.com/vishnu-ramasamy/arcResearch/tree/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne) remain CC0. |
+| `hardware/arc_one/electrical/` | Separate upstream licences | [Nine projects and terms](hardware/arc_one/electrical/README.md) · [File manifest](hardware/arc_one/electrical/sources.json). CAD exports follow their project licences. OpenWeld review and feedback mapping are CC BY-SA 4.0. |
+| `hardware/arc_one/sources/` | Separate upstream licences | Optional local source exports. [Versions and terms](hardware/arc_one/README.md). |
+| `openweld/`, `tools/`, `tests/`, `programs/`, `pyproject.toml` | Apache-2.0 | Original software. Permissive so it can be reused in other robots; GPL-3.0-compatible when combined with the PAROL6 Python API. |
+| `firmware/weld_supervisor/` (own sources) | Apache-2.0 | SPDX headers in each file |
+| `cad/` designs and generated outputs (`cad/out/`, `cad/params*.json`) | CERN-OHL-S-2.0 | Hardware that mates with PAROL6 (itself CERN-OHL-S-2.0). The generator scripts are Apache-2.0 (see their headers). |
+| `electrical/` (drawings, documentation, `design_calcs.py`, `make_schematics.py`) | CERN-OHL-S-2.0 | Per the SPDX headers. The PC client `openweld/io/supervisor.py` is Apache-2.0. |
+| `cad/vendor/parol6/` | CERN-OHL-S-2.0, © Source Robotics | Unmodified PAROL6 part files from [PAROL6-Desktop-robot-arm](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm) (`bfa5555`), used as mating references and for the reused pneumatic-gripper holder |
+| `docs/` | CC-BY-SA-4.0 | Quotes facts and figures from the PAROL docs (CC-BY-SA-4.0), with attribution |
+| `third_party/parol6_description/` | CC-BY-4.0, © Source Robotics | From [robot_descriptions](https://github.com/Source-Robotics/robot_descriptions) v3.1.0 (`6b1c1de`). **Changes:** `parol6_dynamics.xml` is derived by `tools/make_dynamics_model.py` (mesh assets and mesh geoms removed, a `tool_mount` body added). The URDF and MJCF are unmodified copies. Licence text: `LICENSE-CC-BY-4.0`. |
+
+## Not included (install separately)
+
+| Component | Licence | How OpenWeld uses it |
+|---|---|---|
+| [PAROL6-python-API](https://github.com/PCrnjak/PAROL6-python-API) | GPL-3.0 | Imported at run time by `openweld/io/parol6_backend.py` (`pip install git+https://github.com/PCrnjak/PAROL6-python-API`). If you distribute OpenWeld *together with* it, GPL-3.0 governs the combined work. |
+| PAROL6 hardware and firmware ([PAROL6-Desktop-robot-arm](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm)) | CERN-OHL-S-2.0 (hardware), GPL-3.0 (firmware) | Built and flashed per its own instructions; the official pneumatic-gripper holder STL is printed unmodified for the torch holder |
+| MuJoCo, NumPy, SciPy, pandas, scikit-learn, Matplotlib, CadQuery, schemdraw, PyYAML, pyserial | Their own (Apache-2.0, BSD, LGPL/Apache, MIT …) | Python dependencies |
+
+## Attribution text for the vendored models
+
+> PAROL6 robot model by Source Robotics, https://github.com/Source-Robotics/robot_descriptions,
+> licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+> Changes: meshes removed and a tool-mount body added (third_party/parol6_description/parol6_dynamics.xml).

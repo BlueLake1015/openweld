@@ -1,0 +1,302 @@
+** Drc report for ov9281-dual-camera-board.kicad_pcb **
+** Created on 2026-12-21T11:48:21 **
+** Report includes: Errors, Warnings **
+
+** Found 82 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(149.9990 mm, 117.2500 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(128.3130 mm, 117.1818 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(128.3130 mm, 118.7935 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(128.3130 mm, 120.4053 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(128.2700 mm, 123.4440 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(168.4525 mm, 111.7860 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(173.0500 mm, 109.1700 mm): Footprint L2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(175.1000 mm, 118.3000 mm): Footprint L1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(174.3000 mm, 116.0000 mm): Footprint L3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(103.5750 mm, 117.7500 mm): Footprint L4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(102.3000 mm, 109.8000 mm): Footprint L5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(178.0000 mm, 117.2557 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(190.9650 mm, 114.3743 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(190.9650 mm, 109.0450 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(177.0200 mm, 109.7000 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(190.9650 mm, 116.1507 mm): Footprint C19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(190.9350 mm, 110.8214 mm): Footprint C21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(190.9450 mm, 112.5979 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(173.8900 mm, 107.6800 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(179.5525 mm, 107.4860 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(188.7220 mm, 117.7840 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(119.1260 mm, 117.7800 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(103.8350 mm, 108.1500 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(105.7500 mm, 108.1500 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(173.9500 mm, 106.3000 mm): Footprint R8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(184.3622 mm, 117.7840 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(117.7036 mm, 117.7800 mm): Footprint C31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(179.7250 mm, 113.5000 mm): Footprint C20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(187.2687 mm, 117.7840 mm): Footprint C16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(114.8588 mm, 117.7800 mm): Footprint C23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(179.2935 mm, 117.0397 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(103.5800 mm, 115.7500 mm): Footprint L6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(179.2935 mm, 110.0500 mm): Footprint C15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(185.8154 mm, 117.7840 mm): Footprint C17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(116.2812 mm, 117.7800 mm): Footprint C32
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(117.7000 mm, 121.9730 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(112.1800 mm, 104.0403 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(111.3000 mm, 122.2240 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(118.6000 mm, 103.8200 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(121.1000 mm, 111.0000 mm): Footprint C38
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(122.4000 mm, 109.0200 mm): Footprint C25
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(121.1000 mm, 114.1250 mm): Footprint C22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(107.0000 mm, 115.5000 mm): Footprint C36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(106.4750 mm, 109.8000 mm): Footprint C28
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(108.3000 mm, 115.7160 mm): Footprint C37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(109.0525 mm, 108.1860 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(108.3000 mm, 117.7840 mm): Footprint C29
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(109.1500 mm, 111.1300 mm): Footprint C30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(107.0000 mm, 118.0000 mm): Footprint C27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(112.6800 mm, 107.5200 mm): Footprint C34
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(186.1000 mm, 107.7000 mm): Footprint C33
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(188.5500 mm, 104.0585 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(185.2149 mm, 104.0590 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(182.5500 mm, 104.0590 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(128.3130 mm, 122.0170 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(196.9500 mm, 122.0500 mm): Footprint MP4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(102.9500 mm, 103.0500 mm): Footprint MP3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(196.9500 mm, 103.0500 mm): Footprint MP2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(102.9500 mm, 122.0500 mm): Footprint MP1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(119.6500 mm, 108.5600 mm): Footprint C35
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(121.1000 mm, 112.5500 mm): Footprint C24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(178.4500 mm, 113.3750 mm): Footprint C18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(181.5250 mm, 121.9400 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(187.8780 mm, 121.5900 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(114.7417 mm, 112.5087 mm): Footprint Y2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(184.7542 mm, 112.5087 mm): Footprint Y1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(123.9400 mm, 116.8000 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(123.9300 mm, 115.6600 mm): Footprint R22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(150.0000 mm, 108.0000 mm): Footprint N2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(172.0000 mm, 114.3000 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(129.7250 mm, 111.2500 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(197.0000 mm, 109.0000 mm): Footprint FID1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(109.0000 mm, 104.0000 mm): Footprint FID2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(114.0060 mm, 121.9730 mm): Footprint U7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(184.2530 mm, 121.6890 mm): Footprint U6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(171.0000 mm, 123.0000 mm): Footprint FID3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(114.8678 mm, 103.7893 mm): Footprint U5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(185.0000 mm, 112.5000 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(115.0000 mm, 112.5000 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(115.2475 mm, 112.5360 mm): Footprint MP5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(185.0200 mm, 112.5470 mm): Footprint MP6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'antmicro-footprints'
+    Local override; warning
+    @(150.0000 mm, 108.6700 mm): Footprint N1
+
+** Found 0 unconnected pads **
+
+** Found 12 Footprint errors **
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(128.2700 mm, 123.4440 mm): Footprint R5
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(123.9400 mm, 116.8000 mm): Footprint R6
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(173.8900 mm, 107.6800 mm): Footprint R7
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(173.9500 mm, 106.3000 mm): Footprint R8
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(188.7220 mm, 117.7840 mm): Footprint R9
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(172.0000 mm, 114.3000 mm): Footprint R12
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(119.1260 mm, 117.7800 mm): Footprint R13
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(103.8350 mm, 108.1500 mm): Footprint R16
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(105.7500 mm, 108.1500 mm): Footprint R17
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(179.5525 mm, 107.4860 mm): Footprint R20
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(109.0525 mm, 108.1860 mm): Footprint R21
+[footprint_symbol_field_mismatch]: Field 'Tolerance' differs (PCB: '~', Schematic: '')
+    Local override; warning
+    @(123.9300 mm, 115.6600 mm): Footprint R22
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

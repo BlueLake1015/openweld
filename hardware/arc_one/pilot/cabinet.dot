@@ -1,0 +1,13 @@
+digraph Cell {
+graph [rankdir=LR, bgcolor="#ffffff",fontname="Helvetica",nodesep=.35,ranksep=.7,labelloc=t,fontsize=18,label="OpenWeld     /     Arc One interface study     •     no terminal assignments or live wiring",pad=.3];
+node [shape=box,style="rounded,filled",fillcolor="#edf5fa",color="#7498ac",fontname="Helvetica",fontsize=11,margin=".16,.10"];
+edge [fontname="Helvetica",fontsize=10,color="#506b7b",fontcolor="#465c69"];
+subgraph cluster_data { label="Observation and dry replay"; color="#a6c8c0"; fontsize=13;
+s1 [label="S1   LLT3000-25/BL"]; reg [label="Exposure ID + latched pose\nacquisition hardware open"]; ipc [label="IPC1   OpenWeld\nrecorded data only"]; mon [label="OW-MON A + Pico\nfeedback only"]; fb [label="FB1 / FB2\nTaktFlow inputs"];
+s1->ipc [label="GigE • SAM XL"]; reg->ipc [label="common clock"]; fb->mon [label="J8 logic"]; mon->ipc [label="USB log"]; }
+subgraph cluster_cell { label="Machine interfaces to qualify";color="#b5c8cd";fontsize=13;
+ps [label="PS1   iWave + IF1"]; plc [label="PLC1   PROFINET controller\nselection open"]; c [label="C1   Duet and drives\nqueue timing open"]; jig [label="Gantry + Z retention"]; ps->plc [label="status only"]; c->jig [style=dashed]; }
+plc->ipc [label="feedback export"];
+subgraph cluster_safety { label="Independent protective functions to engineer"; fontsize=13;color="#d99c57";
+node [fillcolor="#fff3df",color="#d99c57"]; guard [label="E-stop / doors / faults"]; sr [label="SR1   risk assessment\nand reset supervision"]; stop [label="Arc, laser, motion and Z\nvalidated final elements"]; guard->sr->stop [style=dashed]; }
+}

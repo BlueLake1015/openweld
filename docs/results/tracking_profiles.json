@@ -1,0 +1,40 @@
+{
+  "lds_scan1.csv": {
+    "profiles": 200,
+    "accepted": 187,
+    "rejected": {
+      "inconsistent groove geometry or weak wall fits": 13
+    }
+  },
+  "lds_scan2.csv": {
+    "profiles": 100,
+    "accepted": 0,
+    "rejected": {
+      "missing or flat laser profile": 100
+    }
+  },
+  "no_groove_0": {
+    "profiles": 100,
+    "accepted": 0,
+    "rejected": {
+      "no groove edges": 98,
+      "missing or flat laser profile": 2
+    }
+  },
+  "no_groove_1": {
+    "profiles": 100,
+    "accepted": 0,
+    "rejected": {
+      "no groove edges": 74,
+      "inconsistent groove geometry or weak wall fits": 26
+    }
+  },
+  "no_groove_2": {
+    "profiles": 100,
+    "accepted": 0,
+    "rejected": {
+      "inconsistent groove geometry or weak wall fits": 70,
+      "no groove edges": 30
+    }
+  }
+}

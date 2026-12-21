@@ -1,0 +1,13 @@
+id,scope,verification,required_evidence,status
+V01,OW-MON,Check header alignment polarity and logic supply before fixture testing,Independent schematic and current budget review plus continuity record,OPEN
+V02,Digital feedback,Exercise each simulated contact individually and test loss of logic supply,Pin-by-pin trace including power-up disconnect and no actuator paths,OPEN
+V03,Welder data,Confirm ordered equipment image version signal availability and word order,OEM mapping plus recorded known states and meter comparison,OPEN
+V04,Optical calibration,Measure traceable steps and grooves across field including edges,Error distribution plus invalid rate and calibration record,OPEN
+V05,Registration,Compare independent position and exposure IDs over full travel,Common-time capture trace with real latency bounds including losses,OPEN
+V06,Mount,Check both leads with actual torch shield cables and fixture,Full swept clearance plus fastener access load stiffness and focus evidence,OPEN
+V07,Controller,Observe independent motion measurements and queue state in a machine simulator,Deadline misses stale inputs and commanded vs actual positions,OPEN
+V08,Safeguards,Define each required function and validate independence and fault response,Qualified review of required risk reduction stop time Z retention and restart prevention,OPEN
+V09,Process hazards,Assess laser reflections arc radiation fumes fire and spatter,Qualified acceptance of guarding ventilation and site protections,OPEN
+V10,Cabinet,Review ratings protection bonding EMC and cable segregation,Released electrical drawings and signed electrical test record,OPEN
+V11,Tracking,Held-out arc-on recordings with seam truth and traceable timestamps,Error dropout false-root and recovery performance by joint type,OPEN
+V12,Weld quality,Qualify process and inspect coupons against agreed criteria,Approved procedure and signed weld inspection records,OPEN

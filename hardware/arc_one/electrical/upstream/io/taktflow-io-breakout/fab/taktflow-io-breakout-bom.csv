@@ -1,0 +1,15 @@
+Comment,Designator,Footprint,LCSC Part #,Quantity
+10uF,C35,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,C96446,1
+100nF,"C36,C37,C38",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,C14663,3
+SM712 (RS485 surge),D5,SOT-23,C7420375,1
+Digital in 24 V,J4,"PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",C480548,1
+Current clamps,J5,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",C480536,1
+RS485,J6,"PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal",C480530,1
+To MCU,J8,PinHeader_1x12_P2.54mm_Vertical,C2840012,1
+4.7k 0.5W,"R23,R24,R25,R26",R_1206_3216Metric_Pad1.30x1.75mm_HandSolder,C2120447,4
+10k,"R27,R28,R29,R30,R33,R34,R37",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,C25804,7
+33R burden,"R31,R32",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,C23140,2
+1k,"R35,R36",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,C21190,2
+120R term,R38,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,C22787,1
+TLP290-4,U8,SOP-16_4.55x10.3mm_P1.27mm,C39031,1
+MAX3485,U9,SOIC-8_3.9x4.9mm_P1.27mm,C18148,1

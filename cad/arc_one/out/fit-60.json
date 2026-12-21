@@ -1,0 +1,32 @@
+{
+  "lead_mm": 60,
+  "nominal_face_to_work_mm": 85.0,
+  "carriage_centres_mm": [
+    [
+      29.9974,
+      209.3975
+    ],
+    [
+      29.9974,
+      316.3825
+    ]
+  ],
+  "active_sensor_centres_mm": [
+    [
+      53.5,
+      90.5
+    ],
+    [
+      153.5,
+      90.5
+    ],
+    [
+      153.5,
+      162.0
+    ]
+  ],
+  "plate_volume_mm3": 103416.75,
+  "arc_solids_checked": 1257,
+  "overlap_mm3": [],
+  "limits": "One static STEP pose. Envelope only. No fasteners, approach path, cables, deflection or TIG gun fit."
+}

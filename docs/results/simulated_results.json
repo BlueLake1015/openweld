@@ -1,0 +1,376 @@
+{
+ "models": {
+  "fk_vs_mujoco_max_um": 2.858500351236558,
+  "statics_vs_mujoco_max_nm": 0.002526519309640207
+ },
+ "plan": {
+  "layout": {
+   "seam_centre_m": [
+    0.32,
+    0.0,
+    0.12
+   ],
+   "seam_yaw_deg": 90.0,
+   "seam_length_m": 0.1,
+   "torch_spin_deg": 90.0
+  },
+  "spin_deg": 90.0,
+  "min_joint_margin_deg": 45.88961452991754,
+  "min_manipulability": 0.003295704806570119,
+  "wrist_plume_offset_mm": 100.00143588298963,
+  "static_util": 0.6727281492276472,
+  "peak_torque_nm": [
+   0.20308979840069324,
+   4.9942600281268215,
+   4.261848563950072,
+   0.35298017615423766,
+   0.7224270226878645,
+   0.08764750049884457
+  ],
+  "util": [
+   0.06991783210297536,
+   0.5497272029145469,
+   0.7480354333356971,
+   0.2811947780096991,
+   0.5733657903161117,
+   0.07859155699993482
+  ],
+  "limits_nm": [
+   2.912,
+   9.1,
+   5.699999999999999,
+   1.26,
+   1.26,
+   1.1199999999999999
+  ],
+  "thermal": {
+   "plume_dT_K": 2.2848420728778484e-17,
+   "radiant_w_m2": 300.14156280691714,
+   "height_mm": 126.05539215682116,
+   "radial_mm": 100.00144053057457,
+   "coaxial_plume_dT_K": 132.7529823057044
+  },
+  "rosenthal_width_mm": {
+   "AISI 304 35 A": 5.832450900624639,
+   "AISI 304 45 A": 7.934831157583278,
+   "AISI 304 55 A": 9.5976694950228,
+   "S235 / DC01 35 A": 3.161592543504508,
+   "S235 / DC01 45 A": 5.195252870568634,
+   "S235 / DC01 55 A": 7.354420333464961
+  },
+  "wps": {
+   "arc_voltage_v_est": 10.85,
+   "arc_power_w_est": 488.2,
+   "heat_input_j_per_mm_est": 97.6
+  },
+  "fig_load": "figures/joint_load_utilisation.png",
+  "fig_layout": "figures/layout_margin_map.png"
+ },
+ "repeat": {
+  "rows": [
+   {
+    "seed": 100,
+    "success": true,
+    "fault": null,
+    "cycle_s": 62.88,
+    "h_start_mm": -0.5661334200219026,
+    "h_end_mm": -0.7000672744344322,
+    "true_start_mm": -0.5074686976363069,
+    "true_end_mm": -0.6500809494838083,
+    "speed": 2.9980094231691115,
+    "length": 93.98759541632053,
+    "dev": 6.046164988573079e-14
+   },
+   {
+    "seed": 101,
+    "success": true,
+    "fault": null,
+    "cycle_s": 62.58,
+    "h_start_mm": -0.9403603661666399,
+    "h_end_mm": 0.06808277291506237,
+    "true_start_mm": -0.8957695519805076,
+    "true_end_mm": 0.10561705201750371,
+    "speed": 2.998178921631425,
+    "length": 93.99290919311379,
+    "dev": 6.008162857357601e-14
+   },
+   {
+    "seed": 102,
+    "success": true,
+    "fault": null,
+    "cycle_s": 61.89,
+    "h_start_mm": 0.7929012791340895,
+    "h_end_mm": -0.26675186310907983,
+    "true_start_mm": 0.8454722470655485,
+    "true_end_mm": -0.21974284880840744,
+    "speed": 2.9981968898023696,
+    "length": 93.99347249527216,
+    "dev": 6.941637748157674e-14
+   },
+   {
+    "seed": 103,
+    "success": true,
+    "fault": null,
+    "cycle_s": 61.49,
+    "h_start_mm": 0.18232047226615644,
+    "h_end_mm": 0.8165366652043288,
+    "true_start_mm": 0.2367332794416671,
+    "true_end_mm": 0.866614749725228,
+    "speed": 2.9980746251328587,
+    "length": 93.98963949788262,
+    "dev": 6.300324851828436e-14
+   },
+   {
+    "seed": 104,
+    "success": true,
+    "fault": null,
+    "cycle_s": 61.85,
+    "h_start_mm": 0.37928202286893753,
+    "h_end_mm": 0.10747508303554643,
+    "true_start_mm": 0.4189183481013159,
+    "true_end_mm": 0.14319830658679478,
+    "speed": 2.9980189145990974,
+    "length": 93.98789297264955,
+    "dev": 6.01336060719107e-14
+   },
+   {
+    "seed": 105,
+    "success": true,
+    "fault": null,
+    "cycle_s": 62.26,
+    "h_start_mm": 0.2217127823873899,
+    "h_end_mm": -0.38492879347054587,
+    "true_start_mm": 0.2756839359066565,
+    "true_end_mm": -0.3391381435924046,
+    "speed": 2.9980688198065293,
+    "length": 93.98945750090294,
+    "dev": 6.221093585040476e-14
+   },
+   {
+    "seed": 106,
+    "success": true,
+    "fault": null,
+    "cycle_s": 61.66,
+    "h_start_mm": 0.477762798169995,
+    "h_end_mm": 0.32413278869825035,
+    "true_start_mm": 0.521105568594013,
+    "true_end_mm": 0.36151372854599517,
+    "speed": 2.9980103841613444,
+    "length": 93.9876255434258,
+    "dev": 6.035304329430812e-14
+   },
+   {
+    "seed": 107,
+    "success": true,
+    "fault": null,
+    "cycle_s": 61.9,
+    "h_start_mm": -0.32977955929976155,
+    "h_end_mm": 0.5998789595416387,
+    "true_start_mm": -0.27467996659436,
+    "true_end_mm": 0.6543489414800596,
+    "speed": 2.9981530156834126,
+    "length": 93.99209704164291,
+    "dev": 6.309879666802394e-14
+   },
+   {
+    "seed": 108,
+    "success": true,
+    "fault": null,
+    "cycle_s": 60.47,
+    "h_start_mm": 1.4231782410604743,
+    "h_end_mm": 1.4074213170116312,
+    "true_start_mm": 1.4750500283685353,
+    "true_end_mm": 1.4497673627771324,
+    "speed": 2.998006421712133,
+    "length": 93.98750132064181,
+    "dev": 6.021011581912155e-14
+   },
+   {
+    "seed": 109,
+    "success": true,
+    "fault": null,
+    "cycle_s": 61.74,
+    "h_start_mm": 0.6353320386519867,
+    "h_end_mm": 0.0877789279753044,
+    "true_start_mm": 0.6916488324326259,
+    "true_end_mm": 0.14149151425170425,
+    "speed": 2.9980572486124184,
+    "length": 93.98909474396704,
+    "dev": 5.943959808773497e-14
+   }
+  ],
+  "err_mean_mm": -0.048225443239027777,
+  "err_std_mm": 0.006862300756859986,
+  "err_max_abs_mm": 0.058664722385595724,
+  "fig": "figures/touch_sensing_accuracy.png"
+ },
+ "faults": [
+  {
+   "mode": "SIM_ARC",
+   "inject": "arc_lost",
+   "at_s": 30.0,
+   "fault": "ARC_LOST",
+   "phase": "SAFE_STOP",
+   "trigger_off_after_ms": 204.0,
+   "trigger_and_sense_together": false,
+   "final_trigger": false,
+   "final_sense": false
+  },
+  {
+   "mode": "SIM_ARC",
+   "inject": "no_arc",
+   "at_s": 1.0,
+   "fault": "NO_ARC",
+   "phase": "SAFE_STOP",
+   "trigger_off_after_ms": 0.0,
+   "trigger_and_sense_together": false,
+   "final_trigger": false,
+   "final_sense": false
+  },
+  {
+   "mode": "SIM_ARC",
+   "inject": "estop",
+   "at_s": 30.0,
+   "fault": "ESTOP",
+   "phase": "SAFE_STOP",
+   "trigger_off_after_ms": 2.0,
+   "trigger_and_sense_together": false,
+   "final_trigger": false,
+   "final_sense": false
+  },
+  {
+   "mode": "SIM_ARC",
+   "inject": "door",
+   "at_s": 30.0,
+   "fault": "DOOR",
+   "phase": "SAFE_STOP",
+   "trigger_off_after_ms": 2.0,
+   "trigger_and_sense_together": false,
+   "final_trigger": false,
+   "final_sense": false
+  },
+  {
+   "mode": "SIM_ARC",
+   "inject": "key_dry",
+   "at_s": 30.0,
+   "fault": "KEY",
+   "phase": "SAFE_STOP",
+   "trigger_off_after_ms": 2.0,
+   "trigger_and_sense_together": false,
+   "final_trigger": false,
+   "final_sense": false
+  },
+  {
+   "mode": "DRY_RUN",
+   "inject": "estop",
+   "at_s": 12.0,
+   "fault": "ESTOP",
+   "phase": "SAFE_STOP",
+   "trigger_off_after_ms": null,
+   "trigger_and_sense_together": false,
+   "final_trigger": false,
+   "final_sense": false
+  },
+  {
+   "mode": "DRY_RUN",
+   "inject": "door",
+   "at_s": 25.0,
+   "fault": "DOOR",
+   "phase": "SAFE_STOP",
+   "trigger_off_after_ms": null,
+   "trigger_and_sense_together": false,
+   "final_trigger": false,
+   "final_sense": false
+  }
+ ],
+ "mc": {
+  "lateral": {
+   "no_calibration": {
+    "p50": 1.0122127805758663,
+    "p95": 2.3507661019251698,
+    "max": 4.065722248745962,
+    "n": 64
+   },
+   "321_other_orientation": {
+    "p50": 0.8134274101374017,
+    "p95": 3.643188873998062,
+    "max": 5.250911631693667,
+    "n": 64
+   },
+   "321_weld_orientation_short": {
+    "p50": 0.27127696199327755,
+    "p95": 0.6037730904071942,
+    "max": 0.9153765161628025,
+    "n": 64
+   },
+   "321_weld_orientation_long": {
+    "p50": 0.09897221477506157,
+    "p95": 0.1764921384580509,
+    "max": 0.24715861323765242,
+    "n": 64
+   }
+  },
+  "arc_length": {
+   "no_calibration": {
+    "p50": 1.7462824277904494,
+    "p95": 3.3888511972285,
+    "max": 5.345187420466262,
+    "n": 64
+   },
+   "321_other_orientation": {
+    "p50": 0.08582224724276721,
+    "p95": 0.135208087168917,
+    "max": 0.1672613898916612,
+    "n": 64
+   },
+   "321_weld_orientation_short": {
+    "p50": 0.08574217983177423,
+    "p95": 0.13574867237790547,
+    "max": 0.1664783825928843,
+    "n": 64
+   },
+   "321_weld_orientation_long": {
+    "p50": 0.08579042794157202,
+    "p95": 0.1357336619682902,
+    "max": 0.1665435319687645,
+    "n": 64
+   }
+  },
+  "pivot_rms_mm": {
+   "p50": 0.3293725989242916,
+   "p95": 0.6575558488754679,
+   "max": 0.7079920382757541,
+   "n": 64
+  },
+  "tcp_err_mm": {
+   "p50": 1.1335398331179665,
+   "p95": 1.8220947860945629,
+   "max": 2.149898348125281,
+   "n": 64
+  },
+  "failed_trials": {
+   "other": 0,
+   "short": 0,
+   "long": 0
+  },
+  "fig": "figures/calibration_monte_carlo.png"
+ },
+ "runtime_s": 128.95008444786072,
+ "arc": {
+  "success": true,
+  "cycle_s": 62.29,
+  "seam": {
+   "name": "butt_100",
+   "h_start_mm": 0.5171551082905346,
+   "h_end_mm": 0.18625970327651453,
+   "arc_time_s": 32.74999999998887,
+   "travel_time_s": 31.349999999989432,
+   "travel_length_mm": 93.98808240122273,
+   "mean_speed_mm_s": 2.998024956977812,
+   "max_line_dev_mm": 5.945900039939249e-14,
+   "mean_current_a": 45.0,
+   "completed": true
+  },
+  "fig": "figures/weld_cycle_timeline.png"
+ }
+}

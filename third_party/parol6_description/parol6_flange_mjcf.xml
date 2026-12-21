@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="PAROL6_FLANGE">
+  <compiler angle="radian" autolimits="true" meshdir="assets" />
+  <option integrator="implicitfast" />
+  <asset>
+    <mesh name="base_link" file="arm/base_link.STL" scale="1 1 1" />
+    <mesh name="shoulder_link" file="arm/L1.STL" scale="1 1 1" />
+    <mesh name="upper_arm_link" file="arm/L2.STL" scale="1 1 1" />
+    <mesh name="forearm_link" file="arm/L3.STL" scale="1 1 1" />
+    <mesh name="wrist_1_link" file="arm/L4.STL" scale="1 1 1" />
+    <mesh name="wrist_2_link" file="arm/L5.STL" scale="1 1 1" />
+    <mesh name="flange" file="gripper_flange.STL" scale="1 1 1" />
+    <material name="j1_actuator_black" rgba="0.06 0.06 0.065 1" specular="0.3" shininess="0.25" />
+    <material name="j2_actuator_black" rgba="0.06 0.06 0.065 1" specular="0.3" shininess="0.25" />
+    <material name="j3_actuator_black" rgba="0.06 0.06 0.065 1" specular="0.3" shininess="0.25" />
+    <mesh name="j1_actuator_visual" file="visual/j1_actuator_visual.STL" scale="1 1 1" />
+    <mesh name="j2_actuator_visual" file="visual/j2_actuator_visual.STL" scale="1 1 1" />
+    <mesh name="shoulder_structure_visual" file="visual/shoulder_structure_visual.STL" scale="1 1 1" />
+    <mesh name="j3_actuator_visual" file="visual/j3_actuator_visual.STL" scale="1 1 1" />
+    <mesh name="upper_arm_structure_visual" file="visual/upper_arm_structure_visual.STL" scale="1 1 1" />
+  </asset>
+  <worldbody>
+    <body name="base_link">
+      <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="base_link" />
+      <body name="shoulder_link">
+        <inertial mass="1.9931400000000001" pos="0.0055100000000000045 0.01797 0.10725999999999999" quat="0.16922304146398287 0.76381155402360357 0.61096037987256457 0.12117296069543843" diaginertia="0.0019733479435563878 0.013265176356982655 0.013576698569460956" />
+        <joint name="base_joint" pos="0 0 0" axis="0 0 1" armature="0.000417792" damping="0.081" frictionloss="0.202" range="-2.844887 2.86234" />
+        <geom type="mesh" rgba="0 0 0 0" mesh="shoulder_link" group="3" />
+        <geom name="shoulder_structure_visual" type="mesh" mesh="shoulder_structure_visual" rgba="0.792156863 0.819607843 0.933333333 1" contype="0" conaffinity="0" mass="0" group="2" />
+        <geom name="j1_actuator_visual" type="mesh" mesh="j1_actuator_visual" material="j1_actuator_black" contype="0" conaffinity="0" mass="0" group="2" />
+        <geom name="j2_actuator_visual" type="mesh" mesh="j2_actuator_visual" material="j2_actuator_black" contype="0" conaffinity="0" mass="0" group="2" />
+        <body name="upper_arm_link" pos="0.023421 0 0.1105" quat="0.707105 -0.707108 0 0">
+          <inertial mass="1.3322400000000001" pos="-0.01108099999999999 -0.077150067372466546 0.01587967267999791" quat="-0.56470127149728311 0.42308511803304966 0.60924855430853131 -0.36183926810294736" diaginertia="0.0030989973993509959 0.0039179854648952687 0.0064772414957537392" />
+          <joint name="shoulder_joint" pos="0 0 0" axis="0 0 1" armature="0.006375" damping="0.618" frictionloss="0.547" range="-0.802851 1.43117" />
+          <geom type="mesh" rgba="0 0 0 0" mesh="upper_arm_link" group="3" />
+          <geom name="upper_arm_structure_visual" type="mesh" mesh="upper_arm_structure_visual" contype="0" conaffinity="0" mass="0" group="2" rgba="0.792156863 0.819607843 0.933333333 1" />
+          <geom name="j3_actuator_visual" type="mesh" mesh="j3_actuator_visual" material="j3_actuator_black" contype="0" conaffinity="0" mass="0" group="2" />
+          <body name="forearm_link" pos="0 -0.18 0" quat="-2.59734e-06 0.707105 -0.707108 2.59735e-06">
+            <inertial mass="0.68511" pos="0.009579921725692964 -0.022189068113424793 -0.0037390326700816288" quat="0.95017743248201225 0.27055221356823922 0.05447127762204923 0.14490419748730013" diaginertia="0.00058995072364846472 0.00075780807896230697 0.00089575254738922801" />
+            <joint name="elbow_joint" pos="0 0 0" axis="0 0 1" armature="0.00186639" damping="0.442" frictionloss="0.591" range="-1.151917 3.420845" />
+            <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="forearm_link" />
+            <body name="wrist_1_link" pos="0.0435 0 0" quat="-2.59734e-06 -2.59735e-06 -0.707108 -0.707105">
+              <inertial mass="0.57955999999999996" pos="-9.04185253414453e-05 -0.017128705537790025 -0.11142923743879764" quat="0.69732013010439631 0.11967668477403055 -0.69525822075856802 -0.12664175354248516" diaginertia="0.00025344979304637043 0.0011455583122489197 0.0011704694247047097" />
+              <joint name="wrist_1_joint" pos="0 0 0" axis="0 0 1" armature="9.12e-05" damping="0.01" frictionloss="0.12" range="-2.617994 2.530727" />
+              <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="wrist_1_link" pos="0 0 -0.00064999999999998392" />
+              <body name="wrist_2_link" pos="0 0 -0.17699999999999999" quat="0.707105 -0.707108 0 0">
+                <inertial mass="0.52381" pos="-5.3936154437558936e-07 -0.0035508136928119214 -0.00023852848940545109" quat="-0.49952562668094996 -0.50055209146268598 0.50254722259141493 0.49736107717330463" diaginertia="0.00018258716232339353 0.00040956445886035239 0.00041379123881625426" />
+                <joint name="wrist_2_joint" pos="0 0 0" axis="0 0 1" armature="9.12e-05" damping="0.041" frictionloss="0.104" range="-1.675516 1.58825" />
+                <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="wrist_2_link" />
+                <body name="wrist_3_link" quat="0 0 0.707105 0.707108">
+                  <joint name="wrist_3_joint" pos="0 0 0" axis="0 0 -1" armature="0.00015" damping="0.04" frictionloss="0.081" range="-3.316126 3.316126" />
+                  <body name="flange" pos="0 0 0.050500000000000003">
+                    <site name="tcp" size="0.005" rgba="1 0 0 1" />
+                    <body name="flange_link" pos="0 0 -0.0571" quat="0 0 1 0">
+                      <inertial pos="-0.000062829 0.000069648 -0.0490535" mass="0.055500000000000001" diaginertia="0.0000110661 0.00000606158 0.00000590242" />
+                      <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="flange" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <inertial mass="1.1168432349561239" pos="-0.031832510799151587 3.9199901745269003e-07 0.030149540174031066" quat="-1.2420222968156924e-05 0.69655780782013632 -1.0535747729800704e-07 0.71750067610458523" diaginertia="0.0031206543640251504 0.002579949104567911 0.0013568349231461423" />
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="world" body2="shoulder_link" />
+    <exclude body1="base_link" body2="shoulder_link" />
+  </contact>
+  <actuator>
+    <position name="base_actuator" joint="base_joint" kp="369.352" kv="2.93079" forcerange="-4.21478 4.21478" ctrlrange="-2.844887 2.86234" />
+    <position name="shoulder_actuator" joint="shoulder_joint" kp="2299.44" kv="8.62292" forcerange="-20.5759 20.5759" ctrlrange="-0.802851 1.43117" />
+    <position name="elbow_actuator" joint="elbow_joint" kp="1082.25" kv="4.8668" forcerange="-14.44 14.44" ctrlrange="-1.151917 3.420845" />
+    <position name="wrist_1_actuator" joint="wrist_1_joint" kp="35.1483" kv="0.299293" forcerange="-1.7934 1.7934" ctrlrange="-2.617994 2.530727" />
+    <position name="wrist_2_actuator" joint="wrist_2_joint" kp="16.8353" kv="0.374117" forcerange="-1.7934 1.7934" ctrlrange="-1.675516 1.58825" />
+    <position name="wrist_3_actuator" joint="wrist_3_joint" kp="194.978" kv="0.897743" forcerange="-1.7214 1.7214" ctrlrange="-3.316126 3.316126" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0" ctrl="0 0 0 0 0 0" />
+    <key name="standby" qpos="0 -0.261799 -0.261799 0 -0.698132 0" ctrl="0 -0.261799 -0.261799 0 -0.698132 0" />
+    <key name="park" qpos="0 -0.767945 -1.117011 0 -0.523599 0" ctrl="0 -0.767945 -1.117011 0 -0.523599 0" />
+    <key name="dh_reference" qpos="0 0 0 0 0 0" ctrl="0 0 0 0 0 0" />
+    <key name="master" qpos="1.570796 0 0 0 0 0" ctrl="1.570796 0 0 0 0 0" />
+  </keyframe>
+</mujoco>

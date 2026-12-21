@@ -1,0 +1,176 @@
+"""Recorded-profile and synthetic dry runs. No connection to machine drivers."""
+
+from __future__ import annotations
+
+import gzip
+import json
+import sys
+from contextlib import nullcontext
+from dataclasses import asdict
+from pathlib import Path
+
+import yaml
+
+from .gantry import Frame, Setup, plan, replay, validate_plan
+
+SCHEMA = "openweld.arc_one.dry_plan.v1"
+
+
+def add_tracking(sub):
+    root = sub.add_parser("track", help="Arc One offline and online tracking (no hardware)")
+    commands = root.add_subparsers(dest="action", required=True)
+    audit = commands.add_parser("audit-ri", help="check a steady TIG travel recording, no device access")
+    audit.add_argument("--input", type=Path, required=True)
+    audit.add_argument("--word-order", choices=["little", "big"], required=True)
+    audit.add_argument("--out", type=Path, required=True)
+    audit.set_defaults(fn=run)
+    for action, help_text in [
+        ("scan", "build a lateral path from registered profiles"),
+        ("replay", "replay a saved plan, optionally with new measurements"),
+        ("demo", "record and compare simulated passes in a new directory"),
+    ]:
+        p = commands.add_parser(action, help=help_text)
+        p.set_defaults(fn=run)
+        if action == "demo":
+            p.add_argument("--sensor", choices=["groove", "contrast"], default="groove")
+            p.add_argument("--seed", type=int, default=0)
+            p.add_argument(
+                "--burst",
+                type=int,
+                choices=[1, 3, 5],
+                default=1,
+                help="registered exposures per correction station",
+            )
+            p.add_argument(
+                "--reflections",
+                type=int,
+                choices=[0, 1, 2],
+                default=0,
+                help="weldscan reflection level for the second groove pass",
+            )
+        else:
+            p.add_argument(
+                "--input",
+                type=Path,
+                required=action == "scan",
+                help="frames.jsonl, frames.jsonl.gz or - for stdin (omit for uncorrected replay)",
+            )
+            sensors = p.add_mutually_exclusive_group()
+            sensors.add_argument(
+                "--scancontrol", action="store_true", help="read registered PointCloud2 JSONL"
+            )
+            sensors.add_argument(
+                "--stripe-stack",
+                type=Path,
+                help="recorded monochrome .npy stack, with metadata JSON as --input",
+            )
+            if action == "scan":
+                p.add_argument("--setup", type=Path, required=True)
+            else:
+                p.add_argument("--plan", type=Path, required=True)
+        p.add_argument("--out", type=Path, required=True, help="new output file or new demo directory")
+
+
+def write(path, data):
+    text = json.dumps(data, indent=2, allow_nan=False)
+    with path.open("x", encoding="utf-8") as f:
+        f.write(text + "\n")
+
+
+def read_frames(path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    source = nullcontext(sys.stdin) if str(path) == "-" else opener(path, "rt", encoding="utf-8")
+    with source as f:
+        for i, line in enumerate(f, 1):
+            try:
+                yield Frame(**json.loads(line))
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"{path} line {i}: invalid frame") from exc
+
+
+def plan_record(setup, ys):
+    return {"schema": SCHEMA, "setup": asdict(setup), "y_mm": ys}
+
+
+def read_plan(path):
+    data = json.loads(path.read_text())
+    if not isinstance(data, dict) or data.get("schema") != SCHEMA:
+        raise ValueError("expected an Arc One dry-run plan")
+    setup = Setup(**data["setup"])
+    return setup, validate_plan(setup, data["y_mm"])
+
+
+def report(rows, feedback):
+    return {
+        "simulation_only": True,
+        "mode": "corrected" if feedback else "offline",
+        "stations": len(rows),
+        "targets": rows,
+    }
+
+
+def measurements(a, setup, expected=None):
+    if a.scancontrol:
+        from .pilot import frames
+
+        if not a.input:
+            raise ValueError("a scanCONTROL recording is required")
+        return frames(a.input, setup, expected)
+    if a.stripe_stack is not None:
+        from .stripes import read_stripes
+
+        return read_stripes(setup, a.input, a.stripe_stack)
+    return read_frames(a.input) if a.input else None
+
+
+def run(a):
+    try:
+        if a.action == "audit-ri":
+            from .pilot import audit_status
+
+            with a.input.open() as stream:
+                states = audit_status((json.loads(line) for line in stream), a.word_order)
+            write(a.out, {"observation_only": True, "samples": states})
+            result = {"samples": len(states)}
+        elif a.action == "demo":
+            from .demo import experiment
+
+            result = experiment(a.out, a.sensor, a.seed, a.reflections, a.burst)
+        elif a.action == "scan":
+            setup = Setup(**yaml.safe_load(a.setup.read_text()))
+            cal = None
+            if a.scancontrol:
+                from .pilot import calibration
+
+                cal = calibration(a.input)
+            ys = plan(setup, measurements(a, setup, cal))
+            record = plan_record(setup, ys)
+            if cal is not None:
+                record["scancontrol"] = asdict(cal)
+            write(a.out, record)
+            result = {"stations": len(ys)}
+        else:
+            setup, ys = read_plan(a.plan)
+            cal = None
+            if a.scancontrol:
+                from .pilot import Calibration
+
+                cal = Calibration(**json.loads(a.plan.read_text())["scancontrol"])
+            frames = measurements(a, setup, cal)
+            if a.scancontrol:
+                from .pilot import staged_targets
+
+                rows = list(staged_targets(setup, ys, frames))
+            else:
+                rows = list(replay(setup, ys, frames))
+            write(a.out, report(rows, frames is not None))
+            result = {"stations": len(rows), "feedback": frames is not None}
+    except ImportError as exc:
+        print(f"Tracking dependencies missing ({exc}). Install openweld[tracking].", file=sys.stderr)
+        return 2
+    except (OSError, EOFError, ValueError, TypeError, KeyError, OverflowError, yaml.YAMLError) as exc:
+        print(f"TRACKING REJECTED (no hardware output): {exc}", file=sys.stderr)
+        return 2
+    print(f"SIMULATION ONLY -> {a.out}")
+    print(json.dumps(result, indent=2, allow_nan=False))
+    return 0

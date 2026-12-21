@@ -1,0 +1,6 @@
+# The pinned inputs are verified byte-for-byte, including line endings.
+openweld/tracking/arc_one_config.g.txt -text
+openweld/tracking/_weldscan/*.py text eol=lf
+hardware/arc_one/electrical/upstream/** -text
+hardware/arc_one/electrical/review/** -text
+third_party/scancontrol/** -text

@@ -1,0 +1,228 @@
+ref,pin,net,value
+A1,1,unconnected-(A1-D1/TX-Pad1),Arduino_Nano_v3.x
+A1,10,/IN3,Arduino_Nano_v3.x
+A1,11,/IN2,Arduino_Nano_v3.x
+A1,12,/IN1,Arduino_Nano_v3.x
+A1,13,/slice_template/D10,Arduino_Nano_v3.x
+A1,14,/slice_template/D11/MOSI,Arduino_Nano_v3.x
+A1,15,/slice_template/D12/MISO,Arduino_Nano_v3.x
+A1,16,/slice_template/D13/SCK,Arduino_Nano_v3.x
+A1,17,/slice_template/3V3,Arduino_Nano_v3.x
+A1,18,/slice_template/AREF,Arduino_Nano_v3.x
+A1,19,/OUT1,Arduino_Nano_v3.x
+A1,2,unconnected-(A1-D0/RX-Pad2),Arduino_Nano_v3.x
+A1,20,/OUT2,Arduino_Nano_v3.x
+A1,21,/OUT3,Arduino_Nano_v3.x
+A1,22,/OUT4,Arduino_Nano_v3.x
+A1,23,/slice_template/I2C_DAT/A4,Arduino_Nano_v3.x
+A1,24,/slice_template/I2C_CLK/A5,Arduino_Nano_v3.x
+A1,25,/slice_template/A6,Arduino_Nano_v3.x
+A1,26,/slice_template/A7,Arduino_Nano_v3.x
+A1,27,+5V,Arduino_Nano_v3.x
+A1,28,/slice_template/~{RESET},Arduino_Nano_v3.x
+A1,29,GND,Arduino_Nano_v3.x
+A1,3,unconnected-(A1-~{RESET}-Pad3),Arduino_Nano_v3.x
+A1,30,/slice_template/VIN,Arduino_Nano_v3.x
+A1,4,GND,Arduino_Nano_v3.x
+A1,5,Net-(A1-D2),Arduino_Nano_v3.x
+A1,6,/slice_template/INT/D3,Arduino_Nano_v3.x
+A1,7,/slice_template/SYNC/D4,Arduino_Nano_v3.x
+A1,8,/slice_template/LED,Arduino_Nano_v3.x
+A1,9,/IN4,Arduino_Nano_v3.x
+C1,1,GND,10u 25V X5R
+C1,2,+12V,10u 25V X5R
+C10,1,/+24V,100n 50V X7R
+C10,2,GND,100n 50V X7R
+C11,1,+5V,100n 50V X7R
+C11,2,GND,100n 50V X7R
+C2,1,Net-(U1-SW),100n 50V X7R
+C2,2,Net-(U1-BST),100n 50V X7R
+C3,1,GND,22u 16V X5R
+C3,2,+5V,22u 16V X5R
+C4,1,GND,22u 16V X5R
+C4,2,+5V,22u 16V X5R
+C5,1,/slice_template/VIN,47u 25V
+C5,2,GND,47u 25V
+C6,1,/slice_template/VIN,100n 50V X7R
+C6,2,GND,100n 50V X7R
+C7,1,+5V,100n 50V X7R
+C7,2,GND,100n 50V X7R
+C8,1,/+24V,10u 63V
+C8,2,GND,10u 63V
+C9,1,/Input Power Protection/INPUT_VDD,100n 50V X7R
+C9,2,/Input Power Protection/INPUT_GND,100n 50V X7R
+D1,1,/slice_template/LED,WS2812B-4020
+D1,2,+5V,WS2812B-4020
+D1,3,unconnected-(D1-DOUT-Pad3),WS2812B-4020
+D1,4,GND,WS2812B-4020
+D10,1,Net-(D10-K),1N4148WS
+D10,2,/IN2-,1N4148WS
+D11,1,Net-(D11-K),1N4148WS
+D11,2,/IN3-,1N4148WS
+D12,1,Net-(D12-K),1N4148WS
+D12,2,/IN4-,1N4148WS
+D13,1,/OUT1+,SMF33A
+D13,2,/OUT1-,SMF33A
+D14,1,/OUT2+,SMF33A
+D14,2,/OUT2-,SMF33A
+D15,1,/OUT3+,SMF33A
+D15,2,/OUT3-,SMF33A
+D16,1,/OUT4+,SMF33A
+D16,2,/OUT4-,SMF33A
+D2,1,/slice_template/VIN,1N4007
+D2,2,+12V,1N4007
+D3,1,/+24V,MM3Z18VT1G
+D3,2,/Input Power Protection/Q1_G,MM3Z18VT1G
+D4,1,/Input Power Protection/INPUT_VDD,SMAJ30CA
+D4,2,/Input Power Protection/INPUT_GND,SMAJ30CA
+D5,1,Net-(D5-K),MM3Z6V8
+D5,2,Net-(D5-A),MM3Z6V8
+D6,1,Net-(D6-K),MM3Z6V8
+D6,2,Net-(D10-K),MM3Z6V8
+D7,1,Net-(D7-K),MM3Z6V8
+D7,2,Net-(D11-K),MM3Z6V8
+D8,1,Net-(D8-K),MM3Z6V8
+D8,2,Net-(D12-K),MM3Z6V8
+D9,1,Net-(D5-A),1N4148WS
+D9,2,/IN1-,1N4148WS
+HS1,1,GND,Heatsink_Pad
+J1,1,/Input Power Protection/INPUT_VDD,1990973
+J1,2,/Input Power Protection/INPUT_GND,1990973
+J2,1,/OUT1-,1990106
+J2,10,/OUT4-,1990106
+J2,11,/OUT4+,1990106
+J2,12,/VFIELD,1990106
+J2,2,/OUT1+,1990106
+J2,3,/VFIELD,1990106
+J2,4,/OUT2-,1990106
+J2,5,/OUT2+,1990106
+J2,6,/VFIELD,1990106
+J2,7,/OUT3-,1990106
+J2,8,/OUT3+,1990106
+J2,9,/VFIELD,1990106
+J3,1,/IN1+,1990106
+J3,10,/IN4+,1990106
+J3,11,/IN4-,1990106
+J3,12,GND,1990106
+J3,2,/IN1-,1990106
+J3,3,GND,1990106
+J3,4,/IN2+,1990106
+J3,5,/IN2-,1990106
+J3,6,GND,1990106
+J3,7,/IN3+,1990106
+J3,8,/IN3-,1990106
+J3,9,GND,1990106
+J4,1,GNDPWR,Conn_01x10_Socket
+J4,10,GNDPWR,Conn_01x10_Socket
+J4,2,+12V,Conn_01x10_Socket
+J4,3,/slice_template/I2C_CLK,Conn_01x10_Socket
+J4,4,/slice_template/I2C_DAT,Conn_01x10_Socket
+J4,5,GNDPWR,Conn_01x10_Socket
+J4,6,/ESTOP,Conn_01x10_Socket
+J4,7,/slice_template/INT,Conn_01x10_Socket
+J4,8,/slice_template/SYNC,Conn_01x10_Socket
+J4,9,+12V,Conn_01x10_Socket
+JP1,1,/+24V,VFIELD source
+JP1,2,/VFIELD,VFIELD source
+JP1,3,+12V,VFIELD source
+JP2,1,/slice_template/I2C_CLK,I2C_CLK bus link
+JP2,2,/slice_template/I2C_CLK/A5,I2C_CLK bus link
+JP3,1,/slice_template/I2C_DAT,I2C_DAT bus link
+JP3,2,/slice_template/I2C_DAT/A4,I2C_DAT bus link
+JP4,1,/slice_template/INT,INT bus link
+JP4,2,/slice_template/INT/D3,INT bus link
+JP5,1,/slice_template/SYNC,SYNC bus link
+JP5,2,/slice_template/SYNC/D4,SYNC bus link
+JP6,1,Net-(JP6-A),BENCH
+JP6,2,Net-(JP6-B),BENCH
+L1,1,Net-(U1-SW),4.7uH Isat>=1.4A
+L1,2,+5V,4.7uH Isat>=1.4A
+NT1,1,GND,NetTie_2
+NT1,2,GNDPWR,NetTie_2
+NT2,1,GND,NetTie_2
+NT2,2,/Input Power Protection/INPUT_GND,NetTie_2
+Q1,1,/Input Power Protection/Q1_G,DMP6023LE
+Q1,2,/Input Power Protection/INPUT_VDD,DMP6023LE
+Q1,3,/+24V,DMP6023LE
+Q2,1,/ESTOP_OK,2N7002
+Q2,2,GND,2N7002
+Q2,3,/SSR_RTN,2N7002
+R1,1,/Input Power Protection/Q1_G,100k
+R1,2,/Input Power Protection/INPUT_GND,100k
+R10,1,/SSR_RTN,1.3k
+R10,2,Net-(R10-Pad2),1.3k
+R11,1,/SSR_RTN,1.3k
+R11,2,Net-(R11-Pad2),1.3k
+R12,1,/SSR_RTN,1.3k
+R12,2,Net-(R12-Pad2),1.3k
+R13,1,/SSR_RTN,1.3k
+R13,2,Net-(R13-Pad2),1.3k
+R14,1,/ESTOP,1k
+R14,2,Net-(JP6-A),1k
+R15,1,/ESTOP_OK,100k
+R15,2,GND,100k
+R16,1,/ESTOP_OK,1k
+R16,2,Net-(A1-D2),1k
+R17,1,Net-(JP6-A),100k
+R17,2,GND,100k
+R18,1,+5V,10k
+R18,2,Net-(JP6-B),10k
+R2,1,/IN1,22k
+R2,2,GND,22k
+R3,1,Net-(D5-K),2.7k
+R3,2,/IN1+,2.7k
+R4,1,/IN2,22k
+R4,2,GND,22k
+R5,1,Net-(D6-K),2.7k
+R5,2,/IN2+,2.7k
+R6,1,/IN3,22k
+R6,2,GND,22k
+R7,1,Net-(D7-K),2.7k
+R7,2,/IN3+,2.7k
+R8,1,/IN4,22k
+R8,2,GND,22k
+R9,1,Net-(D8-K),2.7k
+R9,2,/IN4+,2.7k
+U1,1,+5V,AP63205
+U1,2,+12V,AP63205
+U1,3,+12V,AP63205
+U1,4,GND,AP63205
+U1,5,Net-(U1-SW),AP63205
+U1,6,Net-(U1-BST),AP63205
+U10,1,unconnected-(U10-NC-Pad1),SN74LVC1G17DBV
+U10,2,Net-(JP6-A),SN74LVC1G17DBV
+U10,3,GND,SN74LVC1G17DBV
+U10,4,/ESTOP_OK,SN74LVC1G17DBV
+U10,5,+5V,SN74LVC1G17DBV
+U2,1,Net-(D5-A),LTV-817S
+U2,2,/IN1-,LTV-817S
+U2,3,/IN1,LTV-817S
+U2,4,+5V,LTV-817S
+U3,1,Net-(D10-K),LTV-817S
+U3,2,/IN2-,LTV-817S
+U3,3,/IN2,LTV-817S
+U3,4,+5V,LTV-817S
+U4,1,Net-(D11-K),LTV-817S
+U4,2,/IN3-,LTV-817S
+U4,3,/IN3,LTV-817S
+U4,4,+5V,LTV-817S
+U5,1,Net-(D12-K),LTV-817S
+U5,2,/IN4-,LTV-817S
+U5,3,/IN4,LTV-817S
+U5,4,+5V,LTV-817S
+U6,1,/OUT1,G3VM-61VY4
+U6,2,Net-(R10-Pad2),G3VM-61VY4
+U6,3,/OUT1-,G3VM-61VY4
+U6,4,/OUT1+,G3VM-61VY4
+U7,1,/OUT2,G3VM-61VY4
+U7,2,Net-(R11-Pad2),G3VM-61VY4
+U7,3,/OUT2-,G3VM-61VY4
+U7,4,/OUT2+,G3VM-61VY4
+U8,1,/OUT3,G3VM-61VY4
+U8,2,Net-(R12-Pad2),G3VM-61VY4
+U8,3,/OUT3-,G3VM-61VY4
+U8,4,/OUT3+,G3VM-61VY4
+U9,1,/OUT4,G3VM-61VY4
+U9,2,Net-(R13-Pad2),G3VM-61VY4
+U9,3,/OUT4-,G3VM-61VY4
+U9,4,/OUT4+,G3VM-61VY4

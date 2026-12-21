@@ -1,0 +1,8 @@
+signal,gpio,board,field,logic,level,scope
+SAFE_FB,GP2,A,J4.1,J8.3,LOW,auxiliary monitoring only
+KEY_LIVE,GP3,A,J4.2,J8.4,LOW,auxiliary monitoring only
+DOOR,GP4,A,J4.3,J8.5,LOW,auxiliary monitoring only
+GAS,GP5,A,J4.4,J8.6,LOW,auxiliary monitoring only
+FUME,GP6,B,J4.1,J8.3,LOW,diagnostic only
+K1_FB,GP7,B,J4.2,J8.4,LOW,auxiliary monitoring only
+K2_FB,GP8,B,J4.3,J8.5,LOW,auxiliary monitoring only

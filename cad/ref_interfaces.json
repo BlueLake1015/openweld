@@ -1,0 +1,301 @@
+{
+ "_spdx": "CERN-OHL-S-2.0",
+ "_generated_by": "cad/analyse_refs.py",
+ "pneumatic_gripper_holder": {
+  "source": "cad/vendor/parol6/Pneumatic_gripper_holder.STL (PAROL6 @ bfa5555, unmodified)",
+  "stl_bounds_src_mm": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    54.1,
+    54.1,
+    38.6
+   ]
+  ],
+  "stl_volume_mm3": 32405.7,
+  "transform_src_to_F": {
+   "formula": "X_F = y_s - cy ; Y_F = x_s - cx ; Z_F = z_face - z_s",
+   "cx": 27.05,
+   "cy": 27.05,
+   "z_face": 23.6,
+   "matrix_4x4": [
+    [
+     0,
+     1,
+     0,
+     -27.05
+    ],
+    [
+     1,
+     0,
+     0,
+     -27.05
+    ],
+    [
+     0,
+     0,
+     -1,
+     23.6
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  "bounds_F_mm": [
+   [
+    -27.05,
+    -27.05,
+    -15.0
+   ],
+   [
+    27.05,
+    27.05,
+    23.6
+   ]
+  ],
+  "disc": {
+   "d": 54.1,
+   "axis_from": "\u00d832 coupler recess circle fit",
+   "recess_fit_rms": 0.0001,
+   "z_range_F": [
+    -15.0,
+    0.0
+   ]
+  },
+  "wall_tip_z_F": 23.6,
+  "gripper_face_top_wall": {
+   "description": "inner face of the 'top' wall (normal -X_F): the MHZ2 gripper's back seated here",
+   "x_inner_F": 18.05,
+   "x_outer_F": 22.05,
+   "y_range_F": [
+    -19.3,
+    15.3
+   ],
+   "holes_YZ_F": [
+    {
+     "centre": [
+      -11.0,
+      19.3
+     ],
+     "d": 4.1,
+     "rms": 0.0
+    },
+    {
+     "centre": [
+      11.0,
+      4.3
+     ],
+     "d": 4.1,
+     "rms": 0.0
+    }
+   ]
+  },
+  "gripper_face_side_wall": {
+   "description": "inner face of the 'side' wall (normal +Y_F)",
+   "y_inner_F": -15.3,
+   "y_outer_F": -19.3,
+   "x_range_F": [
+    -22.307,
+    22.05
+   ],
+   "holes_XZ_F": [
+    {
+     "centre": [
+      -11.95,
+      3.8
+     ],
+     "d": 4.1,
+     "rms": 0.0
+    },
+    {
+     "centre": [
+      -11.95,
+      19.8
+     ],
+     "d": 4.1,
+     "rms": 0.0
+    }
+   ]
+  },
+  "coupler_web_section_Z": -11.5,
+  "coupler_web_circles_XY_F": [
+   {
+    "centre": [
+     -12.0,
+     0.0
+    ],
+    "d": 3.7,
+    "rms": 0.0
+   },
+   {
+    "centre": [
+     0.0,
+     -23.125
+    ],
+    "d": 2.9,
+    "rms": 0.0
+   },
+   {
+    "centre": [
+     0.0,
+     -12.0
+    ],
+    "d": 3.7,
+    "rms": 0.0
+   },
+   {
+    "centre": [
+     0.0,
+     12.0
+    ],
+    "d": 3.7,
+    "rms": 0.0
+   },
+   {
+    "centre": [
+     12.0,
+     0.0
+    ],
+    "d": 3.7,
+    "rms": 0.0
+   },
+   {
+    "centre": [
+     13.789,
+     -13.789
+    ],
+    "d": 3.1,
+    "rms": 0.0
+   }
+  ],
+  "recess_section_circles_XY_F": [
+   {
+    "centre": [
+     0.0,
+     -23.125
+    ],
+    "d": 6.0,
+    "rms": 0.0
+   },
+   {
+    "centre": [
+     0.0,
+     -0.0
+    ],
+    "d": 32.2,
+    "rms": 0.0001
+   },
+   {
+    "centre": [
+     13.789,
+     -13.789
+    ],
+    "d": 3.1,
+    "rms": 0.0
+   }
+  ],
+  "j5_homing_tab_F": {
+   "description": "disc material outside the \u00d854 circle (the flat/tab the forearm limit switch is driven against); OpenWeld keeps it by reusing the holder unchanged",
+   "x_range": [
+    -20.0,
+    -12.85
+   ],
+   "y_range": [
+    -27.05,
+    -19.79
+   ],
+   "z_range": [
+    -15.0,
+    0.0
+   ],
+   "max_radial_excess_mm": 5.21
+  },
+  "registration_check": {
+   "extra_rot_0deg_mean_mm": 0.33,
+   "extra_rot_90deg_mean_mm": 1.04,
+   "extra_rot_180deg_mean_mm": 0.988,
+   "extra_rot_270deg_mean_mm": 1.116
+  }
+ },
+ "robot_base_mounting": {
+  "source": "cad/vendor/parol6/small_base.STEP (PAROL6 @ bfa5555)",
+  "plate_bbox_rel_J1_mm": [
+   -127.5,
+   127.5,
+   -127.5,
+   127.5,
+   10.0
+  ],
+  "all_m5_tap_holes_rel_J1_mm": [
+   [
+    -40.0,
+    -52.5
+   ],
+   [
+    -40.0,
+    52.5
+   ],
+   [
+    0.0,
+    -52.5
+   ],
+   [
+    0.0,
+    52.5
+   ],
+   [
+    40.0,
+    -52.5
+   ],
+   [
+    40.0,
+    52.5
+   ],
+   [
+    104.7,
+    -52.5
+   ],
+   [
+    104.7,
+    52.5
+   ]
+  ],
+  "robot_m5_holes_rel_J1_mm": [
+   [
+    -40.0,
+    -52.5
+   ],
+   [
+    -40.0,
+    52.5
+   ],
+   [
+    0.0,
+    -52.5
+   ],
+   [
+    0.0,
+    52.5
+   ],
+   [
+    40.0,
+    -52.5
+   ],
+   [
+    40.0,
+    52.5
+   ]
+  ],
+  "tap_drill_mm": 4.2,
+  "thread": "M5",
+  "screw": "6 x M5 x 16 DIN 912 (PAROL6 kit)",
+  "note": "robot base frame origin = J1 axis on the mounting surface; +X forward (robot_descriptions base_link mesh: holes at x in {-40,0,40}, y = +-52.5)"
+ }
+}

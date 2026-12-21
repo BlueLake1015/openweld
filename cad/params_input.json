@@ -1,0 +1,102 @@
+{
+ "_spdx": "CERN-OHL-S-2.0",
+ "_doc": "Driving dimensions of the OpenWeld cell CAD. Units: mm, kg, N, degrees unless a key says otherwise. Frames: F = PAROL6 flange frame, W = work frame, B = robot base frame (see cad/README.md). Everything else is derived by cad/build_cad.py.",
+ "materials_density_g_cm3": {
+  "6061-T6": 2.70,
+  "Al-1050-H14": 2.71,
+  "G10/FR4": 1.85,
+  "PETG": 1.27,
+  "ASA": 1.07,
+  "steel": 7.85,
+  "C45 steel": 7.85,
+  "1.2842 gauge plate": 7.85,
+  "1.2210 silver steel, hardened": 7.85,
+  "Cu-ETP (C110)": 8.94,
+  "AISI 304": 7.93,
+  "brass": 8.50,
+  "alumina": 3.90,
+  "tungsten (EWLa-2)": 19.3,
+  "torch body (lumped)": null
+ },
+ "printing": {
+  "fill_factor": 0.80,
+  "_why": "effective density of a print with 6 perimeters and 50 % gyroid is ~80 % of the solid polymer; used only for mass"
+ },
+ "torch": {
+  "barrel_d": 15.9,
+  "barrel_top_x": 40.0,
+  "cup_od": 19.0,
+  "cup_id": 9.5,
+  "cup_length": 32.0,
+  "gas_lens_d": 9.4,
+  "stickout": 4.0,
+  "electrode_d": 1.6,
+  "electrode_included_angle_deg": 30.0,
+  "electrode_visible_to_x": -110.0,
+  "mass_kg": 0.200,
+  "_why": "straight air-cooled machine TIG torch, 125-150 A, 5/8 in barrel, #6 gas-lens cup; modelled as barrel + cup + electrode for mass and envelope (purchased part)"
+ },
+ "torch_holder": {
+  "axis_offset": 47.0,
+  "tip_distance": 128.0,
+  "adjust_travel": 10.0,
+  "adapter": {"x_min": -24.0, "y_max": 24.0, "bottom_z": 0.3, "wall_gap": 0.1,
+              "insert_hole_d": 5.6, "insert_depth": 8.5, "insert": "M4 x 8.1 brass heat-set insert (OD 5.6)",
+              "relief_d": 8.0, "relief_depth": 3.0},
+  "screws_A": {"thread": "M3", "length": 20.0, "clear_d": 3.4, "cbore_d": 6.5, "cbore_depth": 6.5, "tap_drill": 2.5, "tap_depth": 3.5,
+               "xy": [[-19.5, -8.0], [-19.5, 18.5], [5.5, -6.0], [9.0, 19.0]]},
+  "screws_wall": {"thread": "M4", "length": 10.0},
+  "insulator": {"t": 6.0, "x": [-31.0, 27.0], "y": [-25.5, 27.5], "corner_r": 3.0, "material": "G10/FR4"},
+  "bracket": {"base_t": 8.0, "base_len": 30.0, "base_half_w": 22.5, "xc": -1.0,
+              "slot_y": 17.5, "slot_w": 4.5, "ring_len": 24.0, "ring_wall": 4.5, "bore_clearance": 0.10,
+              "slit_w": 1.2, "ear_half_w": 9.0, "pinch_z_above_bore": 4.0, "ear_top_above_screw": 4.5,
+              "screws_B": {"thread": "M4", "length": 12.0, "tap_drill": 3.3, "tap_depth": 3.5, "washer_t": 0.8, "washer_d": 9.0},
+              "shield_screw_y": 8.0, "shield_screw_z_above_base": 6.0},
+  "shield": {"t": 1.0, "half_w": 22.0, "end_x": -108.0, "gap_above_insulator": 0.5, "bend_r_inner": 0.5, "k_factor": 0.33,
+             "flange_top_z": 38.5, "hole_d": 3.4, "material": "Al-1050-H14"},
+  "creepage_min": 10.0,
+  "creepage_overhang_min": 3.0
+ },
+ "loads": {
+  "cable_force_N": 3.0,
+  "g": 9.81,
+  "E_MPa": {"6061-T6": 69000, "G10/FR4": 18000, "PETG": 2000},
+  "nu_al": 0.33,
+  "deflection_target_mm": 0.05,
+  "mass_target_kg": 0.40
+ },
+ "stickout_gauge": {"stickout": 4.0, "bore_clearance": 0.3, "bore_depth": 14.0, "inner_d": 12.0, "floor_t": 4.0, "od": 26.0, "window_w": 3.0},
+ "fixture": {
+  "coupon": {"length": 100.0, "width": 50.0, "t": 1.0, "material": "AISI 304", "arc_inset": 3.0},
+  "backing_bar": {"x": 56.0, "half_w": 15.0, "groove_w": 3.0, "groove_d": 1.0, "t": 13.0},
+  "base": {"x": [-155.0, 135.0], "y": [-95.0, 60.0], "t": 12.0},
+  "side_support": {"x": 66.0, "y": [16.0, 55.0]},
+  "clamp_bar": {"x": 68.0, "lip_y": [7.5, 13.0], "lip_h": 2.0, "body_y": [13.0, 27.0], "body_h": 10.0, "screw_x": 61.0, "screw_y": 21.0, "screw": "M6 x 20"},
+  "end_stop": {"x": -53.0, "y": 38.0, "d": 6.0, "top_z": 2.0},
+  "blade": {"t": 1.5, "x": 45.0, "top_z": 3.0, "handle_top_z": 15.0, "handle_half_len": 8.0},
+  "datum": {
+   "pad_top_z": 0.0, "step": 3.0, "frame_bottom_z": -14.0,
+   "side_face_y": 10.0,
+   "plus_pad_x": [80.0, 100.0], "plus_arm_x": [80.0, 114.0],
+   "minus_pad_x": [-104.0, -90.0], "minus_arm_x": [-132.0, -90.0],
+   "pad_y_min": -26.0, "arm_y": [-60.0, 30.0], "spine_y": [-80.0, -60.0],
+   "touch_depth": 1.5,
+   "touch_points_top": [[85.0, -20.0, 0.0], [95.0, 4.0, 0.0], [-97.0, -10.0, 0.0]],
+   "touch_points_side": [[90.0, 10.0, -1.5], [-97.0, 10.0, -1.5]],
+   "touch_points_end": [[100.0, -8.0, -1.5]],
+   "coplanarity_tol": 0.02,
+   "material": "C45 steel, pads ground"
+  },
+  "pivot": {"xy": [-118.0, 2.0], "pin_d": 6.0, "cone_mouth_d": 3.0, "top_land_d": 3.6, "pin_bottom_z": -13.0, "tilt_check_deg": 20.0},
+  "legs": {"x1": [-155.0, -130.0], "x2": [110.0, 135.0], "bolt_y": [-88.0, 50.0], "dowel_y": -20.0, "dowel_d": 8.0},
+  "ground_stud": {"xy": [0.0, -88.0], "d": 8.0, "top_z": 20.0},
+  "weld": {"arc_length": 1.5, "push_angle_deg": 10.0}
+ },
+ "cell": {
+  "base_plate": {"x": [-200.0, 660.0], "y": [-200.0, 200.0], "t": 15.0, "material": "6061-T6"},
+  "robot_base_proxy": {"x": [-177.5, 50.0], "y": [-66.0, 59.0], "h": 70.5},
+  "boom": {"post_xy": [600.0, 0.0], "post_top_z": 840.0, "foot": 90.0, "foot_t": 10.0, "arm_end_x": 300.0, "hook_x_from_seam": 0.0, "profile": 30.0},
+  "pe_stud_xy": [-185.0, -185.0],
+  "tool_reach_max_m": 0.545
+ }
+}

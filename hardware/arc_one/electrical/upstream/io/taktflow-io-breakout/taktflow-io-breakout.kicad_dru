@@ -1,0 +1,5 @@
+(version 1)
+# JP1 is a solder jumper: its two pads are meant to sit close enough to bridge with solder.
+(rule "JP1 bridge gap"
+  (condition "A.memberOfFootprint('JP1') && B.memberOfFootprint('JP1')")
+  (constraint clearance (min 0.2mm)))

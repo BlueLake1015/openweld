@@ -1,0 +1,20 @@
+id,qty,component,disposition,open_item
+PS1,1,Fronius iWave 300i DC automated,reference,confirm regional power and robot options plus WPS
+IF1,1,RI FB PRO/i with RI MOD/i CC ProfiNet copper,reference,confirm configuration GSDML and Standard I/O image
+PLC1,1,PROFINET IO controller,unspecified,match interface version and cell architecture
+T1,1,TIG machine torch and cooling package,unspecified,confirm neck geometry collision sensor and connector
+S1,1,scanCONTROL LLT3000-25/BL,reference,verify exact hardware laser inhibit option and shield
+IPC1,1,GigE capable host with synchronized acquisition,unspecified,SDK and hardware exposure ID plus position latch
+C1,1,Duet 3 6HC v1.02,reference,validate motion architecture position feedback and stop path
+OW-S01,1,6 mm sensor plate,concept,material stiffness mass and mounting surface
+OW-S02,2,14 OD x 6.6 ID x 32.7 mm spacer,concept,fastener engagement and backing clearance
+FB1-FB2,2,TaktFlow input board rev A,unbuilt,independent low voltage fixture qualification
+OW-MON,1,56 x 61 mm feedback monitor,review,USB powered logic only
+MC1,1,Raspberry Pi Pico RP2040 original with headers,reference,verify pin 36 load and USB access
+J3-J4,2,1x20 Pico sockets 2.54 mm pitch,review,select parts and confirm finished hole
+J1,1,1x6 header 2.54 mm pitch,review,mechanical keying and pin 1 identification
+J2,1,1x5 header 2.54 mm pitch,review,mechanical keying and pin 1 identification
+HA-HB,2,Monitor logic harness,review,short keyed cable and continuity check
+SR1,1,Safety controller and monitored final elements,unspecified,hazard analysis plus safe stop requirements
+ZB1,1,Vertical load retention,unspecified,verify under power loss with payload
+EX1,1,Fume extraction and flow proving,unspecified,measure capture at torch under worst case

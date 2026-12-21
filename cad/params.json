@@ -1,0 +1,1452 @@
+{
+ "_spdx": "CERN-OHL-S-2.0",
+ "_generated_by": "cad/build_cad.py (do not edit; edit cad/params_input.json)",
+ "units": "mm, kg unless the key says _m",
+ "frames": {
+  "F": "PAROL6 flange frame: origin on the J6 axis at the flange face (50.5 mm from the J6 centre), +Z out of the flange, +X up at standby",
+  "W": "work frame: origin at the seam centre on the coupon top, X_W along the seam, Z_W up",
+  "B": "PAROL6 base frame: origin on the J1 axis on the mounting surface (= cell base plate top), X forward, Z up",
+  "T_B_W_mm": [
+   [
+    0.0,
+    -1.0,
+    0.0,
+    320.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    120.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "work_origin_in_base_m": [
+   0.32,
+   0.0,
+   0.12
+  ],
+  "seam_yaw_deg": 90.0,
+  "source_layout": "cad/cell_layout.json"
+ },
+ "torch_holder": {
+  "axis_offset_mm": 47.0,
+  "tip_distance_mm": 128.0,
+  "tip_in_flange_mm": [
+   -128.0,
+   0.0,
+   47.0
+  ],
+  "tool_frame": "Z_T along the electrode toward the work (= -X_F), X_T = +Z_F, Y_T = +Y_F (openweld/tool.py R_FLANGE_TOOL)",
+  "mass_kg": 0.3821,
+  "mass_target_kg": 0.4,
+  "mass_breakdown_g": {
+   "TH-01": 32.9,
+   "TH-02": 30.2,
+   "TH-03": 33.8,
+   "TH-04": 47.0,
+   "TH-05": 11.8,
+   "TH-06": 172.8,
+   "TH-06b": 26.5,
+   "TH-06c": 0.6,
+   "TH-F1": 8.2,
+   "TH-F2": 3.3,
+   "TH-F3": 6.0,
+   "TH-F4": 5.0,
+   "TH-F5": 2.2,
+   "TH-F6": 1.7
+  },
+  "mass_note": "everything carried by the J6 coupler; excludes the coupler itself (robot BOM, already in the robot model's 55.5 g flange_link) and the torch cable (balancer)",
+  "com_flange_mm": [
+   -24.06,
+   0.1,
+   35.18
+  ],
+  "cable_attach_flange_mm": [
+   40.0,
+   0.0,
+   47.0
+  ],
+  "deflection_mm": 0.003507,
+  "deflection": {
+   "deflection_mm": 0.003507,
+   "weld_pose_lateral_mm": 0.002126,
+   "weld_pose_along_electrode_mm": 4e-06,
+   "worst_case_total_mm": 0.003507,
+   "target_mm": 0.05,
+   "loads": "3.0 N cable pull at the barrel top (any direction normal to the torch) + torch weight 1.96 N",
+   "printed_parts_estimate_mm": 0.00107,
+   "note": "bracket = Euler-Bernoulli + torsion + shear cantilever from its insulator seat to the clamp centre; torch rigid. Contacts (bolted joints, the J6 coupler set screws) and the robot itself are softer and are not included."
+  },
+  "adjust_range_mm": [
+   -10.0,
+   10.0
+  ],
+  "adjust_note": "moving the bracket by d along its slots moves the tip by d along the electrode: tip_distance = 128 + d. Redo the pivot calibration after any change.",
+  "insulation": {
+   "creepage_mm": 13.0,
+   "creepage_min_mm": 10.0,
+   "creepage_worst_point_xy_dbottom_dtop": [
+    -31.0,
+    -15.0,
+    7.0,
+    0.0
+   ],
+   "min_distance_robot_metal_to_torch_metal_mm": 2.8,
+   "insulator": {
+    "material": "G10/FR4",
+    "t_mm": 6.0,
+    "xy_mm": [
+     -31.0,
+     27.0,
+     -25.5,
+     27.5
+    ]
+   },
+   "regions": {
+    "insulator_xy": [
+     -31.0,
+     27.0,
+     -25.5,
+     27.5
+    ],
+    "t": 6.0,
+    "robot_side_bottom": [
+     [
+      18.05,
+      22.05,
+      -19.3,
+      15.3
+     ],
+     [
+      -22.307,
+      18.05,
+      -19.3,
+      -15.3
+     ],
+     [
+      -24.0,
+      17.95,
+      -15.200000000000001,
+      24.0
+     ]
+    ],
+    "torch_side_top": [
+     [
+      -26.0,
+      24.0,
+      -22.5,
+      22.5
+     ],
+     [
+      -118.0,
+      -6.0,
+      -22.0,
+      22.0
+     ]
+    ]
+   },
+   "blind_holes": {
+    "A_from_holder_side": {
+     "thread": "M3",
+     "depth": 3.5,
+     "xy": [
+      [
+       -19.5,
+       -8.0
+      ],
+      [
+       -19.5,
+       18.5
+      ],
+      [
+       5.5,
+       -6.0
+      ],
+      [
+       9.0,
+       19.0
+      ]
+     ]
+    },
+    "B_from_bracket_side": {
+     "thread": "M4",
+     "depth": 3.5,
+     "xy": [
+      [
+       -1.0,
+       17.5
+      ],
+      [
+       -1.0,
+       -17.5
+      ]
+     ]
+    }
+   },
+   "rule": "two separate screw sets, each blind in the G10 from opposite faces; no screw, insert or metal part crosses the plate"
+  },
+  "shield": {
+   "line_of_sight_blocked": {
+    "holder": {
+     "blocked_by_shield": 1.0,
+     "blocked_by_shield_insulator_bracket": 1.0
+    },
+    "wrist": {
+     "blocked_by_shield": 0.426,
+     "blocked_by_shield_insulator_bracket": 0.426
+    },
+    "samples_each": 3000
+   },
+   "panel_z_mm": 31.1,
+   "flat_pattern_dxf": "cad/out/dxf/TH-05_shield_flat_pattern.dxf"
+  },
+  "wrist_to_torch_axis_mm": 97.5,
+  "holder_interface": {
+   "reused_part": "PAROL6 STL/GRIPPER_ATTACHMENTS/Pneumatic_gripper_holder.STL (unmodified)",
+   "gripper_face": "top wall inner face X_F = 18.05 (normal -X_F), holes \u00d84.1 at (Y,Z) = [[-11.0, 19.3], [11.0, 4.3]]",
+   "side_face": "side wall inner face Y_F = -15.30 (normal +Y_F), holes \u00d84.1 at (X,Z) = [[-11.95, 3.8], [-11.95, 19.8]]",
+   "j5_homing": "kept: the holder is printed unchanged; firmware j5_homing_offset stays 8900 (verify with the witness-mark pin after the first homing)",
+   "registration_mean_mm": 0.33
+  },
+  "parts": {
+   "TH-01": {
+    "name": "Pneumatic gripper holder (official PAROL6, unmodified)",
+    "mass_kg": 0.03292,
+    "material": "PETG",
+    "process": "printed (STL from PAROL6, 100% as published)",
+    "qty": 1,
+    "com_F_mm": [
+     1.31,
+     -2.24,
+     -4.16
+    ]
+   },
+   "TH-02": {
+    "name": "Corner adapter",
+    "mass_kg": 0.03022,
+    "material": "ASA",
+    "process": "printed",
+    "qty": 1,
+    "com_F_mm": [
+     -3.09,
+     4.7,
+     12.31
+    ]
+   },
+   "TH-03": {
+    "name": "Insulator plate",
+    "mass_kg": 0.0338,
+    "material": "G10/FR4",
+    "process": "machined (CNC/waterjet + drill/tap)",
+    "qty": 1,
+    "com_F_mm": [
+     -1.99,
+     0.98,
+     26.6
+    ]
+   },
+   "TH-04": {
+    "name": "Torch bracket with split clamp ring",
+    "mass_kg": 0.04699,
+    "material": "6061-T6",
+    "process": "machined",
+    "qty": 1,
+    "com_F_mm": [
+     -0.96,
+     0.07,
+     41.67
+    ]
+   },
+   "TH-05": {
+    "name": "Heat-UV shield",
+    "mass_kg": 0.01175,
+    "material": "Al-1050-H14",
+    "process": "laser-cut + bent",
+    "qty": 1,
+    "com_F_mm": [
+     -58.97,
+     -0.0,
+     30.9
+    ]
+   },
+   "TH-06": {
+    "name": "Machine TIG torch (purchased)",
+    "mass_kg": 0.17284,
+    "material": "torch body (lumped)",
+    "process": "purchased",
+    "qty": 1,
+    "com_F_mm": [
+     -31.03,
+     0.0,
+     47.0
+    ]
+   },
+   "TH-06b": {
+    "name": "Gas-lens cup no6 (purchased)",
+    "mass_kg": 0.02654,
+    "material": "alumina",
+    "process": "purchased",
+    "qty": 1,
+    "com_F_mm": [
+     -108.0,
+     0.0,
+     47.0
+    ]
+   },
+   "TH-06c": {
+    "name": "Tungsten electrode 1.6 mm EWLa-2 (purchased)",
+    "mass_kg": 0.00062,
+    "material": "tungsten (EWLa-2)",
+    "process": "purchased",
+    "qty": 1,
+    "com_F_mm": [
+     -118.02,
+     0.0,
+     47.0
+    ]
+   },
+   "TH-F1": {
+    "name": "Wall screws M4x10 DIN 912",
+    "mass_kg": 0.00817,
+    "material": "steel",
+    "process": "purchased",
+    "qty": 4,
+    "com_F_mm": [
+     4.62,
+     -9.22,
+     11.8
+    ]
+   },
+   "TH-F2": {
+    "name": "Heat-set inserts M4",
+    "mass_kg": 0.00328,
+    "material": "brass",
+    "process": "purchased",
+    "qty": 4,
+    "com_F_mm": [
+     1.0,
+     -5.6,
+     11.8
+    ]
+   },
+   "TH-F3": {
+    "name": "Screws A M3x20 DIN 912 (holder side)",
+    "mass_kg": 0.006,
+    "material": "steel",
+    "process": "purchased",
+    "qty": 4,
+    "com_F_mm": [
+     -6.13,
+     5.87,
+     12.51
+    ]
+   },
+   "TH-F4": {
+    "name": "Screws B M4x12 DIN 912 + washers (bracket side)",
+    "mass_kg": 0.00503,
+    "material": "steel",
+    "process": "purchased",
+    "qty": 2,
+    "com_F_mm": [
+     -1.0,
+     0.0,
+     36.92
+    ]
+   },
+   "TH-F5": {
+    "name": "Pinch screw M4x12 DIN 912",
+    "mass_kg": 0.00221,
+    "material": "steel",
+    "process": "purchased",
+    "qty": 1,
+    "com_F_mm": [
+     -1.0,
+     -3.37,
+     59.0
+    ]
+   },
+   "TH-F6": {
+    "name": "Shield screws M3x6 DIN 912",
+    "mass_kg": 0.00168,
+    "material": "steel",
+    "process": "purchased",
+    "qty": 2,
+    "com_F_mm": [
+     -16.99,
+     0.0,
+     35.6
+    ]
+   }
+  }
+ },
+ "parts": {
+  "TH-01": {
+   "name": "Pneumatic gripper holder (official PAROL6, unmodified)",
+   "material": "PETG",
+   "process": "printed (STL from PAROL6, 100% as published)",
+   "qty": 1,
+   "mass_kg": 0.03292,
+   "density_g_cm3": 1.016,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-01_pneumatic_gripper_holder_official_parol6_unmodified.step",
+   "stl": null,
+   "note": "STEP is a B-rep proxy; print cad/out/stl/TH-01_official_holder_print.stl. Mass from STL volume 32406 mm3 x PETG x fill 0.8."
+  },
+  "TH-02": {
+   "name": "Corner adapter",
+   "material": "ASA",
+   "process": "printed",
+   "qty": 1,
+   "mass_kg": 0.03022,
+   "density_g_cm3": 0.856,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-02_corner_adapter.step",
+   "stl": "cad/out/stl/TH-02_corner_adapter.stl",
+   "note": "ASA (or PETG), 6 perimeters, 50 % gyroid, print top face down on the bed; 4 x M4 heat-set inserts"
+  },
+  "TH-03": {
+   "name": "Insulator plate",
+   "material": "G10/FR4",
+   "process": "machined (CNC/waterjet + drill/tap)",
+   "qty": 1,
+   "mass_kg": 0.0338,
+   "density_g_cm3": 1.85,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-03_insulator_plate.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-04": {
+   "name": "Torch bracket with split clamp ring",
+   "material": "6061-T6",
+   "process": "machined",
+   "qty": 1,
+   "mass_kg": 0.04699,
+   "density_g_cm3": 2.7,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-04_torch_bracket_with_split_clamp_ring.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-05": {
+   "name": "Heat-UV shield",
+   "material": "Al-1050-H14",
+   "process": "laser-cut + bent",
+   "qty": 1,
+   "mass_kg": 0.01175,
+   "density_g_cm3": 2.71,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-05_heat_uv_shield.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-06": {
+   "name": "Machine TIG torch (purchased)",
+   "material": "torch body (lumped)",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.17284,
+   "density_g_cm3": 6.1738,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-06_machine_tig_torch_purchased.step",
+   "stl": null,
+   "note": "straight air-cooled machine torch, 125-150 A, 15.9 mm (5/8 in) barrel; body density lumped so torch = 200 g"
+  },
+  "TH-06b": {
+   "name": "Gas-lens cup no6 (purchased)",
+   "material": "alumina",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.02654,
+   "density_g_cm3": 3.9,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-06b_gas_lens_cup_no6_purchased.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-06c": {
+   "name": "Tungsten electrode 1.6 mm EWLa-2 (purchased)",
+   "material": "tungsten (EWLa-2)",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.00062,
+   "density_g_cm3": 19.3,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-06c_tungsten_electrode_1.6_mm_ewla_2_purchased.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-F1": {
+   "name": "Wall screws M4x10 DIN 912",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 4,
+   "mass_kg": 0.00817,
+   "density_g_cm3": 7.85,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-F1_wall_screws_m4x10_din_912.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-F2": {
+   "name": "Heat-set inserts M4",
+   "material": "brass",
+   "process": "purchased",
+   "qty": 4,
+   "mass_kg": 0.00328,
+   "density_g_cm3": 8.5,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-F2_heat_set_inserts_m4.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-F3": {
+   "name": "Screws A M3x20 DIN 912 (holder side)",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 4,
+   "mass_kg": 0.006,
+   "density_g_cm3": 7.85,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-F3_screws_a_m3x20_din_912_holder_side.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-F4": {
+   "name": "Screws B M4x12 DIN 912 + washers (bracket side)",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 2,
+   "mass_kg": 0.00503,
+   "density_g_cm3": 7.85,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-F4_screws_b_m4x12_din_912_and_washers_bracket_side.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-F5": {
+   "name": "Pinch screw M4x12 DIN 912",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.00221,
+   "density_g_cm3": 7.85,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-F5_pinch_screw_m4x12_din_912.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-F6": {
+   "name": "Shield screws M3x6 DIN 912",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 2,
+   "mass_kg": 0.00168,
+   "density_g_cm3": 7.85,
+   "frame": "F",
+   "in_tool_mass": true,
+   "step": "cad/out/step/TH-F6_shield_screws_m3x6_din_912.step",
+   "stl": null,
+   "note": ""
+  },
+  "TH-00": {
+   "name": "Shaft coupler (PAROL6 BOM, reference)",
+   "material": "steel",
+   "process": "purchased (robot BOM)",
+   "qty": 1,
+   "mass_kg": 0.04165,
+   "density_g_cm3": 7.85,
+   "frame": "F",
+   "in_tool_mass": false,
+   "step": "cad/out/step/TH-00_shaft_coupler_parol6_bom_reference.step",
+   "stl": null,
+   "note": "already on the robot; counted in the robot model's flange_link, not in the tool mass"
+  },
+  "TH-07": {
+   "name": "Tungsten stickout gauge",
+   "material": "6061-T6",
+   "process": "machined (or printed)",
+   "qty": 1,
+   "mass_kg": 0.01506,
+   "density_g_cm3": 2.16,
+   "frame": "F",
+   "in_tool_mass": false,
+   "step": "cad/out/step/TH-07_tungsten_stickout_gauge.step",
+   "stl": "cad/out/stl/TH-07_tungsten_stickout_gauge.stl",
+   "note": "own frame: cup end on z = 0; not mounted on the robot"
+  },
+  "FX-11": {
+   "name": "Coupons 100x50x1 AISI 304",
+   "material": "AISI 304",
+   "process": "purchased (sheared)",
+   "qty": 2,
+   "mass_kg": 0.0793,
+   "density_g_cm3": 7.93,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-11_coupons_100x50x1_aisi_304.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-03": {
+   "name": "Copper backing bar grooved",
+   "material": "Cu-ETP (C110)",
+   "process": "machined",
+   "qty": 1,
+   "mass_kg": 0.38452,
+   "density_g_cm3": 8.94,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-03_copper_backing_bar_grooved.step",
+   "stl": null,
+   "note": "groove 3 x 1 mm under the joint: lets the root penetrate without fusing to the bar; copper pulls heat out of thin sheet"
+  },
+  "FX-04": {
+   "name": "Side supports",
+   "material": "6061-T6",
+   "process": "machined",
+   "qty": 2,
+   "mass_kg": 0.35652,
+   "density_g_cm3": 2.7,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-04_side_supports.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-05": {
+   "name": "Clamp bars",
+   "material": "steel",
+   "process": "machined",
+   "qty": 2,
+   "mass_kg": 0.31167,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-05_clamp_bars.step",
+   "stl": null,
+   "note": "lip 2 mm high clamps 7.5-13 mm from the joint; the 10 mm body starts 13 mm out so the cup (R 9.5) passes"
+  },
+  "FX-F1": {
+   "name": "Clamp screws M6x20 DIN 912",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 4,
+   "mass_kg": 0.02983,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-F1_clamp_screws_m6x20_din_912.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-09": {
+   "name": "End stop pins 6x12 ISO 8734",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 2,
+   "mass_kg": 0.004,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-09_end_stop_pins_6x12_iso_8734.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-08": {
+   "name": "Centring blade 1.5 mm (setup only)",
+   "material": "1.2842 gauge plate",
+   "process": "laser-cut + ground",
+   "qty": 1,
+   "mass_kg": 0.00756,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-08_centring_blade_1.5_mm_setup_only.step",
+   "stl": null,
+   "note": "sits in the -Y half of the groove; its +Y face is the joint line y_W = 0; remove before welding"
+  },
+  "FX-06": {
+   "name": "Datum frame (both reference pads, one piece)",
+   "material": "C45 steel",
+   "process": "machined (pads ground in one setup)",
+   "qty": 1,
+   "mass_kg": 1.01519,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-06_datum_frame_both_reference_pads_one_piece.step",
+   "stl": null,
+   "note": "top faces z_W=0 and the two side faces y_W=+10 (normal +Y_W) machined in ONE setup: common-zone flatness 0.02"
+  },
+  "FX-F2": {
+   "name": "Datum frame screws M6x16 DIN 912",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 4,
+   "mass_kg": 0.02682,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-F2_datum_frame_screws_m6x16_din_912.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-F3": {
+   "name": "Datum dowels 6x12 (round + diamond)",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 2,
+   "mass_kg": 0.00533,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-F3_datum_dowels_6x12_round_and_diamond.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-07": {
+   "name": "TCP pivot pin with 90deg cone",
+   "material": "1.2210 silver steel, hardened",
+   "process": "machined + hardened 58-62 HRC",
+   "qty": 1,
+   "mass_kg": 0.0031,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-07_tcp_pivot_pin_with_90deg_cone.step",
+   "stl": null,
+   "note": "cone apex (the TCP pivot point) at z_W = 0; tilt the torch up to +-20 deg about it"
+  },
+  "FX-01": {
+   "name": "Fixture base plate",
+   "material": "6061-T6",
+   "process": "machined",
+   "qty": 1,
+   "mass_kg": 1.41854,
+   "density_g_cm3": 2.7,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-01_fixture_base_plate.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-02": {
+   "name": "Riser legs",
+   "material": "6061-T6",
+   "process": "machined",
+   "qty": 2,
+   "mass_kg": 1.88664,
+   "density_g_cm3": 2.7,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-02_riser_legs.step",
+   "stl": null,
+   "note": "height 94.0 mm puts the coupon top at z_B = 120 mm"
+  },
+  "FX-F4": {
+   "name": "Fixture locating pins 8 mm (round + diamond)",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 2,
+   "mass_kg": 0.00926,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-F4_fixture_locating_pins_8_mm_round_and_diamond.step",
+   "stl": null,
+   "note": "round pin under leg 1, diamond pin under leg 2 (lands facing +-Y_W)"
+  },
+  "FX-F5": {
+   "name": "Leg bolts M8x100 DIN 912",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 4,
+   "mass_kg": 0.16693,
+   "density_g_cm3": 7.85,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-F5_leg_bolts_m8x100_din_912.step",
+   "stl": null,
+   "note": ""
+  },
+  "FX-10": {
+   "name": "Ground stud M8 brass + 2 nuts",
+   "material": "brass",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.02834,
+   "density_g_cm3": 8.5,
+   "frame": "W",
+   "in_tool_mass": false,
+   "step": "cad/out/step/FX-10_ground_stud_m8_brass_and_2_nuts.step",
+   "stl": null,
+   "note": "work lead connects HERE (not to the cell base plate)"
+  },
+  "CL-01": {
+   "name": "Cell base plate",
+   "material": "6061-T6",
+   "process": "machined (cast tooling plate)",
+   "qty": 1,
+   "mass_kg": 13.89714,
+   "density_g_cm3": 2.7,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-01_cell_base_plate.step",
+   "stl": null,
+   "note": "robot, fixture and boom on ONE rigid plate: what keeps the calibration valid"
+  },
+  "CL-04": {
+   "name": "Boom post foot",
+   "material": "6061-T6",
+   "process": "machined",
+   "qty": 1,
+   "mass_kg": 0.20707,
+   "density_g_cm3": 2.7,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-04_boom_post_foot.step",
+   "stl": null,
+   "note": ""
+  },
+  "CL-02": {
+   "name": "Boom post 30x30 profile",
+   "material": "6061-T6",
+   "process": "purchased (cut to length)",
+   "qty": 1,
+   "mass_kg": 1.49807,
+   "density_g_cm3": 2.7,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-02_boom_post_30x30_profile.step",
+   "stl": null,
+   "note": "length 830 mm"
+  },
+  "CL-03": {
+   "name": "Boom arm 30x30 profile",
+   "material": "6061-T6",
+   "process": "purchased (cut to length)",
+   "qty": 1,
+   "mass_kg": 0.56854,
+   "density_g_cm3": 2.7,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-03_boom_arm_30x30_profile.step",
+   "stl": null,
+   "note": "length 315 mm"
+  },
+  "CL-05": {
+   "name": "Corner bracket 30 series (purchased)",
+   "material": "6061-T6",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.01272,
+   "density_g_cm3": 2.7,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-05_corner_bracket_30_series_purchased.step",
+   "stl": null,
+   "note": ""
+  },
+  "CL-06": {
+   "name": "Eye bolt M8 DIN 580 (balancer hook point)",
+   "material": "steel",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.01775,
+   "density_g_cm3": 7.85,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-06_eye_bolt_m8_din_580_balancer_hook_point.step",
+   "stl": null,
+   "note": "hang a 0.5-1.5 kg spring balancer here; it carries the torch cable so only ~3 N reaches the torch"
+  },
+  "CL-07": {
+   "name": "PE bonding stud M8 brass",
+   "material": "brass",
+   "process": "purchased",
+   "qty": 1,
+   "mass_kg": 0.02165,
+   "density_g_cm3": 8.5,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-07_pe_bonding_stud_m8_brass.step",
+   "stl": null,
+   "note": "green/yellow >= 6 mm2 to protective earth; see electrical/"
+  },
+  "CL-08": {
+   "name": "PAROL6 base envelope (reference only)",
+   "material": "6061-T6",
+   "process": "reference",
+   "qty": 1,
+   "mass_kg": 0.0,
+   "density_g_cm3": 2.7,
+   "frame": "B",
+   "in_tool_mass": false,
+   "step": "cad/out/step/CL-08_parol6_base_envelope_reference_only.step",
+   "stl": null,
+   "note": "PAROL6 base_link envelope, not a part to make"
+  }
+ },
+ "fixture": {
+  "coupon_top_z_W_mm": 0.0,
+  "coupon_top_z_base_mm": 120.0,
+  "seam_start_end_W_mm": [
+   [
+    -47.0,
+    0,
+    0
+   ],
+   [
+    47.0,
+    0,
+    0
+   ]
+  ],
+  "datum": {
+   "units": "mm",
+   "frame": "W",
+   "material": "C45 steel, pads ground",
+   "faces": {
+    "top": {
+     "point": [
+      90.0,
+      -8.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "where": "both pads, top faces z_W = 0 (flush with the coupon top)"
+    },
+    "side": {
+     "point": [
+      90.0,
+      10.0,
+      -1.5
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "where": "3 mm step on BOTH pads, coplanar (one-piece frame, one machining setup)"
+    },
+    "end": {
+     "point": [
+      100.0,
+      -8.0,
+      -1.5
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "where": "+X pad, faces AWAY from the coupons (+X_W): the clamp bars would block a -X_W-facing face"
+    }
+   },
+   "touch_points": {
+    "top": [
+     [
+      85.0,
+      -20.0,
+      0.0
+     ],
+     [
+      95.0,
+      4.0,
+      0.0
+     ],
+     [
+      -97.0,
+      -10.0,
+      0.0
+     ]
+    ],
+    "side": [
+     [
+      90.0,
+      10.0,
+      -1.5
+     ],
+     [
+      -97.0,
+      10.0,
+      -1.5
+     ]
+    ],
+    "end": [
+     [
+      100.0,
+      -8.0,
+      -1.5
+     ]
+    ]
+   },
+   "touch_points_m": {
+    "top": [
+     [
+      0.085,
+      -0.02,
+      0.0
+     ],
+     [
+      0.095,
+      0.004,
+      0.0
+     ],
+     [
+      -0.097,
+      -0.01,
+      0.0
+     ]
+    ],
+    "side": [
+     [
+      0.09,
+      0.01,
+      -0.0015
+     ],
+     [
+      -0.097,
+      0.01,
+      -0.0015
+     ]
+    ],
+    "end": [
+     [
+      0.1,
+      -0.008,
+      -0.0015
+     ]
+    ]
+   },
+   "approach_directions": {
+    "top": [
+     0,
+     0,
+     -1
+    ],
+    "side": [
+     0,
+     -1,
+     0
+    ],
+    "end": [
+     -1,
+     0,
+     0
+    ]
+   },
+   "torch_orientation_for_touch": "vertical (electrode along -Z_W), any spin",
+   "touch_depth_below_top_mm": 1.5,
+   "electrode_flank_offset_mm": 0.4019,
+   "electrode_flank_offset_note": "side/end touches: the electrode FLANK meets the face's top edge, so at contact the tungsten point (TCP) is this far from the face, outside it. Subtract it along the face normal before fitting planes (valid for a sharp 30 deg point; re-measure if the grind changes).",
+   "coplanarity_tolerance_mm": 0.02,
+   "baseline_side_mm": 187.0,
+   "pads": {
+    "+X": {
+     "x": [
+      80.0,
+      100.0
+     ],
+     "y": [
+      -26.0,
+      10.0
+     ]
+    },
+    "-X": {
+     "x": [
+      -104.0,
+      -90.0
+     ],
+     "y": [
+      -26.0,
+      10.0
+     ]
+    }
+   }
+  },
+  "pivot": {
+   "point_W_mm": [
+    -118.0,
+    2.0,
+    0.0
+   ],
+   "point_base_m": [
+    0.318,
+    -0.118,
+    0.12
+   ],
+   "cone_included_deg": 90.0,
+   "tilt_check_deg": 20.0
+  },
+  "locating_321_coupons": {
+   "primary_3": "coupon underside on the copper bar + side supports (plane z_W = -1)",
+   "secondary_2": "joint edge of the first sheet against the centring blade face y_W = 0 (line contact, take points x_W = +-30)",
+   "tertiary_1": "sheet end against the end-stop pin at x_W = -53 (contact at x_W = -50)"
+  },
+  "fixture_to_cell_pins_base_mm": {
+   "round": [
+    340.0,
+    -142.5
+   ],
+   "diamond": [
+    340.0,
+    122.5
+   ]
+  },
+  "checks": {
+   "electrode_flank_offset_mm": 0.4019,
+   "touches": [
+    {
+     "kind": "top",
+     "point_W_mm": [
+      85.0,
+      -20.0,
+      0.0
+     ],
+     "tip_W_mm": [
+      85.0,
+      -20.0,
+      0.0
+     ],
+     "tungsten_to_datum_mm": 0.0,
+     "cup_clearance_mm": 4.0
+    },
+    {
+     "kind": "top",
+     "point_W_mm": [
+      95.0,
+      4.0,
+      0.0
+     ],
+     "tip_W_mm": [
+      95.0,
+      4.0,
+      0.0
+     ],
+     "tungsten_to_datum_mm": 0.0,
+     "cup_clearance_mm": 4.0
+    },
+    {
+     "kind": "top",
+     "point_W_mm": [
+      -97.0,
+      -10.0,
+      0.0
+     ],
+     "tip_W_mm": [
+      -97.0,
+      -10.0,
+      0.0
+     ],
+     "tungsten_to_datum_mm": 0.0,
+     "cup_clearance_mm": 4.0
+    },
+    {
+     "kind": "side",
+     "point_W_mm": [
+      90.0,
+      10.0,
+      -1.5
+     ],
+     "tip_W_mm": [
+      90.0,
+      10.4019,
+      -1.5
+     ],
+     "tungsten_to_datum_mm": 0.0,
+     "cup_clearance_mm": 2.5
+    },
+    {
+     "kind": "side",
+     "point_W_mm": [
+      -97.0,
+      10.0,
+      -1.5
+     ],
+     "tip_W_mm": [
+      -97.0,
+      10.4019,
+      -1.5
+     ],
+     "tungsten_to_datum_mm": 0.0,
+     "cup_clearance_mm": 2.5
+    },
+    {
+     "kind": "end",
+     "point_W_mm": [
+      100.0,
+      -8.0,
+      -1.5
+     ],
+     "tip_W_mm": [
+      100.4019,
+      -8.0,
+      -1.5
+     ],
+     "tungsten_to_datum_mm": 0.0,
+     "cup_clearance_mm": 2.5
+    }
+   ],
+   "pivot_tilts": [
+    {
+     "azimuth_deg": 0,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    },
+    {
+     "azimuth_deg": 45,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    },
+    {
+     "azimuth_deg": 90,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    },
+    {
+     "azimuth_deg": 135,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    },
+    {
+     "azimuth_deg": 180,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    },
+    {
+     "azimuth_deg": 225,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    },
+    {
+     "azimuth_deg": 270,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    },
+    {
+     "azimuth_deg": 315,
+     "cup_clearance_mm": 1.975,
+     "tungsten_lifted_clearance_mm": 0.0211
+    }
+   ],
+   "seam_ends": [
+    {
+     "x_W_mm": -47.0,
+     "cup_clearance_mm": 2.376
+    },
+    {
+     "x_W_mm": 47.0,
+     "cup_clearance_mm": 2.376
+    }
+   ],
+   "tool_at_weld_poses": {
+    "start": {
+     "tool_without_electrode_to_fixture_mm": 2.38,
+     "electrode_to_fixture_mm": 1.5,
+     "flange_origin_W_mm": [
+      -69.5,
+      47.0,
+      127.6
+     ]
+    },
+    "end": {
+     "tool_without_electrode_to_fixture_mm": 2.38,
+     "electrode_to_fixture_mm": 1.5,
+     "flange_origin_W_mm": [
+      24.5,
+      47.0,
+      127.6
+     ]
+    }
+   }
+  }
+ },
+ "pivot": {
+  "point_W_mm": [
+   -118.0,
+   2.0,
+   0.0
+  ],
+  "point_base_m": [
+   0.318,
+   -0.118,
+   0.12
+  ]
+ },
+ "cell": {
+  "base_plate_mm": [
+   860.0,
+   400.0,
+   15.0
+  ],
+  "base_plate_extent_B_mm": {
+   "x": [
+    -200.0,
+    660.0
+   ],
+   "y": [
+    -200.0,
+    200.0
+   ]
+  },
+  "robot_holes_B_mm": [
+   [
+    -40.0,
+    -52.5
+   ],
+   [
+    -40.0,
+    52.5
+   ],
+   [
+    0.0,
+    -52.5
+   ],
+   [
+    0.0,
+    52.5
+   ],
+   [
+    40.0,
+    -52.5
+   ],
+   [
+    40.0,
+    52.5
+   ]
+  ],
+  "cable_boom_hook_base_m": [
+   0.32,
+   0.0,
+   0.811
+  ],
+  "boom_post_xy_B_mm": [
+   600.0,
+   0.0
+  ],
+  "boom_post_distance_from_J1_m": 0.6,
+  "tool_reach_max_m": 0.545,
+  "T_B_F_weld_start_mm": [
+   [
+    -0.0,
+    0.0,
+    1.0,
+    273.0
+   ],
+   [
+    -0.1736,
+    -0.9848,
+    0.0,
+    -69.4915
+   ],
+   [
+    0.9848,
+    -0.1736,
+    0.0,
+    247.5554
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "exports": [
+  "cad/out/dxf/CL-01_cell_base_plate.dxf",
+  "cad/out/dxf/FX-01_fixture_base.dxf",
+  "cad/out/dxf/TH-03_insulator.dxf",
+  "cad/out/dxf/TH-05_shield_flat_pattern.dxf",
+  "cad/out/step/ASSY_cell_B.step",
+  "cad/out/step/ASSY_fixture_W.step",
+  "cad/out/step/ASSY_torch_holder_F.step",
+  "cad/out/step/CL-01_cell_base_plate.step",
+  "cad/out/step/CL-02_boom_post_30x30_profile.step",
+  "cad/out/step/CL-03_boom_arm_30x30_profile.step",
+  "cad/out/step/CL-04_boom_post_foot.step",
+  "cad/out/step/CL-05_corner_bracket_30_series_purchased.step",
+  "cad/out/step/CL-06_eye_bolt_m8_din_580_balancer_hook_point.step",
+  "cad/out/step/CL-07_pe_bonding_stud_m8_brass.step",
+  "cad/out/step/CL-08_parol6_base_envelope_reference_only.step",
+  "cad/out/step/FX-01_fixture_base_plate.step",
+  "cad/out/step/FX-02_riser_legs.step",
+  "cad/out/step/FX-03_copper_backing_bar_grooved.step",
+  "cad/out/step/FX-04_side_supports.step",
+  "cad/out/step/FX-05_clamp_bars.step",
+  "cad/out/step/FX-06_datum_frame_both_reference_pads_one_piece.step",
+  "cad/out/step/FX-07_tcp_pivot_pin_with_90deg_cone.step",
+  "cad/out/step/FX-08_centring_blade_1.5_mm_setup_only.step",
+  "cad/out/step/FX-09_end_stop_pins_6x12_iso_8734.step",
+  "cad/out/step/FX-10_ground_stud_m8_brass_and_2_nuts.step",
+  "cad/out/step/FX-11_coupons_100x50x1_aisi_304.step",
+  "cad/out/step/FX-F1_clamp_screws_m6x20_din_912.step",
+  "cad/out/step/FX-F2_datum_frame_screws_m6x16_din_912.step",
+  "cad/out/step/FX-F3_datum_dowels_6x12_round_and_diamond.step",
+  "cad/out/step/FX-F4_fixture_locating_pins_8_mm_round_and_diamond.step",
+  "cad/out/step/FX-F5_leg_bolts_m8x100_din_912.step",
+  "cad/out/step/TH-00_shaft_coupler_parol6_bom_reference.step",
+  "cad/out/step/TH-01_pneumatic_gripper_holder_official_parol6_unmodified.step",
+  "cad/out/step/TH-02_corner_adapter.step",
+  "cad/out/step/TH-03_insulator_plate.step",
+  "cad/out/step/TH-04_torch_bracket_with_split_clamp_ring.step",
+  "cad/out/step/TH-05_heat_uv_shield.step",
+  "cad/out/step/TH-06_machine_tig_torch_purchased.step",
+  "cad/out/step/TH-06b_gas_lens_cup_no6_purchased.step",
+  "cad/out/step/TH-06c_tungsten_electrode_1.6_mm_ewla_2_purchased.step",
+  "cad/out/step/TH-07_tungsten_stickout_gauge.step",
+  "cad/out/step/TH-F1_wall_screws_m4x10_din_912.step",
+  "cad/out/step/TH-F2_heat_set_inserts_m4.step",
+  "cad/out/step/TH-F3_screws_a_m3x20_din_912_holder_side.step",
+  "cad/out/step/TH-F4_screws_b_m4x12_din_912_and_washers_bracket_side.step",
+  "cad/out/step/TH-F5_pinch_screw_m4x12_din_912.step",
+  "cad/out/step/TH-F6_shield_screws_m3x6_din_912.step",
+  "cad/out/stl/TH-01_official_holder_print.stl",
+  "cad/out/stl/TH-02_corner_adapter.stl",
+  "cad/out/stl/TH-06_torch_visual_F.stl",
+  "cad/out/stl/TH-07_tungsten_stickout_gauge.stl",
+  "cad/out/stl/torch_holder_assembly_visual_F.stl",
+  "cad/out/svg/cell_front.svg",
+  "cad/out/svg/cell_side.svg",
+  "cad/out/svg/cell_top.svg",
+  "cad/out/svg/fixture_front.svg",
+  "cad/out/svg/fixture_side.svg",
+  "cad/out/svg/fixture_top.svg",
+  "cad/out/svg/torch_holder_front.svg",
+  "cad/out/svg/torch_holder_side.svg",
+  "cad/out/svg/torch_holder_top.svg",
+  "cad/out/bom.csv"
+ ],
+ "build_seconds": 27.0
+}

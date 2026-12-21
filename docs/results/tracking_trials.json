@@ -1,0 +1,233 @@
+{
+  "simulation_only": true,
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.10.0",
+    "pandas": "3.1.2"
+  },
+  "trials": [
+    {
+      "simulation_only": true,
+      "sensor": "groove",
+      "seed": 0,
+      "reflections": 0,
+      "burst": 1,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.015906723030940623,
+        "peak_mm": 0.06666234559537543
+      },
+      "offline": {
+        "rms_mm": 0.48680383920750564,
+        "peak_mm": 0.8238614283225729
+      },
+      "corrected": {
+        "rms_mm": 0.014170356219162359,
+        "peak_mm": 0.04380273436737525
+      }
+    },
+    {
+      "simulation_only": true,
+      "sensor": "groove",
+      "seed": 1,
+      "reflections": 0,
+      "burst": 1,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.01245272147099812,
+        "peak_mm": 0.03870689719309439
+      },
+      "offline": {
+        "rms_mm": 0.4863049328406623,
+        "peak_mm": 0.8238614283225729
+      },
+      "corrected": {
+        "rms_mm": 0.012072491280485882,
+        "peak_mm": 0.05550543278513942
+      }
+    },
+    {
+      "simulation_only": true,
+      "sensor": "groove",
+      "seed": 2,
+      "reflections": 0,
+      "burst": 1,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.011868740012558618,
+        "peak_mm": 0.035033277367233495
+      },
+      "offline": {
+        "rms_mm": 0.48570280920798287,
+        "peak_mm": 0.804295702066895
+      },
+      "corrected": {
+        "rms_mm": 0.01152514370261335,
+        "peak_mm": 0.029236340329646282
+      }
+    },
+    {
+      "sensor": "groove",
+      "reflections": 1,
+      "burst": 1,
+      "seed": 0,
+      "rejection": "station 18: inconsistent groove geometry or weak wall fits"
+    },
+    {
+      "simulation_only": true,
+      "sensor": "groove",
+      "seed": 1,
+      "reflections": 1,
+      "burst": 1,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.01245272147099812,
+        "peak_mm": 0.03870689719309439
+      },
+      "offline": {
+        "rms_mm": 0.4863049328406623,
+        "peak_mm": 0.8238614283225729
+      },
+      "corrected": {
+        "rms_mm": 0.03346780310208155,
+        "peak_mm": 0.1657057043589134
+      }
+    },
+    {
+      "sensor": "groove",
+      "reflections": 1,
+      "burst": 1,
+      "seed": 2,
+      "rejection": "station 2: inconsistent groove geometry or weak wall fits"
+    },
+    {
+      "simulation_only": true,
+      "sensor": "groove",
+      "seed": 0,
+      "reflections": 1,
+      "burst": 5,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.015906723030940623,
+        "peak_mm": 0.06666234559537543
+      },
+      "offline": {
+        "rms_mm": 0.48680383920750564,
+        "peak_mm": 0.8238614283225729
+      },
+      "corrected": {
+        "rms_mm": 0.018863024141896043,
+        "peak_mm": 0.08929429564113889
+      }
+    },
+    {
+      "simulation_only": true,
+      "sensor": "groove",
+      "seed": 1,
+      "reflections": 1,
+      "burst": 5,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.01245272147099812,
+        "peak_mm": 0.03870689719309439
+      },
+      "offline": {
+        "rms_mm": 0.4863049328406623,
+        "peak_mm": 0.8238614283225729
+      },
+      "corrected": {
+        "rms_mm": 0.01633556058861416,
+        "peak_mm": 0.05102271316815177
+      }
+    },
+    {
+      "sensor": "groove",
+      "reflections": 1,
+      "burst": 5,
+      "seed": 2,
+      "rejection": "station 24: no consistent majority in profile burst"
+    },
+    {
+      "sensor": "groove",
+      "reflections": 2,
+      "burst": 5,
+      "seed": 0,
+      "rejection": "station 0: no consistent majority in profile burst"
+    },
+    {
+      "sensor": "groove",
+      "reflections": 2,
+      "burst": 5,
+      "seed": 1,
+      "rejection": "station 0: no consistent majority in profile burst"
+    },
+    {
+      "sensor": "groove",
+      "reflections": 2,
+      "burst": 5,
+      "seed": 2,
+      "rejection": "station 0: no consistent majority in profile burst"
+    },
+    {
+      "simulation_only": true,
+      "sensor": "contrast",
+      "seed": 0,
+      "reflections": 0,
+      "burst": 1,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.002619417867960416,
+        "peak_mm": 0.006515178824145096
+      },
+      "offline": {
+        "rms_mm": 0.4872434536217696,
+        "peak_mm": 0.8013614283225934
+      },
+      "corrected": {
+        "rms_mm": 0.005219986079700248,
+        "peak_mm": 0.012573639151810312
+      }
+    },
+    {
+      "simulation_only": true,
+      "sensor": "contrast",
+      "seed": 1,
+      "reflections": 0,
+      "burst": 1,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.0025330999953442875,
+        "peak_mm": 0.006662345595373154
+      },
+      "offline": {
+        "rms_mm": 0.4874542804044428,
+        "peak_mm": 0.8050000000000068
+      },
+      "corrected": {
+        "rms_mm": 0.005277184394989934,
+        "peak_mm": 0.011866055754580884
+      }
+    },
+    {
+      "simulation_only": true,
+      "sensor": "contrast",
+      "seed": 2,
+      "reflections": 0,
+      "burst": 1,
+      "stations": 95,
+      "prescan": {
+        "rms_mm": 0.002886876747548564,
+        "peak_mm": 0.007499999999993179
+      },
+      "offline": {
+        "rms_mm": 0.48678544366118986,
+        "peak_mm": 0.7992957020668996
+      },
+      "corrected": {
+        "rms_mm": 0.005213134890361774,
+        "peak_mm": 0.011034025697426841
+      }
+    }
+  ]
+}

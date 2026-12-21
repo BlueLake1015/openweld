@@ -1,0 +1,496 @@
+** Drc report for db25-bob-io.kicad_pcb **
+** Created on 2026-12-21T11:48:16 **
+** Report includes: Errors, Warnings **
+
+** Found 146 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(147.4300 mm, 47.0000 mm): Reference field of FB14
+    @(147.4300 mm, 43.5000 mm): Reference field of FB13
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(147.4300 mm, 54.0000 mm): Reference field of FB16
+    @(147.4300 mm, 57.5000 mm): Reference field of FB17
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(117.4625 mm, 81.0300 mm): Reference field of U11
+    @(116.8000 mm, 82.0000 mm): Reference field of C5
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(117.0250 mm, 60.3100 mm): Reference field of C3
+    @(117.5000 mm, 59.2800 mm): Reference field of U18
+[text_thickness]: Text thickness out of range (TrueType font characters with insufficient stroke weight)
+    Rule: board setup constraints silk text thickness; warning
+    @(119.4000 mm, 118.2000 mm): PCB text 'Mesa 7i96s P1 BOB
+12 In | 5 Out
+Szymon Wąchała' on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 43.5000 mm): Footprint FB13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 43.5875 mm): Footprint R28
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 61.0000 mm): Footprint R33
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MC'
+    Local override; warning
+    @(151.5000 mm, 67.0000 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 67.0000 mm): Footprint FB7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 74.0000 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 81.0000 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MC'
+    Local override; warning
+    @(151.5000 mm, 90.5100 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 54.0000 mm): Footprint U13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(114.3000 mm, 83.5000 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 47.0875 mm): Footprint R29
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2500 mm, 60.2500 mm): Footprint D36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(138.5000 mm, 130.5000 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 84.5000 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(138.5000 mm, 116.5000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 50.5000 mm): Footprint R30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 57.5000 mm): Footprint U15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 81.0000 mm): Footprint U16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(143.5000 mm, 123.5000 mm): Footprint U4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(137.0000 mm, 100.0000 mm): Footprint R37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(138.5000 mm, 123.5000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 70.5000 mm): Footprint U9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 54.0000 mm): Footprint FB16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2875 mm, 66.2500 mm): Footprint D16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 81.0000 mm): Footprint R23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 57.5000 mm): Footprint R32
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 43.5000 mm): Footprint U6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 61.0000 mm): Footprint R36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(135.5000 mm, 116.5000 mm): Footprint D39
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 84.5000 mm): Footprint U19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(143.5000 mm, 107.0000 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 70.4125 mm): Footprint R14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(135.5000 mm, 100.0000 mm): Footprint D37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2875 mm, 42.7500 mm): Footprint D28
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Fuse'
+    Local override; warning
+    @(134.0000 mm, 92.6000 mm): Footprint F1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2875 mm, 73.2500 mm): Footprint D18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 81.0000 mm): Footprint FB11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 57.5000 mm): Footprint R35
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(117.4625 mm, 75.7500 mm): Footprint U11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(137.0000 mm, 123.5000 mm): Footprint R40
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 67.0000 mm): Footprint U7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 50.5000 mm): Footprint R27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2875 mm, 69.7500 mm): Footprint D17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 77.5000 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(137.0000 mm, 107.0000 mm): Footprint R38
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 54.0000 mm): Footprint R34
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 67.0875 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(114.3000 mm, 60.3000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 74.0000 mm): Footprint U12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 70.5000 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 74.0000 mm): Footprint FB9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 50.5000 mm): Footprint FB15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2500 mm, 49.7500 mm): Footprint D30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(143.5000 mm, 116.5000 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 61.0000 mm): Footprint U17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2500 mm, 53.2500 mm): Footprint D34
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 84.5000 mm): Footprint R24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 77.5000 mm): Footprint U14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(137.0000 mm, 130.5000 mm): Footprint R41
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(115.0000 mm, 131.5000 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(142.0000 mm, 92.0000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(138.5000 mm, 107.0000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 74.0000 mm): Footprint R15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 47.0000 mm): Footprint FB14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(114.3000 mm, 82.0000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 54.0000 mm): Footprint R31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(115.0000 mm, 43.5000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(137.0000 mm, 116.5000 mm): Footprint R39
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 61.0000 mm): Footprint FB18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(135.5000 mm, 123.5000 mm): Footprint D40
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 46.9125 mm): Footprint R26
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2500 mm, 80.2500 mm): Footprint D23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MC'
+    Local override; warning
+    @(151.5000 mm, 114.0000 mm): Footprint J6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(138.5000 mm, 100.0000 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 43.4125 mm): Footprint R25
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MC'
+    Local override; warning
+    @(151.5000 mm, 43.5000 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(144.0000 mm, 66.9125 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_IDC'
+    Local override; warning
+    @(124.7100 mm, 93.5500 mm): Footprint J7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(114.3000 mm, 61.8000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2500 mm, 56.7500 mm): Footprint D35
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(135.5000 mm, 107.0000 mm): Footprint D38
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2500 mm, 76.7500 mm): Footprint D22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.5000 mm, 77.5000 mm): Footprint R22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 57.5000 mm): Footprint FB17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 50.5000 mm): Footprint U10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 77.5000 mm): Footprint FB10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 84.5000 mm): Footprint FB12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(135.5000 mm, 130.5000 mm): Footprint D41
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(143.5000 mm, 130.5000 mm): Footprint U5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2875 mm, 46.2500 mm): Footprint D29
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(140.2500 mm, 83.7500 mm): Footprint D24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(134.0000 mm, 47.0000 mm): Footprint U8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(143.5000 mm, 100.0000 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Inductor_SMD'
+    Local override; warning
+    @(146.0000 mm, 70.5000 mm): Footprint FB8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(117.5000 mm, 54.0000 mm): Footprint U18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 61.0000 mm): Footprint D33
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 54.0000 mm): Footprint D31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 81.0000 mm): Footprint D20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 77.5000 mm): Footprint D19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 84.5000 mm): Footprint D21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 70.5000 mm): Footprint D14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 57.5000 mm): Footprint D32
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 50.5000 mm): Footprint D27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 47.0000 mm): Footprint D26
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 74.0000 mm): Footprint D15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 67.0000 mm): Footprint D13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(145.8500 mm, 43.5000 mm): Footprint D25
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 52.5900 mm): Segment of U13 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 55.4100 mm): Segment of U13 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 56.0900 mm): Segment of U15 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 58.9100 mm): Segment of U15 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 79.5900 mm): Segment of U16 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 82.4100 mm): Segment of U16 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(141.4900 mm, 121.3400 mm): Segment of U4 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(145.5100 mm, 125.6600 mm): Segment of U4 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 69.0900 mm): Segment of U9 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 71.9100 mm): Segment of U9 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 42.0900 mm): Segment of U6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 44.9100 mm): Segment of U6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 83.0900 mm): Segment of U19 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 85.9100 mm): Segment of U19 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(141.4900 mm, 104.8400 mm): Segment of U2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(145.5100 mm, 109.1600 mm): Segment of U2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 65.5900 mm): Segment of U7 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 68.4100 mm): Segment of U7 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 72.5900 mm): Segment of U12 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 75.4100 mm): Segment of U12 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(141.4900 mm, 114.3400 mm): Segment of U3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(145.5100 mm, 118.6600 mm): Segment of U3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 59.5900 mm): Segment of U17 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 62.4100 mm): Segment of U17 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 76.0900 mm): Segment of U14 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 78.9100 mm): Segment of U14 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 49.0900 mm): Segment of U10 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 51.9100 mm): Segment of U10 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(141.4900 mm, 128.3400 mm): Segment of U5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(145.5100 mm, 132.6600 mm): Segment of U5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(131.6150 mm, 45.5900 mm): Segment of U8 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(133.2500 mm, 86.3000 mm): Segment on Edge.Cuts
+    @(136.3850 mm, 48.4100 mm): Segment of U8 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(141.4900 mm, 97.8400 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(142.7500 mm, 133.2500 mm): Segment on Edge.Cuts
+    @(145.5100 mm, 102.1600 mm): Segment of U1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,0 +1,12 @@
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+firmware/weld_supervisor/build/
+run_*.json
+/calibration/cell_calibration.json
+/hardware/arc_one/sources/
+/tracking_runs/
+/build/
+/hardware/arc_one/pilot/monitor/*.kicad_prl

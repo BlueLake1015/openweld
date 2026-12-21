@@ -1,0 +1,3 @@
+(footprint "M3" (version 20211014) (generator pcbnew) (layer "F.Cu") (attr through_hole)
+(pad "" np_thru_hole circle (at 0 0) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+)

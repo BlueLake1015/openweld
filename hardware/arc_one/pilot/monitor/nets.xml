@@ -1,0 +1,134 @@
+<export><nets>
+    <net code="1" name="/3V3" class="Default">
+      <node ref="J1" pin="2" pintype="passive" />
+      <node ref="J2" pin="2" pintype="passive" />
+      <node ref="J4" pin="5" pintype="passive" />
+    </net>
+    <net code="2" name="/DOOR" class="Default">
+      <node ref="J1" pin="5" pintype="passive" />
+      <node ref="J3" pin="6" pintype="passive" />
+    </net>
+    <net code="3" name="/FUME" class="Default">
+      <node ref="J2" pin="3" pintype="passive" />
+      <node ref="J3" pin="9" pintype="passive" />
+    </net>
+    <net code="4" name="/GAS" class="Default">
+      <node ref="J1" pin="6" pintype="passive" />
+      <node ref="J3" pin="7" pintype="passive" />
+    </net>
+    <net code="5" name="/GND_A" class="Default">
+      <node ref="J1" pin="1" pintype="passive" />
+      <node ref="J3" pin="3" pintype="passive" />
+    </net>
+    <net code="6" name="/GND_B" class="Default">
+      <node ref="J2" pin="1" pintype="passive" />
+      <node ref="J3" pin="8" pintype="passive" />
+    </net>
+    <net code="7" name="/K1_FB" class="Default">
+      <node ref="J2" pin="4" pintype="passive" />
+      <node ref="J3" pin="10" pintype="passive" />
+    </net>
+    <net code="8" name="/K2_FB" class="Default">
+      <node ref="J2" pin="5" pintype="passive" />
+      <node ref="J3" pin="11" pintype="passive" />
+    </net>
+    <net code="9" name="/KEY_LIVE" class="Default">
+      <node ref="J1" pin="4" pintype="passive" />
+      <node ref="J3" pin="5" pintype="passive" />
+    </net>
+    <net code="10" name="/SAFE_FB" class="Default">
+      <node ref="J1" pin="3" pintype="passive" />
+      <node ref="J3" pin="4" pintype="passive" />
+    </net>
+    <net code="11" name="unconnected-(J3-Pad1)" class="Default">
+      <node ref="J3" pin="1" pintype="passive+no_connect" />
+    </net>
+    <net code="12" name="unconnected-(J3-Pad2)" class="Default">
+      <node ref="J3" pin="2" pintype="passive+no_connect" />
+    </net>
+    <net code="13" name="unconnected-(J3-Pad12)" class="Default">
+      <node ref="J3" pin="12" pintype="passive+no_connect" />
+    </net>
+    <net code="14" name="unconnected-(J3-Pad13)" class="Default">
+      <node ref="J3" pin="13" pintype="passive+no_connect" />
+    </net>
+    <net code="15" name="unconnected-(J3-Pad14)" class="Default">
+      <node ref="J3" pin="14" pintype="passive+no_connect" />
+    </net>
+    <net code="16" name="unconnected-(J3-Pad15)" class="Default">
+      <node ref="J3" pin="15" pintype="passive+no_connect" />
+    </net>
+    <net code="17" name="unconnected-(J3-Pad16)" class="Default">
+      <node ref="J3" pin="16" pintype="passive+no_connect" />
+    </net>
+    <net code="18" name="unconnected-(J3-Pad17)" class="Default">
+      <node ref="J3" pin="17" pintype="passive+no_connect" />
+    </net>
+    <net code="19" name="unconnected-(J3-Pad18)" class="Default">
+      <node ref="J3" pin="18" pintype="passive+no_connect" />
+    </net>
+    <net code="20" name="unconnected-(J3-Pad19)" class="Default">
+      <node ref="J3" pin="19" pintype="passive+no_connect" />
+    </net>
+    <net code="21" name="unconnected-(J3-Pad20)" class="Default">
+      <node ref="J3" pin="20" pintype="passive+no_connect" />
+    </net>
+    <net code="22" name="unconnected-(J4-Pad1)" class="Default">
+      <node ref="J4" pin="1" pintype="passive+no_connect" />
+    </net>
+    <net code="23" name="unconnected-(J4-Pad2)" class="Default">
+      <node ref="J4" pin="2" pintype="passive+no_connect" />
+    </net>
+    <net code="24" name="unconnected-(J4-Pad3)" class="Default">
+      <node ref="J4" pin="3" pintype="passive+no_connect" />
+    </net>
+    <net code="25" name="unconnected-(J4-Pad4)" class="Default">
+      <node ref="J4" pin="4" pintype="passive+no_connect" />
+    </net>
+    <net code="26" name="unconnected-(J4-Pad6)" class="Default">
+      <node ref="J4" pin="6" pintype="passive+no_connect" />
+    </net>
+    <net code="27" name="unconnected-(J4-Pad7)" class="Default">
+      <node ref="J4" pin="7" pintype="passive+no_connect" />
+    </net>
+    <net code="28" name="unconnected-(J4-Pad8)" class="Default">
+      <node ref="J4" pin="8" pintype="passive+no_connect" />
+    </net>
+    <net code="29" name="unconnected-(J4-Pad9)" class="Default">
+      <node ref="J4" pin="9" pintype="passive+no_connect" />
+    </net>
+    <net code="30" name="unconnected-(J4-Pad10)" class="Default">
+      <node ref="J4" pin="10" pintype="passive+no_connect" />
+    </net>
+    <net code="31" name="unconnected-(J4-Pad11)" class="Default">
+      <node ref="J4" pin="11" pintype="passive+no_connect" />
+    </net>
+    <net code="32" name="unconnected-(J4-Pad12)" class="Default">
+      <node ref="J4" pin="12" pintype="passive+no_connect" />
+    </net>
+    <net code="33" name="unconnected-(J4-Pad13)" class="Default">
+      <node ref="J4" pin="13" pintype="passive+no_connect" />
+    </net>
+    <net code="34" name="unconnected-(J4-Pad14)" class="Default">
+      <node ref="J4" pin="14" pintype="passive+no_connect" />
+    </net>
+    <net code="35" name="unconnected-(J4-Pad15)" class="Default">
+      <node ref="J4" pin="15" pintype="passive+no_connect" />
+    </net>
+    <net code="36" name="unconnected-(J4-Pad16)" class="Default">
+      <node ref="J4" pin="16" pintype="passive+no_connect" />
+    </net>
+    <net code="37" name="unconnected-(J4-Pad17)" class="Default">
+      <node ref="J4" pin="17" pintype="passive+no_connect" />
+    </net>
+    <net code="38" name="unconnected-(J4-Pad18)" class="Default">
+      <node ref="J4" pin="18" pintype="passive+no_connect" />
+    </net>
+    <net code="39" name="unconnected-(J4-Pad19)" class="Default">
+      <node ref="J4" pin="19" pintype="passive+no_connect" />
+    </net>
+    <net code="40" name="unconnected-(J4-Pad20)" class="Default">
+      <node ref="J4" pin="20" pintype="passive+no_connect" />
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openweld"
+version = "0.1.0"
+description = "OpenWeld PAROL6 TIG prototype and Arc One offline and feedback seam tracking simulator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0 AND MIT AND CC0-1.0"
+dependencies = ["numpy>=1.24", "pyyaml>=6"]
+
+[project.optional-dependencies]
+sim = ["mujoco>=3.1", "matplotlib>=3.6", "scipy>=1.10"]
+cad = ["cadquery>=2.4"]
+docs = ["schemdraw>=0.18", "matplotlib>=3.6"]
+hw = ["pyserial>=3.5"]
+tracking = ["scipy>=1.10", "scikit-learn>=1.3", "pandas>=2"]
+# The PAROL6 Python API (GPL-3.0) is installed separately from its repository:
+#   pip install git+https://github.com/PCrnjak/PAROL6-python-API
+dev = ["pytest>=7", "mujoco>=3.1", "matplotlib>=3.6", "scipy>=1.10", "pyserial>=3.5", "schemdraw>=0.18", "scikit-learn>=1.3", "pandas>=2"]
+
+[project.scripts]
+openweld = "openweld.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openweld*"]
+
+[tool.setuptools.package-data]
+"openweld.tracking" = ["arc_one_config.g.txt", "ARCONELICENSE"]
+"openweld.tracking._weldscan" = ["LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

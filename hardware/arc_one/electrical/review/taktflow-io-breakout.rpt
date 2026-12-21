@@ -1,0 +1,138 @@
+** Drc report for taktflow-io-breakout.kicad_pcb **
+** Created on 2026-12-21T11:48:17 **
+** Report includes: Errors, Warnings **
+
+** Found 38 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(94.2200 mm, 66.0000 mm): Footprint R35
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(66.1500 mm, 78.5000 mm): Footprint R29
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(62.9500 mm, 78.5000 mm): Footprint R30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(87.2200 mm, 66.0000 mm): Footprint R34
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(53.5000 mm, 53.5000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(94.2200 mm, 69.0000 mm): Footprint C36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(90.7200 mm, 69.0000 mm): Footprint C37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(86.7200 mm, 63.0000 mm): Footprint R32
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(72.5500 mm, 78.5000 mm): Footprint R27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(102.1300 mm, 77.0000 mm): Footprint R37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(106.1300 mm, 77.0000 mm): Footprint C38
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(106.1000 mm, 67.2000 mm): Footprint R38
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Jumper'
+    Local override; warning
+    @(110.2000 mm, 67.2000 mm): Footprint JP1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(71.6100 mm, 63.5000 mm): Footprint R24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(53.5000 mm, 86.5000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(64.0100 mm, 63.5000 mm): Footprint R26
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(71.0300 mm, 85.5000 mm): Footprint J8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(116.5000 mm, 86.5000 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(68.5100 mm, 71.5000 mm): Footprint U8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(106.1300 mm, 72.0000 mm): Footprint U9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MC'
+    Local override; warning
+    @(109.4000 mm, 58.0500 mm): Footprint J6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(116.5000 mm, 53.5000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(90.7200 mm, 66.0000 mm): Footprint C35
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(69.3500 mm, 78.5000 mm): Footprint R28
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(75.4100 mm, 63.5000 mm): Footprint R23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(83.7200 mm, 66.0000 mm): Footprint R33
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(67.8100 mm, 63.5000 mm): Footprint R25
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(87.2200 mm, 69.0000 mm): Footprint R36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(106.1300 mm, 63.0000 mm): Footprint D5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MC'
+    Local override; warning
+    @(94.3000 mm, 58.0500 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(94.2200 mm, 63.0000 mm): Footprint R31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MC'
+    Local override; warning
+    @(75.4000 mm, 58.0500 mm): Footprint J4
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(50.0000 mm, 50.0000 mm): Rectangle on Edge.Cuts
+    @(99.0700 mm, 49.9400 mm): Segment of J6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(50.0000 mm, 50.0000 mm): Rectangle on Edge.Cuts
+    @(112.1100 mm, 59.3600 mm): Segment of J6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(50.0000 mm, 50.0000 mm): Rectangle on Edge.Cuts
+    @(80.1600 mm, 49.9400 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(50.0000 mm, 50.0000 mm): Rectangle on Edge.Cuts
+    @(97.0100 mm, 59.3600 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(50.0000 mm, 50.0000 mm): Rectangle on Edge.Cuts
+    @(57.4500 mm, 49.9400 mm): Segment of J4 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(50.0000 mm, 50.0000 mm): Rectangle on Edge.Cuts
+    @(78.1100 mm, 59.3600 mm): Segment of J4 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,0 +1,28 @@
+signal,gpio,pico_pin,direction,active_level,circuit_cell,connector,terminal,firmware_field,meaning_when_active,notes
+SAFE_FB,GP2,4,in,LOW,24V opto input (io_cells a),X1,4 (24V_SAFE),Inputs.estop_ok,24V_SAFE present (safety relay closed),internal: the opto LED is fed from 24V_SAFE itself
+KEY_LIVE,GP3,5,in,LOW,24V opto input (io_cells a),X2,2,Inputs.key_live,key switch in LIVE,S1 second contact block 23-24
+DOOR,GP4,6,in,LOW,24V opto input (io_cells a),X2,3,Inputs.door_closed,door closed,S2 aux contact; without a door tie X2.3 to X2.1
+GAS,GP5,7,in,LOW,24V opto input (io_cells a),X2,4,Inputs.gas_ok,gas pressure OK,optional pressure switch; enforced only if CFG gas_required=1
+FUME,GP6,9,in,LOW,24V opto input (io_cells a),X2,5,Inputs.fume_ok,fume extractor running,informational (DIAG fume=)
+K1_FB,GP7,10,in,LOW,24V opto input (io_cells a),X2,7,Inputs.k1_released,K1 released (NC 41-42 closed),force-guided feedback; checked against GP10 within 50 ms
+K2_FB,GP8,11,in,LOW,24V opto input (io_cells a),X2,8,Inputs.k2_released,K2 released (NC 41-42 closed),force-guided feedback; checked against GP11 within 50 ms
+TOUCH_N,GP9,12,in,LOW,touch-sense opto U6 (touch_sense),X6,1-2 (S+/S-),Inputs.touch_raw (inverted),opto LED lit = NOT touching,HIGH = touch / open wire / K2 open (fail-safe)
+K1_DRV,GP10,14,out,HIGH,low-side MOSFET Q1 (relay_interlock),X3,2 (K1 A2),Outputs.trigger,weld trigger relay coil on,coil chain: 24V_SAFE - key LIVE - K2 31-32 - K1 coil - Q1
+K2_DRV,GP11,15,out,HIGH,low-side MOSFET Q2 (relay_interlock),X3,4 (K2 A2),Outputs.sense,touch-sense relay coil on,coil chain: +24V - K1 31-32 - K2 coil - Q2
+LAMP_G,GP12,16,out,HIGH,low-side MOSFET Q3 (io_cells b),X4,2,Outputs.lamp_green,ready: no fault + chain OK + door closed,
+LAMP_A,GP13,17,out,HIGH,low-side MOSFET Q4 (io_cells b),X4,3,Outputs.lamp_amber,key in DRY (arc impossible),
+LAMP_B,GP14,19,out,HIGH,low-side MOSFET Q5 (io_cells b),X4,4,Outputs.lamp_blue,trigger on (arc requested),
+LAMP_R,GP15,20,out,HIGH,low-side MOSFET Q6 (io_cells b),X4,5,Outputs.lamp_red,fault latched or chain open,
+PLC_TOUCH,GP16,21,out,HIGH,PhotoMOS U7 (io_cells c),X5,1-2,Outputs.plc_touch,touch detected (sense settled),X5.1 to PAROL6 HV_SEL; X5.2 to PAROL6 IN1
+PLC_ARC,GP17,22,out,HIGH,PhotoMOS U8 (io_cells c),X5,3-4,Outputs.plc_arc_ok,trigger on and arc current >= arc_on,X5.3 to PAROL6 HV_SEL; X5.4 to PAROL6 IN2
+I_ARC,GP26,31,analog,-,ADC0 10k/15k divider + 100 nF (hall_current),X7,3,Inputs.current_da,-,Hall output 0.5..4.5 V -> 0.3..2.7 V at the pin
+HALL_5V,GP27,32,analog,-,ADC1 10k/15k divider + 100 nF (hall_current),X7,1,(ratiometric reference),-,Hall supply 5.0 V -> 3.0 V at the pin
+V_ARC,GP28,34,analog,-,ADC2 10k/15k divider + 100 nF (hall_current),X8,3,Inputs.voltage_dv,-,optional isolated voltage transducer 0..5 V
+UART0_TX,GP0,1,out,-,debug header,J1,1,-,-,spare / debug
+UART0_RX,GP1,2,in,-,debug header,J1,2,-,-,spare / debug
+SPARE,GP18,24,-,-,-,-,-,-,-,spare
+SPARE,GP19,25,-,-,-,-,-,-,-,spare
+SPARE,GP20,26,-,-,-,-,-,-,-,spare
+SPARE,GP21,27,-,-,-,-,-,-,-,spare
+SPARE,GP22,29,-,-,-,-,-,-,-,spare
+LED,GP25,-,out,HIGH,on-board LED,-,-,-,1 Hz alive / 5 Hz fault,Pico (non-W) only

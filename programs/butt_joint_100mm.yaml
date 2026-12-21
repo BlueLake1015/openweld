@@ -1,0 +1,51 @@
+# OpenWeld job OW-JOB-001 - the repeatable reference task.
+#
+# Autogenous lift-arc TIG square butt joint between two 100 x 50 x 1.0 mm
+# AISI 304 coupons, clamped on the grooved copper backing bar of the
+# OpenWeld fixture.  Seam coordinates are in the work-object frame W
+# (origin: seam centre on the coupon top surface, X along the seam, Z up);
+# the arc starts and stops 3 mm inside the coupon ends.
+#
+# Run it:
+#   openweld plan     programs/butt_joint_100mm.yaml
+#   openweld simulate programs/butt_joint_100mm.yaml --mode DRY_RUN
+#   openweld run      programs/butt_joint_100mm.yaml --mode DRY_RUN     (hardware)
+# LIVE welding: qualified welding operator only, after the safety
+# validation in docs/build/04-validation.md.
+
+job: OW-JOB-001
+description: Autogenous TIG square butt joint, 2 x (100 x 50 x 1.0 mm) AISI 304, zero gap
+calibration_file: ../calibration/cell_calibration.json   # written by `openweld calibrate`
+spin_deg: auto            # torch spin about the electrode; auto = planner chooses
+
+robot:
+  backend: sim            # sim | parol6
+  host: 127.0.0.1         # parol6-server address (parol6 backend)
+  port: 5001
+supervisor:
+  backend: sim            # sim | serial
+  port: /dev/ttyACM0      # Weld I/O Supervisor (serial backend)
+
+wps:                      # see openweld/process/wps.py for every field
+  name: OW-WPS-001 autogenous square butt, 1.0 mm AISI 304
+  current_a: 45.0         # set on the welder panel; the supervisor monitors it
+  arc_length_mm: 1.5
+  travel_speed_mm_s: 3.0
+  push_angle_deg: 10.0
+  start_dwell_s: 0.8
+  crater_dwell_s: 0.6
+  gas_flow_l_min: 8.0
+  preflow_s: 0.5
+  postflow_s: 6.0
+  postflow_hold_s: 3.0
+  tungsten_stickout_mm: 4.0
+  search_clearance_mm: 5.0
+  search_distance_mm: 10.0
+  search_speed_mm_s: 2.0
+  lift_speed_mm_s: 3.0
+
+seams:
+  - name: butt_100
+    start_mm: [-47.0, 0.0, 0.0]
+    end_mm: [47.0, 0.0, 0.0]
+    normal: [0.0, 0.0, 1.0]

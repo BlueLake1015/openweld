@@ -1,0 +1,124 @@
+make: Entering directory '$WORK/build/horus'
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c main.c -o main.o
+In file included from gcode.h:31:0,
+                 from main.c:31:
+ldr.h:26:0: warning: "F_CPU" redefined
+ #define F_CPU 16000000UL
+ 
+<command-line>:0:0: note: this is the location of the previous definition
+main.c: In function ‘main’:
+main.c:78:5: warning: implicit declaration of function ‘laser_init’; did you mean ‘ldr_init’? [-Wimplicit-function-declaration]
+     laser_init();
+     ^~~~~~~~~~
+     ldr_init
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c motion_control.c -o motion_control.o
+In file included from gcode.h:31:0,
+                 from motion_control.c:31:
+ldr.h:26:0: warning: "F_CPU" redefined
+ #define F_CPU 16000000UL
+ 
+<command-line>:0:0: note: this is the location of the previous definition
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c gcode.c -o gcode.o
+In file included from gcode.h:31:0,
+                 from gcode.c:30:
+ldr.h:26:0: warning: "F_CPU" redefined
+ #define F_CPU 16000000UL
+ 
+<command-line>:0:0: note: this is the location of the previous definition
+gcode.c: In function ‘gc_execute_line’:
+gcode.c:656:7: warning: implicit declaration of function ‘plan_reset’; did you mean ‘mc_reset’? [-Wimplicit-function-declaration]
+       plan_reset(); // Clear block buffer and planner variables.
+       ^~~~~~~~~~
+       mc_reset
+gcode.c:658:7: warning: implicit declaration of function ‘plan_sync_position’; did you mean ‘gc_sync_position’? [-Wimplicit-function-declaration]
+       plan_sync_position();
+       ^~~~~~~~~~~~~~~~~~
+       gc_sync_position
+gcode.c:716:3: warning: implicit declaration of function ‘laser_run’ [-Wimplicit-function-declaration]
+   laser_run(gc_block.values.t, gc_block.modal.laser);
+   ^~~~~~~~~
+gcode.c:721:5: warning: implicit declaration of function ‘st_disable_on_idle’ [-Wimplicit-function-declaration]
+     st_disable_on_idle(false);
+     ^~~~~~~~~~~~~~~~~~
+gcode.c:722:5: warning: implicit declaration of function ‘st_wake_up’; did you mean ‘strcasecmp’? [-Wimplicit-function-declaration]
+     st_wake_up();
+     ^~~~~~~~~~
+     strcasecmp
+gcode.c:726:5: warning: implicit declaration of function ‘st_go_idle’ [-Wimplicit-function-declaration]
+     st_go_idle();
+     ^~~~~~~~~~
+gcode.c:730:7: warning: implicit declaration of function ‘print_ldr’ [-Wimplicit-function-declaration]
+       print_ldr(gc_block.values.t);
+       ^~~~~~~~~
+gcode.c:100:27: warning: variable ‘axis_linear’ set but not used [-Wunused-but-set-variable]
+   uint8_t axis_0, axis_1, axis_linear;
+                           ^~~~~~~~~~~
+gcode.c:100:19: warning: variable ‘axis_1’ set but not used [-Wunused-but-set-variable]
+   uint8_t axis_0, axis_1, axis_linear;
+                   ^~~~~~
+gcode.c:100:11: warning: variable ‘axis_0’ set but not used [-Wunused-but-set-variable]
+   uint8_t axis_0, axis_1, axis_linear;
+           ^~~~~~
+In file included from system.h:46:0,
+                 from gcode.c:27:
+nuts_bolts.h:52:19: warning: ‘word_bit’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+ #define bit(n) (1 << n)
+                   ^~
+gcode.c:118:11: note: ‘word_bit’ was declared here
+   uint8_t word_bit; // Bit-value for assigning tracking variables
+           ^~~~~~~~
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c serial.c -o serial.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c laser_control.c -o laser_control.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c ldr.c -o ldr.o
+In file included from ldr.c:21:0:
+ldr.h:26:0: warning: "F_CPU" redefined
+ #define F_CPU 16000000UL
+ 
+<command-line>:0:0: note: this is the location of the previous definition
+ldr.c: In function ‘print_ldr’:
+ldr.c:42:2: warning: implicit declaration of function ‘printString’ [-Wimplicit-function-declaration]
+  printString(buffer);
+  ^~~~~~~~~~~
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c protocol.c -o protocol.o
+In file included from gcode.h:31:0,
+                 from protocol.c:31:
+ldr.h:26:0: warning: "F_CPU" redefined
+ #define F_CPU 16000000UL
+ 
+<command-line>:0:0: note: this is the location of the previous definition
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c stepper.c -o stepper.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c eeprom.c -o eeprom.o
+eeprom.c: In function ‘memcpy_to_eeprom_with_checksum’:
+eeprom.c:133:26: warning: ‘<<’ in boolean context, did you mean ‘<’ ? [-Wint-in-bool-context]
+     checksum = (checksum << 1) || (checksum >> 7);
+                ~~~~~~~~~~^~~~~
+eeprom.c: In function ‘memcpy_from_eeprom_with_checksum’:
+eeprom.c:144:26: warning: ‘<<’ in boolean context, did you mean ‘<’ ? [-Wint-in-bool-context]
+     checksum = (checksum << 1) || (checksum >> 7);
+                ~~~~~~~~~~^~~~~
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c settings.c -o settings.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c planner.c -o planner.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c nuts_bolts.c -o nuts_bolts.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c print.c -o print.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c probe.c -o probe.o
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c report.c -o report.o
+In file included from gcode.h:31:0,
+                 from report.c:38:
+ldr.h:26:0: warning: "F_CPU" redefined
+ #define F_CPU 16000000UL
+ 
+<command-line>:0:0: note: this is the location of the previous definition
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -c system.c -o system.o
+In file included from gcode.h:31:0,
+                 from system.c:28:
+ldr.h:26:0: warning: "F_CPU" redefined
+ #define F_CPU 16000000UL
+ 
+<command-line>:0:0: note: this is the location of the previous definition
+avr-gcc -Wall -Os -DF_CPU=16000000 -mmcu=atmega328p -I. -ffunction-sections -o main.elf main.o motion_control.o gcode.o serial.o laser_control.o ldr.o protocol.o stepper.o eeprom.o settings.o planner.o nuts_bolts.o print.o probe.o report.o system.o -lm -Wl,--gc-sections
+rm -f horus-fw.hex
+avr-objcopy -j .text -j .data -O ihex main.elf horus-fw.hex
+avr-size --format=berkeley main.elf
+   text	   data	    bss	    dec	    hex	filename
+  21618	      4	   1493	  23115	   5a4b	main.elf
+make: Leaving directory '$WORK/build/horus'

@@ -1,0 +1,41 @@
+id,name,material,process,qty,mass_g_total,frame,in_tool_mass,note
+TH-01,"Pneumatic gripper holder (official PAROL6, unmodified)",PETG,"printed (STL from PAROL6, 100% as published)",1,32.9,F,True,STEP is a B-rep proxy; print cad/out/stl/TH-01_official_holder_print.stl. Mass from STL volume 32406 mm3 x PETG x fill 0.8.
+TH-02,Corner adapter,ASA,printed,1,30.2,F,True,"ASA (or PETG), 6 perimeters, 50 % gyroid, print top face down on the bed; 4 x M4 heat-set inserts"
+TH-03,Insulator plate,G10/FR4,machined (CNC/waterjet + drill/tap),1,33.8,F,True,
+TH-04,Torch bracket with split clamp ring,6061-T6,machined,1,47.0,F,True,
+TH-05,Heat-UV shield,Al-1050-H14,laser-cut + bent,1,11.8,F,True,
+TH-06,Machine TIG torch (purchased),torch body (lumped),purchased,1,172.8,F,True,"straight air-cooled machine torch, 125-150 A, 15.9 mm (5/8 in) barrel; body density lumped so torch = 200 g"
+TH-06b,Gas-lens cup no6 (purchased),alumina,purchased,1,26.5,F,True,
+TH-06c,Tungsten electrode 1.6 mm EWLa-2 (purchased),tungsten (EWLa-2),purchased,1,0.6,F,True,
+TH-F1,Wall screws M4x10 DIN 912,steel,purchased,4,8.2,F,True,
+TH-F2,Heat-set inserts M4,brass,purchased,4,3.3,F,True,
+TH-F3,Screws A M3x20 DIN 912 (holder side),steel,purchased,4,6.0,F,True,
+TH-F4,Screws B M4x12 DIN 912 + washers (bracket side),steel,purchased,2,5.0,F,True,
+TH-F5,Pinch screw M4x12 DIN 912,steel,purchased,1,2.2,F,True,
+TH-F6,Shield screws M3x6 DIN 912,steel,purchased,2,1.7,F,True,
+TH-00,"Shaft coupler (PAROL6 BOM, reference)",steel,purchased (robot BOM),1,41.7,F,False,"already on the robot; counted in the robot model's flange_link, not in the tool mass"
+TH-07,Tungsten stickout gauge,6061-T6,machined (or printed),1,15.1,F,False,own frame: cup end on z = 0; not mounted on the robot
+FX-11,Coupons 100x50x1 AISI 304,AISI 304,purchased (sheared),2,79.3,W,False,
+FX-03,Copper backing bar grooved,Cu-ETP (C110),machined,1,384.5,W,False,groove 3 x 1 mm under the joint: lets the root penetrate without fusing to the bar; copper pulls heat out of thin sheet
+FX-04,Side supports,6061-T6,machined,2,356.5,W,False,
+FX-05,Clamp bars,steel,machined,2,311.7,W,False,lip 2 mm high clamps 7.5-13 mm from the joint; the 10 mm body starts 13 mm out so the cup (R 9.5) passes
+FX-F1,Clamp screws M6x20 DIN 912,steel,purchased,4,29.8,W,False,
+FX-09,End stop pins 6x12 ISO 8734,steel,purchased,2,4.0,W,False,
+FX-08,Centring blade 1.5 mm (setup only),1.2842 gauge plate,laser-cut + ground,1,7.6,W,False,sits in the -Y half of the groove; its +Y face is the joint line y_W = 0; remove before welding
+FX-06,"Datum frame (both reference pads, one piece)",C45 steel,machined (pads ground in one setup),1,1015.2,W,False,top faces z_W=0 and the two side faces y_W=+10 (normal +Y_W) machined in ONE setup: common-zone flatness 0.02
+FX-F2,Datum frame screws M6x16 DIN 912,steel,purchased,4,26.8,W,False,
+FX-F3,Datum dowels 6x12 (round + diamond),steel,purchased,2,5.3,W,False,
+FX-07,TCP pivot pin with 90deg cone,"1.2210 silver steel, hardened",machined + hardened 58-62 HRC,1,3.1,W,False,cone apex (the TCP pivot point) at z_W = 0; tilt the torch up to +-20 deg about it
+FX-01,Fixture base plate,6061-T6,machined,1,1418.5,W,False,
+FX-02,Riser legs,6061-T6,machined,2,1886.6,W,False,height 94.0 mm puts the coupon top at z_B = 120 mm
+FX-F4,Fixture locating pins 8 mm (round + diamond),steel,purchased,2,9.3,W,False,"round pin under leg 1, diamond pin under leg 2 (lands facing +-Y_W)"
+FX-F5,Leg bolts M8x100 DIN 912,steel,purchased,4,166.9,W,False,
+FX-10,Ground stud M8 brass + 2 nuts,brass,purchased,1,28.3,W,False,work lead connects HERE (not to the cell base plate)
+CL-01,Cell base plate,6061-T6,machined (cast tooling plate),1,13897.1,B,False,"robot, fixture and boom on ONE rigid plate: what keeps the calibration valid"
+CL-04,Boom post foot,6061-T6,machined,1,207.1,B,False,
+CL-02,Boom post 30x30 profile,6061-T6,purchased (cut to length),1,1498.1,B,False,length 830 mm
+CL-03,Boom arm 30x30 profile,6061-T6,purchased (cut to length),1,568.5,B,False,length 315 mm
+CL-05,Corner bracket 30 series (purchased),6061-T6,purchased,1,12.7,B,False,
+CL-06,Eye bolt M8 DIN 580 (balancer hook point),steel,purchased,1,17.8,B,False,hang a 0.5-1.5 kg spring balancer here; it carries the torch cable so only ~3 N reaches the torch
+CL-07,PE bonding stud M8 brass,brass,purchased,1,21.6,B,False,green/yellow >= 6 mm2 to protective earth; see electrical/
+CL-08,PAROL6 base envelope (reference only),6061-T6,reference,1,0.0,B,False,"PAROL6 base_link envelope, not a part to make"

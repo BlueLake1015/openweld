@@ -1,0 +1,94 @@
+source,query,returned_records,reported_total
+GitHub,"""DANDY"" ""welding"" robot in:readme",23,23
+GitHub,"""arc sensor"" ""welding"" robot in:readme",2,2
+GitHub,"""arc tracking"" ""welding"" robot in:readme",2,2
+GitHub,"""joint tracking"" welding torch in:readme",4,4
+GitHub,"""orbital welding"" in:readme",17,17
+GitHub,"""seam following"" welding robot in:readme laser",3,3
+GitHub,"""seam tracker"" in:readme laser tracking robot welding",21,21
+GitHub,"""seam tracking"" ""open source"" welding in:readme hardware",7,7
+GitHub,"""seam tracking"" in:name,description,topics",20,20
+GitHub,"""seam tracking"" in:readme ""Modbus""",4,4
+GitHub,"""seam tracking"" in:readme ""TIG"" welding",2,2
+GitHub,"""seam tracking"" in:readme ""welding"" license:gpl-3.0",0,0
+GitHub,"""seam tracking"" in:readme arduino",2,2
+GitHub,"""seam tracking"" in:readme firmware",5,5
+GitHub,"""seam tracking"" in:readme gantry",6,6
+GitHub,"""seam tracking"" in:readme laser robot",23,23
+GitHub,"""seam tracking"" in:readme robot -welding",41,41
+GitHub,"""seam tracking"" in:readme stepper",68,68
+GitHub,"""seam tracking"" in:readme torch",28,28
+GitHub,"""seam tracking"" in:readme weld hardware",21,21
+GitHub,"""seam"" ""TAST"" welding in:readme",1,1
+GitHub,"""seam"" ""welding"" ""KiCad"" in:readme",17,17
+GitHub,"""seam"" ""welding"" ""STM32"" in:readme",8,8
+GitHub,"""through-arc"" in:readme welding",8,8
+GitHub,"""torch tracking"" welding in:readme",3,3
+GitHub,"""weld following"" in:readme",0,0
+GitHub,"""weld seam"" in:readme ""closed loop"" torch",10,10
+GitHub,"""weld seam"" in:readme arduino",6,6
+GitHub,"""weld seam"" in:readme firmware",12,12
+GitHub,"""weld seam"" in:readme hardware design",65,65
+GitHub,"""weld seam"" in:readme stepper",100,211
+GitHub,"""weld"" ""seam"" ""esp32"" in:readme",34,34
+GitHub,"""welding carriage"" in:readme",2,2
+GitHub,"""welding crawler"" in:readme",0,0
+GitHub,"""welding robot"" in:name,description language:C++",17,17
+GitHub,"""welding robot"" in:name,description language:C",5,5
+GitHub,"""welding robot"" tracking in:readme language:C++",3,3
+GitHub,"""welding robot"" tracking in:readme language:Python",40,40
+GitHub,"""welding robot"" vision controller in:readme license:mit",7,7
+GitHub,"""welding tractor"" in:readme",0,0
+GitHub,"""welding"" ""seam"" ""LinuxCNC"" in:readme",10,10
+GitHub,"""welding"" ""seam"" ""TIG"" ""tracking"" in:readme",17,17
+GitHub,"""welding"" ""seam"" ""raspberry pi"" in:readme",52,52
+GitHub,"""welding"" ""torch"" ""stepper"" in:readme",100,1012
+GitHub,"""焊缝"" 跟踪 in:readme language:C++",6,6
+GitHub,"""焊缝"" 跟踪 in:readme language:C",1,1
+GitHub,"""跟踪"" 焊接 in:readme 机器人 硬件",100,114
+GitHub,DANDY_WeldingRobot fork:true,1,1
+Gitee,弧焊机器人,2,2
+Gitee,激光寻缝,1,1
+Gitee,焊接专机,0,0
+Gitee,焊接传感器,100,200+
+Gitee,焊接小车,76,76
+Gitee,焊接小车控制,62,62
+Gitee,焊接控制,100,200+
+Gitee,焊接控制器,100,132
+Gitee,焊接控制板,70,70
+Gitee,焊接控制系统,24,24
+Gitee,焊接摆动器,6,6
+Gitee,焊接机器人控制,100,116
+Gitee,焊接机械臂,57,57
+Gitee,焊接系统,0,0
+Gitee,焊机,41,41
+Gitee,焊枪,8,8
+Gitee,焊缝寻位,1,1
+Gitee,焊缝检测,33,33
+Gitee,焊缝跟踪器,0,0
+Gitee,焊缝跟随,5,5
+Gitee,焊道追踪,0,0
+Gitee,管道焊接,20,20
+Gitee,自动焊,100,200+
+Gitee,自动焊接,100,200+
+Gitee,自动焊机,15,15
+Gitee,跟踪焊接,58,58
+GitLab,seam tracking,1,
+GitLab,welding robot,5,
+GitLab,weld seam,1,
+GitLab,welding,51,
+GitLab,焊缝,0,
+Zenodo,"""seam tracking""",10,10
+Zenodo,"""welding robot""",16,16
+Zenodo,"""weld seam""",25,36
+Zenodo,"""welding""",25,2821
+Zenodo,"""焊缝""",2,2
+DataCite,"titles.title:""seam tracking""",15,15
+DataCite,"titles.title:""welding robot""",18,18
+DataCite,"titles.title:""weld seam""",50,50
+DataCite,"titles.title:""welding""",100,6148
+DataCite,"titles.title:""焊缝""",4,4
+OpenAlex,"""seam tracking"" AND ""welding"" AND ""open source""",100,134
+OpenAlex,"""seam tracking"" AND ""welding"" AND ""github.com""",53,53
+OpenAlex,"""welding robot"" AND ""open-source hardware""",11,11
+OpenAlex,"""seam tracking"" AND ""welding"" AND ""source code""",42,42

@@ -1,0 +1,211 @@
+# OpenWeld
+
+**An open, teachable robotic TIG welding cell built on the [PAROL6](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm) 6-axis arm.**
+
+OpenWeld adds what a maintained open-source arm needs in order to weld real joints:
+
+- a side-mounted lift-arc TIG torch holder;
+- a fixture with a long-baseline calibration datum;
+- a proposed Weld I/O Supervisor circuit with hardware interlocks and host-tested firmware;
+- a safety chain;
+- software for kinematics, planning, touch sensing, calibration, weld sequencing and simulation;
+- step-by-step build, validation and learning material.
+
+The reference task, **OW-JOB-001**, is an autogenous TIG square butt joint between two
+100 × 50 × 1.0 mm AISI 304 coupons, made repeatably with touch-sensed arc length.
+
+> [!WARNING]
+> **Dry run first. Live welding only by a qualified welding operator, after the safety validation in
+> [docs/build/04-validation.md](docs/build/04-validation.md) and the hand-over in
+> [docs/build/05-live-welding-handover.md](docs/build/05-live-welding-handover.md).**
+> Arc welding involves lethal voltages, UV radiation, fumes, fire and burns. This is a learning and
+> research design: no safety Performance Level (ISO 13849) is claimed. The PAROL6 E-stop is
+> software-mediated and the arm has no brakes. Read [docs/build/06-safety.md](docs/build/06-safety.md).
+
+## Status
+
+**Arc One engineering pilot** · [Start here](docs/build/09-arc-one-pilot.md) · [30/60 mm mounting study](cad/arc_one/out/comparison.png) · [OW-MON KiCad project](hardware/arc_one/pilot/monitor/) · [Open the offline viewer](docs/results/pilot/viewer.html)
+
+The pilot adds a sensor mounting plate, a passive Pico carrier and firmware, feedback recording readers for scanCONTROL and Fronius RI FB PRO/i, and a queue timing simulation. It has no controller or power-source output. Its reference purchases, physical validation and cabinet engineering remain open.
+
+**Arc One electrical references** include [nine projects, eight PCB layouts and a cabinet wiring example](hardware/arc_one/electrical/README.md).
+The [recorded-image workflow](docs/build/08-electrical-and-imaging.md) feeds monochrome laser stripes into the tracker.
+The imported TIG controller and switching board have unresolved layout errors. Never connect them to a live welder as supplied.
+
+**Arc One + weldscan** now supports measured profile input, offline planning and sensor-driven
+lateral correction in a separate **dry-run simulator**. It outputs JSON only. The PAROL6 hardware
+path still probes surface height at the seam ends and follows a straight line. No controller has
+been connected to the new tracker. The zero-gap reference joint is unvalidated.
+
+```bash
+pip install -e ".[tracking]"
+openweld track demo --out tracking_runs/example
+openweld track demo --reflections 1 --burst 5 --out tracking_runs/reflected
+```
+
+[Tracking guide and results](docs/build/07-arc-one-tracking.md) ·
+[Hardware and source files](hardware/arc_one/README.md) ·
+[Project audit](docs/research/tracking_audit/README.md)
+
+| | State |
+|---|---|
+| **Simulated results** | **Done.** See [docs/results/simulated_results.md](docs/results/simulated_results.md): model cross-checks, reach and loads, thermal, 10-cycle repeatable dry run, full simulated arc cycle, fault injection, calibration Monte Carlo. |
+| **Firmware logic** | Host-tested: 55 tests including a 10 000-sequence fuzz test. Not yet compiled for or flashed onto an RP2040. |
+| **Physical results** | **Not yet performed.** No hardware was available. The procedures and blank records are in [docs/results/physical_results.md](docs/results/physical_results.md) and [docs/build/04-validation.md](docs/build/04-validation.md). |
+| **PAROL6 API integration** | Adapter written against PAROL6-python-API @ `6f17f41` and tested against a signature-faithful fake client. Real-API and hardware integration is commissioning step C4. |
+
+Headline **simulated** numbers. The authoritative source is
+[docs/results/simulated_results.md](docs/results/simulated_results.md), which regenerates with
+`tools/run_simulated_validation.py`:
+
+| Quantity | Simulated value |
+|---|---|
+| FK vs MuJoCo on the project's own model | max 2.9 µm over 500 poses |
+| Statics vs MuJoCo inverse dynamics (torch + cable) | max 2.5 mN·m |
+| Worst joint-limit margin over the whole program | 45.9° (safe limits) |
+| Highest joint load during the weld | J3, 75 % of its speed-derated limit |
+| Wrist plume heating, side-mounted torch (coaxial would be ≈ 133 K) | ≈ 0 K |
+| Touch-sensed surface offset error | −0.048 mm mean (stop overshoot, compensable), σ 0.007 mm |
+| 10-cycle dry run | 10/10 success, 94 mm at 2.998 mm/s, cycle ≈ 62 s |
+| Fault injection (arc lost, no arc, E-stop, door, key) | all end with trigger and sense off; trigger and sense never on together |
+| Across-joint torch error, calibrated as adopted (Monte Carlo, 64 perturbed arms) | p95 0.18 mm, max 0.25 mm (uncalibrated p95: 2.35 mm) |
+| Arc-length error with seam-end touch (Monte Carlo) | p95 0.14 mm (uncalibrated p95: 3.39 mm) |
+| 3-2-1 frame error with electrode-flank correction (cone-contact sim) | ≤ 0.05 mm at the seam ends (0.38–0.40 mm without the correction) |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph PC["PC (Python)"]
+    JOB["Job file<br/>programs/*.yaml"] --> SEQ["openweld sequencer<br/>interlocks · touch sensing · lift-arc · supervision"]
+    CAL["Calibration<br/>pivot TCP · 3-2-1 work frame · latency"] --> SEQ
+    SEQ --> HAL{{"HAL<br/>RobotBackend · WeldIO"}}
+  end
+  HAL -- "UDP (PAROL6-python-API)" --> CTRL["PAROL6 controller<br/>parol6-server"]
+  CTRL -- "USB serial 3 Mbaud" --> BOARD["PAROL6 control board<br/>STM32 · 6× TMC5160"]
+  BOARD --> ARM["PAROL6 arm<br/>+ side-mount TIG torch"]
+  HAL -- "USB CDC, ASCII protocol<br/>heartbeat ≤ 100 ms" --> WIS["Weld I/O Supervisor<br/>RP2040 firmware"]
+  WIS --> K1["K1 force-guided relay<br/>weld trigger"]
+  WIS --> K2["K2 force-guided relay<br/>touch sense"]
+  K1 -- "remote 2T trigger" --> WELDER["DC TIG inverter<br/>lift-arc, internal gas valve"]
+  K2 -- "isolated 12 V sense" --> TORCH["tungsten ↔ work"]
+  WELDER --> TORCH
+  HALL["Hall current transducer<br/>on the work lead"] --> WIS
+  ESTOP["2-NC E-stop · door"] --> SR["Safety relay"]
+  SR -- "24V_SAFE<br/>(only supply of K1 coil)" --> K1
+  SR -- "NC contact" --> BOARD
+  KEY["Key switch DRY / LIVE"] --> K1
+  KEY --> WIS
+```
+
+There are two independent layers. **Hardware** makes the arc impossible without the safety relay's
+24V_SAFE, the key in LIVE and K2 released. **Firmware and the sequencer** add heartbeat, no-arc,
+arc-lost, door, gas and relay-feedback supervision. The PAROL6 outputs are never used for the arc,
+because `write_io` is not sequenced with motion. See [electrical/README.md](electrical/README.md) and
+[firmware/weld_supervisor/PROTOCOL.md](firmware/weld_supervisor/PROTOCOL.md).
+
+## Quick start
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"                     # numpy, scipy, mujoco, matplotlib, pyserial, schemdraw, pytest
+pip install -e ".[cad]"                     # CadQuery, only to regenerate the CAD (large download)
+
+pytest                                      # Python test suite
+make -C firmware/weld_supervisor test       # firmware logic: 55 tests + fuzz (g++)
+
+openweld plan     programs/butt_joint_100mm.yaml               # reach, loads, heat
+openweld simulate programs/butt_joint_100mm.yaml --dz 0.8 --tilt 0.5            # dry run, fixture error
+openweld simulate programs/butt_joint_100mm.yaml --mode SIM_ARC --fault arc_lost@30  # fault injection
+openweld gcode    programs/butt_joint_100mm.yaml --out /tmp/job.g   # export for a gantry (dry run)
+
+python electrical/make_schematics.py        # -> electrical/schematics/*.svg
+python electrical/design_calcs.py           # every electrical number, recomputed
+python cad/build_cad.py                     # -> cad/out/ (STEP, STL, DXF, SVG) and cad/params.json
+python tools/layout_study.py                # where the fixture goes -> cad/cell_layout.json
+python tools/run_simulated_validation.py    # -> docs/results/simulated_results.md + figures
+```
+
+Hardware (after building and commissioning per [docs/build](docs/build/00-overview.md)):
+
+```bash
+pip install git+https://github.com/PCrnjak/PAROL6-python-API      # GPL-3.0, separate install
+openweld calibrate tcp     programs/butt_joint_100mm.yaml   # guided pivot calibration
+openweld calibrate latency programs/butt_joint_100mm.yaml   # touch stop latency
+openweld calibrate work    programs/butt_joint_100mm.yaml   # automatic 3-2-1 datum touches
+openweld run programs/butt_joint_100mm.yaml --mode DRY_RUN  # key switch in DRY
+# LIVE: qualified operator only, key LIVE, --mode LIVE --qualified-operator NAME (see docs/build/05)
+```
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| `openweld/` | Python package. `spatial`, `robot_model` (generic URDF chain: FK, Jacobian, IK, statics), `trajectory`, `tool`, `sequencer`, `job`, `cli`; `models/parol6.py` (every PAROL6 number with its source); `process/` (WPS, seams, torch orientation, spin and layout planning); `calibration/` (pivot, 3-2-1, latency, procedures, error-budget Monte Carlo); `io/` (HAL, simulator, PAROL6 adapter, supervisor client, G-code exporter); `sim/` (scenario, MuJoCo loads, thermal models) |
+| `firmware/weld_supervisor/` | RP2040 Weld I/O Supervisor: pure-C++ core, Arduino glue, host tests, protocol |
+| `electrical/` | Supervisor and safety-chain design, calculations, schematics (SVG), pin-out, netlist, electrical BOM |
+| `cad/` | Parametric CadQuery designs (torch holder, fixture, datum and pivot blocks, stick-out gauge, cable boom, base plate), cell layout, generated outputs |
+| `programs/` | Job files. `butt_joint_100mm.yaml` is OW-JOB-001. |
+| `calibration/` | Created by `openweld calibrate`; holds `cell_calibration.json`. Not versioned. |
+| `third_party/parol6_description/` | Vendored PAROL6 URDF/MJCF (CC-BY-4.0) and the derived mesh-free dynamics model |
+| `tools/` | Layout study, dynamics-model generator, simulated-validation report generator |
+| `tests/` | pytest suites: kinematics vs MuJoCo, sequencer safety invariants and faults, calibration, adapter, G-code, CLI, supervisor client, CAD |
+| `docs/research/` | [Foundation selection report](docs/research/foundation_selection.md) |
+| `docs/build/` | [00-overview](docs/build/00-overview.md), [01-bom](docs/build/01-bom.md), [02-assembly](docs/build/02-assembly.md), [03-commissioning](docs/build/03-commissioning.md), [04-validation](docs/build/04-validation.md), [05-live-welding-handover](docs/build/05-live-welding-handover.md), [06-safety](docs/build/06-safety.md) |
+| `docs/learn/` | Course: [00-roadmap](docs/learn/00-roadmap.md), [01-welding-process](docs/learn/01-welding-process.md), [02-mechanical-design](docs/learn/02-mechanical-design.md), [03-electronics](docs/learn/03-electronics.md), [04-kinematics](docs/learn/04-kinematics.md), [05-motion-control](docs/learn/05-motion-control.md), [06-calibration](docs/learn/06-calibration.md), [07-sensing](docs/learn/07-sensing.md), [08-software](docs/learn/08-software.md), [09-build-lab](docs/learn/09-build-lab.md), [10-troubleshooting](docs/learn/10-troubleshooting.md) |
+| `docs/results/` | [Simulated results](docs/results/simulated_results.md) and [physical results](docs/results/physical_results.md), kept separate |
+| `docs/transfer.md` | [What transfers to other robots](docs/transfer.md) |
+
+## Key design decisions (and where they are justified)
+
+- **PAROL6 as the current prototype.** Its official controller PCB design is missing from the
+  upstream arm repository. For a build with editable mechanics, PCB and firmware sources, see
+  [the Arc One assessment](docs/research/foundation_selection.md#product-hardware-follow-up).
+- **Lift-arc autogenous TIG, not MIG.** Payload, no HF, and touch sensing comes free.
+  → research report §4.3, [docs/learn/01-welding-process.md](docs/learn/01-welding-process.md)
+- **Side-mounted torch.** It keeps the PETG wrist out of the arc plume.
+  → `openweld/sim/thermal.py`, [docs/learn/02-mechanical-design.md](docs/learn/02-mechanical-design.md)
+- **Fixture 320 mm in front of J1, plate 120 mm up, seam left-right.** Chosen by the layout study for
+  joint margin, load and plume clearance. → `tools/layout_study.py`
+- **Plan inside the intersection of the model, firmware/API and docs joint limits.**
+  → `openweld/models/parol6.py`
+- **Calibrate in the controller's frames and in the weld orientation, with a long datum baseline.**
+  → [docs/learn/06-calibration.md](docs/learn/06-calibration.md), Monte Carlo in simulated results §6
+- **The arc is owned by a separate supervisor with hardware interlocks.**
+  → [electrical/README.md](electrical/README.md)
+
+## Licences
+
+| Part | Licence |
+|---|---|
+| Original software and firmware | Apache-2.0 |
+| weldscan algorithms and Arc One reference configuration | MIT and CC0-1.0 respectively |
+| Hardware designs (`cad/` designs, `electrical/`) | CERN-OHL-S-2.0 |
+| Documentation (`docs/`) | CC-BY-SA-4.0 |
+| `third_party/parol6_description/` | CC-BY-4.0, © Source Robotics (modified: meshes removed, tool hook added) |
+
+Details: [LICENSES.md](LICENSES.md). The PAROL6 Python API (GPL-3.0) is not included; it is installed
+separately.
+
+## Acknowledgements and attribution
+
+- Josh Kaura, [weldscan](https://github.com/joshkaura/Robotics-Research), MIT. The tracking package uses its laser profile analysis and synthetic generator.
+
+- **Source Robotics / Petar Crnjak**: PAROL6 arm, firmware, Python API, documentation and the
+  robot_descriptions models that OpenWeld's kinematics, dynamics and limits are built on.
+  [PAROL6-Desktop-robot-arm](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm),
+  [robot_descriptions](https://github.com/Source-Robotics/robot_descriptions),
+  [PAROL6-python-API](https://github.com/PCrnjak/PAROL6-python-API),
+  [PAROL-docs](https://github.com/Source-Robotics/PAROL-docs).
+- **Vishnu Ramasamy, [arcResearch](https://github.com/vishnu-ramasamy/arcResearch)** (CC0): the Arc One
+  WAAM gantry and its published weld logs, used as process and gantry reference.
+- **RPI Robotics, [Convergent_Manufacturing_WAAM](https://github.com/rpiRobotics/Convergent_Manufacturing_WAAM)**:
+  reference for multi-sensor WAAM architecture. Read only; it carries no licence, so no code was reused.
+- **[hold_and_weld](https://github.com/silanus23/hold_and_weld)**,
+  **[abb-welding-vision](https://github.com/ilaya2606/abb-welding-vision)**,
+  **[SeamTracking](https://github.com/CSSunYifeng/SeamTracking)**: surveyed for seam extraction,
+  vision and seam-tracking approaches.
+- **[DIY-Welding-Positioner-ESP32-P4](https://github.com/catorendal-a11y/DIY-Welding-Positioner-ESP32-P4)**
+  (MIT): the rotary-axis extension path.
+- **[MuJoCo](https://github.com/google-deepmind/mujoco)**, **[CadQuery](https://github.com/CadQuery/cadquery)**,
+  **[schemdraw](https://schemdraw.readthedocs.io)**.

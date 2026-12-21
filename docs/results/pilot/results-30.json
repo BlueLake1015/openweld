@@ -1,0 +1,30 @@
+{
+  "synthetic_only": true,
+  "stations": 95,
+  "lead_time_s": 10.0,
+  "minimum_commit_margin_s": 9.126666666666662,
+  "baseline_rms_mm": 0.48731310831241775,
+  "target_rms_mm": 0.004895221345727284,
+  "unobserved_motion": [
+    {
+      "drift_mm_s": 0.0,
+      "shift_mm": 0.0,
+      "target_rms_mm": 0.004895221345727284
+    },
+    {
+      "drift_mm_s": 0.005,
+      "shift_mm": 0.05,
+      "target_rms_mm": 0.05023906042138948
+    },
+    {
+      "drift_mm_s": 0.01,
+      "shift_mm": 0.1,
+      "target_rms_mm": 0.10011974426667491
+    },
+    {
+      "drift_mm_s": 0.025,
+      "shift_mm": 0.25,
+      "target_rms_mm": 0.2500479217910548
+    }
+  ]
+}

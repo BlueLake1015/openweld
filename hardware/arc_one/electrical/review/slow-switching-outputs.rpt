@@ -1,0 +1,314 @@
+** Drc report for slow-switching-outputs.kicad_pcb **
+** Created on 2026-12-21T11:48:20 **
+** Report includes: Errors, Warnings **
+
+** Found 36 DRC violations **
+[clearance]: Clearance violation (zone clearance 0.5080 mm; actual 0.5068 mm)
+    Local override; error
+    @(139.7000 mm, 50.8000 mm): PTH pad 1 [+12V] of J4
+    @(146.6850 mm, 104.1400 mm): Zone [GND] on B.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0.5080 mm; actual 0.5068 mm)
+    Local override; error
+    @(109.2200 mm, 91.4400 mm): PTH pad 1 [+12V] of J1
+    @(146.6850 mm, 104.1400 mm): Zone [GND] on B.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0.5080 mm; actual 0.5068 mm)
+    Local override; error
+    @(126.7200 mm, 60.9600 mm): Pad 2 [Net-(Q1-Pad1)] of R1 on F.Cu
+    @(146.6850 mm, 104.1400 mm): Zone [+12V] on F.Cu, priority 0
+[clearance]: Clearance violation (zone clearance 0.5080 mm; actual 0.5068 mm)
+    Local override; error
+    @(126.7200 mm, 71.1200 mm): Pad 2 [Net-(Q2-Pad2)] of R2 on F.Cu
+    @(146.6850 mm, 104.1400 mm): Zone [+12V] on F.Cu, priority 0
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(166.3000 mm, 63.5600 mm): Segment of RL1 on F.Silkscreen
+    @(160.6775 mm, 63.4777 mm): Polygon of G*** on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(166.3000 mm, 63.5600 mm): Segment of RL1 on F.Silkscreen
+    @(159.6852 mm, 58.9174 mm): Polygon of G*** on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(166.3000 mm, 63.5600 mm): Segment of RL1 on F.Silkscreen
+    @(164.0899 mm, 63.4807 mm): Polygon of G*** on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_THT'
+    Local override; warning
+    @(125.7300 mm, 96.5200 mm): Footprint C1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(142.2400 mm, 58.4200 mm): Footprint D3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(134.6200 mm, 69.8500 mm): Footprint D4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(107.5000 mm, 100.0000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(177.5000 mm, 100.0000 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(107.5000 mm, 50.0000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MSTB'
+    Local override; warning
+    @(109.2200 mm, 91.4400 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(106.6800 mm, 71.1200 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_THT'
+    Local override; warning
+    @(119.3800 mm, 48.2600 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_THT'
+    Local override; warning
+    @(129.5400 mm, 76.2000 mm): Footprint Q2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(128.2700 mm, 60.9600 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(128.2700 mm, 71.1200 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Relay_THT'
+    Local override; warning
+    @(139.7000 mm, 73.6600 mm): Footprint RL1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Relay_THT'
+    Local override; warning
+    @(139.7000 mm, 99.0600 mm): Footprint RL2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_DIP'
+    Local override; warning
+    @(115.5700 mm, 71.1200 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(177.5000 mm, 50.0000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MSTB'
+    Local override; warning
+    @(175.2600 mm, 81.2800 mm): Footprint J6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MSTB'
+    Local override; warning
+    @(175.2600 mm, 59.6900 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_Phoenix_MSTB'
+    Local override; warning
+    @(139.7000 mm, 50.8000 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(106.6800 mm, 60.9600 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_DIP'
+    Local override; warning
+    @(115.5700 mm, 60.9600 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(111.7600 mm, 72.3900 mm): Footprint D2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(111.7600 mm, 62.2300 mm): Footprint D1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'slow-switching-outputs'
+    Local override; warning
+    @(160.6550 mm, 57.7850 mm): Footprint G***
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(105.0000 mm, 45.0000 mm): Segment on Edge.Cuts
+    @(116.8000 mm, 44.9900 mm): Segment of Q1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(105.0000 mm, 45.0000 mm): Segment on Edge.Cuts
+    @(116.8000 mm, 44.9900 mm): Segment of Q1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(105.0000 mm, 45.0000 mm): Segment on Edge.Cuts
+    @(120.0700 mm, 44.9900 mm): Segment of Q1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(105.0000 mm, 45.0000 mm): Segment on Edge.Cuts
+    @(123.7710 mm, 44.9900 mm): Segment of Q1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(105.0000 mm, 45.0000 mm): Segment on Edge.Cuts
+    @(127.0400 mm, 44.9900 mm): Segment of Q1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 58 Footprint errors **
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.vishay.com/docs/85748/1n4148w.pdf')
+    Local override; warning
+    @(111.7600 mm, 62.2300 mm): Footprint D1
+[net_conflict]: Pad net (Net-(D1-Pad1)) doesn't match net given by schematic (Net-(D1-K))
+    Local override; warning
+    @(111.7600 mm, 60.5800 mm): Pad 1 [Net-(D1-Pad1)] of D1 on F.Cu
+[net_conflict]: Pad net (Net-(D1-Pad2)) doesn't match net given by schematic (Net-(D1-A))
+    Local override; warning
+    @(111.7600 mm, 63.8800 mm): Pad 2 [Net-(D1-Pad2)] of D1 on F.Cu
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.vishay.com/docs/85748/1n4148w.pdf')
+    Local override; warning
+    @(111.7600 mm, 72.3900 mm): Footprint D2
+[net_conflict]: Pad net (Net-(D2-Pad1)) doesn't match net given by schematic (Net-(D2-K))
+    Local override; warning
+    @(111.7600 mm, 70.7400 mm): Pad 1 [Net-(D2-Pad1)] of D2 on F.Cu
+[net_conflict]: Pad net (Net-(D2-Pad2)) doesn't match net given by schematic (Net-(D2-A))
+    Local override; warning
+    @(111.7600 mm, 74.0400 mm): Pad 2 [Net-(D2-Pad2)] of D2 on F.Cu
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.vishay.com/docs/88503/1n4001.pdf')
+    Local override; warning
+    @(142.2400 mm, 58.4200 mm): Footprint D3
+[net_conflict]: Pad net (Net-(D3-Pad2)) doesn't match net given by schematic (Net-(D3-A))
+    Local override; warning
+    @(144.9400 mm, 58.4200 mm): Pad 2 [Net-(D3-Pad2)] of D3 on F.Cu
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.vishay.com/docs/85748/1n4148w.pdf')
+    Local override; warning
+    @(134.6200 mm, 69.8500 mm): Footprint D4
+[net_conflict]: Pad net (Net-(D4-Pad2)) doesn't match net given by schematic (Net-(D4-A))
+    Local override; warning
+    @(134.6200 mm, 68.2000 mm): Pad 2 [Net-(D4-Pad2)] of D4 on F.Cu
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(107.5000 mm, 100.0000 mm): Footprint H1
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(177.5000 mm, 50.0000 mm): Footprint H2
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(177.5000 mm, 100.0000 mm): Footprint H3
+[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ
+    Local override; warning
+    @(107.5000 mm, 50.0000 mm): Footprint H4
+[net_conflict]: Pad net (Net-(D1-Pad1)) doesn't match net given by schematic (Net-(D1-K))
+    Local override; warning
+    @(106.6800 mm, 60.9600 mm): PTH pad 1 [Net-(D1-Pad1)] of J2
+[net_conflict]: Pad net (Net-(D1-Pad2)) doesn't match net given by schematic (Net-(D1-A))
+    Local override; warning
+    @(106.6800 mm, 63.5000 mm): PTH pad 2 [Net-(D1-Pad2)] of J2
+[net_conflict]: Pad net (Net-(D2-Pad1)) doesn't match net given by schematic (Net-(D2-K))
+    Local override; warning
+    @(106.6800 mm, 71.1200 mm): PTH pad 1 [Net-(D2-Pad1)] of J3
+[net_conflict]: Pad net (Net-(D2-Pad2)) doesn't match net given by schematic (Net-(D2-A))
+    Local override; warning
+    @(106.6800 mm, 73.6600 mm): PTH pad 2 [Net-(D2-Pad2)] of J3
+[net_conflict]: Pad net (Net-(D3-Pad2)) doesn't match net given by schematic (Net-(D3-A))
+    Local override; warning
+    @(144.7800 mm, 50.8000 mm): PTH pad 2 [Net-(D3-Pad2)] of J4
+[net_conflict]: Pad net (Net-(J5-Pad1)) doesn't match net given by schematic (Net-(J5-Pin_1))
+    Local override; warning
+    @(175.2600 mm, 59.6900 mm): PTH pad 1 [Net-(J5-Pad1)] of J5
+[net_conflict]: Pad net (Net-(J5-Pad2)) doesn't match net given by schematic (Net-(J5-Pin_2))
+    Local override; warning
+    @(175.2600 mm, 64.7700 mm): PTH pad 2 [Net-(J5-Pad2)] of J5
+[net_conflict]: Pad net (Net-(J5-Pad3)) doesn't match net given by schematic (Net-(J5-Pin_3))
+    Local override; warning
+    @(175.2600 mm, 69.8500 mm): PTH pad 3 [Net-(J5-Pad3)] of J5
+[net_conflict]: Pad net (Net-(J6-Pad1)) doesn't match net given by schematic (Net-(J6-Pin_1))
+    Local override; warning
+    @(175.2600 mm, 81.2800 mm): PTH pad 1 [Net-(J6-Pad1)] of J6
+[net_conflict]: Pad net (Net-(J6-Pad2)) doesn't match net given by schematic (Net-(J6-Pin_2))
+    Local override; warning
+    @(175.2600 mm, 86.3600 mm): PTH pad 2 [Net-(J6-Pad2)] of J6
+[net_conflict]: Pad net (Net-(J6-Pad3)) doesn't match net given by schematic (Net-(J6-Pin_3))
+    Local override; warning
+    @(175.2600 mm, 91.4400 mm): PTH pad 3 [Net-(J6-Pad3)] of J6
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/TIP120-D.PDF')
+    Local override; warning
+    @(119.3800 mm, 48.2600 mm): Footprint Q1
+[net_conflict]: Pad net (Net-(Q1-Pad1)) doesn't match net given by schematic (Net-(Q1-B))
+    Local override; warning
+    @(119.3800 mm, 48.2600 mm): PTH pad 1 [Net-(Q1-Pad1)] of Q1
+[net_conflict]: Pad net (Net-(D3-Pad2)) doesn't match net given by schematic (Net-(D3-A))
+    Local override; warning
+    @(121.9200 mm, 48.2600 mm): PTH pad 2 [Net-(D3-Pad2)] of Q1
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.onsemi.com/pub/Collateral/PN2222-D.PDF')
+    Local override; warning
+    @(129.5400 mm, 76.2000 mm): Footprint Q2
+[net_conflict]: Pad net (Net-(Q2-Pad2)) doesn't match net given by schematic (Net-(Q2-B))
+    Local override; warning
+    @(128.2700 mm, 77.4700 mm): PTH pad 2 [Net-(Q2-Pad2)] of Q2
+[net_conflict]: Pad net (Net-(D4-Pad2)) doesn't match net given by schematic (Net-(D4-A))
+    Local override; warning
+    @(129.5400 mm, 78.7400 mm): PTH pad 3 [Net-(D4-Pad2)] of Q2
+[net_conflict]: Pad net (Net-(Q1-Pad1)) doesn't match net given by schematic (Net-(Q1-B))
+    Local override; warning
+    @(126.7200 mm, 60.9600 mm): Pad 2 [Net-(Q1-Pad1)] of R1 on F.Cu
+[net_conflict]: Pad net (Net-(Q2-Pad2)) doesn't match net given by schematic (Net-(Q2-B))
+    Local override; warning
+    @(126.7200 mm, 71.1200 mm): Pad 2 [Net-(Q2-Pad2)] of R2 on F.Cu
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf')
+    Local override; warning
+    @(139.7000 mm, 73.6600 mm): Footprint RL1
+[net_conflict]: Pad net (Net-(J5-Pad1)) doesn't match net given by schematic (Net-(J5-Pin_1))
+    Local override; warning
+    @(154.7000 mm, 73.6600 mm): PTH pad 2 [Net-(J5-Pad1)] of RL1
+[net_conflict]: Pad net (Net-(J5-Pad2)) doesn't match net given by schematic (Net-(J5-Pin_2))
+    Local override; warning
+    @(159.7000 mm, 73.6600 mm): PTH pad 3 [Net-(J5-Pad2)] of RL1
+[net_conflict]: Pad net (Net-(J5-Pad3)) doesn't match net given by schematic (Net-(J5-Pin_3))
+    Local override; warning
+    @(164.7000 mm, 73.6600 mm): PTH pad 4 [Net-(J5-Pad3)] of RL1
+[net_conflict]: Pad net (Net-(J5-Pad3)) doesn't match net given by schematic (Net-(J5-Pin_3))
+    Local override; warning
+    @(164.7000 mm, 66.1600 mm): PTH pad 5 [Net-(J5-Pad3)] of RL1
+[net_conflict]: Pad net (Net-(J5-Pad2)) doesn't match net given by schematic (Net-(J5-Pin_2))
+    Local override; warning
+    @(159.7000 mm, 66.1600 mm): PTH pad 6 [Net-(J5-Pad2)] of RL1
+[net_conflict]: Pad net (Net-(J5-Pad1)) doesn't match net given by schematic (Net-(J5-Pin_1))
+    Local override; warning
+    @(154.7000 mm, 66.1600 mm): PTH pad 7 [Net-(J5-Pad1)] of RL1
+[net_conflict]: Pad net (Net-(D4-Pad2)) doesn't match net given by schematic (Net-(D4-A))
+    Local override; warning
+    @(139.7000 mm, 66.1600 mm): PTH pad 8 [Net-(D4-Pad2)] of RL1
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf')
+    Local override; warning
+    @(139.7000 mm, 99.0600 mm): Footprint RL2
+[net_conflict]: Pad net (Net-(J6-Pad1)) doesn't match net given by schematic (Net-(J6-Pin_1))
+    Local override; warning
+    @(154.7000 mm, 99.0600 mm): PTH pad 2 [Net-(J6-Pad1)] of RL2
+[net_conflict]: Pad net (Net-(J6-Pad2)) doesn't match net given by schematic (Net-(J6-Pin_2))
+    Local override; warning
+    @(159.7000 mm, 99.0600 mm): PTH pad 3 [Net-(J6-Pad2)] of RL2
+[net_conflict]: Pad net (Net-(J6-Pad3)) doesn't match net given by schematic (Net-(J6-Pin_3))
+    Local override; warning
+    @(164.7000 mm, 99.0600 mm): PTH pad 4 [Net-(J6-Pad3)] of RL2
+[net_conflict]: Pad net (Net-(J6-Pad3)) doesn't match net given by schematic (Net-(J6-Pin_3))
+    Local override; warning
+    @(164.7000 mm, 91.5600 mm): PTH pad 5 [Net-(J6-Pad3)] of RL2
+[net_conflict]: Pad net (Net-(J6-Pad2)) doesn't match net given by schematic (Net-(J6-Pin_2))
+    Local override; warning
+    @(159.7000 mm, 91.5600 mm): PTH pad 6 [Net-(J6-Pad2)] of RL2
+[net_conflict]: Pad net (Net-(J6-Pad1)) doesn't match net given by schematic (Net-(J6-Pin_1))
+    Local override; warning
+    @(154.7000 mm, 91.5600 mm): PTH pad 7 [Net-(J6-Pad1)] of RL2
+[net_conflict]: Pad net (Net-(D4-Pad2)) doesn't match net given by schematic (Net-(D4-A))
+    Local override; warning
+    @(139.7000 mm, 91.5600 mm): PTH pad 8 [Net-(D4-Pad2)] of RL2
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.soselectronic.cz/a_info/resource/d/pc817.pdf')
+    Local override; warning
+    @(115.5700 mm, 60.9600 mm): Footprint U1
+[net_conflict]: Pad net (Net-(D1-Pad1)) doesn't match net given by schematic (Net-(D1-K))
+    Local override; warning
+    @(115.5700 mm, 60.9600 mm): PTH pad 1 [Net-(D1-Pad1)] of U1
+[net_conflict]: Pad net (Net-(D1-Pad2)) doesn't match net given by schematic (Net-(D1-A))
+    Local override; warning
+    @(115.5700 mm, 63.5000 mm): PTH pad 2 [Net-(D1-Pad2)] of U1
+[net_conflict]: Pad net (Net-(Q1-Pad1)) doesn't match net given by schematic (Net-(Q1-B))
+    Local override; warning
+    @(123.1900 mm, 60.9600 mm): PTH pad 4 [Net-(Q1-Pad1)] of U1
+[footprint_symbol_field_mismatch]: Field 'Datasheet' differs (PCB: '', Schematic: 'http://www.soselectronic.cz/a_info/resource/d/pc817.pdf')
+    Local override; warning
+    @(115.5700 mm, 71.1200 mm): Footprint U2
+[net_conflict]: Pad net (Net-(D2-Pad1)) doesn't match net given by schematic (Net-(D2-K))
+    Local override; warning
+    @(115.5700 mm, 71.1200 mm): PTH pad 1 [Net-(D2-Pad1)] of U2
+[net_conflict]: Pad net (Net-(D2-Pad2)) doesn't match net given by schematic (Net-(D2-A))
+    Local override; warning
+    @(115.5700 mm, 73.6600 mm): PTH pad 2 [Net-(D2-Pad2)] of U2
+[net_conflict]: Pad net (Net-(Q2-Pad2)) doesn't match net given by schematic (Net-(Q2-B))
+    Local override; warning
+    @(123.1900 mm, 71.1200 mm): PTH pad 4 [Net-(Q2-Pad2)] of U2
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(160.6550 mm, 57.7850 mm): Footprint G***
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

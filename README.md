@@ -2,6 +2,8 @@
 
 > **Arc One commissioning hold** — The stock Y endstop configuration overwrites the first switch assignment in the referenced firmware. Keep the system off hardware until the [homing and cabinet review](hardware/arc_one/pilot/cabinet/README.md) is resolved.
 
+[Two-way motion and calibration bench](docs/build/10-feedback-bench.md) · [Passive encoder recorder](firmware/recorder/) · [Calibration coupon drawing](cad/arc_one/out/OW-G01.pdf) · [STEP model](cad/arc_one/out/OW-G01.step)
+
 [LinuxCNC motion simulation](motion/README.md) · [Isolated test PCB](hardware/arc_one/pilot/outputs/README.md) · [Seven cabinet sheets](hardware/arc_one/pilot/cabinet/cabinet-review.pdf) · [Validation register](hardware/arc_one/pilot/validation.csv)
 
 **An open, teachable robotic TIG welding cell built on the [PAROL6](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm) 6-axis arm.**

@@ -1,0 +1,13 @@
+{
+  "sensor": "groove",
+  "x_start_mm": 143,
+  "y_nominal_mm": 290,
+  "z_mm": 100,
+  "stations": 95,
+  "spacing_mm": 1,
+  "speed_mm_s": 3,
+  "lead_mm": 30,
+  "center_index": 1024,
+  "mm_per_index": 0.01,
+  "sensor_y_mm": 0
+}

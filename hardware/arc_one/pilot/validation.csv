@@ -14,3 +14,5 @@ V12,Weld quality,Qualify process and inspect coupons against agreed criteria,App
 V13,Duet Y endstops,Resolve duplicate definitions and verify both ordered switch-driver pairings,Installed firmware and independent polarity plus open-wire and stopping evidence,HOLD
 V14,OW-ISO,Check LED current and both load pairs on an isolated dummy fixture,Independent test of sequencing overlap open-wire stuck requests and failed shunts,OPEN
 V15,Motion integration,Validate synchronized producer deadlines actual position and latched fault stop policy,Measured control timing and physical stop records with no automatic restart,OPEN
+V16,Encoder recorder,Verify conditioned quadrature inputs and witness timing with an independent logic analyzer,Count direction and rate sweep plus dropped edges and host framing records,OPEN
+V17,OW-G01 coupon,Measure datum and actual groove positions independently,As-built metrology plus repeatability and withheld errors at both leads,OPEN

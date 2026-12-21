@@ -19,6 +19,17 @@ SCHEMA = "openweld.arc_one.dry_plan.v1"
 def add_tracking(sub):
     root = sub.add_parser("track", help="Arc One offline and online tracking (no hardware)")
     commands = root.add_subparsers(dest="action", required=True)
+    head = commands.add_parser("calibrate-head", help="estimate offsets from OW-G01 recordings")
+    for flag in ("input", "setup", "out"):
+        head.add_argument("--" + flag, type=Path, required=True)
+    for axis in "xy":
+        head.add_argument("--datum-" + axis + "-mm", type=float, required=True)
+    head.set_defaults(fn=run)
+    cap = commands.add_parser("audit-capture", help="review a saved OWCAP1 quadrature and strobe log")
+    for flag in ("input", "setup", "gauge", "out"):
+        cap.add_argument("--" + flag, type=Path, required=True)
+    cap.add_argument("--plan", type=Path, help="optional matching offline reference")
+    cap.set_defaults(fn=run)
     audit = commands.add_parser("audit-ri", help="check a steady TIG travel recording, no device access")
     audit.add_argument("--input", type=Path, required=True)
     audit.add_argument("--word-order", choices=["little", "big"], required=True)
@@ -125,7 +136,29 @@ def measurements(a, setup, expected=None):
 
 def run(a):
     try:
-        if a.action == "audit-ri":
+        if a.action == "calibrate-head":
+            from .head_gauge import review
+
+            setup = Setup(**yaml.safe_load(a.setup.read_text()))
+            record = review(setup, a.input, a.datum_x_mm, a.datum_y_mm)
+            write(a.out, record)
+            result = {k: v for k, v in record.items() if k != "readings"}
+        elif a.action == "audit-capture":
+            from .recorder import audit
+
+            setup = Setup(**yaml.safe_load(a.setup.read_text()))
+            reference = None
+            if a.plan:
+                other, reference = read_plan(a.plan)
+                if setup != other:
+                    raise ValueError("reference setup differs from capture")
+            with a.input.open() as stream:
+                record = audit(stream, setup, json.loads(a.gauge.read_text()), reference)
+            write(a.out, record)
+            result = {
+                k: v for k, v in record.items() if k not in ("trigger_poses", "x_gauge", "y_gauge")
+            }
+        elif a.action == "audit-ri":
             from .pilot import audit_status
 
             with a.input.open() as stream:

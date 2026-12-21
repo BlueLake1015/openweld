@@ -1,0 +1,116 @@
+{
+  "review_only": true,
+  "nominal_lead_mm": 60,
+  "estimated_lead_mm": 60.640777689442594,
+  "estimated_sensor_y_mm": -0.34856235534019553,
+  "fit_peak_mm": 0.0074874249937116055,
+  "holdout_peak_mm": 0.008464066361625805,
+  "readings": [
+    {
+      "nominal_x_mm": -48.0,
+      "root_index": 784.4281977516993,
+      "difference_mm": -0.44126000179497504,
+      "slope": 0.15,
+      "held_out": false,
+      "residual_mm": 0.0034190069616099883
+    },
+    {
+      "nominal_x_mm": -40.0,
+      "root_index": 901.3844115162509,
+      "difference_mm": -0.45314307511821084,
+      "slope": 0.15,
+      "held_out": true,
+      "residual_mm": -0.008464066361625805
+    },
+    {
+      "nominal_x_mm": -32.0,
+      "root_index": 1058.259845691401,
+      "difference_mm": -0.4396871308578693,
+      "slope": 0.15,
+      "held_out": false,
+      "residual_mm": 0.004991877898715719
+    },
+    {
+      "nominal_x_mm": -24.0,
+      "root_index": 1145.503261762799,
+      "difference_mm": -0.44560246862319897,
+      "slope": 0.15,
+      "held_out": false,
+      "residual_mm": -0.0009234598666139349
+    },
+    {
+      "nominal_x_mm": -16.0,
+      "root_index": 1296.8325190449616,
+      "difference_mm": -0.44238200678736117,
+      "slope": 0.15,
+      "held_out": true,
+      "residual_mm": 0.002297001969223861
+    },
+    {
+      "nominal_x_mm": -8.0,
+      "root_index": 1405.6767421634001,
+      "difference_mm": -0.45216643375029664,
+      "slope": 0.15,
+      "held_out": false,
+      "residual_mm": -0.0074874249937116055
+    },
+    {
+      "nominal_x_mm": 8.0,
+      "root_index": 1372.7330429799,
+      "difference_mm": -0.25926298983933993,
+      "slope": -0.15,
+      "held_out": false,
+      "residual_mm": -0.006817287915533904
+    },
+    {
+      "nominal_x_mm": 16.0,
+      "root_index": 1261.5637132579811,
+      "difference_mm": -0.247344231993452,
+      "slope": -0.15,
+      "held_out": true,
+      "residual_mm": 0.005101469930354013
+    },
+    {
+      "nominal_x_mm": 24.0,
+      "root_index": 1135.945425798317,
+      "difference_mm": -0.24674665149112807,
+      "slope": -0.15,
+      "held_out": false,
+      "residual_mm": 0.00569905043267796
+    },
+    {
+      "nominal_x_mm": 32.0,
+      "root_index": 1002.8385017380654,
+      "difference_mm": -0.2522006033769685,
+      "slope": -0.15,
+      "held_out": false,
+      "residual_mm": 0.0002450985468375466
+    },
+    {
+      "nominal_x_mm": 40.0,
+      "root_index": 885.9370472917069,
+      "difference_mm": -0.24841434295973386,
+      "slope": -0.15,
+      "held_out": true,
+      "residual_mm": 0.004031358964072168
+    },
+    {
+      "nominal_x_mm": 48.0,
+      "root_index": 755.6223550790353,
+      "difference_mm": -0.2515725629877874,
+      "slope": -0.15,
+      "held_out": false,
+      "residual_mm": 0.0008731389360186192
+    }
+  ],
+  "scanner": {
+    "serial": "SYNTHETIC-25-BL",
+    "frame_id": "scancontrol_frame",
+    "height_units_per_mm": 100.0,
+    "reference_z_mm": 85.0
+  },
+  "coupon_center_mm": [
+    180.0,
+    290.0
+  ]
+}

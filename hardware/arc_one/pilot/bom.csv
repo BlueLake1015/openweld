@@ -21,3 +21,7 @@ EX1,1,Fume extraction and flow proving,unspecified,measure capture at torch unde
 OW-ISO,1,Isolated output diagnostic board A,bench only,no production or welder interface
 ISO-U1-U2,2,Panasonic AQY212EH DIP4,bench only,confirm polarity pin spacing leakage and timing
 ISO-Q1-Q4,4,Diodes DMG2302UK SOT23,bench only,confirm land pattern and temperature range
+CAP1,1,Separate Pico RP2040 passive recorder,bench concept,conditioned 3.3 V signals only and no field connection
+COND1,1,Isolated input conditioning fixture,unspecified,match actual encoder and trigger electrical characteristics
+ENC-X-Y,2,Independent carriage position encoders,unspecified,measure working travel resolution and mounting repeatability
+OW-G01,1,Translation calibration coupon,design review,material tolerance and independent metrology open

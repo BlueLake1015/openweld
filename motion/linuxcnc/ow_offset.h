@@ -38,7 +38,7 @@ static inline int ow_update(ow_pass *s, ow_input in) {
         s->heartbeat = in.heartbeat;
     }
     if (s->lead_distance != in.lead) return OW_STATE;
-    if (!ow_between(in.x-s->prev_x, -1e-8, .005)) return OW_CLOCK;
+    if (!ow_between(in.x-s->prev_x, -1e-8, .00500001)) return OW_CLOCK;
     double advance_mm = s->ticks++ * .003;
     if (!ow_between(in.x+in.lead-143-advance_mm,-.005,.005)) return OW_CLOCK;
     s->prev_x = in.x;

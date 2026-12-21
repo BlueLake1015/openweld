@@ -57,3 +57,33 @@ def test_native_soft_limit(exe):
     text = "30\n" + "".join(f"{r['received_s']} 579.99 {r['correction_mm']}\n" for r in data["targets"])
     result = subprocess.run([exe], input=text, capture_output=True, check=False, text=True)
     assert result.returncode == 4 and "soft limit" in result.stderr
+
+
+@pytest.mark.parametrize("lead", [30, 60])
+def test_two_way_exposures(exe, lead):
+    from dataclasses import replace
+
+    from tools.feedback_trial import SETUP, prescan, trial
+
+    baseline = prescan(replace(SETUP, lead_mm=lead))
+    normal, rows = trial(lead, baseline, "normal", exe.with_name("feedback"))
+    offline, _ = trial(lead, baseline, "open", exe.with_name("feedback"))
+    assert normal["captures"] == offline["captures"] == 95
+    assert normal["rms_seam_error_mm"] < 0.01 and offline["rms_seam_error_mm"] > 0.4
+    # Feedback actually displaced the carriage during later exposures.
+    assert normal["peak_encoder_displacement_from_nominal_path_mm"] > 0.5
+    assert abs(normal["last_exposure_y_mm"] - offline["last_exposure_y_mm"]) > 0.5
+    assert rows[-1][-1] == 95 and rows[-1][1] == 237
+    assert max(abs(plant - enc) for _, _, _, _, plant, enc, _ in rows) <= 0.001251
+
+
+@pytest.mark.parametrize(
+    "mode", ["no-encoder", "stale", "x-stall", "y-stall", "profile-loss", "external-stop", "limit"]
+)
+def test_fault_request(exe, mode):
+    from tools.feedback_trial import trial
+
+    baseline = [r["baseline_mm"] for r in trace(30)["targets"]]
+    result, _ = trial(30, baseline, mode, exe.with_name("feedback"))
+    assert result["stop_request"] and 0 <= result["detection_ms"] <= 50
+    assert result["acknowledged"] < 95

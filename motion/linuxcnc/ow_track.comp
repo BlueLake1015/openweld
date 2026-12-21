@@ -5,7 +5,14 @@ pin in bit begin-pass;
 pin in bit sample-valid;
 pin in bit axes-homed;
 pin in bit offset-limited;
-pin in float x-position;
+pin in float x-position "Measured carriage X, mm";
+pin in float y-position "Measured carriage Y, mm";
+pin in float commanded-x "Time-aligned commanded X, mm";
+pin in float commanded-y "Time-aligned commanded Y including applied offset, mm";
+pin in bit encoder-valid;
+pin in u32 encoder-sequence;
+pin in bit external-abort;
+pin out bit stop-request "Latched diagnostic, no independent stop function";
 pin in float lead-mm;
 pin in float correction-mm;
 pin in float applied-mm;
@@ -17,16 +24,19 @@ pin out u32 fault-code;
 pin out bit finished;
 function _;
 ;;
-#include "ow_offset.h"
-static ow_pass pass;
+#include "ow_feedback.h"
+static ow_supervised guard;
 FUNCTION(_) {
-    if (!pass.active && !begin_pass && !pass.fault) return;
-    if (period != 1000000 && !pass.fault) pass.fault = OW_CLOCK;
+    if (!guard.pass.active && !begin_pass && !guard.pass.fault) return;
+    if (period != 1000000 && !guard.pass.fault) guard.pass.fault = OW_CLOCK;
     ow_input sample = {x_position,lead_mm,correction_mm,applied_mm,
                        sequence,source_heartbeat,begin_pass && sample_valid,axes_homed,offset_limited};
-    ow_tick(&pass, sample);
-    y_counts=pass.counts;
-    acknowledged=pass.ack;
-    fault_code=pass.fault;
-    finished=pass.done;
+    ow_feedback fb = {encoder_sequence,encoder_valid,external_abort,
+                      commanded_x,commanded_y,x_position,y_position};
+    ow_supervise(&guard,sample,fb);
+    stop_request = guard.pass.fault != 0;
+    y_counts=guard.pass.counts;
+    acknowledged=guard.pass.ack;
+    fault_code=guard.pass.fault;
+    finished=guard.pass.done && !guard.pass.fault;
 }

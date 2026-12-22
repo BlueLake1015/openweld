@@ -77,7 +77,7 @@ python -m tools.desk_copy backup.sqlite restored.sqlite
 python -m tools.verify_station --full
 ```
 
-The full check propagates its Python environment to shell subprocesses. For floating-point values in the curve data, fiducials and variable path it permits an absolute difference up to 1e-12 across numerical libraries. It checks structure, integer and Boolean fields exactly. The full check rebuilds the native programs, compares generated software and material records, runs the legacy matrices and executes pytest. CAD, KiCad, browser and ARM checks are separate. The following optional commands regenerate the review in a working copy. Obtain the pinned source STEP via the engineering archive or `python tools/fetch_arc_one.py`. Use a new cache filename after a CAD change. The combined ZIP destination must be absent.
+The full check propagates its Python environment to shell subprocesses. For floating-point values in the curve data, fiducials, replay payload and variable path it permits an absolute difference up to 1e-12 across numerical libraries. It checks structure, integer and Boolean fields exactly. The full check rebuilds the native programs, compares generated software and material records, runs the legacy matrices and executes pytest. CAD, KiCad, browser and ARM checks are separate. The following optional commands regenerate the review in a working copy. Obtain the pinned source STEP via the engineering archive or `python tools/fetch_arc_one.py`. Use a new cache filename after a CAD change. The combined ZIP destination must be absent.
 
 ```bash
 python -m cad.arc_one.extension

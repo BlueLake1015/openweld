@@ -30,6 +30,14 @@ def same_geometry(left, right):
     return left == right
 
 
+def same_replay(left, right):
+    """Compare only the embedded JSON numerically. Require the exact HTML template."""
+    prefix, suffix = (ROOT / "tools/replay.html").read_bytes().split(b"__PAYLOAD__")
+    if not all(page.startswith(prefix) and page.endswith(suffix) for page in (left, right)):
+        return False
+    return same_geometry(*(json.loads(page[len(prefix) : -len(suffix)]) for page in (left, right)))
+
+
 def verify(full=False):
     checks = []
 
@@ -49,10 +57,14 @@ def verify(full=False):
                 left, right = (dest / filename).read_bytes(), (files / filename).read_bytes()
                 if filename.endswith(".gz"):
                     left, right = gzip.decompress(left), gzip.decompress(right)
-                if left != right and not (
-                    filename in {"curve-review.json", "path.json", "curve.json.gz", "fiducials.json"}
-                    and same_geometry(json.loads(left), json.loads(right))
-                ):
+                if filename == "replay.html":
+                    equal = same_replay(left, right)
+                else:
+                    equal = left == right or (
+                        filename in {"curve-review.json", "path.json", "curve.json.gz", "fiducials.json"}
+                        and same_geometry(json.loads(left), json.loads(right))
+                    )
+                if not equal:
                     raise ValueError(f"{filename} differs from recorded evidence")
                 checks.append(filename)
 

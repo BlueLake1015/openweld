@@ -97,3 +97,12 @@ def test_geometry_comparison():
     for other in ({"p": [0.1 + 1e-10]}, {"p": [0.1, 0.2]}, {"q": [0.1]}, {"p": [float("nan")]}):
         assert not same_geometry({"p": [0.1]}, other)
     assert not same_geometry({"release": False}, {"release": 0})
+
+
+def test_replay_template():
+    from tools.verify_station import same_replay
+
+    page = (ROOT / "tools/replay.html").read_bytes().replace(b"__PAYLOAD__", b'{"x":0.1,"fault":0}')
+    assert same_replay(page, page.replace(b'"x":0.1', b'"x":0.10000000000001'))
+    assert not same_replay(page, page.replace(b'"fault":0', b'"fault":1'))
+    assert not same_replay(page, page + b" ")

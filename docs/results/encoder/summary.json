@@ -1,0 +1,44 @@
+{
+  "machine_release": false,
+  "simulation_only": true,
+  "sample_ns": 200,
+  "edge_spacing_ns": 1038,
+  "reference_cases": 80,
+  "legacy": {
+    "correct": 22,
+    "phase fault": 24,
+    "wrong": 34
+  },
+  "sweep_cases": 6400,
+  "faults": 20,
+  "passes": {
+    "scan": {
+      "machine_release": false,
+      "simulation_only": true,
+      "pairs": 475,
+      "peak_quantization_mm": [
+        0.0005,
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "ticks": 140592850,
+      "changes": 95447,
+      "model_peak_pending_words": 2
+    },
+    "follow": {
+      "machine_release": false,
+      "simulation_only": true,
+      "pairs": 475,
+      "peak_quantization_mm": [
+        0.0005,
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "ticks": 140592850,
+      "changes": 95447,
+      "model_peak_pending_words": 2
+    }
+  }
+}

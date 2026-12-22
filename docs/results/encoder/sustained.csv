@@ -1,0 +1,3 @@
+spacing_ns,per_axis,expected_x,x,y1,y2,z,interpretation
+1038,100000,100000,100000,-100000,100000,-100000,ideal drain
+30,4,4,0,0,0,0,outside model - missed

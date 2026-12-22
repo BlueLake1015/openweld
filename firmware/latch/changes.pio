@@ -1,0 +1,24 @@
+; SPDX-License-Identifier: Apache-2.0
+; One 16-bit snapshot every 25 sysclk cycles. X keeps the last snapshot.
+; OSR holds the inverted sample number. Both branches spend four cycles
+; between the comparison and countdown unless the joined RX FIFO stalls.
+.program ow_changes
+    mov x, ~null
+    mov osr, ~null
+.wrap_target
+    mov isr, null
+    in pins, 16
+    mov y, isr
+    jmp x!=y changed
+    jmp countdown [3]
+changed:
+    mov x, y
+    push block
+    mov isr, ~osr
+    push block
+countdown:
+    mov y, osr
+    jmp y-- save
+save:
+    mov osr, y [14]
+.wrap

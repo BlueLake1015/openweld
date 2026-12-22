@@ -1,5 +1,5 @@
 id,work_package,engineering_result,remaining_evidence
-P01,Encoder interface,Signed X Y1 Y2 Z count calibration plus time bracket registration and EA4 bench study,Measured encoder waveforms commissioning survey alarm receiver and common clock
+P01,Encoder interface,Signed axis calibration and OWLAT3 PIO simulation with 950 exposure records and buffer fault trials,Measured encoder waveforms commissioning survey alarm receiver and common clock
 P02,Supervisor,OW-SUP carrier and compiled diagnostic firmware,Validate physical input chain and independent final elements
 P03,Protection,Ten function holds plus 20480 abstract restart transitions,Site risk assessment independent protection design and validated fault response
 P04,Power,143.68 W shared allocation rejected and separate 150 W host candidate added,Service data protection coordination bonding heat rise
@@ -13,7 +13,7 @@ P11,Controller,7I95T and EM542S study with 16 torque scenarios and 32 pulse circ
 P12,Motion,Limited T30 replay plus 1 ms native model with full baseline and four simulated encoders,Mesa machine integration independent scales latency and stop tests
 P13,Acquisition,Moving profile reader with five independent signed encoder brackets per station and paired replay,Licensed vendor SDK and exact scanner mode timestamp acquisition and measured exposure chain
 P14,Power source,Compiled virtual IEC instance retaining heartbeat and job across two sections and gap faults,Exact GSDML options OEM field mapping controller project and independent plant tests
-P15,Firmware,Four Pico firmware targets cross-built plus host replay tests,Board-level testing and final hardware mapping
+P15,Firmware,Six Pico targets cross-built including a 5 MHz event recorder with instruction-level simulation,Board-level testing and final hardware mapping
 P16,HIL,Virtual scanner and lagged axes coupled to a persistent peer in 34 moving trials,Physical loop and timing qualification
 P17,Arc light,Burst consensus and controlled reflections plus learned detector benchmark,Independent labeled industrial data and measured false accept rates
 P18,Zero gap,Visible-line height and intensity experiments,Unmarked stainless detection and physical trials

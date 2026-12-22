@@ -1,0 +1,21 @@
+case,reason,code,sampler_tick
+held gate,sync,4,0
+stale timestamp,time,5,20
+lost valid,input,6,100
+two bit jump,phase,7,100
+fast adjacent edges,rate,8,59
+coincident,ambiguous,9,100
+one tick before,ambiguous,9,100
+one tick after,ambiguous,9,101
+bad code,code,10,10100
+tag changes high,code,10,140
+short pulse,width,11,199
+long pulse,width,11,50101
+missing exposures,count,12,310
+early repeat,cadence,13,10049
+late repeat,cadence,13,10151
+open gate timeout,time,5,200000020
+transport overrun,overrun,16,0
+transport stall,stall,14,0
+transport dma,dma,15,0
+transport time,time,5,0

@@ -106,6 +106,21 @@ def verify(full=False):
             ],
             OUT.parent / "vendor",
         )
+        run(
+            "edge_trial",
+            [
+                "summary.json",
+                "comparison.csv",
+                "backlog.csv",
+                "sustained.csv",
+                "staggered.csv",
+                "faults.csv",
+                "scan.owlat3",
+                "follow.owlat3",
+                "inspect.html",
+            ],
+            OUT.parent / "encoder",
+        )
         if full:
             run("coupled", ["coupled.json"], validation)
             run("moving_trial", ["scan.jsonl.gz", "follow.jsonl.gz", "motion.csv", "runs.json"], moving)
@@ -138,6 +153,7 @@ def verify(full=False):
                 "tests/test_buildup.py",
                 "tests/test_review64.py",
                 "tests/test_vendor.py",
+                "tests/test_edge.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

@@ -1,5 +1,7 @@
 # Batch 15 · Vendor and site review
 
+The [OWLAT3 follow-up](22-encoder.md) revisits the 100 kHz recorder limitation below using a separate 5 MHz simulation and firmware target. Physical verification is still pending.
+
 **Engineering hold.** The [three review sheets](../results/vendor/interfaces.pdf) summarize scanner alignment, the drive pattern and an encoder timing failure. The [candidate register](../results/vendor/selection.csv) retains nine pending selections. No field configuration, purchasing decision, safety approval or fabrication authorization follows from these checks.
 
 ## 65 · Manufacturer geometry

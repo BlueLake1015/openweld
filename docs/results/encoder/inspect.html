@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWeld • Encoder timing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#153448;font:15px/1.5 system-ui,sans-serif}
+main,header div{width:min(1060px,94%);margin:auto}header{background:#123548;color:white;padding:18px 0}
+header div,.bar,.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header span{font-size:13px;font-weight:bold;color:#91ecd6;letter-spacing:1px}h1{font-size:clamp(23px,3vw,32px);margin:22px 0 2px}
+h2{font-size:19px;margin:0}p{color:#496174;margin:6px 0}main{padding-bottom:30px}
+section,.stat{background:white;border-radius:12px;padding:18px;border:1px solid #d5e0e6;margin:14px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}
+.stat{margin:0;font-size:14px}.stat b{display:block;font:700 28px/1.4 system-ui;color:#006962}.stat:first-child b{color:#a63d21}
+.options{margin:18px 0;background:#f0f5f7;padding:12px;border-radius:8px}label,select,output{font:600 14px system-ui}
+select{background:white;color:#153448;border:1px solid #aebfca;padding:6px;border-radius:6px}input{flex:1;min-width:100px;accent-color:#00776a}
+#clock{display:block;width:100%;height:230px}.readout{border-left:4px solid #00776a;background:#edf7f6;color:#14434b;padding:12px 14px;font-weight:600}
+#load{font-weight:bold;font-variant-numeric:tabular-nums;margin:13px 0}#note{margin-top:8px}
+@media(max-width:620px){.metrics{gap:6px}.stat{padding:10px;font-size:12px}.stat b{font-size:20px}section{padding:13px}.options{gap:9px}.options label:first-child{width:100%}#clock{height:248px}}
+</style>
+<header><div><b>OPENWELD &nbsp; / &nbsp; OW-LAT</b><span>SIMULATION ONLY &nbsp; · &nbsp; V71</span></div></header>
+<main>
+<h1>What the encoder recorder sees</h1>
+<p>Choose a burst and move its first transition between the old recorder’s samples. Each transition advances the simulated encoder by one count.</p>
+<div class="metrics">
+<div class="stat">100 kHz correct<b id="old"></b>Reference cases</div>
+<div class="stat">5 MHz correct<b id="new"></b>Same 80 cases</div>
+<div class="stat">Exposures checked<b id="frames"></b>Two virtual passes</div>
+</div>
+<section>
+<div class="bar"><h2>One quadrature pair</h2><span>1,038 ns between transitions</span></div>
+<div class="options">
+<label>Transitions &nbsp;<select id="edges"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<label for="offset">Start offset</label><input id="offset" type="range" min="0" max="19" value="4"><output id="delay"></output>
+</div>
+<canvas id="clock" aria-label="The two input signals and sample instants of the old and new recorders"></canvas>
+<p id="verdict" class="readout"></p>
+<p id="note">Ticks show sample instants. Filled circles show a changed input since the previous sample. Edges exactly on a sample are counted at that instant in this model.</p>
+</section>
+<section>
+<div class="bar"><h2>Four-axis buffer stress</h2><label>CPU cycles per event &nbsp;<select id="budget"></select></label></div>
+<div id="load"></div>
+<p>These simulated budgets describe how often a consumer can read one event. Actual Pico throughput, electrical timing and synchronization still require bench measurements. The firmware rejects an overrun.</p>
+</section>
+<p>A 30 ns spacing test deliberately puts four transitions between 5 MHz samples. The result is zero counts. Neither recorder can reconstruct changes it never observed.</p>
+</main>
+<script>
+"use strict";
+const d={"summary":{"machine_release":false,"simulation_only":true,"sample_ns":200,"edge_spacing_ns":1038,"reference_cases":80,"legacy":{"correct":22,"phase fault":24,"wrong":34},"sweep_cases":6400,"faults":20,"passes":{"scan":{"machine_release":false,"simulation_only":true,"pairs":475,"peak_quantization_mm":[0.0005,0.0005,0.0005,0.0005],"ticks":140592850,"changes":95447,"model_peak_pending_words":2},"follow":{"machine_release":false,"simulation_only":true,"pairs":475,"peak_quantization_mm":[0.0005,0.0005,0.0005,0.0005],"ticks":140592850,"changes":95447,"model_peak_pending_words":2}}},"cases":[{"edges":"1","offset_ns":"100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"1100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"1600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"2100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"2600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"3100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"3600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"4100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"4600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"5100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"5600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"6100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"6600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"7100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"7600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"8100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"8600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"9100","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"1","offset_ns":"9600","old_count":"1","old_result":"correct","new_count":"1"},{"edges":"2","offset_ns":"100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"1100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"1600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"2100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"2600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"3100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"3600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"4100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"4600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"5100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"5600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"6100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"6600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"7100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"7600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"8100","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"8600","old_count":"","old_result":"phase fault","new_count":"2"},{"edges":"2","offset_ns":"9100","old_count":"2","old_result":"correct","new_count":"2"},{"edges":"2","offset_ns":"9600","old_count":"2","old_result":"correct","new_count":"2"},{"edges":"3","offset_ns":"100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"1100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"1600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"2100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"2600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"3100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"3600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"4100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"4600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"5100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"5600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"6100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"6600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"7100","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"7600","old_count":"-1","old_result":"wrong","new_count":"3"},{"edges":"3","offset_ns":"8100","old_count":"","old_result":"phase fault","new_count":"3"},{"edges":"3","offset_ns":"8600","old_count":"","old_result":"phase fault","new_count":"3"},{"edges":"3","offset_ns":"9100","old_count":"","old_result":"phase fault","new_count":"3"},{"edges":"3","offset_ns":"9600","old_count":"","old_result":"phase fault","new_count":"3"},{"edges":"4","offset_ns":"100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"1100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"1600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"2100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"2600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"3100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"3600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"4100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"4600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"5100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"5600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"6100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"6600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"7100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"7600","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"8100","old_count":"","old_result":"phase fault","new_count":"4"},{"edges":"4","offset_ns":"8600","old_count":"","old_result":"phase fault","new_count":"4"},{"edges":"4","offset_ns":"9100","old_count":"0","old_result":"wrong","new_count":"4"},{"edges":"4","offset_ns":"9600","old_count":"0","old_result":"wrong","new_count":"4"}],"pressure":[{"service_cycles":"125","events":"91667","state":"partial","peak_words":"2","x":"25000","y1":"25000","y2":"-25000","z":"16667"},{"service_cycles":"250","events":"91667","state":"partial","peak_words":"2","x":"25000","y1":"25000","y2":"-25000","z":"16667"},{"service_cycles":"500","events":"91667","state":"partial","peak_words":"4","x":"25000","y1":"25000","y2":"-25000","z":"16667"},{"service_cycles":"1000","events":"91667","state":"partial","peak_words":"4","x":"25000","y1":"25000","y2":"-25000","z":"16667"},{"service_cycles":"1250","events":"91667","state":"partial","peak_words":"4","x":"25000","y1":"25000","y2":"-25000","z":"16667"},{"service_cycles":"1500","events":"45033","state":"overrun","peak_words":"8190","x":"11165","y1":"11165","y2":"-11164","z":"7443"},{"service_cycles":"2000","events":"12869","state":"overrun","peak_words":"8190","x":"2393","y1":"2393","y2":"-2392","z":"1595"}]}, el=id=>document.getElementById(id);
+el('old').textContent=d.summary.legacy.correct+" / 80";
+el('new').textContent=d.cases.filter(r=>r.new_count===r.edges).length+" / 80";
+el('frames').textContent=d.summary.passes.scan.pairs+d.summary.passes.follow.pairs;
+function draw(){
+ const n=+el("edges").value,offset=100+500*+el("offset").value;
+ const record=d.cases.find(r=>+r.edges===n&&+r.offset_ns===offset);
+ el("delay").textContent=offset+" ns";
+ const c=el("clock"),w=c.clientWidth,h=c.clientHeight,ratio=window.devicePixelRatio||1;
+ c.width=w*ratio;c.height=h*ratio;
+ const g=c.getContext("2d");g.scale(ratio,ratio);
+ const x=t=>76+(w-108)*t/20000,navy="#153448",green="#00776a",amber="#ad4223";
+ const state=t=>[0,1,3,2,0][Math.min(n,Math.max(0,Math.floor((t-offset)/1038)+1))];
+ function line(x1,y1,x2,y2,stroke,width=1){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.strokeStyle=stroke;g.lineWidth=width;g.stroke()}
+ function label(s,l,y,align="right"){g.fillStyle=navy;g.font="13px system-ui";g.textAlign=align;g.fillText(s,l,y)}
+ for(let t=0;t<=20000;t+=5000){line(x(t),6,x(t),h-30,"#ccdbe2");label(t/1000+" µs",x(t),h-10,"center")}
+ for(let bit=0;bit<2;bit++){
+  const y=43+bit*49,level=t=>y-27*((state(t)>>bit)&1);
+  label(bit?"B":"A",61,y-8);let prev=0;
+  for(let i=0;i<n;i++){
+   const t=offset+i*1038;
+   line(x(prev),level(prev),x(t),level(prev),navy,2);
+   line(x(t),level(prev),x(t),level(t),navy,2);prev=t
+  }
+  line(x(prev),level(prev),x(20000),level(prev),navy,2)
+ }
+ for(const [name,dt,y,color] of [["100 kHz",10000,129,amber],["5 MHz",200,174,green]]){
+  label(name,63,y+4);line(x(0),y,x(20000),y,"#ccdbe2");
+  for(let t=0;t<=20000;t+=dt){
+   const changed=state(t)!==state(t-dt);
+   line(x(t),y-6,x(t),y+6,color,dt===200?1:3);
+   if(changed){g.beginPath();g.arc(x(t),y,4,0,Math.PI*2);g.fillStyle=color;g.fill()}
+  }
+ }
+ const old=record.old_result==="phase fault"?"phase fault":record.old_count+" counted";
+ el("verdict").textContent=n+" expected   ·   100 kHz — "+old+"   ·   5 MHz — "+record.new_count+" counted";
+}
+function load(){
+ const r=d.pressure[el("budget").selectedIndex],over=r.state==="overrun";
+ el("load").textContent=over?"Overrun after "+r.events+" changes. Capture rejected.":"All "+r.events+" changes processed. Peak backlog "+r.peak_words+" words.";
+ el("load").style.color=over?"#ad4223":"#00776a";
+}
+for(const r of d.pressure)el("budget").add(new Option(r.service_cycles));
+el("budget").value="1250";el("budget").onchange=load;el("edges").onchange=draw;el("offset").oninput=draw;
+window.addEventListener("resize",draw);draw();load();
+</script></html>

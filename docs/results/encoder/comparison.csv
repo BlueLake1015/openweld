@@ -1,0 +1,81 @@
+edges,offset_ns,old_count,old_result,new_count
+1,100,1,correct,1
+1,600,1,correct,1
+1,1100,1,correct,1
+1,1600,1,correct,1
+1,2100,1,correct,1
+1,2600,1,correct,1
+1,3100,1,correct,1
+1,3600,1,correct,1
+1,4100,1,correct,1
+1,4600,1,correct,1
+1,5100,1,correct,1
+1,5600,1,correct,1
+1,6100,1,correct,1
+1,6600,1,correct,1
+1,7100,1,correct,1
+1,7600,1,correct,1
+1,8100,1,correct,1
+1,8600,1,correct,1
+1,9100,1,correct,1
+1,9600,1,correct,1
+2,100,,phase fault,2
+2,600,,phase fault,2
+2,1100,,phase fault,2
+2,1600,,phase fault,2
+2,2100,,phase fault,2
+2,2600,,phase fault,2
+2,3100,,phase fault,2
+2,3600,,phase fault,2
+2,4100,,phase fault,2
+2,4600,,phase fault,2
+2,5100,,phase fault,2
+2,5600,,phase fault,2
+2,6100,,phase fault,2
+2,6600,,phase fault,2
+2,7100,,phase fault,2
+2,7600,,phase fault,2
+2,8100,,phase fault,2
+2,8600,,phase fault,2
+2,9100,2,correct,2
+2,9600,2,correct,2
+3,100,-1,wrong,3
+3,600,-1,wrong,3
+3,1100,-1,wrong,3
+3,1600,-1,wrong,3
+3,2100,-1,wrong,3
+3,2600,-1,wrong,3
+3,3100,-1,wrong,3
+3,3600,-1,wrong,3
+3,4100,-1,wrong,3
+3,4600,-1,wrong,3
+3,5100,-1,wrong,3
+3,5600,-1,wrong,3
+3,6100,-1,wrong,3
+3,6600,-1,wrong,3
+3,7100,-1,wrong,3
+3,7600,-1,wrong,3
+3,8100,,phase fault,3
+3,8600,,phase fault,3
+3,9100,,phase fault,3
+3,9600,,phase fault,3
+4,100,0,wrong,4
+4,600,0,wrong,4
+4,1100,0,wrong,4
+4,1600,0,wrong,4
+4,2100,0,wrong,4
+4,2600,0,wrong,4
+4,3100,0,wrong,4
+4,3600,0,wrong,4
+4,4100,0,wrong,4
+4,4600,0,wrong,4
+4,5100,0,wrong,4
+4,5600,0,wrong,4
+4,6100,0,wrong,4
+4,6600,0,wrong,4
+4,7100,0,wrong,4
+4,7600,0,wrong,4
+4,8100,,phase fault,4
+4,8600,,phase fault,4
+4,9100,0,wrong,4
+4,9600,0,wrong,4

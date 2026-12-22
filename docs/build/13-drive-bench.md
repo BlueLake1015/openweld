@@ -1,5 +1,7 @@
 # Arc One drive, exposure and operator bench
 
+**Lifecycle update.** The AE host below is a historical reference. See the [IPC1 ordering review](23-product.md#22--purchasing-and-acceptance) before using any host or adapter assumptions.
+
 **Commissioning remains on hold.** All runs used local simulation, generated electrical signals or recorded data. The boards have no fabrication approval. No machine, PLC, scanner, motor or welding power source was connected. The [17 commissioning checks](../../hardware/arc_one/pilot/validation.csv) remain unresolved. The legacy Duet homing issue is separate from the new LinuxCNC simulation.
 
 | Phase | Deliverable | Outstanding decision |

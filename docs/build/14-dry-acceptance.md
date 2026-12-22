@@ -1,5 +1,7 @@
 # Arc One integrated dry replay
 
+**Lifecycle update.** The AE host below is a historical reference. See the [IPC1 ordering review](23-product.md#22--purchasing-and-acceptance) before using any host or adapter assumptions.
+
 **Engineering review only.** No physical welding, powered machine tests, fieldbus writes or controller installation took place. All [17 commissioning checks](../../hardware/arc_one/pilot/validation.csv) remain unresolved. The [priority ledger](../results/priorities.csv) separates simulated results from missing evidence. The [earlier drive bench](13-drive-bench.md) still describes the underlying acquisition and machine assumptions.
 
 ## Open the results

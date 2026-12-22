@@ -1,6 +1,6 @@
 id,scope,qty,part,related_M92_refs,catalog_each_EUR,constraint,release
 GAN1,cell,1,6e87e99,,,See source-bom.csv for modeled occurrences. Exclude hose clamps and donor welder and original substrate. Exclude replacement motors and separately costed mechanical parts,HOLD
-IPC1,cell,1,UNO-2484G-7531AE,IPC1,,Check current supply storage Linux support real-time jitter and mounting,HOLD
+IPC1,cell,1,UNO-2484G-7531AE,IPC1,,EOL legacy reference only. Assess UNO-2484G-7531BE separately for NIC storage real-time latency and fit,HOLD
 CNC1,cell,1,7I95T,CNC1-7I95T,318.49,https://www.welectron.com/Mesa-Electronics-7i95T-6-Axis-STEP-DIR-Encoder-Ethernet-Controller_1,HOLD
 D1-D4,cell,4,EM542S,D-X D-Y1 D-Y2 D-Z,46.00,https://www.damencnc.com/en/advanced-digital-stepper-drive-em542s-50v-4-2a-2phase/a3685,HOLD
 BUF1-4,bench,4,OW-PD2 A,,,Dummy loads only. Qualify supply bias transients output loading and timing,HOLD
@@ -62,7 +62,7 @@ B20,bench,1,B20,,,Nominal insulating plate only,HOLD
 B21,bench,8,6 OD x 10,,,M3 fasteners and stack selection pending,HOLD
 B22,bench,5,2.54 mm pitch,,,Three five-way and two three-way. Verify orientation strain relief and loading,HOLD
 S07,mechanical,1,S07,S07-hood,,60 mm assembly,HOLD
-IPCPS,cell,1,96PSA-A150W24T2,,,Verify scope of supply mains lead mounting connectors and thermal limits,HOLD
+IPCPS,cell,1,96PSA-A150W24T2,,,Legacy adapter reference. Confirm 96PSA-A150W24T2-4 for the BE study plus leads mounting and temperature,HOLD
 T30,mechanical,1,T30,T30-spine,,Spine with 12 bores,HOLD
 T31,mechanical,1,T31,T31-flange-blank,,Upper shelf blank awaiting insulated OEM flange and retention,HOLD
 T32,mechanical,1,T32,T32-scanner,,Scanner carrier at 60 mm lead only,HOLD

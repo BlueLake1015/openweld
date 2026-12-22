@@ -245,3 +245,17 @@ def test_workspace_check():
     result = check()["temporary_demo"]
     assert result["completed"] == 1 and len(result["alarms"]) == 1
     assert result["alarms"][0]["case"] == "late"
+
+
+def test_market_observations_are_separate():
+    from decimal import Decimal
+
+    rows = read(OUT / "market.csv")
+    baseline = {r["id"]: r for r in read(OUT / "takeoff.csv")}
+    assert rows[0]["status"] == "EOL" and "EOL" in baseline["IPC1"]["constraint"]
+    for row in rows:
+        item = baseline[row["id"]]
+        assert item["qty"] == row["qty"] and item["catalog_each_EUR"] == ""
+        assert row["status"] in ("EOL", "HOLD")
+        if row["unit"]:
+            assert Decimal(row["unit"]) * int(row["qty"]) == Decimal(row["extended"])

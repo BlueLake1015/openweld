@@ -1,0 +1,1258 @@
+id,motion,product,occurrence,assembly,xmin,ymin,zmin,xmax,ymax,zmax
+0,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-0.0,-0.0,-40.0,40.0,825.0,0.0
+1,fixed,V-Slot 20x40x1000 Linear Rail,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-138.0,-20.0,-40.0,862.0,0.0,0.0
+2,fixed,V-Slot 20x40x1000 Linear Rail,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,-138.0,825.0,-40.0,862.0,845.0,0.0
+3,fixed,V-Slot 40x40x825 Linear Rail,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,0.0,60.0,-865.0,40.0,100.0,-40.0
+4,fixed,V-Slot 40x40x825 Linear Rail,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,684.0,60.0,-865.0,724.0,100.0,-40.0
+5,fixed,V-Slot 20x40x1000 Linear Rail,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,-138.0,825.0,-905.0,862.0,845.0,-865.0
+6,fixed,V-Slot 20x40x1000 Linear Rail,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,-138.0,-20.0,-905.0,862.0,0.0,-865.0
+7,fixed,V-Slot 40x40x825 Linear Rail,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,0.0,550.0,-865.0,40.0,590.0,-40.0
+8,fixed,V-Slot 40x40x825 Linear Rail,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,684.0,550.0,-865.0,724.0,590.0,-40.0
+9,fixed,Cast Corner Bracket,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,589.0,-60.0,38.5,610.0,-39.0
+10,fixed,Cast Corner Bracket,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,589.0,-60.0,18.5,610.0,-39.0
+11,fixed,Cast Corner Bracket,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,589.0,-60.0,702.5,610.0,-39.0
+12,fixed,Cast Corner Bracket,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,589.0,-60.0,722.5,610.0,-39.0
+13,fixed,Cast Corner Bracket,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,589.0,-866.0,18.5,610.0,-845.0
+14,fixed,Cast Corner Bracket,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,589.0,-866.0,38.5,610.0,-845.0
+15,fixed,Cast Corner Bracket,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,589.0,-866.0,722.5,610.0,-845.0
+16,fixed,Cast Corner Bracket,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,589.0,-866.0,702.5,610.0,-845.0
+17,fixed,Cast Corner Bracket,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,530.0,-60.0,18.5,551.0,-39.0
+18,fixed,Cast Corner Bracket,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,530.0,-60.0,38.5,551.0,-39.0
+19,fixed,Cast Corner Bracket,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,99.0,-60.0,38.5,120.0,-39.0
+20,fixed,Cast Corner Bracket,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,99.0,-60.0,18.5,120.0,-39.0
+21,fixed,Cast Corner Bracket,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,40.0,-60.0,38.5,61.0,-39.0
+22,fixed,Cast Corner Bracket,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,40.0,-60.0,18.5,61.0,-39.0
+23,fixed,Cast Corner Bracket,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,99.0,-60.0,702.5,120.0,-39.0
+24,fixed,Cast Corner Bracket,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,99.0,-60.0,722.5,120.0,-39.0
+25,fixed,Cast Corner Bracket,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,530.0,-60.0,702.5,551.0,-39.0
+26,fixed,Cast Corner Bracket,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,530.0,-60.0,722.5,551.0,-39.0
+27,fixed,Cast Corner Bracket,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,40.0,-60.0,702.5,61.0,-39.0
+28,fixed,Cast Corner Bracket,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,40.0,-60.0,722.5,61.0,-39.0
+29,fixed,Cast Corner Bracket,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,530.0,-866.0,722.5,551.0,-845.0
+30,fixed,Cast Corner Bracket,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,530.0,-866.0,702.5,551.0,-845.0
+31,fixed,Cast Corner Bracket,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,530.0,-866.0,18.5,551.0,-845.0
+32,fixed,Cast Corner Bracket,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,530.0,-866.0,38.5,551.0,-845.0
+33,fixed,Cast Corner Bracket,25,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,99.0,-866.0,722.5,120.0,-845.0
+34,fixed,Cast Corner Bracket,26,ArcOne Full Assembly/Frame and Y Axis - Assembly,705.5,40.0,-866.0,722.5,61.0,-845.0
+35,fixed,Cast Corner Bracket,27,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,40.0,-866.0,702.5,61.0,-845.0
+36,fixed,Cast Corner Bracket,28,ArcOne Full Assembly/Frame and Y Axis - Assembly,685.5,99.0,-866.0,702.5,120.0,-845.0
+37,fixed,Cast Corner Bracket,29,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,40.0,-866.0,18.5,61.0,-845.0
+38,fixed,Cast Corner Bracket,30,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.5,99.0,-866.0,18.5,120.0,-845.0
+39,fixed,Cast Corner Bracket,31,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,99.0,-866.0,38.5,120.0,-845.0
+40,fixed,Cast Corner Bracket,32,ArcOne Full Assembly/Frame and Y Axis - Assembly,21.5,40.0,-866.0,38.5,61.0,-845.0
+41,fixed,Linear Rail - MGN12R 800mm_800mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-8.0,574.0,-852.5,0.0,586.0,-52.5
+42,fixed,Mount Plate - Nema 23 - 6.35mm Modified,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-65.35,575.5,-0.0,44.15,655.5,6.35
+43,fixed,Mount Plate - Nema 23 - 6.35mm Modified,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,-65.35,575.5,-911.35,44.15,655.5,-905.0
+44,fixed,Stepper Motor - Nema 23,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-63.32544,577.52456,-1013.35,12.62544,653.47544,-936.75
+45,fixed,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-35.35,605.5,-949.25,-15.35,625.5,-924.25
+46,fixed,Leadscrew - T8x4 - 960mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-29.35,611.5,-936.75,-21.35,619.5,23.25
+47,fixed,Thrust Bearing - 8 x 16 x 5 mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-33.35,607.5,6.35,-17.35,623.5,11.35
+48,fixed,Radial Ball Bearing 8 x 16 x 5 mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-33.35,607.5,-1.5,-17.35,623.5,3.5
+49,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-32.35,608.5,-8.5,-18.35,622.50001,-1.5
+50,fixed,Mount Plate - Nema 23 - 6.35mm Modified,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,679.85,575.5,0.0,789.35,655.5,6.35
+51,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,742.35,608.5,-8.5,756.35,622.50001,-1.5
+52,fixed,Thrust Bearing - 8 x 16 x 5 mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,741.35,607.5,6.35,757.35,623.5,11.35
+53,fixed,Leadscrew - T8x4 - 960mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,745.35,611.5,-936.75,753.35,619.5,23.25
+54,fixed,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,739.35,605.5,-949.25,759.35,625.5,-924.25
+55,fixed,Stepper Motor - Nema 23,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,711.37456,577.52456,-1013.35,787.32544,653.47544,-936.75
+56,fixed,Mount Plate - Nema 23 - 6.35mm Modified,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,679.85,575.5,-911.35,789.35,655.5,-905.0
+57,fixed,Screw - M5 - Low Profile_M5 x 35,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,-23.5,-14.5,14.5,13.0,-5.5
+58,fixed,Washer 15 x 5 x 2,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,-22.0,-17.5,17.5,-20.0,-2.5
+59,fixed,Screw - M5 - Low Profile_M5 x 35,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,-23.5,-14.5,34.5,13.0,-5.5
+60,fixed,Washer 15 x 5 x 2,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,-22.0,-17.5,37.5,-20.0,-2.5
+61,fixed,Screw - M5 - Low Profile_M5 x 35,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,-23.5,-34.5,14.5,13.0,-25.5
+62,fixed,Washer 15 x 5 x 2,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,-22.0,-37.5,17.5,-20.0,-22.5
+63,fixed,Screw - M5 - Low Profile_M5 x 35,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,-23.5,-34.5,34.5,13.0,-25.5
+64,fixed,Washer 15 x 5 x 2,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,-22.0,-37.5,37.5,-20.0,-22.5
+65,fixed,Washer 15 x 5 x 2,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,-22.0,-17.5,721.5,-20.0,-2.5
+66,fixed,Screw - M5 - Low Profile_M5 x 35,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,-23.5,-14.5,718.5,13.0,-5.5
+67,fixed,Washer 15 x 5 x 2,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,-22.0,-17.5,701.5,-20.0,-2.5
+68,fixed,Screw - M5 - Low Profile_M5 x 35,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,-23.5,-14.5,698.5,13.0,-5.5
+69,fixed,Washer 15 x 5 x 2,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,-22.0,-37.5,721.5,-20.0,-22.5
+70,fixed,Screw - M5 - Low Profile_M5 x 35,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,-23.5,-34.5,718.5,13.0,-25.5
+71,fixed,Washer 15 x 5 x 2,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,-22.0,-37.5,701.5,-20.0,-22.5
+72,fixed,Screw - M5 - Low Profile_M5 x 35,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,-23.5,-34.5,698.5,13.0,-25.5
+73,fixed,Washer 15 x 5 x 2,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,-22.0,-882.5,17.5,-20.0,-867.5
+74,fixed,Screw - M5 - Low Profile_M5 x 35,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,-23.5,-879.5,14.5,13.0,-870.5
+75,fixed,Screw - M5 - Low Profile_M5 x 35,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,-23.5,-879.5,34.5,13.0,-870.5
+76,fixed,Washer 15 x 5 x 2,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,-22.0,-882.5,37.5,-20.0,-867.5
+77,fixed,Washer 15 x 5 x 2,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,-22.0,-902.5,37.5,-20.0,-887.5
+78,fixed,Screw - M5 - Low Profile_M5 x 35,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,-23.5,-899.5,34.5,13.0,-890.5
+79,fixed,Washer 15 x 5 x 2,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,-22.0,-902.5,17.5,-20.0,-887.5
+80,fixed,Screw - M5 - Low Profile_M5 x 35,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,-23.5,-899.5,14.5,13.0,-890.5
+81,fixed,Washer 15 x 5 x 2,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,-22.0,-902.5,701.5,-20.0,-887.5
+82,fixed,Screw - M5 - Low Profile_M5 x 35,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,-23.5,-899.5,698.5,13.0,-890.5
+83,fixed,Washer 15 x 5 x 2,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,-22.0,-902.5,721.5,-20.0,-887.5
+84,fixed,Screw - M5 - Low Profile_M5 x 35,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,-23.5,-899.5,718.5,13.0,-890.5
+85,fixed,Washer 15 x 5 x 2,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,-22.0,-882.5,721.5,-20.0,-867.5
+86,fixed,Screw - M5 - Low Profile_M5 x 35,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,-23.5,-879.5,718.5,13.0,-870.5
+87,fixed,Washer 15 x 5 x 2,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,-22.0,-882.5,701.5,-20.0,-867.5
+88,fixed,Screw - M5 - Low Profile_M5 x 35,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,-23.5,-879.5,698.5,13.0,-870.5
+89,fixed,Washer 15 x 5 x 2,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,845.0,-17.5,17.5,847.0,-2.5
+90,fixed,Screw - M5 - Low Profile_M5 x 35,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,812.0,-14.5,14.5,848.5,-5.5
+91,fixed,Washer 15 x 5 x 2,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,845.0,-17.5,37.5,847.0,-2.5
+92,fixed,Screw - M5 - Low Profile_M5 x 35,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,812.0,-14.5,34.5,848.5,-5.5
+93,fixed,Washer 15 x 5 x 2,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,845.0,-37.5,37.5,847.0,-22.5
+94,fixed,Screw - M5 - Low Profile_M5 x 35,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,812.0,-34.5,34.5,848.5,-25.5
+95,fixed,Washer 15 x 5 x 2,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,845.0,-37.5,17.5,847.0,-22.5
+96,fixed,Screw - M5 - Low Profile_M5 x 35,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,812.0,-34.5,14.5,848.5,-25.5
+97,fixed,Washer 15 x 5 x 2,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,845.0,-17.5,721.5,847.0,-2.5
+98,fixed,Screw - M5 - Low Profile_M5 x 35,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,812.0,-14.5,718.5,848.5,-5.5
+99,fixed,Washer 15 x 5 x 2,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,845.0,-17.5,701.5,847.0,-2.5
+100,fixed,Screw - M5 - Low Profile_M5 x 35,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,812.0,-14.5,698.5,848.5,-5.5
+101,fixed,Washer 15 x 5 x 2,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,845.0,-37.5,701.5,847.0,-22.5
+102,fixed,Screw - M5 - Low Profile_M5 x 35,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,812.0,-34.5,698.5,848.5,-25.5
+103,fixed,Washer 15 x 5 x 2,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,845.0,-37.5,721.5,847.0,-22.5
+104,fixed,Screw - M5 - Low Profile_M5 x 35,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,812.0,-34.5,718.5,848.5,-25.5
+105,fixed,Washer 15 x 5 x 2,25,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,845.0,-882.5,17.5,847.0,-867.5
+106,fixed,Screw - M5 - Low Profile_M5 x 35,25,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,812.0,-879.5,14.5,848.5,-870.5
+107,fixed,Washer 15 x 5 x 2,26,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,845.0,-902.5,17.5,847.0,-887.5
+108,fixed,Screw - M5 - Low Profile_M5 x 35,26,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,812.0,-899.5,14.5,848.5,-890.5
+109,fixed,Washer 15 x 5 x 2,27,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,845.0,-902.5,37.5,847.0,-887.5
+110,fixed,Screw - M5 - Low Profile_M5 x 35,27,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,812.0,-899.5,34.5,848.5,-890.5
+111,fixed,Washer 15 x 5 x 2,28,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,845.0,-882.5,37.5,847.0,-867.5
+112,fixed,Screw - M5 - Low Profile_M5 x 35,28,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,812.0,-879.5,34.5,848.5,-870.5
+113,fixed,Washer 15 x 5 x 2,29,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,845.0,-882.5,701.5,847.0,-867.5
+114,fixed,Screw - M5 - Low Profile_M5 x 35,29,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,812.0,-879.5,698.5,848.5,-870.5
+115,fixed,Washer 15 x 5 x 2,30,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,845.0,-902.5,701.5,847.0,-887.5
+116,fixed,Screw - M5 - Low Profile_M5 x 35,30,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,812.0,-899.5,698.5,848.5,-890.5
+117,fixed,Washer 15 x 5 x 2,31,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,845.0,-902.5,721.5,847.0,-887.5
+118,fixed,Screw - M5 - Low Profile_M5 x 35,31,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,812.0,-899.5,718.5,848.5,-890.5
+119,fixed,Washer 15 x 5 x 2,32,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,845.0,-882.5,721.5,847.0,-867.5
+120,fixed,Screw - M5 - Low Profile_M5 x 35,32,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,812.0,-879.5,718.5,848.5,-870.5
+121,fixed,Screw - M5 - Low Profile_M5 x 8,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,595.5,-44.5,14.5,604.5,-35.0
+122,fixed,Tee Nut - M5,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,592.5,-38.2,15.0,607.5,-35.2
+123,fixed,Tee Nut - M5,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,592.5,-38.2,35.0,607.5,-35.2
+124,fixed,Screw - M5 - Low Profile_M5 x 8,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,595.5,-44.5,34.5,604.5,-35.0
+125,fixed,Tee Nut - M5,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,585.2,-57.5,15.0,588.2,-42.5
+126,fixed,Screw - M5 - Low Profile_M5 x 8,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,585.0,-54.5,14.5,594.5,-45.5
+127,fixed,Screw - M5 - Low Profile_M5 x 8,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,585.0,-54.5,34.5,594.5,-45.5
+128,fixed,Tee Nut - M5,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,585.2,-57.5,35.0,588.2,-42.5
+129,fixed,Screw - M5 - Low Profile_M5 x 8,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,535.5,-44.5,34.5,544.5,-35.0
+130,fixed,Screw - M5 - Low Profile_M5 x 8,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,545.5,-54.5,34.5,555.0,-45.5
+131,fixed,Screw - M5 - Low Profile_M5 x 8,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,535.5,-44.5,14.5,544.5,-35.0
+132,fixed,Screw - M5 - Low Profile_M5 x 8,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,545.5,-54.5,14.5,555.0,-45.5
+133,fixed,Tee Nut - M5,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,551.8,-57.5,15.0,554.8,-42.5
+134,fixed,Tee Nut - M5,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,551.8,-57.5,35.0,554.8,-42.5
+135,fixed,Tee Nut - M5,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,532.5,-38.2,35.0,547.5,-35.2
+136,fixed,Tee Nut - M5,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,532.5,-38.2,15.0,547.5,-35.2
+137,fixed,Screw - M5 - Low Profile_M5 x 8,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,45.5,-44.5,14.5,54.5,-35.0
+138,fixed,Screw - M5 - Low Profile_M5 x 8,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,55.5,-54.5,14.5,65.0,-45.5
+139,fixed,Screw - M5 - Low Profile_M5 x 8,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,55.5,-54.5,34.5,65.0,-45.5
+140,fixed,Screw - M5 - Low Profile_M5 x 8,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,45.5,-44.5,34.5,54.5,-35.0
+141,fixed,Tee Nut - M5,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,42.5,-38.2,35.0,57.5,-35.2
+142,fixed,Tee Nut - M5,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,42.5,-38.2,15.0,57.5,-35.2
+143,fixed,Tee Nut - M5,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,61.8,-57.5,15.0,64.8,-42.5
+144,fixed,Tee Nut - M5,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,61.8,-57.5,35.0,64.8,-42.5
+145,fixed,Screw - M5 - Low Profile_M5 x 8,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,105.5,-44.5,14.5,114.5,-35.0
+146,fixed,Tee Nut - M5,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,102.5,-38.2,15.0,117.5,-35.2
+147,fixed,Screw - M5 - Low Profile_M5 x 8,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,95.0,-54.5,14.5,104.5,-45.5
+148,fixed,Tee Nut - M5,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,95.2,-57.5,15.0,98.2,-42.5
+149,fixed,Tee Nut - M5,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,95.2,-57.5,35.0,98.2,-42.5
+150,fixed,Screw - M5 - Low Profile_M5 x 8,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,95.0,-54.5,34.5,104.5,-45.5
+151,fixed,Screw - M5 - Low Profile_M5 x 8,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,105.5,-44.5,34.5,114.5,-35.0
+152,fixed,Tee Nut - M5,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,102.5,-38.2,35.0,117.5,-35.2
+153,fixed,Screw - M5 - Low Profile_M5 x 8,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,595.5,-870.0,14.5,604.5,-860.5
+154,fixed,Screw - M5 - Low Profile_M5 x 8,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,595.5,-870.0,34.5,604.5,-860.5
+155,fixed,Screw - M5 - Low Profile_M5 x 8,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,585.0,-859.5,34.5,594.5,-850.5
+156,fixed,Screw - M5 - Low Profile_M5 x 8,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,585.0,-859.5,14.5,594.5,-850.5
+157,fixed,Tee Nut - M5,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,585.2,-862.5,35.0,588.2,-847.5
+158,fixed,Tee Nut - M5,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,585.2,-862.5,15.0,588.2,-847.5
+159,fixed,Tee Nut - M5,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,592.5,-869.8,35.0,607.5,-866.8
+160,fixed,Tee Nut - M5,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,592.5,-869.8,15.0,607.5,-866.8
+161,fixed,Tee Nut - M5,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,551.8,-862.5,15.0,554.8,-847.5
+162,fixed,Screw - M5 - Low Profile_M5 x 8,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,545.5,-859.5,14.5,555.0,-850.5
+163,fixed,Screw - M5 - Low Profile_M5 x 8,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,535.5,-870.0,14.5,544.5,-860.5
+164,fixed,Screw - M5 - Low Profile_M5 x 8,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,535.5,-870.0,34.5,544.5,-860.5
+165,fixed,Screw - M5 - Low Profile_M5 x 8,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,545.5,-859.5,34.5,555.0,-850.5
+166,fixed,Tee Nut - M5,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,551.8,-862.5,35.0,554.8,-847.5
+167,fixed,Tee Nut - M5,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,102.5,-869.8,15.0,117.5,-866.8
+168,fixed,Screw - M5 - Low Profile_M5 x 8,25,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,105.5,-870.0,14.5,114.5,-860.5
+169,fixed,Screw - M5 - Low Profile_M5 x 8,26,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,105.5,-870.0,34.5,114.5,-860.5
+170,fixed,Tee Nut - M5,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,102.5,-869.8,35.0,117.5,-866.8
+171,fixed,Screw - M5 - Low Profile_M5 x 8,27,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,95.0,-859.5,34.5,104.5,-850.5
+172,fixed,Screw - M5 - Low Profile_M5 x 8,28,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,95.0,-859.5,14.5,104.5,-850.5
+173,fixed,Tee Nut - M5,25,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,95.2,-862.5,15.0,98.2,-847.5
+174,fixed,Tee Nut - M5,26,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,95.2,-862.5,35.0,98.2,-847.5
+175,fixed,Tee Nut - M5,27,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,61.8,-862.5,15.0,64.8,-847.5
+176,fixed,Tee Nut - M5,28,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,61.8,-862.5,35.0,64.8,-847.5
+177,fixed,Screw - M5 - Low Profile_M5 x 8,29,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,55.5,-859.5,34.5,65.0,-850.5
+178,fixed,Screw - M5 - Low Profile_M5 x 8,30,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,55.5,-859.5,14.5,65.0,-850.5
+179,fixed,Screw - M5 - Low Profile_M5 x 8,31,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,45.5,-870.0,14.5,54.5,-860.5
+180,fixed,Screw - M5 - Low Profile_M5 x 8,32,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,45.5,-870.0,34.5,54.5,-860.5
+181,fixed,Tee Nut - M5,29,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,42.5,-869.8,15.0,57.5,-866.8
+182,fixed,Tee Nut - M5,30,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,42.5,-869.8,35.0,57.5,-866.8
+183,fixed,Tee Nut - M5,31,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,532.5,-869.8,15.0,547.5,-866.8
+184,fixed,Tee Nut - M5,32,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,532.5,-869.8,35.0,547.5,-866.8
+185,fixed,Screw - M5 - Low Profile_M5 x 8,33,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,595.5,-44.5,698.5,604.5,-35.0
+186,fixed,Screw - M5 - Low Profile_M5 x 8,34,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,585.0,-54.5,698.5,594.5,-45.5
+187,fixed,Tee Nut - M5,33,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,585.2,-57.5,699.0,588.2,-42.5
+188,fixed,Tee Nut - M5,34,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,585.2,-57.5,719.0,588.2,-42.5
+189,fixed,Screw - M5 - Low Profile_M5 x 8,35,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,585.0,-54.5,718.5,594.5,-45.5
+190,fixed,Screw - M5 - Low Profile_M5 x 8,36,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,595.5,-44.5,718.5,604.5,-35.0
+191,fixed,Tee Nut - M5,35,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,592.5,-38.2,719.0,607.5,-35.2
+192,fixed,Tee Nut - M5,36,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,592.5,-38.2,699.0,607.5,-35.2
+193,fixed,Tee Nut - M5,37,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,532.5,-38.2,719.0,547.5,-35.2
+194,fixed,Screw - M5 - Low Profile_M5 x 8,37,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,535.5,-44.5,718.5,544.5,-35.0
+195,fixed,Tee Nut - M5,38,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,532.5,-38.2,699.0,547.5,-35.2
+196,fixed,Screw - M5 - Low Profile_M5 x 8,38,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,535.5,-44.5,698.5,544.5,-35.0
+197,fixed,Screw - M5 - Low Profile_M5 x 8,39,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,545.5,-54.5,698.5,555.0,-45.5
+198,fixed,Screw - M5 - Low Profile_M5 x 8,40,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,545.5,-54.5,718.5,555.0,-45.5
+199,fixed,Tee Nut - M5,39,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,551.8,-57.5,719.0,554.8,-42.5
+200,fixed,Tee Nut - M5,40,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,551.8,-57.5,699.0,554.8,-42.5
+201,fixed,Tee Nut - M5,41,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,42.5,-38.2,719.0,57.5,-35.2
+202,fixed,Tee Nut - M5,42,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,42.5,-38.2,699.0,57.5,-35.2
+203,fixed,Screw - M5 - Low Profile_M5 x 8,41,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,45.5,-44.5,698.5,54.5,-35.0
+204,fixed,Screw - M5 - Low Profile_M5 x 8,42,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,45.5,-44.5,718.5,54.5,-35.0
+205,fixed,Tee Nut - M5,43,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,61.8,-57.5,719.0,64.8,-42.5
+206,fixed,Tee Nut - M5,44,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,61.8,-57.5,699.0,64.8,-42.5
+207,fixed,Screw - M5 - Low Profile_M5 x 8,43,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,55.5,-54.5,698.5,65.0,-45.5
+208,fixed,Screw - M5 - Low Profile_M5 x 8,44,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,55.5,-54.5,718.5,65.0,-45.5
+209,fixed,Tee Nut - M5,45,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,95.2,-57.5,719.0,98.2,-42.5
+210,fixed,Screw - M5 - Low Profile_M5 x 8,45,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,95.0,-54.5,718.5,104.5,-45.5
+211,fixed,Screw - M5 - Low Profile_M5 x 8,46,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,95.0,-54.5,698.5,104.5,-45.5
+212,fixed,Tee Nut - M5,46,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,95.2,-57.5,699.0,98.2,-42.5
+213,fixed,Screw - M5 - Low Profile_M5 x 8,47,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,105.5,-44.5,698.5,114.5,-35.0
+214,fixed,Tee Nut - M5,47,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,102.5,-38.2,699.0,117.5,-35.2
+215,fixed,Tee Nut - M5,48,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,102.5,-38.2,719.0,117.5,-35.2
+216,fixed,Screw - M5 - Low Profile_M5 x 8,48,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,105.5,-44.5,718.5,114.5,-35.0
+217,fixed,Tee Nut - M5,49,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,592.5,-869.8,719.0,607.5,-866.8
+218,fixed,Screw - M5 - Low Profile_M5 x 8,49,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,595.5,-870.0,718.5,604.5,-860.5
+219,fixed,Screw - M5 - Low Profile_M5 x 8,50,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,585.0,-859.5,718.5,594.5,-850.5
+220,fixed,Screw - M5 - Low Profile_M5 x 8,51,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,585.0,-859.5,698.5,594.5,-850.5
+221,fixed,Screw - M5 - Low Profile_M5 x 8,52,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,595.5,-870.0,698.5,604.5,-860.5
+222,fixed,Tee Nut - M5,50,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,592.5,-869.8,699.0,607.5,-866.8
+223,fixed,Tee Nut - M5,51,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,585.2,-862.5,699.0,588.2,-847.5
+224,fixed,Tee Nut - M5,52,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,585.2,-862.5,719.0,588.2,-847.5
+225,fixed,Tee Nut - M5,53,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,551.8,-862.5,719.0,554.8,-847.5
+226,fixed,Screw - M5 - Low Profile_M5 x 8,53,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,545.5,-859.5,718.5,555.0,-850.5
+227,fixed,Screw - M5 - Low Profile_M5 x 8,54,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,545.5,-859.5,698.5,555.0,-850.5
+228,fixed,Tee Nut - M5,54,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,551.8,-862.5,699.0,554.8,-847.5
+229,fixed,Screw - M5 - Low Profile_M5 x 8,55,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,535.5,-870.0,698.5,544.5,-860.5
+230,fixed,Screw - M5 - Low Profile_M5 x 8,56,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,535.5,-870.0,718.5,544.5,-860.5
+231,fixed,Tee Nut - M5,55,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,532.5,-869.8,699.0,547.5,-866.8
+232,fixed,Tee Nut - M5,56,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,532.5,-869.8,719.0,547.5,-866.8
+233,fixed,Screw - M5 - Low Profile_M5 x 8,57,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,45.5,-870.0,718.5,54.5,-860.5
+234,fixed,Tee Nut - M5,57,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,42.5,-869.8,719.0,57.5,-866.8
+235,fixed,Tee Nut - M5,58,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,42.5,-869.8,699.0,57.5,-866.8
+236,fixed,Screw - M5 - Low Profile_M5 x 8,58,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,45.5,-870.0,698.5,54.5,-860.5
+237,fixed,Screw - M5 - Low Profile_M5 x 8,59,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,55.5,-859.5,698.5,65.0,-850.5
+238,fixed,Screw - M5 - Low Profile_M5 x 8,60,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,55.5,-859.5,718.5,65.0,-850.5
+239,fixed,Tee Nut - M5,59,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,61.8,-862.5,719.0,64.8,-847.5
+240,fixed,Tee Nut - M5,60,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,61.8,-862.5,699.0,64.8,-847.5
+241,fixed,Tee Nut - M5,61,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,102.5,-869.8,719.0,117.5,-866.8
+242,fixed,Screw - M5 - Low Profile_M5 x 8,61,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,105.5,-870.0,718.5,114.5,-860.5
+243,fixed,Screw - M5 - Low Profile_M5 x 8,62,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,105.5,-870.0,698.5,114.5,-860.5
+244,fixed,Tee Nut - M5,62,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,102.5,-869.8,699.0,117.5,-866.8
+245,fixed,Screw - M5 - Low Profile_M5 x 8,63,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,95.0,-859.5,698.5,104.5,-850.5
+246,fixed,Screw - M5 - Low Profile_M5 x 8,64,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,95.0,-859.5,718.5,104.5,-850.5
+247,fixed,Tee Nut - M5,63,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,95.2,-862.5,719.0,98.2,-847.5
+248,fixed,Tee Nut - M5,64,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,95.2,-862.5,699.0,98.2,-847.5
+249,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,-0.0,-0.0,-905.0,40.0,825.0,-865.0
+250,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,684.0,-0.0,-40.0,724.0,825.0,0.0
+251,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,684.0,-0.0,-905.0,724.0,825.0,-865.0
+252,fixed,Screw - M5 - Low Profile_M5 x 55,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,65.5,-53.0,14.5,74.5,3.5
+253,fixed,Washer 15 x 5 x 2,33,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,62.5,0.0,17.5,77.5,2.0
+254,fixed,Screw - M5 - Low Profile_M5 x 55,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,65.5,-53.0,34.5,74.5,3.5
+255,fixed,Screw - M5 - Low Profile_M5 x 55,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,85.5,-53.0,34.5,94.5,3.5
+256,fixed,Screw - M5 - Low Profile_M5 x 55,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,85.5,-53.0,14.5,94.5,3.5
+257,fixed,Washer 15 x 5 x 2,34,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,62.5,-0.0,37.5,77.5,2.0
+258,fixed,Washer 15 x 5 x 2,35,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,82.5,-0.0,37.5,97.5,2.0
+259,fixed,Washer 15 x 5 x 2,36,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,82.5,-0.0,17.5,97.5,2.0
+260,fixed,Screw - M5 - Low Profile_M5 x 55,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,555.5,-53.0,34.5,564.5,3.5
+261,fixed,Washer 15 x 5 x 2,37,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,552.5,0.0,37.5,567.5,2.0
+262,fixed,Screw - M5 - Low Profile_M5 x 55,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,555.5,-53.0,14.5,564.5,3.5
+263,fixed,Washer 15 x 5 x 2,38,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,552.5,0.0,17.5,567.5,2.0
+264,fixed,Screw - M5 - Low Profile_M5 x 60,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,636.0,-51.65,34.5,645.0,9.85
+265,fixed,Washer 15 x 5 x 2,39,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,633.0,6.35,37.5,648.0,8.35
+266,fixed,Washer 15 x 5 x 2,40,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,633.0,6.35,17.5,648.0,8.35
+267,fixed,Screw - M5 - Low Profile_M5 x 60,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,636.0,-51.65,14.5,645.0,9.85
+268,fixed,Screw - M5 - Low Profile_M5 x 14,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,586.0,-5.65,14.5,595.0,9.85
+269,fixed,Washer 15 x 5 x 2,41,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,583.0,6.35,17.5,598.0,8.35
+270,fixed,Screw - M5 - Low Profile_M5 x 14,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,586.0,-5.65,34.5,595.0,9.85
+271,fixed,Washer 15 x 5 x 2,42,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,583.0,6.35,37.5,598.0,8.35
+272,fixed,Tee Nut - M5,65,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,583.0,-4.8,35.0,598.0,-1.8
+273,fixed,Tee Nut - M5,66,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,583.0,-4.8,15.0,598.0,-1.8
+274,fixed,Washer 15 x 5 x 2,43,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,633.0,6.35,721.5,648.0,8.35
+275,fixed,Screw - M5 - Low Profile_M5 x 60,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,636.0,-51.65,718.5,645.0,9.85
+276,fixed,Screw - M5 - Low Profile_M5 x 60,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,636.0,-51.65,698.5,645.0,9.85
+277,fixed,Washer 15 x 5 x 2,44,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,633.0,6.35,701.5,648.0,8.35
+278,fixed,Washer 15 x 5 x 2,45,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,583.0,6.35,721.5,598.0,8.35
+279,fixed,Screw - M5 - Low Profile_M5 x 14,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,586.0,-5.65,718.5,595.0,9.85
+280,fixed,Screw - M5 - Low Profile_M5 x 14,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,586.0,-5.65,698.5,595.0,9.85
+281,fixed,Washer 15 x 5 x 2,46,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,583.0,6.35,701.5,598.0,8.35
+282,fixed,Tee Nut - M5,67,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,583.0,-4.8,719.0,598.0,-1.8
+283,fixed,Tee Nut - M5,68,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,583.0,-4.8,699.0,598.0,-1.8
+284,fixed,Screw - M5 - Low Profile_M5 x 55,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,555.5,-53.0,698.5,564.5,3.5
+285,fixed,Washer 15 x 5 x 2,47,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,552.5,0.0,701.5,567.5,2.0
+286,fixed,Washer 15 x 5 x 2,48,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,552.5,0.0,721.5,567.5,2.0
+287,fixed,Screw - M5 - Low Profile_M5 x 55,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,555.5,-53.0,718.5,564.5,3.5
+288,fixed,Washer 15 x 5 x 2,49,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,62.5,0.0,721.5,77.5,2.0
+289,fixed,Screw - M5 - Low Profile_M5 x 55,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,65.5,-53.0,718.5,74.5,3.5
+290,fixed,Washer 15 x 5 x 2,50,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,82.5,-0.0,721.5,97.5,2.0
+291,fixed,Screw - M5 - Low Profile_M5 x 55,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,85.5,-53.0,718.5,94.5,3.5
+292,fixed,Washer 15 x 5 x 2,51,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,82.5,-0.0,701.5,97.5,2.0
+293,fixed,Screw - M5 - Low Profile_M5 x 55,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,85.5,-53.0,698.5,94.5,3.5
+294,fixed,Washer 15 x 5 x 2,52,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,62.5,-0.0,701.5,77.5,2.0
+295,fixed,Screw - M5 - Low Profile_M5 x 55,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,65.5,-53.0,698.5,74.5,3.5
+296,fixed,Washer 15 x 5 x 2,53,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,633.0,-913.35,17.5,648.0,-911.35
+297,fixed,Screw - M5 - Low Profile_M5 x 60,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,636.0,-914.85,14.5,645.0,-853.35
+298,fixed,Screw - M5 - Low Profile_M5 x 60,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,636.0,-914.85,34.5,645.0,-853.35
+299,fixed,Washer 15 x 5 x 2,54,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,633.0,-913.35,37.5,648.0,-911.35
+300,fixed,Washer 15 x 5 x 2,55,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,583.0,-913.35,17.5,598.0,-911.35
+301,fixed,Screw - M5 - Low Profile_M5 x 14,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,586.0,-914.85,14.5,595.0,-899.35
+302,fixed,Screw - M5 - Low Profile_M5 x 14,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,586.0,-914.85,34.5,595.0,-899.35
+303,fixed,Washer 15 x 5 x 2,56,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,583.0,-913.35,37.5,598.0,-911.35
+304,fixed,Tee Nut - M5,69,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.0,583.0,-903.2,15.0,598.0,-900.2
+305,fixed,Tee Nut - M5,70,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.0,583.0,-903.2,35.0,598.0,-900.2
+306,fixed,Screw - M5 - Low Profile_M5 x 55,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,555.5,-908.5,34.5,564.5,-852.0
+307,fixed,Washer 15 x 5 x 2,57,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,552.5,-907.0,37.5,567.5,-905.0
+308,fixed,Washer 15 x 5 x 2,58,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,552.5,-907.0,17.5,567.5,-905.0
+309,fixed,Screw - M5 - Low Profile_M5 x 55,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,555.5,-908.5,14.5,564.5,-852.0
+310,fixed,Washer 15 x 5 x 2,59,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,62.5,-907.0,17.5,77.5,-905.0
+311,fixed,Screw - M5 - Low Profile_M5 x 55,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,65.5,-908.5,14.5,74.5,-852.0
+312,fixed,Washer 15 x 5 x 2,60,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,82.5,-907.0,17.5,97.5,-905.0
+313,fixed,Screw - M5 - Low Profile_M5 x 55,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.5,85.5,-908.5,14.5,94.5,-852.0
+314,fixed,Washer 15 x 5 x 2,61,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,82.5,-907.0,37.5,97.5,-905.0
+315,fixed,Screw - M5 - Low Profile_M5 x 55,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,85.5,-908.5,34.5,94.5,-852.0
+316,fixed,Washer 15 x 5 x 2,62,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,62.5,-907.0,37.5,77.5,-905.0
+317,fixed,Screw - M5 - Low Profile_M5 x 55,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.5,65.5,-908.5,34.5,74.5,-852.0
+318,fixed,Washer 15 x 5 x 2,63,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,633.0,-913.35,721.5,648.0,-911.35
+319,fixed,Screw - M5 - Low Profile_M5 x 60,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,636.0,-914.85,718.5,645.0,-853.35
+320,fixed,Screw - M5 - Low Profile_M5 x 60,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,636.0,-914.85,698.5,645.0,-853.35
+321,fixed,Washer 15 x 5 x 2,64,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,633.0,-913.35,701.5,648.0,-911.35
+322,fixed,Washer 15 x 5 x 2,65,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,583.0,-913.35,721.5,598.0,-911.35
+323,fixed,Screw - M5 - Low Profile_M5 x 14,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,586.0,-914.85,718.5,595.0,-899.35
+324,fixed,Screw - M5 - Low Profile_M5 x 14,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,586.0,-914.85,698.5,595.0,-899.35
+325,fixed,Washer 15 x 5 x 2,66,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,583.0,-913.35,701.5,598.0,-911.35
+326,fixed,Tee Nut - M5,71,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.0,583.0,-903.2,719.0,598.0,-900.2
+327,fixed,Tee Nut - M5,72,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.0,583.0,-903.2,699.0,598.0,-900.2
+328,fixed,Screw - M5 - Low Profile_M5 x 55,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,555.5,-908.5,698.5,564.5,-852.0
+329,fixed,Washer 15 x 5 x 2,67,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,552.5,-907.0,701.5,567.5,-905.0
+330,fixed,Washer 15 x 5 x 2,68,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,552.5,-907.0,721.5,567.5,-905.0
+331,fixed,Screw - M5 - Low Profile_M5 x 55,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,555.5,-908.5,718.5,564.5,-852.0
+332,fixed,Washer 15 x 5 x 2,69,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,62.5,-907.0,721.5,77.5,-905.0
+333,fixed,Screw - M5 - Low Profile_M5 x 55,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,65.5,-908.5,718.5,74.5,-852.0
+334,fixed,Washer 15 x 5 x 2,70,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,82.5,-907.0,721.5,97.5,-905.0
+335,fixed,Screw - M5 - Low Profile_M5 x 55,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.5,85.5,-908.5,718.5,94.5,-852.0
+336,fixed,Washer 15 x 5 x 2,71,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,82.5,-907.0,701.5,97.5,-905.0
+337,fixed,Screw - M5 - Low Profile_M5 x 55,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,85.5,-908.5,698.5,94.5,-852.0
+338,fixed,Washer 15 x 5 x 2,72,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,62.5,-907.0,701.5,77.5,-905.0
+339,fixed,Screw - M5 - Low Profile_M5 x 55,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.5,65.5,-908.5,698.5,74.5,-852.0
+340,fixed,Radial Ball Bearing 8 x 16 x 5 mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,741.35,607.5,-1.5,757.35,623.5,3.5
+341,fixed,Washer 15 x 5 x 2,73,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,633.0,-42.0,17.5,648.0,-40.0
+342,fixed,Nut - M5 - Nylock,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.44032,636.18287,-47.0,14.55968,644.81713,-42.0
+343,fixed,Washer 15 x 5 x 2,74,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,633.0,-42.0,37.5,648.0,-40.0
+344,fixed,Nut - M5 - Nylock,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.44032,636.18287,-47.0,34.55968,644.81713,-42.0
+345,fixed,Washer 15 x 5 x 2,75,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,633.0,-42.0,721.5,648.0,-40.0
+346,fixed,Nut - M5 - Nylock,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.44032,636.18287,-47.0,718.55968,644.81713,-42.0
+347,fixed,Washer 15 x 5 x 2,76,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,633.0,-42.0,701.5,648.0,-40.0
+348,fixed,Nut - M5 - Nylock,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.44032,636.18287,-47.0,698.55968,644.81713,-42.0
+349,fixed,Washer 15 x 5 x 2,77,ArcOne Full Assembly/Frame and Y Axis - Assembly,2.5,633.0,-865.0,17.5,648.0,-863.0
+350,fixed,Nut - M5 - Nylock,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,5.44032,636.18287,-863.0,14.55968,644.81713,-858.0
+351,fixed,Nut - M5 - Nylock,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,25.44032,636.18287,-863.0,34.55968,644.81713,-858.0
+352,fixed,Washer 15 x 5 x 2,78,ArcOne Full Assembly/Frame and Y Axis - Assembly,22.5,633.0,-865.0,37.5,648.0,-863.0
+353,fixed,Washer 15 x 5 x 2,79,ArcOne Full Assembly/Frame and Y Axis - Assembly,686.5,633.0,-865.0,701.5,648.0,-863.0
+354,fixed,Nut - M5 - Nylock,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,689.44032,636.18287,-863.0,698.55968,644.81713,-858.0
+355,fixed,Washer 15 x 5 x 2,80,ArcOne Full Assembly/Frame and Y Axis - Assembly,706.5,633.0,-865.0,721.5,648.0,-863.0
+356,fixed,Nut - M5 - Nylock,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,709.44032,636.18287,-863.0,718.55968,644.81713,-858.0
+357,fixed,Screw - M5 - Low Profile_M5 x 65,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-29.85,644.33301,-963.65,-20.85,653.33301,-897.15
+358,fixed,Nut - M5 - Nylock,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,-29.96679,644.76666,-905.0,-20.73321,652.89937,-900.0
+359,fixed,Screw - M5 - Low Profile_M5 x 65,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,-63.18301,611.0,-963.65,-54.18301,620.0,-897.15
+360,fixed,Screw - M5 - Low Profile_M5 x 65,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,-29.85,577.66699,-963.65,-20.85,586.66699,-897.15
+361,fixed,Nut - M5 - Nylock,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,-63.18696,611.08765,-905.0,-54.17907,619.91235,-900.0
+362,fixed,Nut - M5 - Nylock,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,-29.96301,578.05636,-905.0,-20.73699,586.27762,-900.0
+363,fixed,Screw - M5 - Low Profile_M5 x 65,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,744.85,644.33301,-963.65,753.85,653.33301,-897.15
+364,fixed,Nut - M5 - Nylock,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,744.73321,644.76666,-905.0,753.96679,652.89937,-900.0
+365,fixed,Screw - M5 - Low Profile_M5 x 65,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,778.18301,611.0,-963.65,787.18301,620.0,-897.15
+366,fixed,Nut - M5 - Nylock,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,778.17907,611.08765,-905.0,787.18696,619.91235,-900.0
+367,fixed,Screw - M5 - Low Profile_M5 x 65,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,744.85,577.66699,-963.65,753.85,586.66699,-897.15
+368,fixed,Nut - M5 - Nylock,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,744.73699,578.05636,-905.0,753.96301,586.27762,-900.0
+369,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-848.625,5.5,582.75,-843.125
+370,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,-32.35,608.5,11.35,-18.35,622.50001,18.35
+371,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,742.35,608.5,11.35,756.35,622.50001,18.35
+372,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,-32.35,608.5,-923.35,-18.35,622.50001,-916.35
+373,fixed,Thrust Bearing - 8 x 16 x 5 mm,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,-33.35,607.5,-916.35,-17.35,623.5,-911.35
+374,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,-32.35,608.5,-903.5,-18.35,622.50001,-896.5
+375,fixed,Radial Ball Bearing 8 x 16 x 5 mm,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,-33.35,607.5,-908.5,-17.35,623.5,-903.5
+376,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,742.35,608.5,-923.35,756.35,622.50001,-916.35
+377,fixed,Thrust Bearing - 8 x 16 x 5 mm,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,741.35,607.5,-916.35,757.35,623.5,-911.35
+378,fixed,Radial Ball Bearing 8 x 16 x 5 mm,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,741.35,607.5,-908.5,757.35,623.5,-903.5
+379,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,742.35,608.5,-903.5,756.35,622.50001,-896.5
+380,fixed,Tee Nut - M3,1,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-853.375,4.8,585.0,-838.375
+381,fixed,Tee Nut - M3,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-828.375,4.8,585.0,-813.375
+382,fixed,Tee Nut - M3,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-803.375,4.8,585.0,-788.375
+383,fixed,Tee Nut - M3,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-778.375,4.8,585.0,-763.375
+384,fixed,Tee Nut - M3,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-753.375,4.8,585.0,-738.375
+385,fixed,Tee Nut - M3,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-728.375,4.8,585.0,-713.375
+386,fixed,Tee Nut - M3,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-703.375,4.8,585.0,-688.375
+387,fixed,Tee Nut - M3,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-678.375,4.8,585.0,-663.375
+388,fixed,Tee Nut - M3,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-653.375,4.8,585.0,-638.375
+389,fixed,Tee Nut - M3,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-628.375,4.8,585.0,-613.375
+390,fixed,Tee Nut - M3,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-603.375,4.8,585.0,-588.375
+391,fixed,Tee Nut - M3,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-578.375,4.8,585.0,-563.375
+392,fixed,Tee Nut - M3,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-553.375,4.8,585.0,-538.375
+393,fixed,Tee Nut - M3,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-528.375,4.8,585.0,-513.375
+394,fixed,Tee Nut - M3,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-503.375,4.8,585.0,-488.375
+395,fixed,Tee Nut - M3,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-478.375,4.8,585.0,-463.375
+396,fixed,Tee Nut - M3,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-453.375,4.8,585.0,-438.375
+397,fixed,Tee Nut - M3,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-428.375,4.8,585.0,-413.375
+398,fixed,Tee Nut - M3,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-403.375,4.8,585.0,-388.375
+399,fixed,Tee Nut - M3,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-378.375,4.8,585.0,-363.375
+400,fixed,Tee Nut - M3,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-353.375,4.8,585.0,-338.375
+401,fixed,Tee Nut - M3,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-328.375,4.8,585.0,-313.375
+402,fixed,Tee Nut - M3,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-303.375,4.8,585.0,-288.375
+403,fixed,Tee Nut - M3,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-278.375,4.8,585.0,-263.375
+404,fixed,Tee Nut - M3,25,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-253.375,4.8,585.0,-238.375
+405,fixed,Tee Nut - M3,26,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-228.375,4.8,585.0,-213.375
+406,fixed,Tee Nut - M3,27,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-203.375,4.8,585.0,-188.375
+407,fixed,Tee Nut - M3,28,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-178.375,4.8,585.0,-163.375
+408,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-823.625,5.5,582.75,-818.125
+409,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,3,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-798.625,5.5,582.75,-793.125
+410,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,4,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-773.625,5.5,582.75,-768.125
+411,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,5,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-748.625,5.5,582.75,-743.125
+412,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,6,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-723.625,5.5,582.75,-718.125
+413,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,7,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-698.625,5.5,582.75,-693.125
+414,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,8,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-673.625,5.5,582.75,-668.125
+415,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,9,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-648.625,5.5,582.75,-643.125
+416,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,10,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-623.625,5.5,582.75,-618.125
+417,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,11,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-598.625,5.5,582.75,-593.125
+418,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,12,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-573.625,5.5,582.75,-568.125
+419,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,13,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-548.625,5.5,582.75,-543.125
+420,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,14,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-523.625,5.5,582.75,-518.125
+421,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,15,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-498.625,5.5,582.75,-493.125
+422,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,16,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-473.625,5.5,582.75,-468.125
+423,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,17,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-448.625,5.5,582.75,-443.125
+424,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,18,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-423.625,5.5,582.75,-418.125
+425,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,19,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-398.625,5.5,582.75,-393.125
+426,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,20,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-373.625,5.5,582.75,-368.125
+427,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,21,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-348.625,5.5,582.75,-343.125
+428,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,22,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-323.625,5.5,582.75,-318.125
+429,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,23,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-298.625,5.5,582.75,-293.125
+430,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,24,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-273.625,5.5,582.75,-268.125
+431,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,25,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-248.625,5.5,582.75,-243.125
+432,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,26,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-223.625,5.5,582.75,-218.125
+433,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,27,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-198.625,5.5,582.75,-193.125
+434,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,28,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-173.625,5.5,582.75,-168.125
+435,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,29,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-148.625,5.5,582.75,-143.125
+436,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,30,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-123.625,5.5,582.75,-118.125
+437,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,31,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-98.625,5.5,582.75,-93.125
+438,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,32,ArcOne Full Assembly/Frame and Y Axis - Assembly,-6.5,577.25,-73.625,5.5,582.75,-68.125
+439,fixed,Tee Nut - M3,29,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-153.375,4.8,585.0,-138.375
+440,fixed,Tee Nut - M3,30,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-128.375,4.8,585.0,-113.375
+441,fixed,Tee Nut - M3,31,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-103.375,4.8,585.0,-88.375
+442,fixed,Tee Nut - M3,32,ArcOne Full Assembly/Frame and Y Axis - Assembly,1.8,575.0,-78.375,4.8,585.0,-63.375
+443,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,33,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-848.625,730.5,582.75,-843.125
+444,fixed,Tee Nut - M3,33,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-853.375,722.2,585.0,-838.375
+445,fixed,Tee Nut - M3,34,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-828.375,722.2,585.0,-813.375
+446,fixed,Tee Nut - M3,35,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-803.375,722.2,585.0,-788.375
+447,fixed,Tee Nut - M3,36,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-778.375,722.2,585.0,-763.375
+448,fixed,Tee Nut - M3,37,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-753.375,722.2,585.0,-738.375
+449,fixed,Tee Nut - M3,38,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-728.375,722.2,585.0,-713.375
+450,fixed,Tee Nut - M3,39,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-703.375,722.2,585.0,-688.375
+451,fixed,Tee Nut - M3,40,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-678.375,722.2,585.0,-663.375
+452,fixed,Tee Nut - M3,41,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-653.375,722.2,585.0,-638.375
+453,fixed,Tee Nut - M3,42,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-628.375,722.2,585.0,-613.375
+454,fixed,Tee Nut - M3,43,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-603.375,722.2,585.0,-588.375
+455,fixed,Tee Nut - M3,44,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-578.375,722.2,585.0,-563.375
+456,fixed,Tee Nut - M3,45,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-553.375,722.2,585.0,-538.375
+457,fixed,Tee Nut - M3,46,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-528.375,722.2,585.0,-513.375
+458,fixed,Tee Nut - M3,47,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-503.375,722.2,585.0,-488.375
+459,fixed,Tee Nut - M3,48,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-478.375,722.2,585.0,-463.375
+460,fixed,Tee Nut - M3,49,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-453.375,722.2,585.0,-438.375
+461,fixed,Tee Nut - M3,50,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-428.375,722.2,585.0,-413.375
+462,fixed,Tee Nut - M3,51,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-403.375,722.2,585.0,-388.375
+463,fixed,Tee Nut - M3,52,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-378.375,722.2,585.0,-363.375
+464,fixed,Tee Nut - M3,53,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-353.375,722.2,585.0,-338.375
+465,fixed,Tee Nut - M3,54,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-328.375,722.2,585.0,-313.375
+466,fixed,Tee Nut - M3,55,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-303.375,722.2,585.0,-288.375
+467,fixed,Tee Nut - M3,56,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-278.375,722.2,585.0,-263.375
+468,fixed,Tee Nut - M3,57,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-253.375,722.2,585.0,-238.375
+469,fixed,Tee Nut - M3,58,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-228.375,722.2,585.0,-213.375
+470,fixed,Tee Nut - M3,59,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-203.375,722.2,585.0,-188.375
+471,fixed,Tee Nut - M3,60,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-178.375,722.2,585.0,-163.375
+472,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,34,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-823.625,730.5,582.75,-818.125
+473,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,35,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-798.625,730.5,582.75,-793.125
+474,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,36,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-773.625,730.5,582.75,-768.125
+475,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,37,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-748.625,730.5,582.75,-743.125
+476,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,38,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-723.625,730.5,582.75,-718.125
+477,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,39,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-698.625,730.5,582.75,-693.125
+478,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,40,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-673.625,730.5,582.75,-668.125
+479,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,41,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-648.625,730.5,582.75,-643.125
+480,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,42,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-623.625,730.5,582.75,-618.125
+481,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,43,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-598.625,730.5,582.75,-593.125
+482,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,44,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-573.625,730.5,582.75,-568.125
+483,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,45,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-548.625,730.5,582.75,-543.125
+484,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,46,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-523.625,730.5,582.75,-518.125
+485,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,47,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-498.625,730.5,582.75,-493.125
+486,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,48,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-473.625,730.5,582.75,-468.125
+487,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,49,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-448.625,730.5,582.75,-443.125
+488,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,50,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-423.625,730.5,582.75,-418.125
+489,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,51,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-398.625,730.5,582.75,-393.125
+490,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,52,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-373.625,730.5,582.75,-368.125
+491,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,53,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-348.625,730.5,582.75,-343.125
+492,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,54,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-323.625,730.5,582.75,-318.125
+493,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,55,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-298.625,730.5,582.75,-293.125
+494,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,56,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-273.625,730.5,582.75,-268.125
+495,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,57,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-248.625,730.5,582.75,-243.125
+496,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,58,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-223.625,730.5,582.75,-218.125
+497,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,59,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-198.625,730.5,582.75,-193.125
+498,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,60,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-173.625,730.5,582.75,-168.125
+499,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,61,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-148.625,730.5,582.75,-143.125
+500,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,62,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-123.625,730.5,582.75,-118.125
+501,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,63,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-98.625,730.5,582.75,-93.125
+502,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,64,ArcOne Full Assembly/Frame and Y Axis - Assembly,718.5,577.25,-73.625,730.5,582.75,-68.125
+503,fixed,Tee Nut - M3,61,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-153.375,722.2,585.0,-138.375
+504,fixed,Tee Nut - M3,62,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-128.375,722.2,585.0,-113.375
+505,fixed,Tee Nut - M3,63,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-103.375,722.2,585.0,-88.375
+506,fixed,Tee Nut - M3,64,ArcOne Full Assembly/Frame and Y Axis - Assembly,719.2,575.0,-78.375,722.2,585.0,-63.375
+507,fixed,Linear Rail - MGN12R 800mm_800mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly,724.0,574.0,-852.5,732.0,586.0,-52.5
+508,fixed,Spacer - M5 - 6 x 40 mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-30.35,643.83301,-957.35,-20.35,653.83301,-917.35
+509,fixed,Spacer - M5 - 6 x 10 mm,1,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-30.35,643.83301,-917.35,-20.35,653.83301,-911.35
+510,fixed,Spacer - M5 - 6 x 40 mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-63.68301,610.5,-957.35,-53.68301,620.5,-917.35
+511,fixed,Spacer - M5 - 6 x 10 mm,2,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-63.68301,610.5,-917.35,-53.68301,620.5,-911.35
+512,fixed,Spacer - M5 - 6 x 40 mm,3,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-30.35,577.16699,-957.35,-20.35,587.16699,-917.35
+513,fixed,Spacer - M5 - 6 x 10 mm,3,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-30.35,577.16699,-917.35,-20.35,587.16699,-911.35
+514,fixed,Spacer - M5 - 6 x 40 mm,4,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,744.35,643.83301,-957.35,754.35,653.83301,-917.35
+515,fixed,Spacer - M5 - 6 x 10 mm,4,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,744.35,643.83301,-917.35,754.35,653.83301,-911.35
+516,fixed,Spacer - M5 - 6 x 40 mm,5,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,777.68301,610.5,-957.35,787.68301,620.5,-917.35
+517,fixed,Spacer - M5 - 6 x 10 mm,5,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,777.68301,610.5,-917.35,787.68301,620.5,-911.35
+518,fixed,Spacer - M5 - 6 x 40 mm,6,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,744.35,577.16699,-957.35,754.35,587.16699,-917.35
+519,fixed,Spacer - M5 - 6 x 10 mm,6,ArcOne Full Assembly/Frame and Y Axis - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,744.35,577.16699,-917.35,754.35,587.16699,-911.35
+520,Y,V-Slot 20x80x750 Linear Rail,1,ArcOne Full Assembly/X Axis Structure - Assembly,-13.0,642.5,-491.52322,737.0,722.5,-471.52322
+521,Y,Linear Rail - MGN12R - 700mm_700mm,1,ArcOne Full Assembly/X Axis Structure - Assembly,12.0,646.5,-471.52322,712.0,658.5,-463.52322
+522,Y,Linear Rail - MGN12R - 700mm_700mm,2,ArcOne Full Assembly/X Axis Structure - Assembly,12.0,706.5,-471.52322,712.0,718.5,-463.52322
+523,Y,Leadscrew - T8x4 - 810mm,1,ArcOne Full Assembly/X Axis Structure - Assembly,-44.75,678.5,-462.52322,765.25,686.5,-454.52322
+524,Y,Radial Ball Bearing 8 x 16 x 5 mm,5,ArcOne Full Assembly/X Axis Structure - Assembly,-16.5,674.5,-466.52322,-11.5,690.5,-450.52322
+525,Y,Thrust Bearing - 8 x 16 x 5 mm,5,ArcOne Full Assembly/X Axis Structure - Assembly,-24.35,674.5,-466.52322,-19.35,690.5,-450.52322
+526,Y,Shaft Lock Collar 8mm - 14 x 7 mm,9,ArcOne Full Assembly/X Axis Structure - Assembly,-11.5,675.5,-465.52322,-4.5,689.5,-451.52322
+527,Y,X - Y Mounting Plate_LH,1,ArcOne Full Assembly/X Axis Structure - Assembly,-19.35,561.5,-490.97322,-13.0,724.45,-386.17322
+528,Y,X - Y Mounting Plate_RH,1,ArcOne Full Assembly/X Axis Structure - Assembly,737.0,561.5,-490.97322,743.35,724.45,-386.17322
+529,Y,Stepper Motor - Nema 23,3,ArcOne Full Assembly/X Axis Structure - Assembly,-121.35,644.52456,-496.49866,-44.75,720.47544,-420.54778
+530,Y,Washer 15 x 5 x 2,81,ArcOne Full Assembly/X Axis Structure - Assembly,-21.35,705.0,-489.02322,-19.35,720.0,-474.02322
+531,Y,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,3,ArcOne Full Assembly/X Axis Structure - Assembly,-57.25,672.5,-468.52323,-32.25,692.5,-448.52322
+532,Y,Screw - M5 - Low Profile_M5 x 20,1,ArcOne Full Assembly/X Axis Structure - Assembly,-22.85,708.0,-486.02322,-1.35,717.0,-477.02322
+533,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-13.0,566.5,-427.37322,-3.0,593.5,-394.97322
+534,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-394.97322,-3.0,593.0,-389.97322
+535,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-389.97322,-3.0,593.0,-388.47322
+536,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,570.5,-388.47322,-8.0,574.5,-386.97322
+537,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,585.5,-388.47322,-8.0,589.5,-386.97322
+538,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,570.5,-435.37322,-8.0,574.5,-433.87322
+539,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,585.5,-435.37322,-8.0,589.5,-433.87322
+540,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-11.73205,578.0,-388.47322,-8.26795,582.0,-384.97322
+541,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-432.37322,-3.0,593.0,-427.37322
+542,Y,Linear Rail Guide - MGN12H,1,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-433.87322,-3.0,593.0,-432.37322
+543,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-13.0,566.5,-482.17322,-3.0,593.5,-449.77322
+544,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-449.77322,-3.0,593.0,-444.77322
+545,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-444.77322,-3.0,593.0,-443.27322
+546,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,570.5,-443.27322,-8.0,574.5,-441.77322
+547,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,585.5,-443.27322,-8.0,589.5,-441.77322
+548,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,570.5,-490.17322,-8.0,574.5,-488.67322
+549,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.0,585.5,-490.17322,-8.0,589.5,-488.67322
+550,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-11.73205,578.0,-443.27322,-8.26795,582.0,-439.77322
+551,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-487.17322,-3.0,593.0,-482.17322
+552,Y,Linear Rail Guide - MGN12H,2,ArcOne Full Assembly/X Axis Structure - Assembly,-12.5,567.0,-488.67322,-3.0,593.0,-487.17322
+553,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,566.5,-427.37322,737.0,593.5,-394.97322
+554,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-394.97322,736.5,593.0,-389.97322
+555,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-389.97322,736.5,593.0,-388.47322
+556,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,585.5,-388.47322,736.0,589.5,-386.97322
+557,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,570.5,-388.47322,736.0,574.5,-386.97322
+558,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,585.5,-435.37322,736.0,589.5,-433.87322
+559,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,570.5,-435.37322,736.0,574.5,-433.87322
+560,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,732.26795,578.0,-388.47322,735.73205,582.0,-384.97322
+561,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-432.37322,736.5,593.0,-427.37322
+562,Y,Linear Rail Guide - MGN12H,3,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-433.87322,736.5,593.0,-432.37322
+563,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,566.5,-482.17322,737.0,593.5,-449.77322
+564,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-449.77322,736.5,593.0,-444.77322
+565,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-444.77322,736.5,593.0,-443.27322
+566,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,585.5,-443.27322,736.0,589.5,-441.77322
+567,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,570.5,-443.27322,736.0,574.5,-441.77322
+568,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,585.5,-490.17322,736.0,589.5,-488.67322
+569,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,732.0,570.5,-490.17322,736.0,574.5,-488.67322
+570,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,732.26795,578.0,-443.27322,735.73205,582.0,-439.77322
+571,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-487.17322,736.5,593.0,-482.17322
+572,Y,Linear Rail Guide - MGN12H,4,ArcOne Full Assembly/X Axis Structure - Assembly,727.0,567.0,-488.67322,736.5,593.0,-487.17322
+573,Y,Leadscrew Nut Block - T8x4 - Anti Backlash,1,ArcOne Full Assembly/X Axis Structure - Assembly,-31.35,598.5,-458.97322,-19.35,632.5,-425.97322
+574,Y,Leadscrew Nut Block - T8x4 - Anti Backlash,2,ArcOne Full Assembly/X Axis Structure - Assembly,743.35,598.5,-458.97322,755.35,632.5,-425.97322
+575,Y,Shaft Lock Collar 8mm - 14 x 7 mm,10,ArcOne Full Assembly/X Axis Structure - Assembly,-31.35,675.5,-465.52322,-24.35,689.5,-451.52322
+576,Y,Screw - M5 - Low Profile_M5 x 20,2,ArcOne Full Assembly/X Axis Structure - Assembly,-22.85,688.0,-486.02322,-1.35,697.0,-477.02322
+577,Y,Screw - M5 - Low Profile_M5 x 20,3,ArcOne Full Assembly/X Axis Structure - Assembly,-22.85,668.0,-486.02322,-1.35,677.0,-477.02322
+578,Y,Screw - M5 - Low Profile_M5 x 20,4,ArcOne Full Assembly/X Axis Structure - Assembly,-22.85,648.0,-486.02322,-1.35,657.0,-477.02322
+579,Y,Washer 15 x 5 x 2,82,ArcOne Full Assembly/X Axis Structure - Assembly,-21.35,685.0,-489.02322,-19.35,700.0,-474.02322
+580,Y,Washer 15 x 5 x 2,83,ArcOne Full Assembly/X Axis Structure - Assembly,-21.35,665.0,-489.02322,-19.35,680.0,-474.02322
+581,Y,Washer 15 x 5 x 2,84,ArcOne Full Assembly/X Axis Structure - Assembly,-21.35,645.0,-489.02322,-19.35,660.0,-474.02322
+582,Y,Screw - M5 - Low Profile_M5 x 65,7,ArcOne Full Assembly/X Axis Structure - Assembly,-71.65,711.33301,-463.02322,-5.15,720.33301,-454.02322
+583,Y,Screw - M5 - Low Profile_M5 x 65,8,ArcOne Full Assembly/X Axis Structure - Assembly,-71.65,678.0,-429.69021,-5.15,687.0,-420.69021
+584,Y,Screw - M5 - Low Profile_M5 x 65,9,ArcOne Full Assembly/X Axis Structure - Assembly,-71.65,644.66699,-463.02322,-5.15,653.66699,-454.02322
+585,Y,Nut - M5 - Nylock,15,ArcOne Full Assembly/X Axis Structure - Assembly,-13.0,711.22122,-462.64436,-8.0,720.4448,-454.40209
+586,Y,Nut - M5 - Nylock,16,ArcOne Full Assembly/X Axis Structure - Assembly,-13.0,677.88821,-429.31135,-8.0,687.11179,-421.06907
+587,Y,Nut - M5 - Nylock,17,ArcOne Full Assembly/X Axis Structure - Assembly,-13.0,644.5552,-462.64436,-8.0,653.77878,-454.40209
+588,Y,Screw - M5 - Low Profile_M5 x 20,5,ArcOne Full Assembly/X Axis Structure - Assembly,-33.0,621.0,-440.47322,-11.5,630.0,-431.47322
+589,Y,Nut - M5 - Nylock,18,ArcOne Full Assembly/X Axis Structure - Assembly,-31.35,621.5,-440.59203,-26.35,629.5,-431.35442
+590,Y,Screw - M5 - Low Profile_M5 x 20,6,ArcOne Full Assembly/X Axis Structure - Assembly,-33.0,601.0,-440.47322,-11.5,610.0,-431.47322
+591,Y,Nut - M5 - Nylock,19,ArcOne Full Assembly/X Axis Structure - Assembly,-31.35,601.5,-440.59203,-26.35,609.5,-431.35442
+592,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,1,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,587.15,-478.82322,-9.35,592.85,-473.12322
+593,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,2,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,587.15,-458.82322,-9.35,592.85,-453.12322
+594,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,3,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,567.15,-458.82322,-9.35,572.85,-453.12322
+595,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,4,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,567.15,-478.82322,-9.35,572.85,-473.12322
+596,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,5,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,587.15,-424.02322,-9.35,592.85,-418.32322
+597,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,6,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,587.15,-404.02322,-9.35,592.85,-398.32322
+598,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,7,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,567.15,-424.02322,-9.35,572.85,-418.32322
+599,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,8,ArcOne Full Assembly/X Axis Structure - Assembly,-21.0,567.15,-404.02322,-9.35,572.85,-398.32322
+600,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,9,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,587.15,-478.82322,745.0,592.85,-473.12322
+601,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,10,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,567.15,-404.02322,745.0,572.85,-398.32322
+602,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,11,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,567.15,-424.02322,745.0,572.85,-418.32322
+603,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,12,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,587.15,-404.02322,745.0,592.85,-398.32322
+604,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,13,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,587.15,-424.02322,745.0,592.85,-418.32322
+605,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,14,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,567.15,-478.82322,745.0,572.85,-473.12322
+606,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,15,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,567.15,-458.82322,745.0,572.85,-453.12322
+607,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,16,ArcOne Full Assembly/X Axis Structure - Assembly,733.35,587.15,-458.82322,745.0,592.85,-453.12322
+608,Y,Shaft Lock Collar 8mm - 14 x 7 mm,11,ArcOne Full Assembly/X Axis Structure - Assembly,748.35,675.5,-465.52322,755.35,689.5,-451.52322
+609,Y,Thrust Bearing - 8 x 16 x 5 mm,6,ArcOne Full Assembly/X Axis Structure - Assembly,743.35,674.5,-466.52322,748.35,690.5,-450.52322
+610,Y,Radial Ball Bearing 8 x 16 x 5 mm,6,ArcOne Full Assembly/X Axis Structure - Assembly,735.5,674.5,-466.52322,740.5,690.5,-450.52322
+611,Y,Shaft Lock Collar 8mm - 14 x 7 mm,12,ArcOne Full Assembly/X Axis Structure - Assembly,728.5,675.5,-465.52322,735.5,689.5,-451.52322
+612,Y,Screw - M5 - Low Profile_M5 x 20,7,ArcOne Full Assembly/X Axis Structure - Assembly,725.35,708.0,-486.02322,746.85,717.0,-477.02322
+613,Y,Washer 15 x 5 x 2,85,ArcOne Full Assembly/X Axis Structure - Assembly,743.35,705.0,-489.02322,745.35,720.0,-474.02322
+614,Y,Screw - M5 - Low Profile_M5 x 20,8,ArcOne Full Assembly/X Axis Structure - Assembly,725.35,688.0,-486.02322,746.85,697.0,-477.02322
+615,Y,Screw - M5 - Low Profile_M5 x 20,9,ArcOne Full Assembly/X Axis Structure - Assembly,725.35,668.0,-486.02322,746.85,677.0,-477.02322
+616,Y,Screw - M5 - Low Profile_M5 x 20,10,ArcOne Full Assembly/X Axis Structure - Assembly,725.35,648.0,-486.02322,746.85,657.0,-477.02322
+617,Y,Washer 15 x 5 x 2,86,ArcOne Full Assembly/X Axis Structure - Assembly,743.35,685.0,-489.02322,745.35,700.0,-474.02322
+618,Y,Washer 15 x 5 x 2,87,ArcOne Full Assembly/X Axis Structure - Assembly,743.35,665.0,-489.02322,745.35,680.0,-474.02322
+619,Y,Washer 15 x 5 x 2,88,ArcOne Full Assembly/X Axis Structure - Assembly,743.35,645.0,-489.02322,745.35,660.0,-474.02322
+620,Y,Screw - M5 - Low Profile_M5 x 20,11,ArcOne Full Assembly/X Axis Structure - Assembly,735.5,621.0,-440.47322,757.0,630.0,-431.47322
+621,Y,Screw - M5 - Low Profile_M5 x 20,12,ArcOne Full Assembly/X Axis Structure - Assembly,735.5,601.0,-440.47322,757.0,610.0,-431.47322
+622,Y,Nut - M5 - Nylock,20,ArcOne Full Assembly/X Axis Structure - Assembly,750.35,621.5,-440.59203,755.35,629.5,-431.35442
+623,Y,Nut - M5 - Nylock,21,ArcOne Full Assembly/X Axis Structure - Assembly,750.35,601.5,-440.59203,755.35,609.5,-431.35442
+624,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,65,ArcOne Full Assembly/X Axis Structure - Assembly,15.875,649.75,-477.02322,21.375,655.25,-465.02322
+625,Y,Tee Nut - M3,65,ArcOne Full Assembly/X Axis Structure - Assembly,11.125,647.5,-476.32322,26.125,657.5,-473.32322
+626,Y,Tee Nut - M3,66,ArcOne Full Assembly/X Axis Structure - Assembly,11.125,707.5,-476.32322,26.125,717.5,-473.32322
+627,Y,Tee Nut - M3,67,ArcOne Full Assembly/X Axis Structure - Assembly,36.125,647.5,-476.32322,51.125,657.5,-473.32322
+628,Y,Tee Nut - M3,68,ArcOne Full Assembly/X Axis Structure - Assembly,36.125,707.5,-476.32322,51.125,717.5,-473.32322
+629,Y,Tee Nut - M3,69,ArcOne Full Assembly/X Axis Structure - Assembly,61.125,647.5,-476.32322,76.125,657.5,-473.32322
+630,Y,Tee Nut - M3,70,ArcOne Full Assembly/X Axis Structure - Assembly,61.125,707.5,-476.32322,76.125,717.5,-473.32322
+631,Y,Tee Nut - M3,71,ArcOne Full Assembly/X Axis Structure - Assembly,86.125,647.5,-476.32322,101.125,657.5,-473.32322
+632,Y,Tee Nut - M3,72,ArcOne Full Assembly/X Axis Structure - Assembly,86.125,707.5,-476.32322,101.125,717.5,-473.32322
+633,Y,Tee Nut - M3,73,ArcOne Full Assembly/X Axis Structure - Assembly,111.125,647.5,-476.32322,126.125,657.5,-473.32322
+634,Y,Tee Nut - M3,74,ArcOne Full Assembly/X Axis Structure - Assembly,111.125,707.5,-476.32322,126.125,717.5,-473.32322
+635,Y,Tee Nut - M3,75,ArcOne Full Assembly/X Axis Structure - Assembly,136.125,647.5,-476.32322,151.125,657.5,-473.32322
+636,Y,Tee Nut - M3,76,ArcOne Full Assembly/X Axis Structure - Assembly,136.125,707.5,-476.32322,151.125,717.5,-473.32322
+637,Y,Tee Nut - M3,77,ArcOne Full Assembly/X Axis Structure - Assembly,161.125,647.5,-476.32322,176.125,657.5,-473.32322
+638,Y,Tee Nut - M3,78,ArcOne Full Assembly/X Axis Structure - Assembly,161.125,707.5,-476.32322,176.125,717.5,-473.32322
+639,Y,Tee Nut - M3,79,ArcOne Full Assembly/X Axis Structure - Assembly,186.125,647.5,-476.32322,201.125,657.5,-473.32322
+640,Y,Tee Nut - M3,80,ArcOne Full Assembly/X Axis Structure - Assembly,186.125,707.5,-476.32322,201.125,717.5,-473.32322
+641,Y,Tee Nut - M3,81,ArcOne Full Assembly/X Axis Structure - Assembly,211.125,647.5,-476.32322,226.125,657.5,-473.32322
+642,Y,Tee Nut - M3,82,ArcOne Full Assembly/X Axis Structure - Assembly,211.125,707.5,-476.32322,226.125,717.5,-473.32322
+643,Y,Tee Nut - M3,83,ArcOne Full Assembly/X Axis Structure - Assembly,236.125,647.5,-476.32322,251.125,657.5,-473.32322
+644,Y,Tee Nut - M3,84,ArcOne Full Assembly/X Axis Structure - Assembly,236.125,707.5,-476.32322,251.125,717.5,-473.32322
+645,Y,Tee Nut - M3,85,ArcOne Full Assembly/X Axis Structure - Assembly,261.125,647.5,-476.32322,276.125,657.5,-473.32322
+646,Y,Tee Nut - M3,86,ArcOne Full Assembly/X Axis Structure - Assembly,261.125,707.5,-476.32322,276.125,717.5,-473.32322
+647,Y,Tee Nut - M3,87,ArcOne Full Assembly/X Axis Structure - Assembly,286.125,647.5,-476.32322,301.125,657.5,-473.32322
+648,Y,Tee Nut - M3,88,ArcOne Full Assembly/X Axis Structure - Assembly,286.125,707.5,-476.32322,301.125,717.5,-473.32322
+649,Y,Tee Nut - M3,89,ArcOne Full Assembly/X Axis Structure - Assembly,311.125,647.5,-476.32322,326.125,657.5,-473.32322
+650,Y,Tee Nut - M3,90,ArcOne Full Assembly/X Axis Structure - Assembly,311.125,707.5,-476.32322,326.125,717.5,-473.32322
+651,Y,Tee Nut - M3,91,ArcOne Full Assembly/X Axis Structure - Assembly,336.125,647.5,-476.32322,351.125,657.5,-473.32322
+652,Y,Tee Nut - M3,92,ArcOne Full Assembly/X Axis Structure - Assembly,336.125,707.5,-476.32322,351.125,717.5,-473.32322
+653,Y,Tee Nut - M3,93,ArcOne Full Assembly/X Axis Structure - Assembly,361.125,647.5,-476.32322,376.125,657.5,-473.32322
+654,Y,Tee Nut - M3,94,ArcOne Full Assembly/X Axis Structure - Assembly,361.125,707.5,-476.32322,376.125,717.5,-473.32322
+655,Y,Tee Nut - M3,95,ArcOne Full Assembly/X Axis Structure - Assembly,386.125,647.5,-476.32322,401.125,657.5,-473.32322
+656,Y,Tee Nut - M3,96,ArcOne Full Assembly/X Axis Structure - Assembly,386.125,707.5,-476.32322,401.125,717.5,-473.32322
+657,Y,Tee Nut - M3,97,ArcOne Full Assembly/X Axis Structure - Assembly,411.125,647.5,-476.32322,426.125,657.5,-473.32322
+658,Y,Tee Nut - M3,98,ArcOne Full Assembly/X Axis Structure - Assembly,411.125,707.5,-476.32322,426.125,717.5,-473.32322
+659,Y,Tee Nut - M3,99,ArcOne Full Assembly/X Axis Structure - Assembly,436.125,647.5,-476.32322,451.125,657.5,-473.32322
+660,Y,Tee Nut - M3,100,ArcOne Full Assembly/X Axis Structure - Assembly,436.125,707.5,-476.32322,451.125,717.5,-473.32322
+661,Y,Tee Nut - M3,101,ArcOne Full Assembly/X Axis Structure - Assembly,461.125,647.5,-476.32322,476.125,657.5,-473.32322
+662,Y,Tee Nut - M3,102,ArcOne Full Assembly/X Axis Structure - Assembly,461.125,707.5,-476.32322,476.125,717.5,-473.32322
+663,Y,Tee Nut - M3,103,ArcOne Full Assembly/X Axis Structure - Assembly,486.125,647.5,-476.32322,501.125,657.5,-473.32322
+664,Y,Tee Nut - M3,104,ArcOne Full Assembly/X Axis Structure - Assembly,486.125,707.5,-476.32322,501.125,717.5,-473.32322
+665,Y,Tee Nut - M3,105,ArcOne Full Assembly/X Axis Structure - Assembly,511.125,647.5,-476.32322,526.125,657.5,-473.32322
+666,Y,Tee Nut - M3,106,ArcOne Full Assembly/X Axis Structure - Assembly,511.125,707.5,-476.32322,526.125,717.5,-473.32322
+667,Y,Tee Nut - M3,107,ArcOne Full Assembly/X Axis Structure - Assembly,536.125,647.5,-476.32322,551.125,657.5,-473.32322
+668,Y,Tee Nut - M3,108,ArcOne Full Assembly/X Axis Structure - Assembly,536.125,707.5,-476.32322,551.125,717.5,-473.32322
+669,Y,Tee Nut - M3,109,ArcOne Full Assembly/X Axis Structure - Assembly,561.125,647.5,-476.32322,576.125,657.5,-473.32322
+670,Y,Tee Nut - M3,110,ArcOne Full Assembly/X Axis Structure - Assembly,561.125,707.5,-476.32322,576.125,717.5,-473.32322
+671,Y,Tee Nut - M3,111,ArcOne Full Assembly/X Axis Structure - Assembly,586.125,647.5,-476.32322,601.125,657.5,-473.32322
+672,Y,Tee Nut - M3,112,ArcOne Full Assembly/X Axis Structure - Assembly,586.125,707.5,-476.32322,601.125,717.5,-473.32322
+673,Y,Tee Nut - M3,113,ArcOne Full Assembly/X Axis Structure - Assembly,611.125,647.5,-476.32322,626.125,657.5,-473.32322
+674,Y,Tee Nut - M3,114,ArcOne Full Assembly/X Axis Structure - Assembly,611.125,707.5,-476.32322,626.125,717.5,-473.32322
+675,Y,Tee Nut - M3,115,ArcOne Full Assembly/X Axis Structure - Assembly,636.125,647.5,-476.32322,651.125,657.5,-473.32322
+676,Y,Tee Nut - M3,116,ArcOne Full Assembly/X Axis Structure - Assembly,636.125,707.5,-476.32322,651.125,717.5,-473.32322
+677,Y,Tee Nut - M3,117,ArcOne Full Assembly/X Axis Structure - Assembly,661.125,647.5,-476.32322,676.125,657.5,-473.32322
+678,Y,Tee Nut - M3,118,ArcOne Full Assembly/X Axis Structure - Assembly,661.125,707.5,-476.32322,676.125,717.5,-473.32322
+679,Y,Tee Nut - M3,119,ArcOne Full Assembly/X Axis Structure - Assembly,686.125,647.5,-476.32322,701.125,657.5,-473.32322
+680,Y,Tee Nut - M3,120,ArcOne Full Assembly/X Axis Structure - Assembly,686.125,707.5,-476.32322,701.125,717.5,-473.32322
+681,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,66,ArcOne Full Assembly/X Axis Structure - Assembly,15.875,709.75,-477.02322,21.375,715.25,-465.02322
+682,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,67,ArcOne Full Assembly/X Axis Structure - Assembly,40.875,649.75,-477.02322,46.375,655.25,-465.02322
+683,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,68,ArcOne Full Assembly/X Axis Structure - Assembly,40.875,709.75,-477.02322,46.375,715.25,-465.02322
+684,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,69,ArcOne Full Assembly/X Axis Structure - Assembly,65.875,649.75,-477.02322,71.375,655.25,-465.02322
+685,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,70,ArcOne Full Assembly/X Axis Structure - Assembly,65.875,709.75,-477.02322,71.375,715.25,-465.02322
+686,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,71,ArcOne Full Assembly/X Axis Structure - Assembly,90.875,649.75,-477.02322,96.375,655.25,-465.02322
+687,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,72,ArcOne Full Assembly/X Axis Structure - Assembly,90.875,709.75,-477.02322,96.375,715.25,-465.02322
+688,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,73,ArcOne Full Assembly/X Axis Structure - Assembly,115.875,649.75,-477.02322,121.375,655.25,-465.02322
+689,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,74,ArcOne Full Assembly/X Axis Structure - Assembly,115.875,709.75,-477.02322,121.375,715.25,-465.02322
+690,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,75,ArcOne Full Assembly/X Axis Structure - Assembly,140.875,649.75,-477.02322,146.375,655.25,-465.02322
+691,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,76,ArcOne Full Assembly/X Axis Structure - Assembly,140.875,709.75,-477.02322,146.375,715.25,-465.02322
+692,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,77,ArcOne Full Assembly/X Axis Structure - Assembly,165.875,649.75,-477.02322,171.375,655.25,-465.02322
+693,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,78,ArcOne Full Assembly/X Axis Structure - Assembly,165.875,709.75,-477.02322,171.375,715.25,-465.02322
+694,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,79,ArcOne Full Assembly/X Axis Structure - Assembly,190.875,649.75,-477.02322,196.375,655.25,-465.02322
+695,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,80,ArcOne Full Assembly/X Axis Structure - Assembly,190.875,709.75,-477.02322,196.375,715.25,-465.02322
+696,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,81,ArcOne Full Assembly/X Axis Structure - Assembly,215.875,649.75,-477.02322,221.375,655.25,-465.02322
+697,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,82,ArcOne Full Assembly/X Axis Structure - Assembly,215.875,709.75,-477.02322,221.375,715.25,-465.02322
+698,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,83,ArcOne Full Assembly/X Axis Structure - Assembly,240.875,649.75,-477.02322,246.375,655.25,-465.02322
+699,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,84,ArcOne Full Assembly/X Axis Structure - Assembly,240.875,709.75,-477.02322,246.375,715.25,-465.02322
+700,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,85,ArcOne Full Assembly/X Axis Structure - Assembly,265.875,649.75,-477.02322,271.375,655.25,-465.02322
+701,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,86,ArcOne Full Assembly/X Axis Structure - Assembly,265.875,709.75,-477.02322,271.375,715.25,-465.02322
+702,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,87,ArcOne Full Assembly/X Axis Structure - Assembly,290.875,649.75,-477.02322,296.375,655.25,-465.02322
+703,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,88,ArcOne Full Assembly/X Axis Structure - Assembly,290.875,709.75,-477.02322,296.375,715.25,-465.02322
+704,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,89,ArcOne Full Assembly/X Axis Structure - Assembly,315.875,649.75,-477.02322,321.375,655.25,-465.02322
+705,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,90,ArcOne Full Assembly/X Axis Structure - Assembly,315.875,709.75,-477.02322,321.375,715.25,-465.02322
+706,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,91,ArcOne Full Assembly/X Axis Structure - Assembly,340.875,649.75,-477.02322,346.375,655.25,-465.02322
+707,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,92,ArcOne Full Assembly/X Axis Structure - Assembly,340.875,709.75,-477.02322,346.375,715.25,-465.02322
+708,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,93,ArcOne Full Assembly/X Axis Structure - Assembly,365.875,649.75,-477.02322,371.375,655.25,-465.02322
+709,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,94,ArcOne Full Assembly/X Axis Structure - Assembly,365.875,709.75,-477.02322,371.375,715.25,-465.02322
+710,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,95,ArcOne Full Assembly/X Axis Structure - Assembly,390.875,649.75,-477.02322,396.375,655.25,-465.02322
+711,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,96,ArcOne Full Assembly/X Axis Structure - Assembly,390.875,709.75,-477.02322,396.375,715.25,-465.02322
+712,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,97,ArcOne Full Assembly/X Axis Structure - Assembly,415.875,649.75,-477.02322,421.375,655.25,-465.02322
+713,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,98,ArcOne Full Assembly/X Axis Structure - Assembly,415.875,709.75,-477.02322,421.375,715.25,-465.02322
+714,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,99,ArcOne Full Assembly/X Axis Structure - Assembly,440.875,649.75,-477.02322,446.375,655.25,-465.02322
+715,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,100,ArcOne Full Assembly/X Axis Structure - Assembly,440.875,709.75,-477.02322,446.375,715.25,-465.02322
+716,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,101,ArcOne Full Assembly/X Axis Structure - Assembly,465.875,649.75,-477.02322,471.375,655.25,-465.02322
+717,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,102,ArcOne Full Assembly/X Axis Structure - Assembly,465.875,709.75,-477.02322,471.375,715.25,-465.02322
+718,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,103,ArcOne Full Assembly/X Axis Structure - Assembly,490.875,649.75,-477.02322,496.375,655.25,-465.02322
+719,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,104,ArcOne Full Assembly/X Axis Structure - Assembly,490.875,709.75,-477.02322,496.375,715.25,-465.02322
+720,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,105,ArcOne Full Assembly/X Axis Structure - Assembly,515.875,649.75,-477.02322,521.375,655.25,-465.02322
+721,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,106,ArcOne Full Assembly/X Axis Structure - Assembly,515.875,709.75,-477.02322,521.375,715.25,-465.02322
+722,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,107,ArcOne Full Assembly/X Axis Structure - Assembly,540.875,649.75,-477.02322,546.375,655.25,-465.02322
+723,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,108,ArcOne Full Assembly/X Axis Structure - Assembly,540.875,709.75,-477.02322,546.375,715.25,-465.02322
+724,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,109,ArcOne Full Assembly/X Axis Structure - Assembly,565.875,649.75,-477.02322,571.375,655.25,-465.02322
+725,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,110,ArcOne Full Assembly/X Axis Structure - Assembly,565.875,709.75,-477.02322,571.375,715.25,-465.02322
+726,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,111,ArcOne Full Assembly/X Axis Structure - Assembly,590.875,649.75,-477.02322,596.375,655.25,-465.02322
+727,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,112,ArcOne Full Assembly/X Axis Structure - Assembly,590.875,709.75,-477.02322,596.375,715.25,-465.02322
+728,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,113,ArcOne Full Assembly/X Axis Structure - Assembly,615.875,649.75,-477.02322,621.375,655.25,-465.02322
+729,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,114,ArcOne Full Assembly/X Axis Structure - Assembly,615.875,709.75,-477.02322,621.375,715.25,-465.02322
+730,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,115,ArcOne Full Assembly/X Axis Structure - Assembly,640.875,649.75,-477.02322,646.375,655.25,-465.02322
+731,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,116,ArcOne Full Assembly/X Axis Structure - Assembly,640.875,709.75,-477.02322,646.375,715.25,-465.02322
+732,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,117,ArcOne Full Assembly/X Axis Structure - Assembly,665.875,649.75,-477.02322,671.375,655.25,-465.02322
+733,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,118,ArcOne Full Assembly/X Axis Structure - Assembly,665.875,709.75,-477.02322,671.375,715.25,-465.02322
+734,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,119,ArcOne Full Assembly/X Axis Structure - Assembly,690.875,649.75,-477.02322,696.375,655.25,-465.02322
+735,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,120,ArcOne Full Assembly/X Axis Structure - Assembly,690.875,709.75,-477.02322,696.375,715.25,-465.02322
+736,Y,Spacer - M5 - 6 x 40 mm,7,ArcOne Full Assembly/X Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-65.35,710.83301,-463.52322,-25.35,720.83301,-453.52322
+737,Y,Spacer - M5 - 6 x 10 mm,7,ArcOne Full Assembly/X Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-25.35,710.83301,-463.52322,-19.35,720.83301,-453.52322
+738,Y,Spacer - M5 - 6 x 40 mm,8,ArcOne Full Assembly/X Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-65.35,677.5,-430.19021,-25.35,687.5,-420.19021
+739,Y,Spacer - M5 - 6 x 10 mm,8,ArcOne Full Assembly/X Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-25.35,677.5,-430.19021,-19.35,687.5,-420.19021
+740,Y,Spacer - M5 - 6 x 40 mm,9,ArcOne Full Assembly/X Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-65.35,644.16699,-463.52322,-25.35,654.16699,-453.52322
+741,Y,Spacer - M5 - 6 x 10 mm,9,ArcOne Full Assembly/X Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,-25.35,644.16699,-463.52322,-19.35,654.16699,-453.52322
+742,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,147.17475,639.0,-468.52322,179.57475,666.0,-458.52322
+743,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,179.57475,639.5,-468.52322,184.57475,665.5,-459.02322
+744,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,184.57475,639.5,-468.52322,186.07475,665.5,-459.02322
+745,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,186.07475,643.0,-463.52322,187.57475,647.0,-459.52322
+746,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,186.07475,658.0,-463.52322,187.57475,662.0,-459.52322
+747,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,139.17475,643.0,-463.52322,140.67475,647.0,-459.52322
+748,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,139.17475,658.0,-463.52322,140.67475,662.0,-459.52322
+749,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,186.07475,650.5,-463.25527,189.57475,654.5,-459.79117
+750,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,142.17475,639.5,-468.52322,147.17475,665.5,-459.02322
+751,XY,Linear Rail Guide - MGN12H,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,140.67475,639.5,-468.52322,142.17475,665.5,-459.02322
+752,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,227.17475,639.0,-468.52322,259.57475,666.0,-458.52322
+753,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,259.57475,639.5,-468.52322,264.57475,665.5,-459.02322
+754,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,264.57475,639.5,-468.52322,266.07475,665.5,-459.02322
+755,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,266.07475,643.0,-463.52322,267.57475,647.0,-459.52322
+756,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,266.07475,658.0,-463.52322,267.57475,662.0,-459.52322
+757,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,219.17475,643.0,-463.52322,220.67475,647.0,-459.52322
+758,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,219.17475,658.0,-463.52322,220.67475,662.0,-459.52322
+759,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,266.07475,650.5,-463.25527,269.57475,654.5,-459.79117
+760,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,222.17475,639.5,-468.52322,227.17475,665.5,-459.02322
+761,XY,Linear Rail Guide - MGN12H,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.67475,639.5,-468.52322,222.17475,665.5,-459.02322
+762,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,227.17475,699.0,-468.52322,259.57475,726.0,-458.52322
+763,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,259.57475,699.5,-468.52322,264.57475,725.5,-459.02322
+764,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,264.57475,699.5,-468.52322,266.07475,725.5,-459.02322
+765,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,266.07475,703.0,-463.52322,267.57475,707.0,-459.52322
+766,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,266.07475,718.0,-463.52322,267.57475,722.0,-459.52322
+767,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,219.17475,703.0,-463.52322,220.67475,707.0,-459.52322
+768,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,219.17475,718.0,-463.52322,220.67475,722.0,-459.52322
+769,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,266.07475,710.5,-463.25527,269.57475,714.5,-459.79117
+770,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,222.17475,699.5,-468.52322,227.17475,725.5,-459.02322
+771,XY,Linear Rail Guide - MGN12H,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.67475,699.5,-468.52322,222.17475,725.5,-459.02322
+772,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,147.17475,699.0,-468.52322,179.57475,726.0,-458.52322
+773,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,179.57475,699.5,-468.52322,184.57475,725.5,-459.02322
+774,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,184.57475,699.5,-468.52322,186.07475,725.5,-459.02322
+775,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,186.07475,703.0,-463.52322,187.57475,707.0,-459.52322
+776,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,186.07475,718.0,-463.52322,187.57475,722.0,-459.52322
+777,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,139.17475,703.0,-463.52322,140.67475,707.0,-459.52322
+778,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,139.17475,718.0,-463.52322,140.67475,722.0,-459.52322
+779,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,186.07475,710.5,-463.25527,189.57475,714.5,-459.79117
+780,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,142.17475,699.5,-468.52322,147.17475,725.5,-459.02322
+781,XY,Linear Rail Guide - MGN12H,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,140.67475,699.5,-468.52322,142.17475,725.5,-459.02322
+782,XY,Spacer - M3 - 6 x 6 mm,1,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.37475,719.5,-458.52322,156.37475,725.5,-452.52322
+783,XY,Spacer - M3 - 6 x 6 mm,2,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.37475,639.5,-458.52322,256.37475,645.5,-452.52322
+784,XY,Spacer - M3 - 6 x 6 mm,3,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.37475,639.5,-458.52322,156.37475,645.5,-452.52322
+785,XY,Spacer - M3 - 6 x 6 mm,4,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.37475,719.5,-458.52322,256.37475,725.5,-452.52322
+786,XY,Leadscrew Nut Block - T8x4 - Anti Backlash,3,ArcOne Full Assembly/X and Z Axis Motion - Assembly,185.87475,665.5,-464.52322,218.87475,699.5,-452.52322
+787,XY,X - Z Mount Plate,1,ArcOne Full Assembly/X and Z Axis Motion - Assembly,140.87475,620.0,-452.52322,265.87475,745.0,-446.52322
+788,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,1,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.52475,719.65,-462.52322,156.22475,725.35,-444.87322
+789,XY,Screw - M5 - Low Profile_M5 x 20,13,ArcOne Full Assembly/X and Z Axis Motion - Assembly,191.37475,688.0,-466.52322,200.37475,697.0,-445.02322
+790,XY,Nut - M5 - Nylock,22,ArcOne Full Assembly/X and Z Axis Motion - Assembly,191.25595,688.49903,-464.52322,200.49356,696.50097,-459.52322
+791,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,2,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.52475,699.65,-462.52322,156.22475,705.35,-444.87322
+792,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,3,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.52475,699.65,-462.52322,176.22475,705.35,-444.87322
+793,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,4,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.52475,719.65,-462.52322,176.22475,725.35,-444.87322
+794,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.52475,699.65,-462.52322,236.22475,705.35,-444.87322
+795,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.52475,719.65,-462.52322,236.22475,725.35,-444.87322
+796,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.52475,719.65,-462.52322,256.22475,725.35,-444.87322
+797,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.52475,699.65,-462.52322,256.22475,705.35,-444.87322
+798,XY,Screw - M5 - Low Profile_M5 x 20,14,ArcOne Full Assembly/X and Z Axis Motion - Assembly,191.37475,668.0,-466.52322,200.37475,677.0,-445.02322
+799,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.52475,659.65,-462.52322,176.22475,665.35,-444.87322
+800,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.52475,659.65,-462.52322,156.22475,665.35,-444.87322
+801,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.52475,639.65,-462.52322,156.22475,645.35,-444.87322
+802,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.52475,639.65,-462.52322,176.22475,645.35,-444.87322
+803,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,13,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.52475,639.65,-462.52322,236.22475,645.35,-444.87322
+804,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,14,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.52475,659.65,-462.52322,236.22475,665.35,-444.87322
+805,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,15,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.52475,659.65,-462.52322,256.22475,665.35,-444.87322
+806,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,16,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.52475,639.65,-462.52322,256.22475,645.35,-444.87322
+807,XY,Spacer - M3 - 6 x 6 mm,5,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.37475,699.5,-458.52322,156.37475,705.5,-452.52322
+808,XY,Spacer - M3 - 6 x 6 mm,6,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.37475,699.5,-458.52322,176.37475,705.5,-452.52322
+809,XY,Spacer - M3 - 6 x 6 mm,7,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.37475,719.5,-458.52322,176.37475,725.5,-452.52322
+810,XY,Spacer - M3 - 6 x 6 mm,8,ArcOne Full Assembly/X and Z Axis Motion - Assembly,150.37475,659.5,-458.52322,156.37475,665.5,-452.52322
+811,XY,Spacer - M3 - 6 x 6 mm,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.37475,639.5,-458.52322,176.37475,645.5,-452.52322
+812,XY,Spacer - M3 - 6 x 6 mm,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,170.37475,659.5,-458.52322,176.37475,665.5,-452.52322
+813,XY,Nut - M5 - Nylock,23,ArcOne Full Assembly/X and Z Axis Motion - Assembly,191.25595,668.49903,-464.52322,200.49356,676.50097,-459.52322
+814,XY,Spacer - M3 - 6 x 6 mm,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.37475,639.5,-458.52322,236.37475,645.5,-452.52322
+815,XY,Spacer - M3 - 6 x 6 mm,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.37475,659.5,-458.52322,236.37475,665.5,-452.52322
+816,XY,Spacer - M3 - 6 x 6 mm,13,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.37475,659.5,-458.52322,256.37475,665.5,-452.52322
+817,XY,Spacer - M3 - 6 x 6 mm,14,ArcOne Full Assembly/X and Z Axis Motion - Assembly,250.37475,699.5,-458.52322,256.37475,705.5,-452.52322
+818,XY,Spacer - M3 - 6 x 6 mm,15,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.37475,699.5,-458.52322,236.37475,705.5,-452.52322
+819,XY,Spacer - M3 - 6 x 6 mm,16,ArcOne Full Assembly/X and Z Axis Motion - Assembly,230.37475,719.5,-458.52322,236.37475,725.5,-452.52322
+820,XYZ,V-Slot 20x80x750 Linear Rail,2,ArcOne Full Assembly/Z Axis Structure - Assembly,163.37475,449.83255,-415.52322,243.37475,1199.83255,-395.52322
+821,XYZ,Linear Rail - MGN12R - 700mm_700mm,3,ArcOne Full Assembly/Z Axis Structure - Assembly,227.37475,487.33255,-423.52322,239.37475,1187.33255,-415.52322
+822,XYZ,Linear Rail - MGN12R - 700mm_700mm,4,ArcOne Full Assembly/Z Axis Structure - Assembly,167.37475,487.33255,-423.52322,179.37475,1187.33255,-415.52322
+823,XYZ,Mount Plate - Nema 23 - Stock OpenBuilds,1,ArcOne Full Assembly/Z Axis Structure - Assembly,163.37475,1199.83255,-468.52322,243.37475,1202.83255,-396.02322
+824,XYZ,Stepper Motor - Nema 23,4,ArcOne Full Assembly/Z Axis Structure - Assembly,165.39931,1228.23255,-466.49866,241.35019,1304.83255,-390.54778
+825,XYZ,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,4,ArcOne Full Assembly/Z Axis Structure - Assembly,193.37475,1215.73255,-438.52322,213.37475,1240.73255,-418.52322
+826,XYZ,Leadscrew - T8x4 - 800mm,1,ArcOne Full Assembly/Z Axis Structure - Assembly,199.37475,428.23255,-432.52322,207.37475,1228.23255,-424.52322
+827,XYZ,Mount Plate - Nema 23 - Stock OpenBuilds,2,ArcOne Full Assembly/Z Axis Structure - Assembly,163.37475,446.83255,-468.52322,243.37475,449.83255,-396.02322
+828,XYZ,Radial Ball Bearing 8 x 16 x 5 mm,7,ArcOne Full Assembly/Z Axis Structure - Assembly,195.37475,1196.83255,-436.52322,211.37475,1201.83255,-420.52322
+829,XYZ,Thrust Bearing - 8 x 16 x 5 mm,7,ArcOne Full Assembly/Z Axis Structure - Assembly,195.37475,1202.83255,-436.52322,211.37475,1207.83255,-420.52322
+830,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,13,ArcOne Full Assembly/Z Axis Structure - Assembly,196.37475,1189.83255,-435.52322,210.37475,1196.83255,-421.52322
+831,XYZ,Thrust Bearing - 8 x 16 x 5 mm,8,ArcOne Full Assembly/Z Axis Structure - Assembly,195.37475,441.83255,-436.52322,211.37475,446.83255,-420.52322
+832,XYZ,Radial Ball Bearing 8 x 16 x 5 mm,8,ArcOne Full Assembly/Z Axis Structure - Assembly,195.37475,447.83255,-436.52322,211.37475,452.83255,-420.52322
+833,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,14,ArcOne Full Assembly/Z Axis Structure - Assembly,196.37475,452.83255,-435.52322,210.37475,459.83255,-421.52322
+834,XYZ,Screw - M5 - Low Profile_M5 x 20,15,ArcOne Full Assembly/Z Axis Structure - Assembly,228.87475,1184.83255,-410.02322,237.87475,1206.33255,-401.02322
+835,XYZ,Washer 15 x 5 x 2,89,ArcOne Full Assembly/Z Axis Structure - Assembly,225.87475,1202.83255,-413.02322,240.87475,1204.83255,-398.02322
+836,XYZ,Washer 15 x 5 x 2,90,ArcOne Full Assembly/Z Axis Structure - Assembly,225.87475,444.83255,-413.02322,240.87475,446.83255,-398.02322
+837,XYZ,Screw - M5 - Low Profile_M5 x 20,16,ArcOne Full Assembly/Z Axis Structure - Assembly,228.87475,443.33255,-410.02322,237.87475,464.83255,-401.02322
+838,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,121,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1177.95755,-422.02322,236.12475,1183.45755,-410.02322
+839,XYZ,Screw - M5 - Low Profile_M5 x 65,10,ArcOne Full Assembly/Z Axis Structure - Assembly,165.54174,1188.63255,-433.02322,174.54174,1255.13255,-424.02322
+840,XYZ,Nut - M5 - Nylock,24,ArcOne Full Assembly/Z Axis Structure - Assembly,165.42995,1194.83255,-432.64436,174.65353,1199.83255,-424.40209
+841,XYZ,Screw - M5 - Low Profile_M5 x 20,17,ArcOne Full Assembly/Z Axis Structure - Assembly,208.87475,1184.83255,-410.02322,217.87475,1206.33255,-401.02322
+842,XYZ,Washer 15 x 5 x 2,91,ArcOne Full Assembly/Z Axis Structure - Assembly,205.87475,1202.83255,-413.02322,220.87475,1204.83255,-398.02322
+843,XYZ,Screw - M5 - Low Profile_M5 x 20,18,ArcOne Full Assembly/Z Axis Structure - Assembly,188.87475,1184.83255,-410.02322,197.87475,1206.33255,-401.02322
+844,XYZ,Screw - M5 - Low Profile_M5 x 20,19,ArcOne Full Assembly/Z Axis Structure - Assembly,168.87475,1184.83255,-410.02322,177.87475,1206.33255,-401.02322
+845,XYZ,Washer 15 x 5 x 2,92,ArcOne Full Assembly/Z Axis Structure - Assembly,185.87475,1202.83255,-413.02322,200.87475,1204.83255,-398.02322
+846,XYZ,Washer 15 x 5 x 2,93,ArcOne Full Assembly/Z Axis Structure - Assembly,165.87475,1202.83255,-413.02322,180.87475,1204.83255,-398.02322
+847,XYZ,Screw - M5 - Low Profile_M5 x 65,11,ArcOne Full Assembly/Z Axis Structure - Assembly,198.87475,1188.63255,-466.35624,207.87475,1255.13255,-457.35624
+848,XYZ,Screw - M5 - Low Profile_M5 x 65,12,ArcOne Full Assembly/Z Axis Structure - Assembly,232.20777,1188.63255,-433.02322,241.20777,1255.13255,-424.02322
+849,XYZ,Nut - M5 - Nylock,25,ArcOne Full Assembly/Z Axis Structure - Assembly,198.76296,1194.83255,-465.97737,207.98654,1199.83255,-457.7351
+850,XYZ,Nut - M5 - Nylock,26,ArcOne Full Assembly/Z Axis Structure - Assembly,232.09598,1194.83255,-432.64436,241.31956,1199.83255,-424.40209
+851,XYZ,Screw - M5 - Low Profile_M5 x 20,20,ArcOne Full Assembly/Z Axis Structure - Assembly,208.87475,443.33255,-410.02322,217.87475,464.83255,-401.02322
+852,XYZ,Screw - M5 - Low Profile_M5 x 20,21,ArcOne Full Assembly/Z Axis Structure - Assembly,188.87475,443.33255,-410.02322,197.87475,464.83255,-401.02322
+853,XYZ,Screw - M5 - Low Profile_M5 x 20,22,ArcOne Full Assembly/Z Axis Structure - Assembly,168.87475,443.33255,-410.02322,177.87475,464.83255,-401.02322
+854,XYZ,Washer 15 x 5 x 2,94,ArcOne Full Assembly/Z Axis Structure - Assembly,205.87475,444.83255,-413.02322,220.87475,446.83255,-398.02322
+855,XYZ,Washer 15 x 5 x 2,95,ArcOne Full Assembly/Z Axis Structure - Assembly,185.87475,444.83255,-413.02322,200.87475,446.83255,-398.02322
+856,XYZ,Washer 15 x 5 x 2,96,ArcOne Full Assembly/Z Axis Structure - Assembly,165.87475,444.83255,-413.02322,180.87475,446.83255,-398.02322
+857,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,122,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1177.95755,-422.02322,176.12475,1183.45755,-410.02322
+858,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,123,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1152.95755,-422.02322,236.12475,1158.45755,-410.02322
+859,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,124,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1152.95755,-422.02322,176.12475,1158.45755,-410.02322
+860,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,125,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1127.95755,-422.02322,236.12475,1133.45755,-410.02322
+861,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,126,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1127.95755,-422.02322,176.12475,1133.45755,-410.02322
+862,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,127,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1102.95755,-422.02322,236.12475,1108.45755,-410.02322
+863,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,128,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1102.95755,-422.02322,176.12475,1108.45755,-410.02322
+864,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,129,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1077.95755,-422.02322,236.12475,1083.45755,-410.02322
+865,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,130,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1077.95755,-422.02322,176.12475,1083.45755,-410.02322
+866,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,131,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1052.95755,-422.02322,236.12475,1058.45755,-410.02322
+867,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,132,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1052.95755,-422.02322,176.12475,1058.45755,-410.02322
+868,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,133,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1027.95755,-422.02322,236.12475,1033.45755,-410.02322
+869,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,134,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1027.95755,-422.02322,176.12475,1033.45755,-410.02322
+870,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,135,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,1002.95755,-422.02322,236.12475,1008.45755,-410.02322
+871,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,136,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,1002.95755,-422.02322,176.12475,1008.45755,-410.02322
+872,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,137,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,977.95755,-422.02322,236.12475,983.45755,-410.02322
+873,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,138,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,977.95755,-422.02322,176.12475,983.45755,-410.02322
+874,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,139,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,952.95755,-422.02322,236.12475,958.45755,-410.02322
+875,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,140,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,952.95755,-422.02322,176.12475,958.45755,-410.02322
+876,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,141,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,927.95755,-422.02322,236.12475,933.45755,-410.02322
+877,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,142,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,927.95755,-422.02322,176.12475,933.45755,-410.02322
+878,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,143,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,902.95755,-422.02322,236.12475,908.45755,-410.02322
+879,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,144,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,902.95755,-422.02322,176.12475,908.45755,-410.02322
+880,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,145,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,877.95755,-422.02322,236.12475,883.45755,-410.02322
+881,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,146,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,877.95755,-422.02322,176.12475,883.45755,-410.02322
+882,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,147,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,852.95755,-422.02322,236.12475,858.45755,-410.02322
+883,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,148,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,852.95755,-422.02322,176.12475,858.45755,-410.02322
+884,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,149,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,827.95755,-422.02322,236.12475,833.45755,-410.02322
+885,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,150,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,827.95755,-422.02322,176.12475,833.45755,-410.02322
+886,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,151,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,802.95755,-422.02322,236.12475,808.45755,-410.02322
+887,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,152,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,802.95755,-422.02322,176.12475,808.45755,-410.02322
+888,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,153,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,777.95755,-422.02322,236.12475,783.45755,-410.02322
+889,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,154,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,777.95755,-422.02322,176.12475,783.45755,-410.02322
+890,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,155,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,752.95755,-422.02322,236.12475,758.45755,-410.02322
+891,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,156,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,752.95755,-422.02322,176.12475,758.45755,-410.02322
+892,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,157,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,727.95755,-422.02322,236.12475,733.45755,-410.02322
+893,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,158,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,727.95755,-422.02322,176.12475,733.45755,-410.02322
+894,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,159,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,702.95755,-422.02322,236.12475,708.45755,-410.02322
+895,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,160,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,702.95755,-422.02322,176.12475,708.45755,-410.02322
+896,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,161,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,677.95755,-422.02322,236.12475,683.45755,-410.02322
+897,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,162,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,677.95755,-422.02322,176.12475,683.45755,-410.02322
+898,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,163,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,652.95755,-422.02322,236.12475,658.45755,-410.02322
+899,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,164,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,652.95755,-422.02322,176.12475,658.45755,-410.02322
+900,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,165,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,627.95755,-422.02322,236.12475,633.45755,-410.02322
+901,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,166,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,627.95755,-422.02322,176.12475,633.45755,-410.02322
+902,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,167,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,602.95755,-422.02322,236.12475,608.45755,-410.02322
+903,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,168,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,602.95755,-422.02322,176.12475,608.45755,-410.02322
+904,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,169,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,577.95755,-422.02322,236.12475,583.45755,-410.02322
+905,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,170,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,577.95755,-422.02322,176.12475,583.45755,-410.02322
+906,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,171,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,552.95755,-422.02322,236.12475,558.45755,-410.02322
+907,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,172,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,552.95755,-422.02322,176.12475,558.45755,-410.02322
+908,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,173,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,527.95755,-422.02322,236.12475,533.45755,-410.02322
+909,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,174,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,527.95755,-422.02322,176.12475,533.45755,-410.02322
+910,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,175,ArcOne Full Assembly/Z Axis Structure - Assembly,230.62475,502.95755,-422.02322,236.12475,508.45755,-410.02322
+911,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,176,ArcOne Full Assembly/Z Axis Structure - Assembly,170.62475,502.95755,-422.02322,176.12475,508.45755,-410.02322
+912,XYZ,Tee Nut - M3,121,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,1173.20755,-413.72322,238.37475,1188.20755,-410.72322
+913,XYZ,Tee Nut - M3,122,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,1173.20755,-413.72322,178.37475,1188.20755,-410.72322
+914,XYZ,Tee Nut - M3,123,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,1148.20755,-413.72322,238.37475,1163.20755,-410.72322
+915,XYZ,Tee Nut - M3,124,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,1148.20755,-413.72322,178.37475,1163.20755,-410.72322
+916,XYZ,Tee Nut - M3,125,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,1123.20755,-413.72322,238.37475,1138.20755,-410.72322
+917,XYZ,Tee Nut - M3,126,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,1123.20755,-413.72322,178.37475,1138.20755,-410.72322
+918,XYZ,Tee Nut - M3,127,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,1098.20755,-413.72322,238.37475,1113.20755,-410.72322
+919,XYZ,Tee Nut - M3,128,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,1098.20755,-413.72322,178.37475,1113.20755,-410.72322
+920,XYZ,Tee Nut - M3,129,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,1073.20755,-413.72322,238.37475,1088.20755,-410.72322
+921,XYZ,Tee Nut - M3,130,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,1073.20755,-413.72322,178.37475,1088.20755,-410.72322
+922,XYZ,Tee Nut - M3,131,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,1048.20755,-413.72322,238.37475,1063.20755,-410.72322
+923,XYZ,Tee Nut - M3,132,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,1048.20755,-413.72322,178.37475,1063.20755,-410.72322
+924,XYZ,Tee Nut - M3,133,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,1023.20755,-413.72322,238.37475,1038.20755,-410.72322
+925,XYZ,Tee Nut - M3,134,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,1023.20755,-413.72322,178.37475,1038.20755,-410.72322
+926,XYZ,Tee Nut - M3,135,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,998.20755,-413.72322,238.37475,1013.20755,-410.72322
+927,XYZ,Tee Nut - M3,136,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,998.20755,-413.72322,178.37475,1013.20755,-410.72322
+928,XYZ,Tee Nut - M3,137,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,973.20755,-413.72322,238.37475,988.20755,-410.72322
+929,XYZ,Tee Nut - M3,138,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,973.20755,-413.72322,178.37475,988.20755,-410.72322
+930,XYZ,Tee Nut - M3,139,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,948.20755,-413.72322,238.37475,963.20755,-410.72322
+931,XYZ,Tee Nut - M3,140,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,948.20755,-413.72322,178.37475,963.20755,-410.72322
+932,XYZ,Tee Nut - M3,141,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,923.20755,-413.72322,238.37475,938.20755,-410.72322
+933,XYZ,Tee Nut - M3,142,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,923.20755,-413.72322,178.37475,938.20755,-410.72322
+934,XYZ,Tee Nut - M3,143,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,898.20755,-413.72322,238.37475,913.20755,-410.72322
+935,XYZ,Tee Nut - M3,144,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,898.20755,-413.72322,178.37475,913.20755,-410.72322
+936,XYZ,Tee Nut - M3,145,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,873.20755,-413.72322,238.37475,888.20755,-410.72322
+937,XYZ,Tee Nut - M3,146,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,873.20755,-413.72322,178.37475,888.20755,-410.72322
+938,XYZ,Tee Nut - M3,147,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,848.20755,-413.72322,238.37475,863.20755,-410.72322
+939,XYZ,Tee Nut - M3,148,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,848.20755,-413.72322,178.37475,863.20755,-410.72322
+940,XYZ,Tee Nut - M3,149,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,823.20755,-413.72322,238.37475,838.20755,-410.72322
+941,XYZ,Tee Nut - M3,150,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,823.20755,-413.72322,178.37475,838.20755,-410.72322
+942,XYZ,Tee Nut - M3,151,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,798.20755,-413.72322,238.37475,813.20755,-410.72322
+943,XYZ,Tee Nut - M3,152,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,798.20755,-413.72322,178.37475,813.20755,-410.72322
+944,XYZ,Tee Nut - M3,153,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,773.20755,-413.72322,238.37475,788.20755,-410.72322
+945,XYZ,Tee Nut - M3,154,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,773.20755,-413.72322,178.37475,788.20755,-410.72322
+946,XYZ,Tee Nut - M3,155,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,748.20755,-413.72322,238.37475,763.20755,-410.72322
+947,XYZ,Tee Nut - M3,156,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,748.20755,-413.72322,178.37475,763.20755,-410.72322
+948,XYZ,Tee Nut - M3,157,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,723.20755,-413.72322,238.37475,738.20755,-410.72322
+949,XYZ,Tee Nut - M3,158,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,723.20755,-413.72322,178.37475,738.20755,-410.72322
+950,XYZ,Tee Nut - M3,159,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,698.20755,-413.72322,238.37475,713.20755,-410.72322
+951,XYZ,Tee Nut - M3,160,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,698.20755,-413.72322,178.37475,713.20755,-410.72322
+952,XYZ,Tee Nut - M3,161,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,673.20755,-413.72322,238.37475,688.20755,-410.72322
+953,XYZ,Tee Nut - M3,162,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,673.20755,-413.72322,178.37475,688.20755,-410.72322
+954,XYZ,Tee Nut - M3,163,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,648.20755,-413.72322,238.37475,663.20755,-410.72322
+955,XYZ,Tee Nut - M3,164,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,648.20755,-413.72322,178.37475,663.20755,-410.72322
+956,XYZ,Tee Nut - M3,165,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,623.20755,-413.72322,238.37475,638.20755,-410.72322
+957,XYZ,Tee Nut - M3,166,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,623.20755,-413.72322,178.37475,638.20755,-410.72322
+958,XYZ,Tee Nut - M3,167,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,598.20755,-413.72322,238.37475,613.20755,-410.72322
+959,XYZ,Tee Nut - M3,168,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,598.20755,-413.72322,178.37475,613.20755,-410.72322
+960,XYZ,Tee Nut - M3,169,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,573.20755,-413.72322,238.37475,588.20755,-410.72322
+961,XYZ,Tee Nut - M3,170,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,573.20755,-413.72322,178.37475,588.20755,-410.72322
+962,XYZ,Tee Nut - M3,171,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,548.20755,-413.72322,238.37475,563.20755,-410.72322
+963,XYZ,Tee Nut - M3,172,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,548.20755,-413.72322,178.37475,563.20755,-410.72322
+964,XYZ,Tee Nut - M3,173,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,523.20755,-413.72322,238.37475,538.20755,-410.72322
+965,XYZ,Tee Nut - M3,174,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,523.20755,-413.72322,178.37475,538.20755,-410.72322
+966,XYZ,Tee Nut - M3,175,ArcOne Full Assembly/Z Axis Structure - Assembly,228.37475,498.20755,-413.72322,238.37475,513.20755,-410.72322
+967,XYZ,Tee Nut - M3,176,ArcOne Full Assembly/Z Axis Structure - Assembly,168.37475,498.20755,-413.72322,178.37475,513.20755,-410.72322
+968,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,15,ArcOne Full Assembly/Z Axis Structure - Assembly,196.37475,1207.83255,-435.52322,210.37475,1214.83255,-421.52322
+969,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,16,ArcOne Full Assembly/Z Axis Structure - Assembly,196.37475,434.83255,-435.52322,210.37475,441.83255,-421.52322
+970,XYZ,Spacer - M5 - 6 x 40 mm,10,ArcOne Full Assembly/Z Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,165.04174,1208.83255,-433.52322,175.04174,1248.83255,-423.52322
+971,XYZ,Spacer - M5 - 6 x 10 mm,10,ArcOne Full Assembly/Z Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,165.04174,1202.83255,-433.52322,175.04174,1208.83255,-423.52322
+972,XYZ,Spacer - M5 - 6 x 40 mm,11,ArcOne Full Assembly/Z Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,198.37475,1208.83255,-466.85624,208.37475,1248.83255,-456.85624
+973,XYZ,Spacer - M5 - 6 x 10 mm,11,ArcOne Full Assembly/Z Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,198.37475,1202.83255,-466.85624,208.37475,1208.83255,-456.85624
+974,XYZ,Spacer - M5 - 6 x 40 mm,12,ArcOne Full Assembly/Z Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,231.70777,1208.83255,-433.52322,241.70777,1248.83255,-423.52322
+975,XYZ,Spacer - M5 - 6 x 10 mm,12,ArcOne Full Assembly/Z Axis Structure - Assembly/Spacer - M5 - 6 x 46 mm - Sub assembly,231.70777,1202.83255,-433.52322,241.70777,1208.83255,-423.52322
+976,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,219.87475,706.3,-428.52322,246.87475,738.7,-418.52322
+977,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,701.3,-428.02322,246.37475,706.3,-418.52322
+978,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,699.8,-428.02322,246.37475,701.3,-418.52322
+979,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,238.87475,698.3,-427.52322,242.87475,699.8,-423.52322
+980,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,223.87475,698.3,-427.52322,227.87475,699.8,-423.52322
+981,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,238.87475,745.2,-427.52322,242.87475,746.7,-423.52322
+982,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,223.87475,745.2,-427.52322,227.87475,746.7,-423.52322
+983,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,231.37475,696.3,-427.25527,235.37475,699.8,-423.79117
+984,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,738.7,-428.02322,246.37475,743.7,-418.52322
+985,XY,Linear Rail Guide - MGN12H,9,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,743.7,-428.02322,246.37475,745.2,-418.52322
+986,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,219.87475,626.3,-428.52322,246.87475,658.7,-418.52322
+987,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,621.3,-428.02322,246.37475,626.3,-418.52322
+988,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,619.8,-428.02322,246.37475,621.3,-418.52322
+989,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,238.87475,618.3,-427.52322,242.87475,619.8,-423.52322
+990,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,223.87475,618.3,-427.52322,227.87475,619.8,-423.52322
+991,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,238.87475,665.2,-427.52322,242.87475,666.7,-423.52322
+992,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,223.87475,665.2,-427.52322,227.87475,666.7,-423.52322
+993,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,231.37475,616.3,-427.25527,235.37475,619.8,-423.79117
+994,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,658.7,-428.02322,246.37475,663.7,-418.52322
+995,XY,Linear Rail Guide - MGN12H,10,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,663.7,-428.02322,246.37475,665.2,-418.52322
+996,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,159.87475,626.3,-428.52322,186.87475,658.7,-418.52322
+997,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,621.3,-428.02322,186.37475,626.3,-418.52322
+998,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,619.8,-428.02322,186.37475,621.3,-418.52322
+999,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,178.87475,618.3,-427.52322,182.87475,619.8,-423.52322
+1000,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,163.87475,618.3,-427.52322,167.87475,619.8,-423.52322
+1001,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,178.87475,665.2,-427.52322,182.87475,666.7,-423.52322
+1002,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,163.87475,665.2,-427.52322,167.87475,666.7,-423.52322
+1003,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,171.37475,616.3,-427.25527,175.37475,619.8,-423.79117
+1004,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,658.7,-428.02322,186.37475,663.7,-418.52322
+1005,XY,Linear Rail Guide - MGN12H,11,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,663.7,-428.02322,186.37475,665.2,-418.52322
+1006,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,159.87475,706.3,-428.52322,186.87475,738.7,-418.52322
+1007,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,701.3,-428.02322,186.37475,706.3,-418.52322
+1008,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,699.8,-428.02322,186.37475,701.3,-418.52322
+1009,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,178.87475,698.3,-427.52322,182.87475,699.8,-423.52322
+1010,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,163.87475,698.3,-427.52322,167.87475,699.8,-423.52322
+1011,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,178.87475,745.2,-427.52322,182.87475,746.7,-423.52322
+1012,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,163.87475,745.2,-427.52322,167.87475,746.7,-423.52322
+1013,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,171.37475,696.3,-427.25527,175.37475,699.8,-423.79117
+1014,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,738.7,-428.02322,186.37475,743.7,-418.52322
+1015,XY,Linear Rail Guide - MGN12H,12,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,743.7,-428.02322,186.37475,745.2,-418.52322
+1016,XY,Spacer - M3 - 6 x 6 mm,17,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,729.5,-434.52322,166.37475,735.5,-428.52322
+1017,XY,Spacer - M3 - 6 x 6 mm,18,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.37475,629.5,-434.52322,246.37475,635.5,-428.52322
+1018,XY,Spacer - M3 - 6 x 6 mm,19,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.37475,729.5,-434.52322,246.37475,735.5,-428.52322
+1019,XY,Spacer - M3 - 6 x 6 mm,20,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,629.5,-434.52322,166.37475,635.5,-428.52322
+1020,XY,Leadscrew Nut Block - T8x4 - Anti Backlash,4,ArcOne Full Assembly/X and Z Axis Motion - Assembly,186.37475,667.0,-434.52322,220.37475,700.0,-422.52322
+1021,XY,X - Z Mount Plate,2,ArcOne Full Assembly/X and Z Axis Motion - Assembly,140.87475,620.0,-440.52322,265.87475,745.0,-434.52322
+1022,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,17,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.52475,729.65,-442.17322,166.22475,735.35,-424.52322
+1023,XY,Screw - M5 - Low Profile_M5 x 20,23,ArcOne Full Assembly/X and Z Axis Motion - Assembly,188.87475,685.5,-442.02322,197.87475,694.5,-420.52322
+1024,XY,Nut - M5 - Nylock,27,ArcOne Full Assembly/X and Z Axis Motion - Assembly,189.37379,685.3812,-427.52322,197.37572,694.6188,-422.52322
+1025,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,18,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.52475,729.65,-442.17322,186.22475,735.35,-424.52322
+1026,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,19,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.52475,709.65,-442.17322,186.22475,715.35,-424.52322
+1027,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,20,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.52475,709.65,-442.17322,166.22475,715.35,-424.52322
+1028,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,21,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.52475,649.65,-442.17322,186.22475,655.35,-424.52322
+1029,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,22,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.52475,649.65,-442.17322,166.22475,655.35,-424.52322
+1030,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,23,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.52475,629.65,-442.17322,166.22475,635.35,-424.52322
+1031,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,24,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.52475,629.65,-442.17322,186.22475,635.35,-424.52322
+1032,XY,Screw - M5 - Low Profile_M5 x 20,24,ArcOne Full Assembly/X and Z Axis Motion - Assembly,208.87475,685.5,-442.02322,217.87475,694.5,-420.52322
+1033,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,25,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.52475,709.65,-442.17322,226.22475,715.35,-424.52322
+1034,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,26,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.52475,729.65,-442.17322,226.22475,735.35,-424.52322
+1035,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,27,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.52475,729.65,-442.17322,246.22475,735.35,-424.52322
+1036,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,28,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.52475,709.65,-442.17322,246.22475,715.35,-424.52322
+1037,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,29,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.52475,649.65,-442.17322,246.22475,655.35,-424.52322
+1038,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,30,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.52475,649.65,-442.17322,226.22475,655.35,-424.52322
+1039,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,31,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.52475,629.65,-442.17322,226.22475,635.35,-424.52322
+1040,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,32,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.52475,629.65,-442.17322,246.22475,635.35,-424.52322
+1041,XY,Spacer - M3 - 6 x 6 mm,21,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.37475,729.5,-434.52322,186.37475,735.5,-428.52322
+1042,XY,Spacer - M3 - 6 x 6 mm,22,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.37475,709.5,-434.52322,186.37475,715.5,-428.52322
+1043,XY,Spacer - M3 - 6 x 6 mm,23,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,709.5,-434.52322,166.37475,715.5,-428.52322
+1044,XY,Spacer - M3 - 6 x 6 mm,24,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,729.5,-434.52322,226.37475,735.5,-428.52322
+1045,XY,Spacer - M3 - 6 x 6 mm,25,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.37475,709.5,-434.52322,246.37475,715.5,-428.52322
+1046,XY,Spacer - M3 - 6 x 6 mm,26,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,709.5,-434.52322,226.37475,715.5,-428.52322
+1047,XY,Nut - M5 - Nylock,28,ArcOne Full Assembly/X and Z Axis Motion - Assembly,209.37379,685.3812,-427.52322,217.37572,694.6188,-422.52322
+1048,XY,Spacer - M3 - 6 x 6 mm,27,ArcOne Full Assembly/X and Z Axis Motion - Assembly,240.37475,649.5,-434.52322,246.37475,655.5,-428.52322
+1049,XY,Spacer - M3 - 6 x 6 mm,28,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,649.5,-434.52322,226.37475,655.5,-428.52322
+1050,XY,Spacer - M3 - 6 x 6 mm,29,ArcOne Full Assembly/X and Z Axis Motion - Assembly,220.37475,629.5,-434.52322,226.37475,635.5,-428.52322
+1051,XY,Spacer - M3 - 6 x 6 mm,30,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.37475,629.5,-434.52322,186.37475,635.5,-428.52322
+1052,XY,Spacer - M3 - 6 x 6 mm,31,ArcOne Full Assembly/X and Z Axis Motion - Assembly,180.37475,649.5,-434.52322,186.37475,655.5,-428.52322
+1053,XY,Spacer - M3 - 6 x 6 mm,32,ArcOne Full Assembly/X and Z Axis Motion - Assembly,160.37475,649.5,-434.52322,166.37475,655.5,-428.52322
+1054,XY,Spacer - M5 - 6 x 10 mm,13,ArcOne Full Assembly,145.37475,730.5,-446.52322,155.37475,740.5,-440.52322
+1055,XY,Spacer - M5 - 6 x 10 mm,14,ArcOne Full Assembly,145.37475,624.5,-446.52322,155.37475,634.5,-440.52322
+1056,XY,Spacer - M5 - 6 x 10 mm,15,ArcOne Full Assembly,251.37475,624.5,-446.52322,261.37475,634.5,-440.52322
+1057,XY,Spacer - M5 - 6 x 10 mm,16,ArcOne Full Assembly,251.37475,730.5,-446.52322,261.37475,740.5,-440.52322
+1058,XY,Washer 15 x 5 x 2,97,ArcOne Full Assembly,142.87475,728.0,-434.52322,157.87475,743.0,-432.52322
+1059,XY,Washer 15 x 5 x 2,98,ArcOne Full Assembly,248.87475,728.0,-434.52322,263.87475,743.0,-432.52322
+1060,XY,Washer 15 x 5 x 2,99,ArcOne Full Assembly,248.87475,622.0,-434.52322,263.87475,637.0,-432.52322
+1061,XY,Washer 15 x 5 x 2,100,ArcOne Full Assembly,142.87475,622.0,-434.52322,157.87475,637.0,-432.52322
+1062,XY,Screw - M5 - Low Profile_M5 x 35,33,ArcOne Full Assembly,145.87475,731.0,-467.52322,154.87475,740.0,-431.02322
+1063,XY,Screw - M5 - Low Profile_M5 x 35,34,ArcOne Full Assembly,251.87475,731.0,-467.52322,260.87475,740.0,-431.02322
+1064,XY,Screw - M5 - Low Profile_M5 x 35,35,ArcOne Full Assembly,251.87475,625.0,-467.52322,260.87475,634.0,-431.02322
+1065,XY,Screw - M5 - Low Profile_M5 x 35,36,ArcOne Full Assembly,145.87475,625.0,-467.52322,154.87475,634.0,-431.02322
+1066,XY,Nut - M5 - Nylock,29,ArcOne Full Assembly,252.00069,624.97018,-457.52322,260.74882,634.02982,-452.52322
+1067,XY,Nut - M5 - Nylock,30,ArcOne Full Assembly,146.00069,624.97018,-457.52322,154.74882,634.02982,-452.52322
+1068,fixed,Electronics Panel,1,ArcOne Full Assembly/backplate,20.0,-20.0,-911.35,704.0,845.0,-905.0
+1069,fixed,T-Slot Table,1,ArcOne Full Assembly,133.4,126.05,-833.5,590.6,183.2,-71.5
+1070,fixed,T-Slot Table,1,ArcOne Full Assembly,171.5,-20.0,-808.1,527.1,126.05,-198.5
+1071,removed,Build Platform,1,ArcOne Full Assembly,232.47862,183.2,-492.4217,486.47862,205.425,-340.0217
+1072,fixed,step block medium,1,ArcOne Full Assembly,247.8778,183.2,-305.31272,272.9222,227.54233,-278.84449
+1073,fixed,T-Nut,1,ArcOne Full Assembly,244.4,160.5,-341.15001,276.4,176.85,-320.06801
+1074,fixed,Hex Nut,1,ArcOne Full Assembly,249.2748,214.188,-341.73421,271.5252,227.142,-319.48381
+1075,fixed,Stud 3in,1,ArcOne Full Assembly,255.6375,160.5,-335.37151,265.1625,236.065,-325.84651
+1076,fixed,end hold down short,1,ArcOne Full Assembly,247.8778,202.25,-353.24345,272.9222,214.188,-289.10845
+1077,fixed,T-Nut,2,ArcOne Full Assembly,447.4,160.5,-341.15001,479.4,176.85,-320.06801
+1078,fixed,Stud 3in,2,ArcOne Full Assembly,458.6375,160.5,-335.37151,468.1625,236.065,-325.84651
+1079,fixed,Hex Nut,2,ArcOne Full Assembly,452.2748,214.188,-341.73421,474.5252,227.142,-319.48381
+1080,fixed,step block medium,2,ArcOne Full Assembly,450.8778,183.2,-305.31272,475.9222,227.54233,-278.84449
+1081,fixed,end hold down short,2,ArcOne Full Assembly,450.8778,202.25,-353.24345,475.9222,214.188,-289.10845
+1082,XY,limitSwitch,1,ArcOne Full Assembly/LimitSwitch,149.52475,723.91881,-388.19822,157.02475,737.71881,-380.19822
+1083,XY,limitSwitch,1,ArcOne Full Assembly/LimitSwitch,150.87475,714.34698,-414.01807,154.87475,724.50334,-390.78078
+1084,XY,limitSwitch,1,ArcOne Full Assembly/LimitSwitch,150.77475,712.34698,-415.82416,154.97475,716.34698,-411.82416
+1085,XY,limitSwitch,1,ArcOne Full Assembly/LimitSwitch,147.87475,723.16881,-423.19822,157.87475,738.46881,-380.19822
+1086,Y,limitSwitch,2,ArcOne Full Assembly/LimitSwitch,7.75,727.65,-453.52322,21.55,735.15,-445.52322
+1087,Y,limitSwitch,2,ArcOne Full Assembly/LimitSwitch,20.96548,729.0,-479.34307,31.12183,733.0,-456.10578
+1088,Y,limitSwitch,2,ArcOne Full Assembly/LimitSwitch,29.12183,728.9,-481.14916,33.12183,733.1,-477.14916
+1089,Y,limitSwitch,2,ArcOne Full Assembly/LimitSwitch,7.0,726.0,-488.52322,22.3,736.0,-445.52322
+1090,fixed,limitSwitch,3,ArcOne Full Assembly/LimitSwitch,-12.65,682.0,-882.17,-5.15,690.0,-868.37
+1091,fixed,limitSwitch,3,ArcOne Full Assembly/LimitSwitch,-10.5,692.58256,-868.95452,-6.5,715.81985,-858.79817
+1092,fixed,limitSwitch,3,ArcOne Full Assembly/LimitSwitch,-10.6,713.62594,-860.79817,-6.4,717.62594,-856.79817
+1093,fixed,limitSwitch,3,ArcOne Full Assembly/LimitSwitch,-13.5,682.0,-882.92,-3.5,725.0,-867.62
+1094,fixed,limitSwitchWasher,1,ArcOne Full Assembly/LimitSwitchReversed,724.0,710.35,-880.79984,727.5,725.65,-865.49984
+1095,fixed,limitSwitchSpacer,1,ArcOne Full Assembly/LimitSwitchReversed,729.15,714.5,-876.64984,735.85,721.5,-869.64984
+1096,fixed,Tee Nut - M5,73,ArcOne Full Assembly/LimitSwitchReversed,720.0,711.16446,-881.35785,723.0,724.83554,-864.94183
+1097,fixed,limitSwitchReversed,1,ArcOne Full Assembly/LimitSwitchReversed,729.15,682.0,-880.04984,736.65,690.0,-866.24984
+1098,fixed,limitSwitchReversed,1,ArcOne Full Assembly/LimitSwitchReversed,727.5,682.0,-880.79984,737.5,725.0,-865.49984
+1099,fixed,limitSwitchReversed,1,ArcOne Full Assembly/LimitSwitchReversed,730.4,713.62594,-858.67801,734.6,717.62594,-854.67801
+1100,fixed,limitSwitchReversed,1,ArcOne Full Assembly/LimitSwitchReversed,730.5,692.58256,-866.83436,734.5,715.81985,-856.67801
+1101,fixed,Bottom V-Slot 40x40x1100 Linear Rail,1,ArcOne Full Assembly/NewEnclosure,964.48331,-20.0,-1007.61577,1004.48331,20.0,192.38423
+1102,fixed,Bottom V-Slot 40x40x1100 Linear Rail,2,ArcOne Full Assembly/NewEnclosure,-275.51669,-20.0,-1007.61577,-235.51669,20.0,192.38423
+1103,fixed,Bottom V-Slot 40x40x1200 Linear Rail,1,ArcOne Full Assembly/NewEnclosure,-235.51669,-20.0,192.38423,964.48331,20.0,232.38423
+1104,fixed,Bottom V-Slot 40x40x1200 Linear Rail,2,ArcOne Full Assembly/NewEnclosure,-235.51669,-20.0,-1047.61577,964.48331,20.0,-1007.61577
+1105,fixed,Top V-Slot 40x40x1200 Linear Rail,1,ArcOne Full Assembly/NewEnclosure,-235.51669,1690.0,192.38423,964.48331,1730.0,232.38423
+1106,fixed,Top V-Slot 40x40x1200 Linear Rail,2,ArcOne Full Assembly/NewEnclosure,-235.51669,1690.0,-1047.61577,964.48331,1730.0,-1007.61577
+1107,fixed,Top V-Slot 40x40x1100 Linear Rail,1,ArcOne Full Assembly/NewEnclosure,-275.51669,1690.0,-1007.61577,-235.51669,1730.0,192.38423
+1108,fixed,Top V-Slot 40x40x1100 Linear Rail,2,ArcOne Full Assembly/NewEnclosure,964.48331,1690.0,-1007.61577,1004.48331,1730.0,192.38423
+1109,fixed,Middle V-Slot 40x40x1100 Linear Rail,1,ArcOne Full Assembly/NewEnclosure,964.48331,835.0,-1007.61577,1004.48331,875.0,192.38423
+1110,fixed,Middle V-Slot 40x40x1100 Linear Rail,2,ArcOne Full Assembly/NewEnclosure,-275.51669,835.0,-1007.61577,-235.51669,875.0,192.38423
+1111,fixed,Middle V-Slot 40x40x1200 Linear Rail,1,ArcOne Full Assembly/NewEnclosure,-235.51669,835.0,-1047.61577,964.48331,875.0,-1007.61577
+1112,fixed,Middle V-Slot 40x40x1200 Linear Rail,2,ArcOne Full Assembly/NewEnclosure,-235.51669,835.0,192.38423,964.48331,875.0,232.38423
+1113,fixed,V-Slot 40x40x1600 Linear Rail,1,ArcOne Full Assembly/NewEnclosure,-275.51669,-20.0,192.38423,-235.51669,1730.0,232.38423
+1114,fixed,V-Slot 40x40x1600 Linear Rail,2,ArcOne Full Assembly/NewEnclosure,964.48331,-20.0,192.38423,1004.48331,1730.0,232.38423
+1115,fixed,V-Slot 40x40x1600 Linear Rail,3,ArcOne Full Assembly/NewEnclosure,964.48331,-20.0,-1047.61577,1004.48331,1730.0,-1007.61577
+1116,fixed,V-Slot 40x40x1600 Linear Rail,4,ArcOne Full Assembly/NewEnclosure,-275.51669,-20.0,-1047.61577,-235.51669,1730.0,-1007.61577
+1117,fixed,0.050aluminum,1,ArcOne Full Assembly/NewEnclosure,-248.77924,1730.0,-1047.61577,970.42076,1731.27,232.38423
+1118,fixed,EnclosureWeldScreen,1,ArcOne Full Assembly/NewEnclosure,-275.51669,-20.0,-1047.97137,1004.48331,1730.0,-1047.61577
+1119,fixed,EnclosureWeldScreen,2,ArcOne Full Assembly/NewEnclosure,-275.87229,-20.0,-1047.61577,-275.51669,1730.0,232.38423
+1120,fixed,VacuumMount,1,ArcOne Full Assembly/NewEnclosure,297.32076,1731.27,-471.11577,424.32076,1787.15,-344.11577
+1121,fixed,Aluminum Back Plate,1,ArcOne Full Assembly,-0.0,-20.0,-865.0,724.0,845.0,-863.73
+1122,XY,z-limit switch mount,1,ArcOne Full Assembly,127.87475,729.03119,-464.69822,262.87475,741.96881,-388.69822
+1123,XY,z-axis drag chain bracket,1,ArcOne Full Assembly,140.87475,726.5,-455.69822,334.04975,744.5,-390.69822
+1124,XY,y-axis drag chain mount,1,ArcOne Full Assembly,140.87475,726.5,-544.69822,265.87475,804.675,-464.69822
+1125,fixed,power box mount,1,ArcOne Full Assembly,447.4,460.3,-916.35,602.4,705.3,-911.35
+1126,fixed,NEW Duet3D-6HC-MountingBracket,1,ArcOne Full Assembly,170.03308,467.68308,-921.35,346.86692,650.51692,-911.35
+1127,fixed,P2.PRT.stp,1,ArcOne Full Assembly/Powe box SE-600-24/SE-600/SE-600.stp/SE-600_1.ASM.stp/A3.ASM.stp/BASE.ASM.stp,461.4,455.9,-979.85,588.4,705.3,-916.35
+1128,fixed,FAN_4715KL40WB30_2.PRT.stp,1,ArcOne Full Assembly/Powe box SE-600-24/SE-600/SE-600.stp/SE-600_1.ASM.stp/A3.ASM.stp/A1-393780.ASM.stp/FAN-ALL.ASM.stp,526.15,460.29568,-978.5,586.15,485.3,-918.5
+1129,fixed,P1.PRT.stp,1,ArcOne Full Assembly/Powe box SE-600-24/SE-600/SE-600.stp/SE-600_1.ASM.stp/PCB-2.ASM.stp/JS100107.ASM.stp,465.375,699.25,-931.775,472.875,707.3,-926.725
+1130,fixed,1_2.PRT.stp,1,ArcOne Full Assembly/Powe box SE-600-24/SE-600/SE-600.stp/SE-600_1.ASM.stp/PCB-2.ASM.stp/JS100107.ASM.stp,470.055,700.73,-930.245,470.695,706.3,-923.125
+1131,fixed,1_2.PRT.stp,2,ArcOne Full Assembly/Powe box SE-600-24/SE-600/SE-600.stp/SE-600_1.ASM.stp/PCB-2.ASM.stp/JS100107.ASM.stp,467.555,700.73,-930.245,468.195,706.3,-923.125
+1132,fixed,TN_1_1_1.PRT.stp,1,ArcOne Full Assembly/Powe box SE-600-24/SE-600/SE-600.stp/SE-600_1.ASM.stp,485.8,700.3,-943.71,568.1,720.79726,-925.85
+1133,fixed,_S___S_O_S_JL.PRT.stp,1,ArcOne Full Assembly/Powe box SE-600-24/SE-600/SE-600.stp/SE-600_1.ASM.stp,472.5,447.35,-941.51791,507.0,472.72168,-926.96856
+1134,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,288.11,502.39,-936.542,293.95,512.59,-923.042
+1135,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,288.11,524.22352,-936.542,293.95,534.42352,-923.042
+1136,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,269.95,514.49,-938.242,275.75,519.57,-922.982
+1137,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,245.54,571.63,-935.082,250.62,574.17,-923.542
+1138,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,245.54,571.63,-934.542,250.62,574.17,-924.442
+1139,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,214.65,562.45,-928.092,217.45,565.35,-926.542
+1140,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,201.85,567.8,-931.492,207.25,576.8,-926.492
+1141,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,249.35,534.89,-938.242,255.15,539.97,-922.982
+1142,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,293.3,560.35,-936.542,305.3,570.65,-926.542
+1143,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,261.3,589.35,-936.542,273.3,599.65,-926.542
+1144,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,293.3,589.35,-936.542,305.3,599.65,-926.542
+1145,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,261.3,560.35,-936.542,273.3,570.65,-926.542
+1146,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,293.3,618.35,-936.542,305.3,628.65,-926.542
+1147,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,261.3,618.35,-936.542,273.3,628.65,-926.542
+1148,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,241.15,597.4,-934.242,248.95,604.0,-926.542
+1149,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,191.805,535.02,-935.642,200.905,575.7,-923.542
+1150,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,316.5,524.43,-937.442,325.0,532.29,-922.842
+1151,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,316.5,498.87,-937.442,325.0,506.73,-922.842
+1152,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,316.5,511.57,-937.442,325.0,519.43,-922.842
+1153,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,316.65,602.01,-937.442,325.15,617.79,-922.842
+1154,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,316.65,544.01,-937.442,325.15,559.79,-922.842
+1155,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,316.65,573.01,-937.442,325.15,588.79,-922.842
+1156,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,284.65,602.01,-937.442,293.15,617.79,-922.842
+1157,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,284.65,573.01,-937.442,293.15,588.79,-922.842
+1158,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,284.65,544.01,-937.442,293.15,559.79,-922.842
+1159,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,245.48,563.03,-935.082,250.56,565.57,-923.542
+1160,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,245.48,567.33,-935.082,250.56,569.87,-923.542
+1161,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,245.48,567.33,-934.542,250.56,569.87,-924.442
+1162,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,201.9,560.2,-928.292,206.8,566.2,-926.542
+1163,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,191.32255,579.24065,-939.592,200.22255,593.15065,-922.392
+1164,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,191.52255,578.32065,-939.392,209.62255,594.07065,-923.462
+1165,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,194.08938,582.7811,-938.752,208.46255,583.86565,-923.76232
+1166,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,194.09255,584.07433,-938.752,205.92255,584.89433,-923.762
+1167,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,194.09255,586.48283,-938.752,205.92255,587.05283,-923.762
+1168,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,194.08938,585.3326,-938.752,208.46255,585.91565,-923.76232
+1169,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,194.08938,587.49565,-938.752,208.46255,588.33457,-923.76232
+1170,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,194.09255,588.52133,-938.752,205.92255,589.58133,-923.762
+1171,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,263.4,547.4,-928.042,272.4,556.4,-926.542
+1172,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,263.4,576.4,-928.042,272.4,585.4,-926.542
+1173,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,263.4,605.4,-928.042,272.4,614.4,-926.542
+1174,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,295.4,605.4,-928.042,304.4,614.4,-926.542
+1175,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,295.4,576.4,-928.042,304.4,585.4,-926.542
+1176,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,295.4,547.4,-928.042,304.4,556.4,-926.542
+1177,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,201.7103,610.53,-942.305,260.4097,628.31,-921.35
+1178,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,281.55,496.2,-927.642,287.95,501.2,-926.542
+1179,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,249.35,516.59,-938.242,255.15,521.67,-922.982
+1180,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,212.26,604.4,-944.442,229.26,612.4,-922.632
+1181,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,207.9,560.3,-928.292,212.8,566.3,-926.542
+1182,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,216.08259,534.1304,-928.042,238.08259,556.1304,-926.542
+1183,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,252.45,506.2,-927.642,257.45,512.6,-926.542
+1184,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,215.4,518.7,-931.042,225.9,522.2,-923.842
+1185,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,231.93183,516.2596,-927.312,235.93183,520.2596,-926.542
+1186,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,220.55,503.67,-938.242,226.35,516.37,-922.982
+1187,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,201.35,489.47,-938.242,207.15,502.17,-922.982
+1188,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,210.95,503.67,-938.242,216.75,516.37,-922.982
+1189,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,220.55,489.47,-938.242,226.35,502.17,-922.982
+1190,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,210.95,489.47,-938.242,216.75,502.17,-922.982
+1191,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,191.75,517.87,-938.242,197.55,530.57,-922.982
+1192,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,201.35,517.87,-938.242,207.15,530.57,-922.982
+1193,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,201.35,503.67,-938.242,207.15,516.37,-922.982
+1194,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,191.75,503.67,-938.242,197.55,516.37,-922.982
+1195,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,251.58,595.7,-938.242,259.2,601.5,-922.982
+1196,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,285.7,535.23,-935.082,293.32,537.77,-923.542
+1197,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,288.24,535.23,-934.542,293.32,537.77,-924.442
+1198,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,249.35,522.79,-938.242,255.15,527.87,-922.982
+1199,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,295.8,501.05,-928.862,305.7,507.55,-926.542
+1200,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,295.8,526.05,-928.862,305.7,532.55,-926.542
+1201,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,295.9,513.95,-928.862,305.8,520.45,-926.542
+1202,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,219.53,563.95,-935.082,224.61,576.65,-923.542
+1203,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,288.11,513.19,-936.542,293.95,523.39,-923.042
+1204,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,243.32,604.4,-944.442,260.32,612.4,-922.632
+1205,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,299.28,489.6,-938.242,304.36,495.4,-922.982
+1206,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,270.0,528.49,-938.242,275.8,533.57,-922.982
+1207,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,269.95,521.49,-938.242,275.75,526.57,-922.982
+1208,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,249.35,528.89,-938.242,255.15,533.97,-922.982
+1209,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,267.6,535.23,-935.082,275.22,537.77,-923.542
+1210,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,270.14,535.23,-934.542,275.22,537.77,-924.442
+1211,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,292.85,489.35,-927.962,297.45,493.1,-926.542
+1212,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,228.85047,567.10995,-928.242,235.85047,573.60995,-926.542
+1213,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,218.25,594.1,-934.242,224.85,601.9,-926.542
+1214,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,220.65,578.6,-934.242,228.45,585.2,-926.542
+1215,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,208.75,517.91,-938.242,214.55,528.07,-922.982
+1216,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,251.06146,489.93025,-929.23858,259.03854,495.34775,-926.302
+1217,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,247.59,555.08,-935.082,252.67,557.62,-923.542
+1218,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,227.65,575.05,-938.542,249.65,597.55,-926.542
+1219,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,207.75,567.8,-931.492,213.15,576.8,-926.492
+1220,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,199.9,599.75,-928.862,209.8,606.25,-926.542
+1221,fixed,Duet3D-6HC-Simplified,1,ArcOne Full Assembly,191.45,489.1,-926.492,325.45,629.1,-924.892
+1222,Y,Cast Corner Bracket,33,ArcOne Full Assembly,-13.0,642.5,-511.52322,4.0,663.5,-490.52322
+1223,Y,x limit switch standoff,1,ArcOne Full Assembly,717.0,702.5,-536.52322,737.0,722.5,-491.52322
+1224,Y,x limit switch standoff,2,ArcOne Full Assembly,-13.0,702.5,-536.52322,7.0,722.5,-491.52322
+1225,Y,V-Slot 20x40x750 Linear Rail,1,ArcOne Full Assembly,-13.0,662.5,-531.52322,737.0,682.5,-491.52322
+1226,Y,Cast Corner Bracket,34,ArcOne Full Assembly,170.25,642.5,-511.52322,187.25,663.5,-490.52322
+1227,Y,Cast Corner Bracket,35,ArcOne Full Assembly,353.5,642.5,-511.52322,370.5,663.5,-490.52322
+1228,Y,Cast Corner Bracket,36,ArcOne Full Assembly,720.0,642.5,-511.52322,737.0,663.5,-490.52322
+1229,Y,Cast Corner Bracket,37,ArcOne Full Assembly,353.5,642.5,-511.52322,370.5,663.5,-490.52322
+1230,Y,Cast Corner Bracket,38,ArcOne Full Assembly,536.75,642.5,-511.52322,553.75,663.5,-490.52322
+1231,XYZ,Cast Corner Bracket,39,ArcOne Full Assembly,143.37475,700.83255,-416.52322,164.37475,717.83255,-395.52322
+1232,removed,Hose Clamp,1,ArcOne Full Assembly,163.36973,793.13064,-395.52322,243.37978,812.1807,-365.04493
+1233,removed,Hose Clamp,2,ArcOne Full Assembly,163.36973,926.48064,-395.52322,243.37978,945.5307,-365.04493
+1234,removed,Bottom Sleeve.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,190.67475,510.33255,-382.82322,216.07475,540.30455,-357.42322
+1235,removed,Top sleeve.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,192.24955,469.69255,-381.24842,214.49995,515.66655,-358.99802
+1236,removed,Collar.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,193.84975,474.26455,-379.64822,212.89975,490.26655,-352.68612
+1237,removed,AS 1420 - 1973 - M5 x 14.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,193.56575,478.01555,-361.50812,212.56575,486.51555,-353.00812
+1238,removed,Welder Sheath Top V6.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,163.36975,510.33255,-370.50422,243.37975,573.83255,-351.83522
+1239,removed,Welder Sheath Bottom V6.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,163.36975,510.33255,-389.17322,243.37975,573.83255,-370.50422
+1240,removed,Welder Face.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,163.36975,478.58255,-395.52322,243.37975,605.58255,-382.82322
+1241,removed,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,229.12215,516.09015,-396.73902,237.62215,524.59015,-351.73902
+1242,removed,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",2,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,169.12735,516.09015,-396.73902,177.62735,524.59015,-351.73902
+1243,removed,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",3,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,229.12215,559.57495,-396.73902,237.62215,568.07495,-351.73902
+1244,removed,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",4,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,169.12735,559.57495,-396.73902,177.62735,568.07495,-351.73902
+1245,removed,Nylon Insert Lock Nut M5.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,228.79054,559.56468,-395.52322,237.95377,568.08521,-390.52322
+1246,removed,Nylon Insert Lock Nut M5.stp,2,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,168.75855,559.82495,-395.52322,177.99616,567.82495,-390.52322
+1247,removed,Nylon Insert Lock Nut M5.stp,3,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,228.80314,516.04509,-395.52322,237.94117,524.63521,-390.52322
+1248,removed,Nylon Insert Lock Nut M5.stp,4,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,168.75855,516.34015,-395.52322,177.99616,524.34015,-390.52322
+1249,removed,Fixed Tubing.stp,1,ArcOne Full Assembly/Straight Welder Assembly/Straight Welder Assembly.stp,193.84975,561.13255,-393.61822,212.89975,815.13255,-360.59822
+1250,removed,Copper Tube_6 in,1,ArcOne Full Assembly/Straight Welder Assembly,197.02475,360.44403,-376.47322,209.72475,512.84403,-363.77322
+1251,removed,Welder Tip.stp,1,ArcOne Full Assembly/Straight Welder Assembly,194.04025,365.83703,-379.45772,212.70925,376.50503,-360.78872
+1252,removed,Welder Tip.stp,1,ArcOne Full Assembly/Straight Welder Assembly,198.99325,282.31784,-374.50472,207.75625,310.18055,-365.74172
+1253,removed,Welder Tip.stp,1,ArcOne Full Assembly/Straight Welder Assembly,190.99225,330.31005,-382.50572,215.75725,372.98205,-357.74072
+1254,removed,Welder Tip.stp,1,ArcOne Full Assembly/Straight Welder Assembly,191.94475,279.19255,-381.55322,214.80475,336.08855,-358.69322
+1255,fixed,limitSwitchWasher,2,ArcOne Full Assembly,-3.5,710.35,-882.92,0.0,725.65,-867.62
+1256,Y,limitSwitchWasher,3,ArcOne Full Assembly,7.0,722.5,-489.17322,22.3,726.0,-473.87322

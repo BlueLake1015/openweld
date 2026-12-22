@@ -1,5 +1,9 @@
 # OpenWeld
 
+**T30 head conversion study** · [Travel findings](docs/build/15-head-conversion.md) · [3D replay](docs/results/travel/viewer.html) · [Head STEP](cad/arc_one/conversion/T30-head.step) · [Drawings](cad/arc_one/conversion/T30-review.pdf) · [Source parts list](cad/arc_one/conversion/source-bom.csv) · [Stock discrepancies](cad/arc_one/conversion/stock.csv)
+
+The full simulated Y stroke extends beyond the modeled rail span with this head. The T30 replay uses a smaller study volume, with no machine connection. Download the HTML for local viewing. The flange and torch still require OEM geometry.
+
 **Arc One integrated dry replay** · [Engineering guide](docs/build/14-dry-acceptance.md) · [Interactive replay](docs/results/integration/replay.html) · [220 software trials](docs/results/integration/matrix.csv) · [Mechanical drawings](cad/arc_one/bench/review.pdf) · [Alarm circuit](hardware/arc_one/cell/OW-EA4/) · [Recorder test source](hardware/arc_one/cell/OW-SIM/) · [Remaining work](docs/results/priorities.csv)
 
 The new simulation combines joint identification, two-pass tracking, path checks against the F10 fixture, virtual PLC feedback and local trace storage. All 17 commissioning checks remain open or on hold. The PC now has a separate candidate supply. Download the HTML and open it locally for playback.

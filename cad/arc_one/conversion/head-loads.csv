@@ -1,0 +1,22 @@
+part,assumed_kg,x_mm,y_mm,z_mm,basis
+S1-clearance,0.415,103.40121,127.07508,0.0,vendor without cable
+S03-window-frame,0.043026,100.66677,65.5487,7.4961,assumed 2700 kg/m3
+S04-sacrificial-pane,0.02337,105.5,66.0,0.0,assumed 2500 kg/m3
+S05-keeper,0.010858,105.5,69.0,2.95714,assumed 2700 kg/m3
+S06-air-knife-reservation,,104.5,56.5,-21.5,unknown
+S07-hood,0.130671,105.505,128.995,-14.39636,assumed 2700 kg/m3
+T30-spine,1.146535,41.0565,305.37258,-95.0,assumed 2700 kg/m3
+T34-seat-1,0.012458,-30.0,210.0,-110.0,assumed 2700 kg/m3
+T34-seat-2,0.012458,-30.0,320.0,-110.0,assumed 2700 kg/m3
+T34-seat-3,0.012458,30.0,210.0,-110.0,assumed 2700 kg/m3
+T34-seat-4,0.012458,30.0,320.0,-110.0,assumed 2700 kg/m3
+T31-flange-blank,0.956867,0.0,419.2736,-39.4788,assumed 2700 kg/m3
+T32-scanner,0.335303,111.94543,192.8287,23.0,assumed 2700 kg/m3
+T33-post-1,0.083144,86.0,225.0,-35.0,assumed 2700 kg/m3
+T33-post-2,0.083144,86.0,292.0,-35.0,assumed 2700 kg/m3
+T33-post-3,0.083144,143.0,225.0,-35.0,assumed 2700 kg/m3
+T33-post-4,0.083144,143.0,292.0,-35.0,assumed 2700 kg/m3
+T1-nozzle-space,,0.0,25.0,-0.0,unknown
+T1-body-space,,0.0,175.0,0.0,unknown
+T1-coupler-space,,-0.0,320.0,-0.0,unknown
+CB1-space,1.0,-0.0,385.0,-0.0,vendor PAP family

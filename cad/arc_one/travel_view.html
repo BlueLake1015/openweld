@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWeld • T30 motion study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153245;font:15px/1.48 system-ui,sans-serif;background:#f1f5f7}
+header{background:#102e41;color:white;padding:16px 5%;font-weight:650;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header span{font-size:12px;color:#ffd69a;text-transform:uppercase;letter-spacing:1.6px}
+main{max-width:1280px;padding:24px;margin:auto}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:16px;margin-bottom:8px}
+p,small{color:#4d6574}article{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+section,aside{background:white;border:1px solid #d5e0e5;border-radius:12px;padding:18px;min-width:0}
+section{padding:0;overflow:hidden}canvas{display:block;width:100%;height:clamp(400px,59vh,660px);background:linear-gradient(140deg,#f9fcff,#dae6eb);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}.bar{display:flex;align-items:center;gap:10px;padding:13px 15px;flex-wrap:wrap}.bar+div{padding-top:0}
+button,select{font:inherit;padding:7px 12px;border:1px solid #c6d5dc;background:white;color:#1b3d51;border-radius:6px;cursor:pointer}
+button:hover{background:#e2eff2}#play{background:#08736b;color:white;min-width:80px}input{accent-color:#08736b}input[type=range]{flex:1;min-width:70px}label{display:flex;align-items:center;gap:5px}
+output,.figures{font-variant-numeric:tabular-nums}.figures{display:flex;justify-content:space-between;margin:9px 0}
+.figures b{font-size:18px;display:block}aside div+div,aside p+h2{margin-top:16px}aside h2:not(:first-child){border-top:1px solid #dae4e8;padding-top:15px}
+i{border-radius:3px;display:inline-block;width:11px;height:11px;margin-right:8px}#status{color:#007067;font-weight:650}
+.note{margin-top:14px;font-size:13px}#no{color:#9e3e1a;padding:20px}
+@media(max-width:850px){article{grid-template-columns:1fr}main{padding:14px}.bar{font-size:14px}canvas{height:440px}aside{font-size:14px}}
+</style>
+<header>OpenWeld &nbsp; / &nbsp; Arc One <span>Simulation only · Commissioning on hold</span></header>
+<main><h1>T30 head and fixture</h1><p>Inspect a recorded LinuxCNC simulation through 87 corrected targets. Drag the model to rotate it.</p>
+<article><section>
+<div class="bar"><button id="iso">Isometric</button><button id="front">Front</button><button id="side">Side</button>
+<label>Zoom<input id="zoom" type="range" min="65" max="190" value="100" aria-label="Zoom"></label>
+</div>
+<p id="no" hidden>WebGL is unavailable. Use the T30 drawings and the position trace for this review.</p>
+<canvas id="model" aria-label="Rotatable T30 CAD assembly above the F10 fixture"></canvas>
+<div class="bar"><button id="play">Play</button><input id="frame" aria-label="Time" type="range" min="0" step="1">
+<output id="time"></output><select id="speed" aria-label="Speed"><option value="1">1×</option><option selected value="2">2×</option><option value="5">5×</option></select></div>
+<div class="bar"><select id="mode" aria-label="Playback mode"><option>Buffered</option><option>Point to point</option></select><label><input id="sensor" type="checkbox" checked>Scanner</label><label><input id="torch" type="checkbox" checked>Tool space</label><label><input id="fixture" type="checkbox" checked>Fixture</label><label><input id="isolate" type="checkbox">Mount only</label></div>
+</section>
+<aside><h2>Simulated position · mm</h2><p id="status"></p><div id="coords" class="figures"></div>
+<h2>Geometry</h2>
+<p><i style="background:steelblue"></i>T30–T34 mounting parts<br><i style="background:orange"></i>Scanner and collision device<br><i style="background:darkslategray"></i>Torch body envelope<br><i style="background:teal"></i>Removable hood and clamp bars</p>
+<p class="note">The torch, coupling and collision device use simplified envelopes. The gantry, mounting screws and hoses are omitted.</p>
+<h2>Replay timing</h2><div class="figures"><small>Point to point<b id="duration"></b></small><small>Buffered<b id="buf"></b></small></div>
+<p>Both times exclude approach. Continuous travel at 3 mm/s along X would take 28.67 s.</p>
+<h2>Review limits</h2><p>The virtual axes use command loopback. Clearance, travel limits, trigger response and stopping behavior still need physical verification.</p></aside>
+</article><p class="note">60 mm scanner lead · Fixed tool orientation · Synthetic groove · No machine connection</p></main>
+<script>
+const {meshes,discrete,continuous}=__DATA__;
+const $=id=>document.getElementById(id),canvas=$('model'),gl=canvas.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
+if(!gl){$('no').hidden=false;canvas.hidden=true}else{
+const shader=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+const program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+attribute vec3 p,n;
+uniform vec3 move,shade;
+uniform vec2 angles,scale;
+varying vec3 rgb;
+vec3 rot(vec3 a) {
+float c=cos(angles.x),s=sin(angles.x),u=cos(angles.y),v=sin(angles.y);
+vec3 q=vec3(c*a.x-s*a.z,a.y,s*a.x+c*a.z);
+return vec3(q.x,u*q.y-v*q.z,v*q.y+u*q.z);
+}
+void main(){vec3 b=rot(p+move-vec3(5.,173.,-18.));gl_Position=vec4(b.xy*scale,-b.z/1500.,1.);
+vec3 normal=rot(n);float d=max(0.,dot(normal,normalize(vec3(-0.4,0.8,0.6))));
+rgb=shade*(0.62+0.5*d)+vec3(0.055*max(normal.z,0.));}`));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 rgb;void main(){gl_FragColor=vec4(rgb,1.);}'));
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('WebGL program');gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+const loc=name=>gl.getUniformLocation(program,name),p=gl.getAttribLocation(program,'p'),n=gl.getAttribLocation(program,'n');
+gl.enableVertexAttribArray(p);gl.enableVertexAttribArray(n);
+const colors=document.createElement('canvas').getContext('2d');
+const parts=meshes.map(([name,color,move,vertices,faces])=>{
+ const data=[];
+ for(const face of faces){
+ const [a,b,c]=face.map(i=>vertices[i]),u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]);
+ const k=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],length=Math.hypot(...k);
+ if(length>0)for(const pt of [a,b,c])data.push(...pt,...k.map(x=>x/length));
+ }
+ colors.fillStyle=color;colors.fillRect(0,0,1,1);
+ const rgb=Array.from(colors.getImageData(0,0,1,1).data.slice(0,3),v=>v/255);
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ const group=!move?'fixture':name.startsWith('S')?'sensor':/^(T1-|CB)/.test(name)?'torch':'mount';
+ return {move,buffer,count:data.length/6,rgb,group}
+});
+let yaw=-.62,pitch=.28,drag=null,playing=false,then;
+let path=continuous,end=path.at(-1)[0];const frame=$('frame');frame.max=path.length-1;frame.value=path.findIndex(q=>q[1]>=190);
+$('duration').textContent=(discrete.at(-1)[0]-discrete.filter(q=>q[4]===0).at(-1)[0]).toFixed(2)+' s';
+$('buf').textContent=end.toFixed(2)+' s';
+$('mode').onchange=()=>{stop();path=$('mode').selectedIndex?discrete:continuous;end=path.at(-1)[0];frame.max=path.length-1;frame.value=0;draw()};
+function draw(){
+ const [t,x,y,z,i]=path[+frame.value];
+ $('coords').innerHTML=[x,y,z].map((v,j)=>'<small>'+'XYZ'[j]+'<b>'+v.toFixed(3)+'</b></small>').join('');
+ $('time').textContent=t.toFixed(2)+' s';
+ $('status').textContent=x<147?'Approach':'Target '+(i+1)+' / 87';
+ const w=canvas.width,h=canvas.height,k=Math.min(w/500,h/670)*2*+$('zoom').value/100;
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform2f(loc('angles'),yaw,pitch);gl.uniform2f(loc('scale'),k/w,k/h);
+ for(const q of parts){
+  if(q.group!=='mount'&&($('isolate').checked||!$(q.group).checked))continue;
+  gl.uniform3fv(loc('move'),q.move?[x-190,z-100,290-y]:[0,0,0]);
+  gl.uniform3fv(loc('shade'),q.rgb);gl.bindBuffer(gl.ARRAY_BUFFER,q.buffer);
+  gl.vertexAttribPointer(p,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(n,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,q.count);
+ }
+}
+new ResizeObserver(()=>{canvas.width=canvas.clientWidth*2;canvas.height=canvas.clientHeight*2;draw()}).observe(canvas);
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.009;pitch=drag[3]+(e.clientY-drag[1])*.009;draw()}};
+canvas.onlostpointercapture=()=>drag=null;
+for(const [id,a,b] of [['iso',-.62,.28],['front',0,0],['side',1.57,0]])$(id).onclick=()=>{yaw=a;pitch=b;draw()};
+function stop(){playing=false;$('play').textContent='Play'}
+function tick(now){
+ if(!playing)return;
+ const t=path[+frame.value][0]+(now-then)*+$('speed').value/1000;let j=+frame.value;
+ while(j<path.length-1&&path[j+1][0]<=t)j++;
+ if(j!==+frame.value){then=now-(t-path[j][0])*1000/+$('speed').value;frame.value=j;draw()}
+ if(j===path.length-1)stop();else requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{if(playing)return stop();if(+frame.value>=path.length-1)frame.value=0;playing=true;then=performance.now();$('play').textContent='Pause';requestAnimationFrame(tick)};
+frame.oninput=()=>{stop();draw()};
+for(const id of ['torch','sensor','fixture','isolate','zoom'])$(id).oninput=draw;
+draw();
+}
+</script></html>

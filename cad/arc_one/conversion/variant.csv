@@ -1,0 +1,22 @@
+reference,qty,scope,disposition,evidence_or_open_item
+GAN1,1,cell,replace subassemblies,See source-bom.csv for modeled occurrences. Exclude hose clamps and donor welder and original substrate
+S01B,0,mechanical,omit,T32 replaces this carrier in the T30 study
+S02,0,mechanical,omit,T33 replaces earlier standoffs
+S03,1,mechanical,retain,Confirm frame and retention at 60 mm lead
+S04,1,mechanical,retain,Verify optical performance
+S05,1,mechanical,retain,Check service access
+S06,1,mechanical,reserve,Air knife remains a space reservation
+S07,1,mechanical,retain,60 mm assembly
+S1,1,cell,reserve,LLT3000-25/BL scanner envelope
+T1,1,cell,reserve,TTB 450i W R straight 300 mm study. Confirm exact coupling nozzle stickout and model
+CB1,1,cell,reserve,CrashBox/i TIG/PAP family dimensions only. No selection or confirmed mounting
+T30,1,mechanical,study,Spine with 12 bores
+T31,1,mechanical,unfinished,Upper shelf blank awaiting insulated OEM flange and retention
+T32,1,mechanical,study,Scanner carrier at 60 mm lead only
+T33,4,mechanical,study,110 mm posts for scanner plate
+T34,4,mechanical,study,20 mm seats at extrusion
+T35,4,mechanical,missing,Spine to extrusion fastener sets. Match slots and check grip
+T36,4,mechanical,missing,Shelf fastener sets and insulation
+T37,4,mechanical,missing,Through fastener sets across T33 posts
+T38,1,mechanical,missing,OEM retention insulation and hose support kit
+F10,1,mechanical,retain,Fixture assembly includes F11 to F14 and coupon pair. F15 and F16 unmodeled

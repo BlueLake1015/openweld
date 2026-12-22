@@ -1,0 +1,90 @@
+product,source_occurrences,T30_retained,solids_each,review
+0.050aluminum,1,1,1,review
+1_2.PRT.stp,2,2,1,reference only
+"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",4,0,1,excluded in T30
+AS 1420 - 1973 - M5 x 14.stp,1,0,1,excluded in T30
+Aluminum Back Plate,1,1,1,review
+Bottom Sleeve.stp,1,0,1,excluded in T30
+Bottom V-Slot 40x40x1100 Linear Rail,2,2,1,check measured length
+Bottom V-Slot 40x40x1200 Linear Rail,2,2,1,check measured length
+Build Platform,1,0,1,excluded in T30
+Cast Corner Bracket,39,39,1,review
+Collar.stp,1,0,1,excluded in T30
+Copper Tube_6 in,1,0,1,excluded in T30
+Duet3D-6HC-Simplified,1,1,88,reference only
+Electronics Panel,1,1,1,review
+EnclosureWeldScreen,2,2,1,review
+FAN_4715KL40WB30_2.PRT.stp,1,1,1,reference only
+Fixed Tubing.stp,1,0,1,excluded in T30
+Flexible Shaft Coupling 6.35 x 8mm - Nema 23,4,4,1,review
+Hex Nut,2,2,1,review
+Hose Clamp,2,0,1,excluded in T30
+Leadscrew - T8x4 - 800mm,1,1,1,description conflict
+Leadscrew - T8x4 - 810mm,1,1,1,description conflict
+Leadscrew - T8x4 - 960mm,2,2,1,description conflict
+Leadscrew Nut Block - T8x4 - Anti Backlash,4,4,1,description conflict
+Linear Rail - MGN12R - 700mm_700mm,4,4,1,description conflict
+Linear Rail - MGN12R 800mm_800mm,2,2,1,description conflict
+Linear Rail Guide - MGN12H,12,12,10,description conflict
+Middle V-Slot 40x40x1100 Linear Rail,2,2,1,check measured length
+Middle V-Slot 40x40x1200 Linear Rail,2,2,1,check measured length
+Mount Plate - Nema 23 - 6.35mm Modified,4,4,1,review
+Mount Plate - Nema 23 - Stock OpenBuilds,2,2,1,review
+NEW Duet3D-6HC-MountingBracket,1,1,1,reference only
+Nut - M5 - Nylock,30,30,1,review
+Nylon Insert Lock Nut M5.stp,4,0,1,excluded in T30
+P1.PRT.stp,1,1,1,reference only
+P2.PRT.stp,1,1,1,reference only
+Radial Ball Bearing 8 x 16 x 5 mm,8,8,1,review
+Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,16,16,1,review
+Screw - M3 x 9 mm - Socket Head Cap_9 mm,176,176,1,review
+Screw - M3 x16 mm - Button Head Socket Cap_16 mm,32,32,1,review
+Screw - M5 - Low Profile_M5 x 14,8,8,1,review
+Screw - M5 - Low Profile_M5 x 20,24,24,1,review
+Screw - M5 - Low Profile_M5 x 35,36,36,1,review
+Screw - M5 - Low Profile_M5 x 55,24,24,1,review
+Screw - M5 - Low Profile_M5 x 60,8,8,1,review
+Screw - M5 - Low Profile_M5 x 65,12,12,1,review
+Screw - M5 - Low Profile_M5 x 8,64,64,1,review
+Shaft Lock Collar 8mm - 14 x 7 mm,16,16,1,review
+Spacer - M3 - 6 x 6 mm,32,32,1,review
+Spacer - M5 - 6 x 10 mm,16,16,1,review
+Spacer - M5 - 6 x 40 mm,12,12,1,review
+Stepper Motor - Nema 23,4,4,1,reference only
+Stud 3in,2,2,1,review
+T-Nut,2,2,1,review
+T-Slot Table,1,1,2,review
+TN_1_1_1.PRT.stp,1,1,1,reference only
+Tee Nut - M3,176,176,1,review
+Tee Nut - M5,73,73,1,review
+Thrust Bearing - 8 x 16 x 5 mm,8,8,1,review
+Top V-Slot 40x40x1100 Linear Rail,2,2,1,check measured length
+Top V-Slot 40x40x1200 Linear Rail,2,2,1,check measured length
+Top sleeve.stp,1,0,1,excluded in T30
+V-Slot 20x40x1000 Linear Rail,4,4,1,review
+V-Slot 20x40x750 Linear Rail,1,1,1,review
+V-Slot 20x80x750 Linear Rail,2,2,1,review
+V-Slot 40x40x1600 Linear Rail,4,4,1,check measured length
+V-Slot 40x40x825 Linear Rail,4,4,1,review
+V-Slot 40x40x825 Linear Rail - Assembly Holes,4,4,1,review
+VacuumMount,1,1,1,review
+Washer 15 x 5 x 2,100,100,1,review
+Welder Face.stp,1,0,1,excluded in T30
+Welder Sheath Bottom V6.stp,1,0,1,excluded in T30
+Welder Sheath Top V6.stp,1,0,1,excluded in T30
+Welder Tip.stp,1,0,4,excluded in T30
+X - Y Mounting Plate_LH,1,1,1,review
+X - Y Mounting Plate_RH,1,1,1,review
+X - Z Mount Plate,2,2,1,review
+_S___S_O_S_JL.PRT.stp,1,1,1,reference only
+end hold down short,2,2,1,review
+limitSwitch,3,3,4,review
+limitSwitchReversed,1,1,4,review
+limitSwitchSpacer,1,1,1,review
+limitSwitchWasher,3,3,1,review
+power box mount,1,1,1,review
+step block medium,2,2,1,review
+x limit switch standoff,2,2,1,review
+y-axis drag chain mount,1,1,1,review
+z-axis drag chain bracket,1,1,1,review
+z-limit switch mount,1,1,1,review

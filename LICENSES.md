@@ -10,7 +10,7 @@ The following third-party exceptions take precedence over the licence of a paren
 | `third_party/scancontrol/` | Apache-2.0 | Unmodified packages, README and [licence](third_party/scancontrol/LICENSE) from [SAM XL](https://github.com/sam-xl/scancontrol/tree/bd3d6a4157977b28b0a7050e1004553c412e7c76). Vendor SDK excluded. |
 | `hardware/arc_one/pilot/` | CERN-OHL-S-2.0 | OpenWeld electronics and interface study. Generator and checker code is Apache-2.0. [Duet connector references](hardware/arc_one/pilot/cabinet/README.md) retain their upstream terms. |
 | `hardware/arc_one/cell/` | CERN-OHL-S-2.0 | Original board designs and plots. Python generators and tests are Apache-2.0. |
-| `cad/arc_one/cell/`, `cad/arc_one/station/`, `cad/arc_one/drivetrain/`, `cad/arc_one/bench/` | CERN-OHL-S-2.0 for OpenWeld parts | Original Arc One geometry remains CC0 from [Vishnu Ramasamy](https://github.com/vishnu-ramasamy/arcResearch/tree/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne). |
+| `cad/arc_one/cell/`, `cad/arc_one/station/`, `cad/arc_one/drivetrain/`, `cad/arc_one/bench/`, `cad/arc_one/conversion/` | CERN-OHL-S-2.0 for OpenWeld parts | Original Arc One geometry remains CC0 from [Vishnu Ramasamy](https://github.com/vishnu-ramasamy/arcResearch/tree/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne). |
 | `integrations/scancontrol/` | Apache-2.0 | OpenWeld change to the pinned SAM XL callback plus a test fixture. Upstream conditions in [LICENSE](third_party/scancontrol/LICENSE). |
 | `firmware/process_sim/`, `firmware/pattern/`, `firmware/latch/` | Apache-2.0 | Original source. MatIEC, its generated code, and Pico SDK are external. |
 | `firmware/supervisor_bench/` | Apache-2.0 | SDK and TinyUSB dependencies are external. |

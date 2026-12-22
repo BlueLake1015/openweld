@@ -1,0 +1,42 @@
+{
+  "machine_release": false,
+  "partial_kg": 4.444,
+  "unknown_envelopes": [
+    "S06-air-knife-reservation",
+    "T1-nozzle-space",
+    "T1-body-space",
+    "T1-coupler-space"
+  ],
+  "cases": [
+    {
+      "additional_kg": 0,
+      "kg": 4.444,
+      "cog_mm": [
+        42.153,
+        309.369,
+        -35.471
+      ],
+      "static_moment_Nm": 4.1165
+    },
+    {
+      "additional_kg": 1.5,
+      "kg": 5.944,
+      "cog_mm": [
+        31.515,
+        293.125,
+        -26.52
+      ],
+      "static_moment_Nm": 5.7504
+    },
+    {
+      "additional_kg": 3,
+      "kg": 7.444,
+      "cog_mm": [
+        25.165,
+        283.428,
+        -21.176
+      ],
+      "static_moment_Nm": 7.4445
+    }
+  ]
+}

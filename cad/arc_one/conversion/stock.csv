@@ -1,0 +1,32 @@
+id,product,width_mm,height_mm,name_mm,geometry_mm,delta_mm,status
+0,V-Slot 40x40x825 Linear Rail - Assembly Holes,40,40,825,825.0,0.0,review
+1,V-Slot 20x40x1000 Linear Rail,20,40,1000,1000.0,0.0,review
+2,V-Slot 20x40x1000 Linear Rail,20,40,1000,1000.0,0.0,review
+3,V-Slot 40x40x825 Linear Rail,40,40,825,825.0,0.0,review
+4,V-Slot 40x40x825 Linear Rail,40,40,825,825.0,0.0,review
+5,V-Slot 20x40x1000 Linear Rail,20,40,1000,1000.0,0.0,review
+6,V-Slot 20x40x1000 Linear Rail,20,40,1000,1000.0,0.0,review
+7,V-Slot 40x40x825 Linear Rail,40,40,825,825.0,0.0,review
+8,V-Slot 40x40x825 Linear Rail,40,40,825,825.0,0.0,review
+249,V-Slot 40x40x825 Linear Rail - Assembly Holes,40,40,825,825.0,0.0,review
+250,V-Slot 40x40x825 Linear Rail - Assembly Holes,40,40,825,825.0,0.0,review
+251,V-Slot 40x40x825 Linear Rail - Assembly Holes,40,40,825,825.0,0.0,review
+520,V-Slot 20x80x750 Linear Rail,20,80,750,750.0,0.0,review
+820,V-Slot 20x80x750 Linear Rail,20,80,750,750.0,0.0,review
+1101,Bottom V-Slot 40x40x1100 Linear Rail,40,40,1100,1200.0,100.0,CONFLICT
+1102,Bottom V-Slot 40x40x1100 Linear Rail,40,40,1100,1200.0,100.0,CONFLICT
+1103,Bottom V-Slot 40x40x1200 Linear Rail,40,40,1200,1200.0,0.0,review
+1104,Bottom V-Slot 40x40x1200 Linear Rail,40,40,1200,1200.0,0.0,review
+1105,Top V-Slot 40x40x1200 Linear Rail,40,40,1200,1200.0,0.0,review
+1106,Top V-Slot 40x40x1200 Linear Rail,40,40,1200,1200.0,0.0,review
+1107,Top V-Slot 40x40x1100 Linear Rail,40,40,1100,1200.0,100.0,CONFLICT
+1108,Top V-Slot 40x40x1100 Linear Rail,40,40,1100,1200.0,100.0,CONFLICT
+1109,Middle V-Slot 40x40x1100 Linear Rail,40,40,1100,1200.0,100.0,CONFLICT
+1110,Middle V-Slot 40x40x1100 Linear Rail,40,40,1100,1200.0,100.0,CONFLICT
+1111,Middle V-Slot 40x40x1200 Linear Rail,40,40,1200,1200.0,0.0,review
+1112,Middle V-Slot 40x40x1200 Linear Rail,40,40,1200,1200.0,0.0,review
+1113,V-Slot 40x40x1600 Linear Rail,40,40,1600,1750.0,150.0,CONFLICT
+1114,V-Slot 40x40x1600 Linear Rail,40,40,1600,1750.0,150.0,CONFLICT
+1115,V-Slot 40x40x1600 Linear Rail,40,40,1600,1750.0,150.0,CONFLICT
+1116,V-Slot 40x40x1600 Linear Rail,40,40,1600,1750.0,150.0,CONFLICT
+1225,V-Slot 20x40x750 Linear Rail,20,40,750,750.0,0.0,review

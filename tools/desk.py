@@ -335,6 +335,9 @@ class Window:
             )
             if not r["fault"]:
                 detail.append(f"Peak follow residual     {r['peak_follow_mm']:.5f} mm")
+            if "peak_station_mm" in r:
+                dy, dz = r["peak_station_mm"]
+                detail.append(f"Peak station error       Y {dy:.4f} mm    Z {dz:.4f} mm")
         elif "accepted_targets" in r:
             detail.extend(
                 [

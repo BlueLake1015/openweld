@@ -14,6 +14,8 @@ from openweld.tracking.spatial import calibrate
 from tools.digital_trial import run as variable_path
 from tools.integration import FAULTS, review
 from tools.metric_trials import fixture
+from tools.moving_trial import CASES as MOVING_CASES
+from tools.moving_trial import run as moving_trial
 from tools.station_trial import EXPECTED, run
 from tools.travel_review import check, intervals, layout, rail_limits, simulator
 from tools.variable_trial import CASES, simulate
@@ -21,10 +23,13 @@ from tools.variable_trial import CASES, simulate
 ROLES = ("designer", "reviewer", "operator", "observer")
 STREAM = "streamed groove"
 VARIABLE = "variable feed"
-MODES = (STREAM, VARIABLE, *KINDS)
+MOVING = "moving bursts"
+MODES = (STREAM, VARIABLE, MOVING, *KINDS)
 
 
 def scenarios(mode):
+    if mode == MOVING:
+        return MOVING_CASES
     if mode == VARIABLE:
         return CASES
     if mode == STREAM:
@@ -176,7 +181,10 @@ class Desk:
             raise ValueError("unknown scenario")
         # No recipe edits or point lists are forwarded to a physical device.
         try:
-            if job["mode"] == VARIABLE:
+            if job["mode"] == MOVING:
+                result, _, _ = moving_trial(case, job["seed"], job["big"], job["job"])
+                fault = result["fault"]
+            elif job["mode"] == VARIABLE:
                 data = variable_path(job["seed"], inject=False)
                 result, _ = simulate(data, case, job["job"], job["big"])
                 result["section_sizes"] = data["summary"]["segments"]

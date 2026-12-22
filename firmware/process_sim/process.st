@@ -4,7 +4,7 @@
 FUNCTION_BLOCK OW_Process
 VAR_INPUT
     Rx : ARRAY [0..39] OF BYTE;
-    BigEndian, BeginTrial : BOOL;
+    BigEndian, BeginTrial, NextSection : BOOL;
     Fresh, GasProof, FlowProof, Tracking, EndPass : BOOL;
     Job : UINT;
 END_VAR
@@ -54,6 +54,7 @@ IF Fault = 0 THEN
         OR ((Rx[2] AND 16#2B) <> 0) OR ((Rx[4] AND 16#C0) <> 0)
         OR ((Rx[4] AND 3) = 3) OR ((Rx[6] AND 31) <> 7)
         OR ((Rx[16] OR Rx[17] OR Rx[18] OR Rx[19]) <> 0) THEN Fault := 5;
+    ELSIF NextSection AND ((Phase <> 50) OR BeginTrial OR EndPass OR PrevBegin) THEN Fault := 15;
     ELSIF EndPass AND (Phase < 30) THEN Fault := 6;
     ELSE
         CASE Phase OF
@@ -71,7 +72,13 @@ IF Fault = 0 THEN
                ELSIF Ticks >= 6000 THEN Fault := 10; END_IF;
            40: IF Idle THEN Phase := 50; Ticks := 0;
                ELSIF Ticks >= 200 THEN Fault := 11; END_IF;
-           50: IF NOT Idle THEN Fault := 12; END_IF;
+           50: IF NOT Idle THEN Fault := 12;
+               ELSIF NextSection THEN Phase := 55; Ticks := 0; SawLow := FALSE; END_IF;
+           (* Simulation only. Preserve job, heartbeat history and fault latch between sections. *)
+           55: IF NOT Idle OR EndPass THEN Fault := 12;
+               ELSIF NOT BeginTrial THEN SawLow := TRUE;
+               ELSIF SawLow AND NOT PrevBegin THEN Phase := 10; Ticks := 0;
+               ELSE Fault := 15; END_IF;
         ELSE Fault := 13;
         END_CASE;
     END_IF;

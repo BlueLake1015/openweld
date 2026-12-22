@@ -10,3 +10,7 @@ test:
 .PHONY: replay
 replay: test
 	$(CC) -std=gnu11 -O2 -I$(MATIEC)/lib/C -I$(OUT) replay.c -lm -o $(OUT)/replay
+
+.PHONY: peer
+peer: replay
+	$(CC) -std=gnu11 -O2 -I$(MATIEC)/lib/C -I$(OUT) peer.c -lm -o $(OUT)/peer

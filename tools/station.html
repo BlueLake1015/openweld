@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWeld • Station review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163040;background:#eff3f5;font:15px/1.48 system-ui,sans-serif}
+header{background:#102b3c;color:white}header>div,main{max-width:1220px;margin:auto;padding:21px 26px}
+header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:20px}header strong{color:#ffd99e;font-size:12px;letter-spacing:1px}header span{font-weight:400;color:#b1ccdb}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-.7px}h2{font-size:17px}p,small,label{color:#4b6170}
+button,select{background:white;border:1px solid #c5d3d9;color:#183748;cursor:pointer;font:inherit;border-radius:6px;padding:8px 13px}
+button:hover{background:#def1f1}nav{justify-content:flex-start;margin:19px 0 16px;gap:8px}nav button{background:transparent;border-color:transparent;font-weight:620}
+button.active,#play{background:#0b7069;color:white}select{max-width:100%}input{accent-color:#0b7069}
+.grid,.stats{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.stats{grid-template-columns:repeat(4,1fr);margin:18px 0}
+article,details{background:white;border:1px solid #dae2e6;border-radius:10px;padding:18px;min-width:0}
+.stats article{padding:12px 18px}.stats b{font-size:23px;display:block;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;margin:12px 0}.time{font-variant-numeric:tabular-nums;color:#077169;font-weight:620}
+#progress{min-width:84px;flex:1}.mt{margin-top:16px}#phases{padding:0;list-style:none}#phases li,.gate{border-top:1px solid #e1eaef;padding:9px 0}
+#phases li{display:flex;gap:10px;justify-content:space-between;font-variant-numeric:tabular-nums}
+.notice{background:#fff1dc;color:#893c10;padding:12px;border-radius:7px}.good{background:#e4f5ef;color:#136758}
+details{margin-top:16px}summary{cursor:pointer;font-weight:650}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #dfe7ea;padding:12px 6px}th:first-child,td:first-child{text-align:left}
+[hidden]{display:none!important}.hint{margin-top:10px;font-size:13px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px 0 8px}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:8px}main,header>div{padding:14px}article{padding:12px}nav button{padding:7px}h1{font-size:23px}.table{overflow:auto}}
+</style>
+<header><div><b>OpenWeld <span> &nbsp; / &nbsp; T30 station</span></b><strong>SIMULATION ONLY &nbsp; · &nbsp; COMMISSIONING ON HOLD</strong></div></header>
+<main><div class="row"><h1>Tracking and process review</h1><button id="export">Export results</button></div>
+<p>Recorded software trials with a virtual scanner, four simulated encoders and a virtual PLC.</p>
+<div class="stats"><article><small>Pairs per full trial</small><b>190</b></article><article><small>Faults latched</small><b id="faults"></b></article><article><small>Repeated passes</small><b id="runs"></b></article><article><small>Open or held checks</small><b id="checks"></b></article></div>
+<nav><button data-tab="loop" class="active">Tracking loop</button><button data-tab="spatial">Curved seam</button><button data-tab="learn">Detector comparison</button></nav>
+<section id="loop" class="grid">
+<article>
+<div class="row"><h2>Carriage displacement · mm</h2><span class="time" id="state"></span></div>
+<p class="hint">Normal run, seed 0. Dashed lines show the injected seam at the tool.</p>
+<svg id="plot" viewBox="0 0 620 274" aria-label="Carriage Y and Z over virtual time"></svg>
+<div class="row"><button id="play">Play</button><input id="progress" type="range" min="0" aria-label="Replay time"><output id="now" class="time"></output></div>
+<p class="mt" id="pose"></p><p class="hint">Y is the average of both side encoders. Z is relative to 100 mm. Press play for accelerated playback.</p>
+</article>
+<article><h2>Fault and sequence review</h2><div class="row mt"><select id="fault" aria-label="Scenario"></select><select id="order" aria-label="Byte order"><option>Little endian</option><option>Big endian</option></select></div>
+<ul id="phases"></ul><div id="outcome" class="notice"></div><p class="hint">The selected test updates this panel only. No output is connected to machinery.</p></article>
+</section>
+<section id="spatial" class="grid" hidden>
+<article><div class="row"><h2>Three geometric passes · XY view</h2><label><input id="returns" type="checkbox"> Return previews</label></div>
+<svg id="curve" viewBox="0 0 580 390" aria-label="Reconstructed U-shaped seam and offset passes"></svg>
+<div class="row"><label for="distance">Arc length</label><input id="distance" type="range" min="0" style="flex:1;min-width:78px"><output class="time" id="arc"></output></div></article>
+<article><h2>Local geometry</h2><p id="position" class="mt"></p><p id="direction" class="mt"></p>
+<p class="mt" id="burst"></p><p id="cal" class="mt"></p><p class="notice mt">This example assumes a rotating scanner frame. The fixed T30 head cannot follow that orientation. Return paths have no collision or deposition approval.</p></article>
+</section>
+<section id="learn" hidden>
+<article><h2>Root detection on unseen synthetic profiles</h2><p>Mean absolute error in profile indices. The geometric detector rejects weak fits. The neural network predicts on every profile.</p>
+<div class="table"><table><thead><tr><th>Reflections</th><th>Geometric coverage</th><th>Geometric error</th><th>Neural error</th><th>Agreement</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<p class="notice mt" id="recorded"></p><p class="hint">Agreement means the two root estimates differ by at most 15 indices on an accepted geometric fit. The neural network is excluded from motion decisions.</p></article>
+</section>
+<details><summary>Commissioning evidence still required</summary><div id="gates"></div></details>
+<p class="hint">All displacements and timing measurements on this page refer to simulated behavior. The two detector comparisons use synthetic and unlabeled recorded data as indicated.</p>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),put=(id,val)=>$(id).textContent=val;
+const teal='#008178',blue='#356fbb',amber='#c16c2b',muted='#a3afbf';
+const line=(x,y,u,v,color='#dfe6eb')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'"/>';
+const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="5" stroke="white" fill="'+c+'"/>';
+const text=(x,y,t,c='#456477')=>'<text x="'+x+'" y="'+y+'" font-size="14" fill="'+c+'">'+t+'</text>';
+const path=(a,color,dash=false)=>'<polyline points="'+a.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+(dash?1.5:2.8)+'" '+(dash?'stroke-dasharray="5 4"':'')+'/>';
+const label={0:'Idle',10:'Prepare',20:'Request',30:'Tracking',40:'Finish',50:'Completed',90:'Latched'};
+put('runs',data.soak.passes);put('faults',data.cases.filter(c=>c.plc_fault).length);put('checks',data.gates.length);
+let timer,base='',selected;
+function pause(){clearInterval(timer);timer=null;put('play','Play')}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{pause();for(const n of document.querySelectorAll('nav button')){n.classList.toggle('active',n===b);$(n.dataset.tab).hidden=n!==b}};
+const x=t=>50+t/51330*546,y=z=>108-z*73;
+for(let i=-1.5;i<=1;i+=.5)base+=line(50,y(i),596,y(i))+text(10,y(i)+5,i);
+for(let i=0;i<=50;i+=10)base+=text(x(i*1000)-5,248,i+' s');
+const axis=[p=>(p[2]+p[3])/2-290,p=>p[4]-100];
+for(let j=0;j<2;j++){
+base+=path(data.trace.map(p=>[x(p[0]),y(axis[j](p))]),[teal,blue][j]);
+base+=path(data.truth.map(p=>[x((p[0]-83)*1000/3),y(p[1+j]-[290,100][j])]),'#182f43',true)
+}
+base+=text(51,17,'Y relative to 290 mm',teal)+text(280,17,'Z relative to 100 mm',blue);
+const bar=$('progress');bar.max=data.trace.length-1;bar.value=713;
+function replay(){
+ const p=data.trace[+bar.value];$('plot').innerHTML=base+line(x(p[0]),25,x(p[0]),225,muted)+dot(x(p[0]),y(axis[0](p)),teal)+dot(x(p[0]),y(axis[1](p)),blue);
+ put('now',(p[0]/1000).toFixed(2)+' s');put('state',label[p[6]]+' · '+p[5]+' / 95 received');
+ put('pose','X '+p[1].toFixed(3)+'    ·    Y1 '+p[2].toFixed(3)+'    ·    Y2 '+p[3].toFixed(3)+'    ·    Z '+p[4].toFixed(3)+' mm')
+}
+bar.oninput=()=>{pause();replay()};$('play').onclick=()=>{if(timer)return pause();put('play','Pause');timer=setInterval(()=>{bar.value=(+bar.value+5)%data.trace.length;replay()},40)};
+const tests=data.cases.filter(r=>!r.big_endian);
+for(const r of tests)$('fault').add(new Option(r.case[0].toUpperCase()+r.case.slice(1),r.case));
+function faults(){
+ selected=data.cases.find(r=>r.case===$('fault').value&&+r.big_endian===$('order').selectedIndex);
+ $('phases').innerHTML=selected.phases.map(p=>'<li><span>'+(p[0]/1000).toFixed(2)+' s</span><b>'+label[p[1]]+'</b></li>').join('');
+ $('outcome').classList.toggle('good',!selected.plc_fault);
+ put('outcome',selected.plc_fault?'Motion code '+selected.motion_fault+' · PLC code '+selected.plc_fault+' · Zero accepted targets. '+selected.rejection:'87 targets. Peak simulated error was '+(selected.peak_yz_mm[0]*1000).toFixed(2)+' µm in Y and '+(selected.peak_yz_mm[1]*1000).toFixed(2)+' µm in Z.')
+}
+$('fault').onchange=$('order').onchange=faults;
+const c=data.curve,slider=$('distance');slider.max=c.arc_mm.length-1;slider.value=36;
+function spatial(){
+ const i=+slider.value,point=c.layers_mm[0][i],coords=p=>[290+(p[0]-190)*10,145-(p[1]-290)*10];
+ let drawing='';
+ for(let v=-20;v<=20;v+=10)drawing+=line(290+v*10,8,290+v*10,355)+text(278+v*10,377,190+v);
+ for(let v=-20;v<=10;v+=10)drawing+=line(52,145-v*10,535,145-v*10)+text(12,150-v*10,290+v);
+ c.layers_mm.forEach((layer,j)=>drawing+=path(layer.map(coords),[teal,blue,amber][j]));
+ if($('returns').checked)c.return_previews_mm.forEach(a=>drawing+=path(a.map(coords),'#173548',true));
+ $('curve').innerHTML=drawing+dot(...coords(point),'#172e40');
+ put('arc',c.arc_mm[i].toFixed(1)+' mm');put('position','Root XYZ    '+point.map(x=>x.toFixed(3)).join('  /  ')+' mm');
+ put('direction','Tangent    '+c.frames[i].map(row=>row[0].toFixed(3)).join('  /  ')+'. Relative fill index '+c.relative_fill_index[i].toFixed(2)+'.');
+ put('burst',c.support.filter(n=>n===2).length+' of 95 stations used two agreeing exposures after the third was clipped.');
+ put('cal','Withheld calibration peak '+c.calibration.check_peak_mm.toFixed(4)+' mm. Synthetic root peak '+c.synthetic_peak_mm.toFixed(4)+' mm.')
+}
+slider.oninput=$('returns').onchange=spatial;
+const metrics=data.learning.comparisons;
+for(let i=0;i<3;i++){let r=metrics['reflection-'+i];$('metrics').innerHTML+='<tr>'+[['None','Moderate','Heavy'][i],r.geometric_accept+' / 120',r.geometry_accepted.mae_indices,r.cnn_all.mae_indices,r.within_15_indices+' / 120'].map(v=>'<td>'+v+'</td>').join('')+'</tr>'}
+const rec=metrics['recorded-140-199'];put('recorded','On 60 recorded profiles without ground truth, geometry accepted '+rec.geometric_accept+' and the two methods agreed on '+rec.within_15_indices+'. These data cannot establish accuracy.');
+for(const g of data.gates){const el=document.createElement('div');el.className='gate';el.textContent=g.id+' · '+g.scope+' — '+g.required_evidence;$('gates').append(el)}
+$('export').onclick=()=>{const link=document.createElement('a');link.download='openweld-review.json';link.href=URL.createObjectURL(new Blob([JSON.stringify({machine_release:false,trial:selected,endurance:data.soak,geometry:c,learning:data.learning},null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+faults();replay();spatial();
+</script></html>

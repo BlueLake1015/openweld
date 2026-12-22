@@ -4,7 +4,7 @@ The following third-party exceptions take precedence over the licence of a paren
 
 | Path | Licence | Notes |
 |---|---|---|
-| `openweld/tracking/_weldscan/{profiles,synthetic}.py` | MIT | Unmodified from [Josh Kaura, weldscan](https://github.com/joshkaura/Robotics-Research/tree/d7f525d8baf1b440f93126b8ea34fb955e338529/src/weldscan). [Copyright and licence](openweld/tracking/_weldscan/LICENSE). |
+| `openweld/tracking/_weldscan/{profiles,synthetic,model}.py` | MIT | Unmodified from [Josh Kaura, weldscan](https://github.com/joshkaura/Robotics-Research/tree/d7f525d8baf1b440f93126b8ea34fb955e338529/src/weldscan). [Copyright and licence](openweld/tracking/_weldscan/LICENSE). |
 | `openweld/tracking/arc_one_config.g.txt` | CC0-1.0 | Unmodified [Arc One configuration](https://github.com/vishnu-ramasamy/arcResearch/blob/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne/repRapFiles/config.g) from Vishnu Ramasamy. [Terms](openweld/tracking/ARCONELICENSE). |
 | `motion/`, `third_party/linuxcnc/` | GPL-2.0-only | Standalone simulator and component. [LinuxCNC v2.9.4](https://github.com/LinuxCNC/linuxcnc/tree/b8ccac8f835c0610233fdf799255c63f2b9738ac/src/emc/motion) axis and simple_tp sources are unmodified. [Terms](third_party/linuxcnc/COPYING.more). The Python reporting tool runs a separate process. |
 | `third_party/scancontrol/` | Apache-2.0 | Unmodified packages, README and [licence](third_party/scancontrol/LICENSE) from [SAM XL](https://github.com/sam-xl/scancontrol/tree/bd3d6a4157977b28b0a7050e1004553c412e7c76). Vendor SDK excluded. |
@@ -13,6 +13,7 @@ The following third-party exceptions take precedence over the licence of a paren
 | `cad/arc_one/cell/`, `cad/arc_one/station/`, `cad/arc_one/drivetrain/`, `cad/arc_one/bench/`, `cad/arc_one/conversion/` | CERN-OHL-S-2.0 for OpenWeld parts | Original Arc One geometry remains CC0 from [Vishnu Ramasamy](https://github.com/vishnu-ramasamy/arcResearch/tree/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne). |
 | `integrations/scancontrol/` | Apache-2.0 | OpenWeld change to the pinned SAM XL callback plus a test fixture. Upstream conditions in [LICENSE](third_party/scancontrol/LICENSE). |
 | `firmware/process_sim/`, `firmware/pattern/`, `firmware/latch/` | Apache-2.0 | Original source. MatIEC, its generated code, and Pico SDK are external. |
+| `external/matiec/` in optional distribution archives | Upstream licences | Unmodified [MatIEC dd35fae](https://github.com/beremiz/matiec/tree/dd35fae5004b5c678a8e31d0afe96fd504f7166b) compiler source with COPYING and per-file notices. Built locally and kept separate from the Python desk and motion simulator. |
 | `firmware/supervisor_bench/` | Apache-2.0 | SDK and TinyUSB dependencies are external. |
 | `firmware/monitor/`, `firmware/recorder/` | Apache-2.0 | Original USB monitor and passive recorder sources. Pico SDK and TinyUSB dependencies are external. |
 | `cad/arc_one/out/sensor-fit-*.step` | CERN-OHL-S-2.0 for OpenWeld parts | Reference carriage parts from [Arc One](https://github.com/vishnu-ramasamy/arcResearch/tree/6e87e99f68eec3e647680a003c3d60d1aa33c143/arcOne) remain CC0. |

@@ -1,0 +1,210 @@
+"""Revisioned local simulation jobs. No field-device transport or machine approval."""
+
+# SPDX-License-Identifier: Apache-2.0
+import hashlib
+import json
+import os
+import pwd
+import re
+import sqlite3
+import subprocess
+
+from openweld.tracking.metric import KINDS
+from openweld.tracking.spatial import calibrate
+from tools.integration import FAULTS, review
+from tools.metric_trials import fixture
+from tools.station_trial import EXPECTED, run
+from tools.travel_review import check, intervals, layout, rail_limits, simulator
+
+ROLES = ("designer", "reviewer", "operator", "observer")
+STREAM = "streamed groove"
+MODES = (STREAM, *KINDS)
+HOME = (77.0, 290.0, 128.0)
+
+
+def actor(roles):
+    login = pwd.getpwuid(os.getuid()).pw_name
+    role = roles.get(login, "observer")
+    if role not in ROLES:
+        raise ValueError("unrecognized role")
+    return login, role
+
+
+def label(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}", value):
+        raise ValueError("Use 1–64 letters, digits, dots, underscores or dashes")
+    return value
+
+
+def encode(value):
+    return json.dumps(value, sort_keys=True, allow_nan=False, separators=(",", ":"))
+
+
+def teaching(points):
+    if not isinstance(points, list) or len(points) > 100:
+        raise ValueError("invalid point list")
+    lo, hi, _ = simulator("t30.ini")
+    for p in points:
+        if len(p) != 3 or not all(
+            type(v) in (int, float) and a <= v <= b for v, a, b in zip(p, lo, hi, strict=True)
+        ):
+            raise ValueError("outside simulated T30 volume")
+    if points:
+        model = layout()
+        findings = check([HOME, *points], intervals(*model), rail_limits(*model))
+        if findings["added_box_candidates"] or min(findings["rail_end_margins_mm"].values()) <= 0:
+            raise ValueError("possible modeled interference")
+
+
+class Desk:
+    def __init__(self, path, user, role):
+        if role not in ROLES or not user:
+            raise ValueError("invalid identity")
+        self.user, self.role = user, role
+        self.db = sqlite3.connect(path)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript("""
+        PRAGMA foreign_keys=ON;
+        CREATE TABLE IF NOT EXISTS recipes(
+            id INTEGER PRIMARY KEY, name TEXT, rev INTEGER, author TEXT, content TEXT,
+            digest TEXT, reviewer TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(name, rev));
+        CREATE TABLE IF NOT EXISTS runs(
+            id INTEGER PRIMARY KEY, recipe INTEGER REFERENCES recipes(id), part TEXT,
+            operator TEXT, scenario TEXT, status TEXT, detail TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS history(
+            id INTEGER PRIMARY KEY, who TEXT, action TEXT, detail TEXT, created TEXT DEFAULT CURRENT_TIMESTAMP);
+        """)
+
+    def require(self, role):
+        if self.role != role:
+            raise PermissionError(f"Requires {role} role")
+
+    def log(self, action, detail):
+        self.db.execute(
+            "INSERT INTO history(who,action,detail) VALUES (?,?,?)", (self.user, action, detail)
+        )
+
+    def recipes(self):
+        return [dict(row) for row in self.db.execute("SELECT * FROM recipes ORDER BY id DESC")]
+
+    def current(self, rid):
+        row = self.db.execute("SELECT * FROM recipes WHERE id=?", (rid,)).fetchone()
+        if row is None:
+            raise ValueError("select a job revision")
+        if self.db.execute(
+            "SELECT 1 FROM recipes WHERE name=? AND rev>?", (row["name"], row["rev"])
+        ).fetchone():
+            raise ValueError("superseded revision")
+        if hashlib.sha256(row["content"].encode()).hexdigest() != row["digest"]:
+            raise ValueError("changed recipe")
+        return row
+
+    def save(self, name, mode, job, seed, big, points, fiducials=None):
+        self.require("designer")
+        label(name)
+        if (
+            mode not in MODES
+            or type(job) != int
+            or not 1 <= job <= 1000
+            or type(seed) != int
+            or not 0 <= seed <= 999999
+            or type(big) != bool
+        ):
+            raise ValueError("invalid recipe")
+        teaching(points)
+        fit = calibrate(fiducials) if fiducials is not None else None
+        content = encode(
+            {
+                "mode": mode,
+                "job": job,
+                "seed": seed,
+                "big": big,
+                "points": points,
+                "fit": fit,
+                "fiducials": fiducials,
+                "machine_release": False,
+            }
+        )
+        digest = hashlib.sha256(content.encode()).hexdigest()
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            rev = self.db.execute(
+                "SELECT coalesce(max(rev),0)+1 FROM recipes WHERE name=?", (name,)
+            ).fetchone()[0]
+            key = self.db.execute(
+                "INSERT INTO recipes(name,rev,author,content,digest) VALUES (?,?,?,?,?)",
+                (name, rev, self.user, content, digest),
+            ).lastrowid
+            self.log("draft", f"{name} r{rev} {digest}")
+        return key
+
+    def approve(self, rid):
+        self.require("reviewer")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            row = self.current(rid)
+            if row["author"] == self.user or row["reviewer"]:
+                raise ValueError("independent review required once")
+            self.db.execute("UPDATE recipes SET reviewer=? WHERE id=?", (self.user, rid))
+            self.log("review", f"Simulation only · revision {rid} · {row['digest']}")
+
+    def execute(self, rid, part, case):
+        self.require("operator")
+        label(part)
+        row = self.current(rid)
+        if not row["reviewer"]:
+            raise ValueError("unreviewed job")
+        job = json.loads(row["content"])
+        online = job["mode"] == STREAM
+        if case not in (EXPECTED if online else FAULTS):
+            raise ValueError("unknown scenario")
+        # No recipe edits or point lists are forwarded to a physical device.
+        try:
+            if online:
+                result, _ = run(case, job["seed"], job["big"], job["job"])
+                fault = result["plc_fault"]
+            else:
+                data, _ = fixture(job["mode"], job["seed"], 60)
+                result = review(data, case, job["job"], job["big"])
+                fault = result["fault"]
+            status = "latched" if fault else "completed"
+        except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
+            status = "rejected"
+            result = {"reason": str(exc), "machine_release": False}
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if self.current(rid)["digest"] != row["digest"]:
+                raise ValueError("job changed during run")
+            key = self.db.execute(
+                "INSERT INTO runs(recipe,part,operator,scenario,status,detail) VALUES (?,?,?,?,?,?)",
+                (rid, part, self.user, case, status, encode(result)),
+            ).lastrowid
+            self.log(
+                "simulation" if status == "completed" else "alarm",
+                f"Run {key} · {part} · {case} · {status}",
+            )
+        return key, status, result
+
+    def service(self, note):
+        self.require("operator")
+        if not note.strip() or len(note) > 250:
+            raise ValueError("service note required")
+        with self.db:
+            self.log("service", note.strip())
+
+    def snapshot(self):
+        runs = [dict(row) for row in self.db.execute("SELECT * FROM runs ORDER BY id DESC")]
+        history = [dict(row) for row in self.db.execute("SELECT * FROM history ORDER BY id DESC")]
+        last = next((r["id"] for r in history if r["action"] == "service"), 0)
+        return {
+            "simulation_only": True,
+            "machine_release": False,
+            "recipes": self.recipes(),
+            "runs": runs,
+            "history": history,
+            "alarms": sum(r["status"] != "completed" for r in runs),
+            "since_service": sum(
+                h["action"] in ("alarm", "simulation") for h in history if h["id"] > last
+            ),
+        }

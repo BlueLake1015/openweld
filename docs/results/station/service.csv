@@ -1,0 +1,11 @@
+asset,review_trigger,spare_or_reference,evidence_to_repeat,dependency
+S1 and S04,Replaced optical component or signal drift,Approved optical window and cable,V04 V05 V06 V11,Vendor-approved optical stack
+S07 and T30,Reassembly impact or geometry change,Mount hardware set subject to design release,V06 V08 V15,Final insulator and flange
+QUANTiC ensemble,Position disagreement or changed scale,Same order code readhead and matched carrier,V05 V07 V13 V16,Exact order code and installation
+Axis and retention,Motor swap or unexplained following error,Matched drive and verified restraint part,V07 V08 V15,Travel load retention and stopping survey
+OW-SIM and LAT,Fixture rebuild or firmware revision,Pin-verified B22 set and dedicated labeled Pico pair,V01 V02 V16,Separate diagnostic bench
+EA4,Electrical change or missed alarm,Unpopulated reference PCB and verified parts,V02 V10,Independent bench qualification
+Cooling and extraction,Site change or loss of proof,OEM maintenance kits,V08 V09 V10,Site and OEM maintenance schedule
+PLC and supervisor,Image revision or program change,Archived application version and approved configuration,V02 V03 V08 V15,Device descriptions and qualified integration
+Calibration records,Fiducial change or loss of traceability,Traceable calibration artifact,V04 V05 V17,As-built survey and independent checks
+Simulation desk,Schema change or release upgrade,Offline database backup and versioned export,Repeat acceptance suite and restore test,Local database owner

@@ -1,5 +1,10 @@
 # OpenWeld
 
+**Arc One station review · v9–v12** · [Build and operation](docs/build/16-station.md) · [Offline results](docs/results/station/station.html) · [Software acceptance and remaining evidence](docs/build/17-acceptance.md) · [Priorities](docs/results/priorities.csv)
+
+The dry station connects paired scan observations, four simulated encoders, Y/Z corrections and a virtual process PLC. The Linux desktop manages review jobs and local histories. Download the HTML to inspect the coupled trials and the separate curved-seam study without a build. No physical machinery is needed for either demonstration. The 17 commissioning checks remain unresolved.
+
+
 **T30 head conversion study** · [Travel findings](docs/build/15-head-conversion.md) · [3D replay](docs/results/travel/viewer.html) · [Head STEP](cad/arc_one/conversion/T30-head.step) · [Drawings](cad/arc_one/conversion/T30-review.pdf) · [Source parts list](cad/arc_one/conversion/source-bom.csv) · [Stock discrepancies](cad/arc_one/conversion/stock.csv)
 
 The full simulated Y stroke extends beyond the modeled rail span with this head. The T30 replay uses a smaller study volume, with no machine connection. Download the HTML for local viewing. The flange and torch still require OEM geometry.

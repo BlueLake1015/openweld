@@ -1,0 +1,14 @@
+{
+  "machine_release": false,
+  "simulation_only": true,
+  "passes": 128,
+  "seed_start": 1200,
+  "virtual_ticks": 6570880,
+  "pairs": 24320,
+  "targets": 11136,
+  "worst_peak_yz_mm": [
+    0.006171,
+    0.003162
+  ],
+  "peak_skew_mm": 0.001
+}

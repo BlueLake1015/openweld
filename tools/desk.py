@@ -1,0 +1,408 @@
+"""Desktop simulation workflow. Default demo uses an isolated, temporary database."""
+
+# SPDX-License-Identifier: Apache-2.0
+import argparse
+import json
+import sqlite3
+import subprocess
+import tkinter as tk
+import webbrowser
+from pathlib import Path
+from tkinter import filedialog, ttk
+
+from openweld.tracking.spatial import calibrate
+from tools.station_trial import OUT
+from tools.workflow import (
+    EXPECTED,
+    FAULTS,
+    HOME,
+    MODES,
+    ROLES,
+    STREAM,
+    Desk,
+    actor,
+    encode,
+    teaching,
+)
+
+
+class Window:
+    def __init__(self, root, desk, demo):
+        self.root, self.desk, self.demo = root, desk, demo
+        self.points = []
+        self.pose = list(HOME)
+        self.data = None
+        root.title("OpenWeld • Simulation workspace")
+        style = ttk.Style(root)
+        style.theme_use("clam")
+        bg, navy, sea = "#f1f5f7", "#15364a", "#096f6c"
+        root.configure(background=bg)
+        style.configure(".", background=bg, foreground=navy, font=("DejaVu Sans", 10))
+        style.configure("TNotebook", borderwidth=0)
+        style.configure("TNotebook.Tab", padding=(16, 8), background="#dce8ee")
+        style.map("TNotebook.Tab", background=[("selected", navy)], foreground=[("selected", "white")])
+        style.configure("TButton", background="#dae8eb", padding=(8, 5), borderwidth=0)
+        style.map("TButton", background=[("active", "#b3d5d3")])
+        style.configure("Accent.TButton", background=sea, foreground="white")
+        style.map("Accent.TButton", background=[("active", "#124f55")])
+        style.configure(
+            "Treeview", rowheight=23, background="white", fieldbackground="white", borderwidth=0
+        )
+        style.configure(
+            "Treeview.Heading", background="#dae8eb", font=("DejaVu Sans", 10, "bold"), padding=5
+        )
+        style.map("Treeview", background=[("selected", sea)])
+        root.geometry("1100x760")
+        root.minsize(1000, 740)
+        top = tk.Frame(root, bg="#102d40", padx=20, pady=14)
+        top.pack(fill="x")
+
+        def banner(text, side):
+            tk.Label(top, text=text, font=("DejaVu Sans", 13, "bold"), fg="white", bg="#102d40").pack(
+                side=side
+            )
+
+        banner("OpenWeld   /   T30     •     SIMULATION ONLY", "left")
+        if demo:
+            self.identity = ttk.Combobox(top, values=ROLES, state="readonly", width=14)
+            self.identity.current(0)
+            self.identity.pack(side="right")
+            self.identity.bind("<<ComboboxSelected>>", lambda _: self.change())
+            banner("Temporary demo     ", "right")
+        else:
+            banner(f"{desk.user}    /    {desk.role}", "right")
+        self.status = tk.StringVar(value="Local review only. No machine connection.")
+        tk.Label(
+            root,
+            textvariable=self.status,
+            anchor="w",
+            bg="#dcebe9",
+            fg="#053e40",
+            padx=18,
+            pady=10,
+            wraplength=950,
+        ).pack(side="bottom", fill="x")
+        self.tabs = ttk.Notebook(root)
+        self.tabs.pack(expand=True, fill="both", padx=14, pady=14)
+        jobs, teach, history = [
+            self.tab(x) for x in ("Jobs and trials", "Teach and calibration", "History and service")
+        ]
+        left = ttk.Frame(jobs, padding=10)
+        left.pack(side="left", fill="both")
+        right = ttk.Frame(jobs, padding=10)
+        right.pack(side="right", fill="both", expand=True)
+        self.name = self.field(left, "Job name", "T30-demo")
+        self.mode = self.field(left, "Profile", STREAM, MODES)
+        self.job = self.field(left, "Virtual job number", "427")
+        self.seed = self.field(left, "Synthetic seed", "0")
+        self.order = self.field(left, "Word order", "little", ["little", "big"])
+        self.mode.bind("<<ComboboxSelected>>", lambda _: self.scenarios())
+        self.button(left, "Save new revision", self.save)
+        self.button(left, "Review selected revision", self.approve)
+        self.part = self.field(left, "Workpiece ID", "DEMO-001")
+        self.case = self.field(left, "Fault injection", "normal", tuple(EXPECTED))
+        self.button(left, "Run simulation", self.execute)
+        self.button(
+            left,
+            "Open recorded 3D viewer",
+            lambda: webbrowser.open((OUT.parent / "travel/viewer.html").as_uri()),
+        )
+        ttk.Label(right, text="Revision register", font=("DejaVu Sans", 14, "bold")).pack(anchor="w")
+        self.table = self.tree(right, ("Job", "Revision", "Profile", "Author", "Reviewer"), 8)
+        self.table.bind("<<TreeviewSelect>>", lambda _: self.select())
+        self.info = tk.Text(
+            right,
+            height=12,
+            wrap="word",
+            font=("DejaVu Sans Mono", 10),
+            bg="#f6fafb",
+            relief="flat",
+            padx=12,
+            pady=10,
+            state="disabled",
+        )
+        self.info.pack(fill="both", expand=True, pady=10)
+        ttk.Label(
+            teach,
+            text="Virtual points   •   These annotations do not modify the tracking trajectory.",
+            font=("DejaVu Sans", 12, "bold"),
+        ).pack(anchor="w")
+        self.display = tk.StringVar()
+        ttk.Label(teach, textvariable=self.display, font=("DejaVu Sans Mono", 14)).pack(
+            anchor="w", pady=8
+        )
+        jog = ttk.Frame(teach)
+        jog.pack(fill="x")
+        self.step = ttk.Combobox(jog, values=(0.1, 1, 5, 10), state="readonly", width=6)
+        self.step.current(1)
+        self.step.pack(side="left")
+        for a, k in enumerate("XYZ"):
+            for sign in (-1, 1):
+                self.button(
+                    jog,
+                    k + ("−" if sign < 0 else "+"),
+                    lambda a=a, sign=sign: self.move(a, sign),
+                    "left",
+                )
+        self.button(jog, "Record", self.record, "left")
+        self.button(jog, "Clear", self.clear, "left")
+        self.pointlist = tk.Listbox(teach, height=7, font=("DejaVu Sans Mono", 11), relief="flat")
+        self.pointlist.pack(fill="x", pady=12)
+        ttk.Label(
+            teach,
+            text="1. Load a fiducial file.   2. Inspect fit and withheld errors.   3. Save a new job revision.",
+            wraplength=900,
+        ).pack(anchor="w")
+        self.button(teach, "Load reference example", lambda: self.load(OUT / "fiducials.json"))
+        self.button(teach, "Load local calibration JSON", self.load)
+        self.fit_text = tk.StringVar()
+        ttk.Label(teach, textvariable=self.fit_text, wraplength=900, font=("DejaVu Sans Mono", 10)).pack(
+            anchor="w"
+        )
+        self.stats = tk.StringVar()
+        ttk.Label(history, textvariable=self.stats, font=("DejaVu Sans", 13, "bold")).pack(anchor="w")
+        self.search = self.field(history, "Filter by user, workpiece, event or status", "")
+        self.search.bind("<KeyRelease>", lambda _: self.events())
+        self.history = self.tree(history, ("UTC", "User", "Action", "Details"), 11)
+        self.note = self.field(history, "Service observation", "")
+        self.button(history, "Record service", self.service)
+        self.button(history, "Export review JSON", self.export)
+        self.button(history, "Refresh register", self.refresh)
+        self.refresh()
+        self.show_points()
+        self.describe(
+            "Select a job to inspect it.\n\nIn the temporary demo, save a draft as designer. Switch to reviewer and review it. Then switch to operator and run a simulation.\n\nAll job numbers and faults are virtual. Export the history before closing a temporary demo."
+        )
+
+    def tab(self, title):
+        frame = ttk.Frame(self.tabs, padding=14)
+        self.tabs.add(frame, text=title)
+        return frame
+
+    def button(self, parent, text, callback, side="top"):
+        ttk.Button(
+            parent,
+            text=text,
+            style="Accent.TButton" if text == "Run simulation" else "TButton",
+            command=lambda: self.action(callback),
+        ).pack(side=side, fill="x", pady=3)
+
+    def action(self, callback):
+        try:
+            callback()
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            IndexError,
+            RuntimeError,
+            sqlite3.Error,
+            OSError,
+            subprocess.SubprocessError,
+        ) as e:
+            self.status.set(f"Blocked · {e}")
+
+    def field(self, parent, label, value, options=None):
+        ttk.Label(parent, text=label).pack(anchor="w", pady=(4, 0))
+        w = ttk.Combobox(parent, values=options, state="readonly") if options else ttk.Entry(parent)
+        if options:
+            w.set(value)
+        else:
+            w.insert(0, value)
+        w.pack(fill="x", pady=3)
+        return w
+
+    def tree(self, parent, names, height):
+        t = ttk.Treeview(parent, columns=names, show="headings", height=height, selectmode="browse")
+        for n in names:
+            t.heading(n, text=n)
+            t.column(n, width=420 if n == "Details" else 140, stretch=True)
+        t.pack(fill="x", pady=6)
+        return t
+
+    def change(self):
+        role = self.identity.get()
+        self.desk.user, self.desk.role = "demo-" + role, role
+        self.status.set("Demo identity · " + role)
+
+    def describe(self, text):
+        self.info.configure(state="normal")
+        self.info.delete("1.0", "end")
+        self.info.insert("end", text)
+        self.info.configure(state="disabled")
+
+    def refresh(self, key=None):
+        self.table.delete(*self.table.get_children())
+        for row in self.desk.recipes():
+            job = json.loads(row["content"])
+            self.table.insert(
+                "",
+                "end",
+                iid=str(row["id"]),
+                values=(row["name"], row["rev"], job["mode"], row["author"], row["reviewer"] or "Draft"),
+            )
+        if key:
+            self.table.selection_set(str(key))
+        self.events()
+
+    def scenarios(self):
+        self.case.configure(values=tuple(EXPECTED) if self.mode.get() == STREAM else FAULTS)
+        self.case.set("normal")
+
+    def selected(self):
+        if not self.table.selection():
+            raise ValueError("select a revision")
+        return int(self.table.selection()[0])
+
+    def select(self):
+        if not self.table.selection():
+            return
+        r = next(r for r in self.desk.recipes() if r["id"] == self.selected())
+        v = json.loads(r["content"])
+        for entry, value in ((self.name, r["name"]), (self.job, v["job"]), (self.seed, v["seed"])):
+            entry.delete(0, "end")
+            entry.insert(0, value)
+        self.mode.set(v["mode"])
+        self.order.set("big" if v["big"] else "little")
+        self.scenarios()
+        self.data = v["fiducials"]
+        self.points = v["points"]
+        self.pose = list(self.points[-1] if self.points else HOME)
+        self.fit_text.set(self.fit_summary(v["fit"]) if self.data else "No calibration attached")
+        self.show_points()
+        self.describe(
+            f"{r['name']}    /    revision {r['rev']}    /    {v['mode']}\n\nJob {v['job']}   ·   Seed {v['seed']}   ·   {self.order.get()} endian\nAuthor {r['author']}   ·   Reviewer {r['reviewer'] or 'pending'}\nVirtual annotations {len(self.points)}   ·   Calibration {bool(self.data)}\n\n{r['digest']}\n\nReview and run use this saved revision. Save any edits as a new revision first."
+        )
+
+    def save(self):
+        key = self.desk.save(
+            self.name.get(),
+            self.mode.get(),
+            int(self.job.get()),
+            int(self.seed.get()),
+            self.order.get() == "big",
+            self.points,
+            self.data,
+        )
+        self.refresh(key)
+        self.status.set("Draft saved. A separate reviewer is required.")
+
+    def approve(self):
+        key = self.selected()
+        self.desk.approve(key)
+        self.refresh(key)
+        self.status.set("Reviewed for simulation only.")
+
+    def execute(self):
+        key, status, r = self.desk.execute(self.selected(), self.part.get(), self.case.get())
+        self.events()
+        self.status.set(f"Trial {key} · {status}")
+        detail = [
+            f"Run {key}    /    {status.upper()}    /    {self.case.get()}",
+            f"Workpiece {self.part.get()}    ·    Revision ID {self.selected()}",
+            "",
+        ]
+        if "ack" in r:
+            detail.extend(
+                [
+                    f"Profiles acknowledged    {r['ack']} / 95",
+                    f"Accepted targets         {r['targets']}",
+                    f"Motion / PLC fault       {r['motion_fault']} / {r['plc_fault']}",
+                    f"Peak virtual Y skew      {r['peak_skew_mm']:.3f} mm",
+                ]
+            )
+            if r.get("peak_yz_mm"):
+                dy, dz = r["peak_yz_mm"]
+                detail.append(f"Peak simulated error     Y {dy:.4f} mm    Z {dz:.4f} mm")
+        elif "accepted_targets" in r:
+            detail.extend(
+                [
+                    f"Accepted targets         {r['accepted_targets']}",
+                    f"PLC fault                {r['fault']}",
+                ]
+            )
+        if r.get("phases"):
+            detail.extend(["", "PLC phases     " + "  →  ".join(str(p[1]) for p in r["phases"])])
+        detail.append(r.get("reason") or r.get("rejection") or "")
+        self.describe("\n".join(detail))
+
+    def move(self, a, sign):
+        p = self.pose.copy()
+        p[a] = round(p[a] + float(self.step.get()) * sign, 3)
+        teaching([p])
+        self.pose = p
+        self.show_points()
+
+    def record(self):
+        self.desk.require("designer")
+        teaching(self.points + [self.pose])
+        self.points.append(self.pose.copy())
+        self.show_points()
+
+    def clear(self):
+        self.points = []
+        self.pose = list(HOME)
+        self.show_points()
+
+    def show_points(self):
+        self.display.set("   ".join(f"{k}  {v:7.3f} mm" for k, v in zip("XYZ", self.pose, strict=True)))
+        self.pointlist.delete(0, "end")
+        for j, p in enumerate(self.points):
+            self.pointlist.insert("end", f"{j + 1:03}    {p}")
+
+    @staticmethod
+    def fit_summary(fit):
+        return f"{fit['serial']}    Fit peak {fit['fit_peak_mm']:.5f} mm    Check peak {fit['check_peak_mm']:.5f} mm"
+
+    def load(self, path=None):
+        if not path:
+            selected = filedialog.askopenfilename(filetypes=[("Fiducials", "*.json")])
+            if not selected:
+                return
+            path = Path(selected)
+        data = json.loads(path.read_text())
+        fit = calibrate(data)
+        self.data = data
+        self.fit_text.set(self.fit_summary(fit))
+        self.status.set("Review only. Calibration is attached when a new revision is saved.")
+
+    def events(self):
+        snap = self.desk.snapshot()
+        self.stats.set(
+            f"{len(snap['runs'])} trials     /     {snap['alarms']} alarms     /     {snap['since_service']} trials since service"
+        )
+        self.history.delete(*self.history.get_children())
+        for event in snap["history"]:
+            if self.search.get().lower() in encode(event).lower():
+                self.history.insert(
+                    "", "end", values=tuple(event[k] for k in ("created", "who", "action", "detail"))
+                )
+
+    def service(self):
+        self.desk.service(self.note.get())
+        self.note.delete(0, "end")
+        self.events()
+
+    def export(self):
+        name = filedialog.asksaveasfilename(defaultextension=".json")
+        if name:
+            with Path(name).open("x") as f:
+                json.dump(self.desk.snapshot(), f, indent=2)
+            self.status.set("Review saved.")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--db", type=Path)
+    p.add_argument("--roles", type=Path)
+    opt = p.parse_args()
+    if bool(opt.db) != bool(opt.roles):
+        p.error("provide both --db and --roles or neither for demo")
+    who = actor(json.loads(opt.roles.read_text())) if opt.roles else ("demo-designer", "designer")
+    desk = Desk(opt.db or ":memory:", *who)
+    root = tk.Tk()
+    try:
+        Window(root, desk, not opt.db)
+        root.mainloop()
+    finally:
+        desk.db.close()

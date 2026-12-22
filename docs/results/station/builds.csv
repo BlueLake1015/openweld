@@ -1,0 +1,8 @@
+project,target,toolchain,text_bytes,data_bytes,bss_bytes,physical_status
+firmware/recorder,ow_recorder,ARM GNU 10.3.1 Pico SDK 1.1.2,36456,32,125476,unflashed
+firmware/latch,ow_latch,ARM GNU 10.3.1 Pico SDK 1.1.2,37240,32,6168,unflashed
+firmware/pattern,ow_pattern,ARM GNU 10.3.1 Pico SDK 1.1.2,28460,32,3856,unflashed
+firmware/supervisor_bench,ow_sup_bench,ARM GNU 10.3.1 Pico SDK 1.1.2,35960,32,3776,unflashed
+motion/linuxcnc,ow_track,LinuxCNC userspace HAL,,,,uninstalled
+motion/linuxcnc,ow_shadow,LinuxCNC userspace HAL,,,,uninstalled
+motion/bench,ow_fixture,LinuxCNC userspace HAL,,,,uninstalled

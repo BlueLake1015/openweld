@@ -1,37 +1,37 @@
 id,work_package,engineering_result,remaining_evidence
-P01,Encoder interface,FB4 assignment and EA4 simulated alarm channels with independent RX4 recorder fixture,Verify signals termination EMC and physical fixture
+P01,Encoder interface,Signed X Y1 Y2 Z count calibration plus time bracket registration and EA4 bench study,Measured encoder waveforms commissioning survey alarm receiver and common clock
 P02,Supervisor,OW-SUP carrier and compiled diagnostic firmware,Validate physical input chain and independent final elements
-P03,Protection,Ten protective functions and offline trace checks,Qualified safety design and validation
+P03,Protection,Ten function holds plus 20480 abstract restart transitions,Site risk assessment independent protection design and validated fault response
 P04,Power,143.68 W shared allocation rejected and separate 150 W host candidate added,Service data protection coordination bonding heat rise
-P05,Cabinet,Eight interface sheets plus FB4 and PD2 with 60 drive cross-references,Installable terminal and wiring release
+P05,Cabinet,Eight interface sheets plus FB4 and PD2 with 290-terminal offline equivalence audit including B22,Service and protection coordination terminal selection installable drawings and test records
 P06,Y endstops,Legacy Duet hold plus XYYZ homing with simulated offset home switches,Physical pairing polarity squaring and stop proof
 P07,Scanner protection,S07 removable hood for 30 and 60 mm studies plus window and air-knife reservation,Optical thermal and gas interaction tests
 P08,Collision,T30 full travel box analysis and 894 sampled solid checks in restricted simulation,Obtain OEM flange and tool geometry and verify all services guards stops and physical travel
 P09,Assembly,1286-solid T30 study plus four drawing sheets and partial head mass scenarios,Confirm slot interfaces strength fasteners torch cooling hoses extraction and doors
-P10,BOM,89 source product names and 1046 occurrences plus T30 changes and 31 extrusion lengths,Resolve ten stock discrepancies and rail and screw types. Price unquoted equipment and conversion parts
+P10,BOM,89 source names and T30-specific 73-line quote workbook with expiry checks,Supplier quotes and stock conflicts including guide family screw lead and ten extrusion lengths
 P11,Controller,7I95T and EM542S study with 16 torque scenarios and 32 pulse circuit sweeps,Verify actual screw leads drive waveforms and real-time host performance
-P12,Motion,T30 isolated LinuxCNC four-joint playback of 87 targets in two modes,Real encoder timing and limit validation. Full stroke and original home unsuitable for this study
-P13,Acquisition,Independent tag source simulation and optional two-point timebase fit with two checks,Vendor SDK build and exposure counter conditioner with common clock
-P14,Power source,Selected 40-byte feedback fields and virtual PLC driven by tracking fault timeline,OEM program and tested bidirectional PLC link
-P15,Firmware,Pico supervisor and quadrature latch and synthetic pattern cross-builds,Complete device integration
-P16,HIL,Two-way ROS simulation plus OW-SIM to LAT host replay and seven digital faults,Physical hardware loop
-P17,Arc light,Outlier and model rejection with reflection trials,Held-out arc-on glare data
+P12,Motion,Limited T30 replay plus 1 ms native model with full baseline and four simulated encoders,Mesa machine integration independent scales latency and stop tests
+P13,Acquisition,Read-only profile and count registration with clock and counter rejection plus callback patch,Licensed vendor SDK and exact scanner mode timestamp acquisition and measured exposure chain
+P14,Power source,Virtual 40-byte process peer and compiled IEC block synchronized with tracking,Exact GSDML options OEM field mapping controller project and independent plant tests
+P15,Firmware,Four Pico firmware targets cross-built plus host replay tests,Board-level testing and final hardware mapping
+P16,HIL,Coupled virtual scanner motion and PLC trials including fault propagation,Physical loop and timing qualification
+P17,Arc light,Burst consensus and controlled reflections plus learned detector benchmark,Independent labeled industrial data and measured false accept rates
 P18,Zero gap,Visible-line height and intensity experiments,Unmarked stainless detection and physical trials
-P19,More joints,Automatic first-pass model selection for five supported synthetic profile types,Physical views and material range
-P20,Height,Streamed Y/Z correction and synthetic carriage feedback,Independent Z feedback and arc-length validation
-P21,Curves,Curved paths represented as Y and Z versus X,General curves beyond monotonic X and orientation planning
+P19,More joints,Five profile models and held-out neural comparison on 60 unlabeled records,Physical views labeled reference data and material coverage
+P20,Height,Full baseline Y and Z tracking with separate simulated drive lag and feedback,Independent axis and physical distance measurements
+P21,Curves,Non-monotonic spatial reconstruction with equal arc spacing and local orientation frames,Actual orientable head or fixed-axis scan strategy and swept arm validation
 P22,Endpoints,Contiguous seam detection with flat margins,Real endpoints and partial visibility
-P23,Tacks,Raised obstruction and clipping hints on rejected test profiles,Tack classification and qualified response
-P24,Multipass,Three geometric previews at fixed tool attitude with CAD box screening,Pass transitions bead shape deposition model and process qualification
-P25,HMI,Local 3D head replay with two timing modes and separate profile and PLC observer,Operator authorization physical machine status and controls
-P26,Teach,Station stepping in review only,Physical pendant and safe jog mode
-P27,Jobs,Locally revisioned review settings grouped by job ID,Controlled production recipes and approval workflow
-P28,Traceability,SQLite workpiece and input fingerprints with phase and diagnostic histories,Measured production history and workpiece identity
-P29,Calibration,OW-G01 coupon signed gauge checks and translation fit,Independent physical references and uncertainty
-P30,Service,Design guides and reproducible checks,As-built installation and service manuals
+P23,Tacks,Raised obstacle hints and burst rejection in synthetic profiles,Tack labels and validated response for actual materials
+P24,Multipass,Three adaptive height previews and two return paths on a curved seam,Verified returns deposition model and physical process qualification
+P25,HMI,Desktop review workflow plus portable displays for coupled motion and spatial profiles,Production access control physical status and commissioning
+P26,Teach,Constrained virtual jog and saved annotation points,Physical pendant and assessed jog functions
+P27,Jobs,SQLite revisions with distinct review and execution roles on simulated jobs,Site identity services and qualified job management
+P28,Traceability,Local recipe digests workpiece history alarm records and review export,Production identity and independent archival assurance
+P29,Calibration,Rigid sensor-to-tool calibration with withheld points plus OW-G01 translation checks,As-built calibration references physical clock and repeatability
+P30,Service,Source build bootstrap review guide service checklist and evidence forms,Site-specific installation and service manuals
 P31,Prototype,Digital assembly only,Procure build and inspect
-P32,Safety tests,Commissioning holds remain,Independent assessment and site tests
-P33,Accuracy,Buffered simulated samples compared against interpolated roots plus 25 scan and path checks,Traceable physical error distributions
+P32,Safety tests,Recovery rule model and evidence completeness checks,Independent machine and site review with signed test evidence
+P33,Accuracy,Virtual closed-loop root residuals plus spatial fit and learned detector diagnostics,Traceable physical error distributions
 P34,Welding qualification,No release,Physical welding excluded from this scope
-P35,Endurance,No release,Thermal EMC duty cycle and endurance records
-P36,Acceptance,220 software replay scenarios plus separate 17-item evidence register,FAT and applicable compliance assessment
+P35,Endurance,128 reset-to-reset simulated passes with 6570880 virtual ticks,EMC thermal load duty cycle and long-duration machine trials
+P36,Acceptance,Rebuild and compare software evidence including 220 staged and 46 coupled cases,Independent FAT and site acceptance with physical proof

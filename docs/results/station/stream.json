@@ -1,0 +1,2834 @@
+[
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "normal",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 51334,
+    "ack": 95,
+    "motion_fault": 0,
+    "plc_fault": 0,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        50000,
+        40,
+        0,
+        1,
+        0,
+        1234,
+        456
+      ],
+      [
+        50130,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "targets": 87,
+    "peak_yz_mm": [
+      0.00564,
+      0.002568
+    ],
+    "rms_yz_mm": [
+      0.003599,
+      0.001575
+    ]
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "drop",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24769,
+    "ack": 74,
+    "motion_fault": 6,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24770,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "correction",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24719,
+    "ack": 74,
+    "motion_fault": 32,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24720,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "clock",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24101,
+    "ack": 73,
+    "motion_fault": 2,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24110,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "frame",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 20,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "alarm",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 20,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "skew",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 30,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "x",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 21,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "z",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 31,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "limit",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 8,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "counter",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "unmatched exposure, identity or status",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "delay",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "invalid exposure timing",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "hash",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "exposure payload mismatch",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "seam",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "station 74: boundary changed or seam lost",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "early",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 333,
+    "ack": 1,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.0,
+    "rejection": "unmatched exposure, identity or status",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        340,
+        90,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "pose",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "dual-Y disagreement",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "job",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 4,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        4,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "gas",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 2,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        2,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "coolant",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 2,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        2,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "link",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 1,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        1,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "heartbeat",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24760,
+    "ack": 75,
+    "motion_fault": 0,
+    "plc_fault": 1,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24760,
+        90,
+        1,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "process",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 5,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        5,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "voltage",
+    "seed": 0,
+    "job": 427,
+    "big_endian": false,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 9,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        9,
+        0,
+        0,
+        0,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "normal",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 51334,
+    "ack": 95,
+    "motion_fault": 0,
+    "plc_fault": 0,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        50000,
+        40,
+        0,
+        1,
+        0,
+        1234,
+        456
+      ],
+      [
+        50130,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "targets": 87,
+    "peak_yz_mm": [
+      0.005481,
+      0.002899
+    ],
+    "rms_yz_mm": [
+      0.003473,
+      0.001516
+    ]
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "drop",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24769,
+    "ack": 74,
+    "motion_fault": 6,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24770,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "correction",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24694,
+    "ack": 74,
+    "motion_fault": 32,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24700,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "clock",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24101,
+    "ack": 73,
+    "motion_fault": 2,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24110,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "frame",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 20,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "alarm",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 20,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "skew",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 30,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "x",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 21,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "z",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 31,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "limit",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 8,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "counter",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "unmatched exposure, identity or status",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "delay",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "invalid exposure timing",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "hash",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "exposure payload mismatch",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "seam",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "station 74: boundary changed or seam lost",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "early",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 333,
+    "ack": 1,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.0,
+    "rejection": "unmatched exposure, identity or status",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        340,
+        90,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "pose",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24667,
+    "ack": 74,
+    "motion_fault": 40,
+    "plc_fault": 3,
+    "peak_skew_mm": 0.001,
+    "rejection": "dual-Y disagreement",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24670,
+        90,
+        3,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "job",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 4,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        4,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "gas",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 2,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        2,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "coolant",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 2,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        2,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "link",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 1,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        1,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "heartbeat",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24760,
+    "ack": 75,
+    "motion_fault": 0,
+    "plc_fault": 1,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24760,
+        90,
+        1,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "process",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 5,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        5,
+        0,
+        0,
+        1234,
+        456
+      ]
+    ],
+    "targets": 0
+  },
+  {
+    "simulation_only": true,
+    "machine_release": false,
+    "case": "voltage",
+    "seed": 1,
+    "job": 427,
+    "big_endian": true,
+    "elapsed_ms": 24100,
+    "ack": 73,
+    "motion_fault": 0,
+    "plc_fault": 9,
+    "peak_skew_mm": 0.001,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21080,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        21180,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        21340,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        24100,
+        90,
+        9,
+        0,
+        0,
+        0,
+        456
+      ]
+    ],
+    "targets": 0
+  }
+]

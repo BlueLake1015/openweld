@@ -285,6 +285,56 @@ static void staggered(void) {
     }
 }
 
+// Free-running ideal quadrature with no reserved quiet period at exposures.
+// Run each initial phase through the actual PIO simulator until a fault or all
+// 475 frames. A two-tick change in strobe cadence walks relative phase.
+static void asynchronous(void) {
+    puts("axis_period_ticks,shot_drift_ticks,initial_phase,frames,result");
+    const unsigned periods[]={1000,200};
+    for (unsigned rate=0;rate<2;rate++)
+    for (unsigned drift=0;drift<=2;drift+=2)
+    for (unsigned phase=0;phase<50;phase++) {
+        const unsigned period=periods[rate];
+        unsigned next[4], shot=10000, action=shot-20, stage=0, frame=0;
+        int32_t pos[4]={0};
+        unsigned tag=0;
+        bool high=false;
+        bench v={0};
+        sample(&v,0,EDGE_VALID,true);
+        sample(&v,10,signals(0,pos),true);
+        for (int j=0;j<4;j++) next[j]=period+phase*period/50+j*period/4;
+        while(v.log.state==E_RUN) {
+            unsigned t=action;
+            for (int j=0;j<4;j++) if(next[j]<t) t=next[j];
+            for (int j=0;j<4;j++) if(next[j]==t) {
+                pos[j]+=j%2?-1:1;
+                next[j]+=period;
+            }
+            bool close=false;
+            if (t==action) {
+                if(stage==0) {tag=frame; action=shot; stage=1;}
+                else if(stage==1) {high=true; action=shot+250; stage=2;}
+                else if(stage==2) {
+                    high=false;
+                    if(++frame==EDGE_FRAMES) {action+=7; stage=3;}
+                    else {
+                        shot+=((frame%5)?10000:1210000)+drift;
+                        action=shot-20;
+                        stage=0;
+                    }
+                } else close=true;
+            }
+            unsigned word=signals(tag,pos)|(high?EDGE_SHOT:0);
+            sample(&v,t,close?word&~EDGE_WINDOW:word,true);
+            if(high && t==shot && v.log.state==E_RUN)
+                for(int j=0;j<4;j++) assert(v.log.rows[frame].count[j]==pos[j]);
+        }
+        assert(v.log.state==E_AMBIGUOUS || v.log.state==E_DONE);
+        printf("%u,%u,%u,%u,%s\n",period,drift,phase*period/50,v.log.frames,
+               v.log.state==E_DONE?"complete":"ambiguous");
+    }
+}
+
 static void transport(void) {
     edge_log s={0};
     assert(!pending(&s,1,0) && s.state==E_BOOT); // incomplete DMA pair
@@ -304,6 +354,7 @@ static void transport(void) {
 int main(int argc, char **argv) {
     if (argc!=2) return 2;
     if (!strcmp(argv[1],"sweep")) sweep();
+    else if (!strcmp(argv[1],"asynchronous")) asynchronous();
     else if (!strcmp(argv[1],"compare")) comparison();
     else if (!strcmp(argv[1],"transport")) transport();
     else if (!strcmp(argv[1],"staggered")) staggered();

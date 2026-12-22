@@ -1,0 +1,37 @@
+rail,added_fraction,derate,scenario_W,margin_W,unresolved,status
+24V,0,1,48.48,71.52,Auxiliary sensors and valves,HOLD
+24V,0,0.8,48.48,47.52,Auxiliary sensors and valves,HOLD
+24V,0,0.6,48.48,23.52,Auxiliary sensors and valves,HOLD
+24V,0.1,1,53.328,66.672,Auxiliary sensors and valves,HOLD
+24V,0.1,0.8,53.328,42.672,Auxiliary sensors and valves,HOLD
+24V,0.1,0.6,53.328,18.672,Auxiliary sensors and valves,HOLD
+24V,0.25,1,60.6,59.4,Auxiliary sensors and valves,HOLD
+24V,0.25,0.8,60.6,35.4,Auxiliary sensors and valves,HOLD
+24V,0.25,0.6,60.6,11.4,Auxiliary sensors and valves,HOLD
+24V,0.5,1,72.72,47.28,Auxiliary sensors and valves,HOLD
+24V,0.5,0.8,72.72,23.28,Auxiliary sensors and valves,HOLD
+24V,0.5,0.6,72.72,-0.72,Auxiliary sensors and valves,HOLD
+5V,0,1,6.5,8.5,Encoder peak overhead and accessories,HOLD
+5V,0,0.8,6.5,5.5,Encoder peak overhead and accessories,HOLD
+5V,0,0.6,6.5,2.5,Encoder peak overhead and accessories,HOLD
+5V,0.1,1,7.15,7.85,Encoder peak overhead and accessories,HOLD
+5V,0.1,0.8,7.15,4.85,Encoder peak overhead and accessories,HOLD
+5V,0.1,0.6,7.15,1.85,Encoder peak overhead and accessories,HOLD
+5V,0.25,1,8.125,6.875,Encoder peak overhead and accessories,HOLD
+5V,0.25,0.8,8.125,3.875,Encoder peak overhead and accessories,HOLD
+5V,0.25,0.6,8.125,0.875,Encoder peak overhead and accessories,HOLD
+5V,0.5,1,9.75,5.25,Encoder peak overhead and accessories,HOLD
+5V,0.5,0.8,9.75,2.25,Encoder peak overhead and accessories,HOLD
+5V,0.5,0.6,9.75,-0.75,Encoder peak overhead and accessories,HOLD
+24V_IPC,0,1,95.2,54.8,Additional storage and peripherals,HOLD
+24V_IPC,0,0.8,95.2,24.8,Additional storage and peripherals,HOLD
+24V_IPC,0,0.6,95.2,-5.2,Additional storage and peripherals,HOLD
+24V_IPC,0.1,1,104.72,45.28,Additional storage and peripherals,HOLD
+24V_IPC,0.1,0.8,104.72,15.28,Additional storage and peripherals,HOLD
+24V_IPC,0.1,0.6,104.72,-14.72,Additional storage and peripherals,HOLD
+24V_IPC,0.25,1,119.0,31.0,Additional storage and peripherals,HOLD
+24V_IPC,0.25,0.8,119.0,1.0,Additional storage and peripherals,HOLD
+24V_IPC,0.25,0.6,119.0,-29.0,Additional storage and peripherals,HOLD
+24V_IPC,0.5,1,142.8,7.2,Additional storage and peripherals,HOLD
+24V_IPC,0.5,0.8,142.8,-22.8,Additional storage and peripherals,HOLD
+24V_IPC,0.5,0.6,142.8,-52.8,Additional storage and peripherals,HOLD

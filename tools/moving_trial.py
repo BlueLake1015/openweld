@@ -78,7 +78,17 @@ def interpolate(x, records):
     )
 
 
-def run(case="normal", seed=41, big=False, job=427, reference=None, *, planner=None, network=None):
+def run(
+    case="normal",
+    seed=41,
+    big=False,
+    job=427,
+    reference=None,
+    *,
+    planner=None,
+    network=None,
+    acquisition_test=False,
+):
     if (
         case not in CASES
         and not (case == "jitter" and network is not None)
@@ -166,7 +176,7 @@ def run(case="normal", seed=41, big=False, job=427, reference=None, *, planner=N
                     try:
                         follower.push(pending)
                     except ValueError as exc:
-                        if case not in OPTICAL or i != 74:
+                        if not acquisition_test and (case not in OPTICAL or i != 74):
                             raise
                         rejection = str(exc)
                     rows.append(pending)
@@ -215,8 +225,8 @@ def run(case="normal", seed=41, big=False, job=427, reference=None, *, planner=N
         if peer.wait(timeout=3):
             raise RuntimeError("incomplete peer replay")
     if (
-        fault != CASES.get(case, 0)
-        or bool(rejection) != (case in OPTICAL)
+        fault != (3 if acquisition_test else CASES.get(case, 0))
+        or bool(rejection) != (acquisition_test or case in OPTICAL)
         or peak > 0.05
         or (not fault and (phase != 50 or tick != last or ready or start))
     ):

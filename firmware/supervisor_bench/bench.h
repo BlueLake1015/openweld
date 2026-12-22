@@ -26,16 +26,35 @@ inline wis::Inputs decode(uint32_t asserted, const uint32_t sums[3]) {
 // It has no write path to output pins, the motion controller or a welder.
 class Shadow {
     wis::Core core;
+    bool started=false;
+    uint32_t previous=0, peak_gap=0, scans=0, invalid_current=0, changes=0, last_mask=0;
     wis::LineReader line;
 public:
     void step(uint32_t now, uint32_t mask, const uint32_t adc[3]) {
-        core.step(now,decode(mask,adc));
+        auto inputs=decode(mask,adc);
+        if (started) {
+            const uint32_t gap=now-previous; // unsigned wrap
+            if (gap>peak_gap) peak_gap=gap;
+            if (last_mask!=mask) ++changes;
+        }
+        ++scans;
+        if (!inputs.current_valid) ++invalid_current;
+        last_mask=mask;
+        previous=now;
+        started=true;
+        core.step(now,inputs);
     }
     bool command(char byte,uint32_t now,char *reply,size_t size) {
         auto result=line.feed(byte);
         if (result==wis::LineReader::Result::NONE) return false;
         if (result!=wis::LineReader::Result::LINE || strncmp(line.line(),"SIM ",4)!=0) {
             snprintf(reply,size,"ERR SIM_ONLY");
+            return true;
+        }
+        if (strcmp(line.line(),"SIM DIAG")==0) {
+            int n=snprintf(reply,size,"DIAG %lu %lu %lu %lu",(unsigned long)scans,
+                (unsigned long)peak_gap,(unsigned long)invalid_current,(unsigned long)changes);
+            if (n<0 || static_cast<size_t>(n)>=size) snprintf(reply,size,"ERR SIZE");
             return true;
         }
         return core.handle_line(line.line()+4,now,reply,size);

@@ -1,0 +1,73 @@
+package,version,declared_license,local_notices,status
+aiohappyeyeballs,2.7.1,PSF-2.0,aiohappyeyeballs-2.7.1.dist-info/licenses/LICENSE,REVIEW
+aiohttp,3.14.5,Apache-2.0 AND MIT,aiohttp-3.14.5.dist-info/licenses/LICENSE.txt | aiohttp-3.14.5.dist-info/licenses/vendor/llhttp/LICENSE,REVIEW
+aiosignal,1.4.0,Apache 2.0,aiosignal-1.4.0.dist-info/licenses/LICENSE,REVIEW
+attrs,26.1.0,MIT,attrs-26.1.0.dist-info/licenses/LICENSE,REVIEW
+cadquery,2.8.0,Apache Public License 2.0,cadquery-2.8.0.dist-info/licenses/LICENSE,REVIEW
+cadquery-ocp,7.9.3.1.1,Apache-2.0,cadquery_ocp/LICENSE,REVIEW
+cadquery-ocp-proxy,7.9.3.1.1,Apache-2.0,,REVIEW
+cairocffi,1.7.1,License :: OSI Approved :: BSD License,cairocffi-1.7.1.dist-info/LICENSE,REVIEW
+CairoSVG,2.9.1,LGPL-3.0-or-later,cairosvg-2.9.1.dist-info/licenses/LICENSE,REVIEW
+casadi,3.8.2,GNU Lesser General Public License v3 or later (LGPLv3+),casadi/include/licenses/BQPD/LICENSE | casadi/include/licenses/FMI-Standard-2.0.2/LICENSE.txt | casadi/include/licenses/FMI-Standard-3.0/LICENSE.txt | casadi/include/licenses/alpaqa-external/LICENSE | casadi/include/licenses/blasfeo-external/LICENSE.txt | casadi/include/licenses/bonmin-external/Bonmin/LICENSE | casadi/include/licenses/bonmin-external/LICENSE | casadi/include/licenses/casadi-sundials/LICENSE | casadi/include/licenses/casadi-sundials/cvodes/LICENSE | casadi/include/licenses/casadi-sundials/idas/LICENSE | casadi/include/licenses/casadi-sundials/kinsol/LICENSE | casadi/include/licenses/casadi-sundials/sundials/LICENSE | casadi/include/licenses/casadi/LICENSE/LICENSE.txt | casadi/include/licenses/cbc-external/Cbc/LICENSE | casadi/include/licenses/cbc-external/LICENSE | casadi/include/licenses/cgl-external/Cgl/LICENSE | casadi/include/licenses/cgl-external/LICENSE | casadi/include/licenses/clp-external/Clp/LICENSE | casadi/include/licenses/clp-external/LICENSE | casadi/include/licenses/coinutils-external/CoinUtils/LICENSE | casadi/include/licenses/coinutils-external/LICENSE | casadi/include/licenses/daqp-external/LICENSE | casadi/include/licenses/fatrop-external/LICENSE-EPL-2.0.txt | casadi/include/licenses/fatrop-external/LICENSE.txt | casadi/include/licenses/ghc-external/LICENSE | casadi/include/licenses/highs-external/LICENSE.txt | casadi/include/licenses/highs-external/extern/metis/LICENSE.txt | casadi/include/licenses/highs-external/extern/rcm/LICENSE | casadi/include/licenses/highs-external/extern/zstr/LICENSE | casadi/include/licenses/highs-external/highs/io/filereaderlp/LICENSE | casadi/include/licenses/hpipm-external/LICENSE.txt | casadi/include/licenses/ipopt-external/LICENSE | casadi/include/licenses/lacemodelica-external-build/_deps/antlr4_runtime-src/LICENSE.txt | casadi/include/licenses/lacemodelica-external-build/_deps/antlr4_runtime-src/runtime/Dart/LICENSE | casadi/include/licenses/lacemodelica-external-build/_deps/antlr4_runtime-src/runtime/Go/antlr/v4/LICENSE | casadi/include/licenses/lacemodelica-external-build/_deps/tinyxml2-src/LICENSE.txt | casadi/include/licenses/lacemodelica-external/LICENSE | casadi/include/licenses/libz-external/LICENSE | casadi/include/licenses/libz-external/contrib/dotzlib/LICENSE_1_0.txt | casadi/include/licenses/libzip-external/LICENSE | casadi/include/licenses/metis-external/LICENSE | casadi/include/licenses/metis-external/metis-4.0/LICENSE | casadi/include/licenses/mockups-external/LICENSE | casadi/include/licenses/mumps-external/LICENSE | casadi/include/licenses/mumps-external/MUMPS/LICENSE | casadi/include/licenses/onnx-external/LICENSE | casadi/include/licenses/onnx-external/third_party/pybind11/LICENSE | casadi/include/licenses/openblas-external/LICENSE | casadi/include/licenses/openblas-external/ctest/LICENSE | casadi/include/licenses/openblas-external/lapack-netlib/LAPACKE/LICENSE | casadi/include/licenses/openblas-external/lapack-netlib/LICENSE | casadi/include/licenses/openblas-external/reference/LICENSE | casadi/include/licenses/openblas-external/relapack/LICENSE | casadi/include/licenses/openblas-external/test/LICENSE | casadi/include/licenses/osi-external/LICENSE | casadi/include/licenses/osi-external/Osi/LICENSE | casadi/include/licenses/osqp-external-build/_deps/qdldl-src/LICENSE | casadi/include/licenses/osqp-external/LICENSE | casadi/include/licenses/osqp-external/algebra/_common/lin_sys/qdldl/amd/LICENSE | casadi/include/licenses/piqp-external/LICENSE | casadi/include/licenses/piqp-external/docs/LICENSE | casadi/include/licenses/piqp-external/tests/data/maros_meszaros/LICENSE | casadi/include/licenses/protobuf-external-build/_deps/absl-src/LICENSE | casadi/include/licenses/protobuf-external/LICENSE | casadi/include/licenses/protobuf-external/third_party/utf8_range/LICENSE | casadi/include/licenses/proxqp-external/LICENSE | casadi/include/licenses/proxqp-external/bindings/python/external/nanobind/LICENSE | casadi/include/licenses/proxqp-external/bindings/python/external/nanobind/ext/robin_map/LICENSE | casadi/include/licenses/proxqp-external/cmake-module/LICENSE | casadi/include/licenses/proxqp-external/cmake-module/doxygen/MathJax/LICENSE | casadi/include/licenses/proxqp-external/external/cereal/LICENSE | casadi/include/licenses/proxqp-external/external/cereal/include/cereal/external/LICENSE | casadi/include/licenses/proxqp-external/external/cereal/include/cereal/external/rapidjson/LICENSE | casadi/include/licenses/proxqp-external/external/cereal/include/cereal/external/rapidjson/msinttypes/LICENSE | casadi/include/licenses/qpOASES/LICENSE.txt | casadi/include/licenses/sleqp-external/LICENSE | casadi/include/licenses/superscs-external/LICENSE.txt | casadi/include/licenses/tinyxml2-9.0.0/LICENSE.txt | casadi/include/licenses/trlib-external/LICENSE | casadi/include/licenses/uno-external/LICENSE | casadi/include/licenses/uno-external/interfaces/Julia/LICENSE | casadi/include/piqp/sparse/LDL_License.txt,REVIEW
+cffi,2.1.1,MIT-0,cffi-2.1.1.dist-info/licenses/LICENSE,REVIEW
+cloudpickle,3.1.3,BSD-3-Clause,cloudpickle-3.1.3.dist-info/licenses/LICENSE,REVIEW
+contourpy,1.4.0,BSD-3-Clause,contourpy-1.4.0.dist-info/licenses/LICENSE,REVIEW
+cssselect2,0.10.1,License :: OSI Approved :: BSD License,cssselect2-0.10.1.dist-info/licenses/LICENSE,REVIEW
+cycler,0.12.1,See distribution metadata,cycler-0.12.1.dist-info/LICENSE,REVIEW
+defusedxml,0.7.1,PSFL,defusedxml-0.7.1.dist-info/LICENSE,REVIEW
+ezdxf,1.4.5,License :: OSI Approved :: MIT License,ezdxf-1.4.5.dist-info/licenses/LICENSE,REVIEW
+fonttools,4.69.1,MIT,fonttools-4.69.1.dist-info/licenses/LICENSE | fonttools-4.69.1.dist-info/licenses/LICENSE.external,REVIEW
+frozenlist,1.8.0,Apache-2.0,frozenlist-1.8.0.dist-info/licenses/LICENSE,REVIEW
+glfw,2.11.1,MIT,glfw-2.11.1.dist-info/licenses/LICENSE.txt,REVIEW
+idna,3.22,BSD-3-Clause,idna-3.22.dist-info/licenses/LICENSE.md,REVIEW
+iniconfig,2.3.1,MIT,iniconfig-2.3.1.dist-info/licenses/LICENSE,REVIEW
+joblib,1.6.0,BSD-3-Clause,joblib-1.6.0.dist-info/licenses/LICENSE.txt,REVIEW
+kiwisolver,1.5.1,See distribution metadata,kiwisolver-1.5.1.dist-info/licenses/LICENSE,REVIEW
+llvmlite,0.50.0,BSD-2-Clause AND Apache-2.0 WITH LLVM-exception,llvmlite-0.50.0.dist-info/licenses/LICENSE | llvmlite-0.50.0.dist-info/licenses/LICENSE.thirdparty,REVIEW
+matplotlib,3.11.2,See distribution metadata,matplotlib-3.11.2.dist-info/LICENSE | matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU | matplotlib/mpl-data/fonts/ttf/LICENSE_STIX,REVIEW
+more-itertools,11.2.1,MIT,more_itertools-11.2.1.dist-info/licenses/LICENSE,REVIEW
+msgpack,1.2.4,Apache-2.0,msgpack-1.2.4.dist-info/licenses/COPYING,REVIEW
+mujoco,4.2.0,Apache-2.0,mujoco-4.2.0.dist-info/licenses/LICENSE | mujoco-4.2.0.dist-info/licenses/LICENSES_THIRD_PARTY.md,REVIEW
+mujoco-core,4.2.0,Apache-2.0,mujoco_core-4.2.0.dist-info/licenses/LICENSE | mujoco_core-4.2.0.dist-info/licenses/LICENSES_THIRD_PARTY.md,REVIEW
+mujoco-studio,4.2.0,Apache-2.0,mujoco_studio-4.2.0.dist-info/licenses/LICENSE | mujoco_studio-4.2.0.dist-info/licenses/LICENSES_THIRD_PARTY.md,REVIEW
+mujoco-studio-wasm,4.2.0,Apache-2.0,mujoco_studio_wasm-4.2.0.dist-info/licenses/LICENSE | mujoco_studio_wasm-4.2.0.dist-info/licenses/LICENSES_THIRD_PARTY.md,REVIEW
+multidict,7.3.0,Apache-2.0,multidict-7.3.0.dist-info/licenses/LICENSE,REVIEW
+multimethod,1.12,See distribution metadata,multimethod-1.12.dist-info/LICENSE.txt,REVIEW
+narwhals,2.31.0,MIT,narwhals-2.31.0.dist-info/licenses/LICENSE.md,REVIEW
+nlopt,2.11.0,MIT,nlopt-2.11.0.dist-info/licenses/LICENSE,REVIEW
+numba,0.68.1,BSD,numba-0.68.1.dist-info/licenses/LICENSE | numba-0.68.1.dist-info/licenses/LICENSES.third-party,REVIEW
+numpy,2.5.5,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,numpy-2.5.5.dist-info/licenses/LICENSE.txt | numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt | numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING | numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE | numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt | numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE | numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt | numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE | numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md | numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md | numpy/_core/include/numpy/random/LICENSE.txt | numpy/ma/LICENSE | numpy/random/LICENSE.md,REVIEW
+packaging,26.4,Apache-2.0 OR BSD-2-Clause,packaging-26.4.dist-info/licenses/LICENSE | packaging-26.4.dist-info/licenses/LICENSE.APACHE | packaging-26.4.dist-info/licenses/LICENSE.BSD | packaging/licenses/__init__.py | packaging/licenses/__pycache__/__init__.cpython-312.pyc | packaging/licenses/__pycache__/_spdx.cpython-312.pyc | packaging/licenses/_spdx.py,REVIEW
+pandas,3.1.2,BSD-3-Clause,pandas-3.1.2.dist-info/licenses/LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE | pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT | pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE | pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE | pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-APACHE | pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-BOOST | pandas-3.1.2.dist-info/licenses/subprojects/fast_float-8.2.10/LICENSE-MIT,REVIEW
+pillow,13.0.0,MIT-CMU,pillow-13.0.0.dist-info/licenses/LICENSE,REVIEW
+pluggy,1.7.0,MIT,pluggy-1.7.0.dist-info/licenses/LICENSE,REVIEW
+propcache,0.5.4,Apache-2.0,propcache-0.5.4.dist-info/licenses/LICENSE | propcache-0.5.4.dist-info/licenses/NOTICE,REVIEW
+pycparser,3.12,BSD-3-Clause,pycparser-3.12.dist-info/licenses/LICENSE,REVIEW
+Pygments,2.21.0,BSD-2-Clause,pygments-2.21.0.dist-info/licenses/AUTHORS | pygments-2.21.0.dist-info/licenses/LICENSE,REVIEW
+PyOpenGL,4.0.0,BSD-3-Clause,pyopengl-4.0.0.dist-info/licenses/license.txt,REVIEW
+pyparsing,3.3.4,MIT,pyparsing-3.3.4.dist-info/licenses/LICENSE,REVIEW
+pyserial,3.5,BSD,,REVIEW
+pytest,9.2.0,MIT,pytest-9.2.0.dist-info/licenses/LICENSE,REVIEW
+python-dateutil,4.0.0,BSD-3-Clause,python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md | python_dateutil-4.0.0.dist-info/licenses/LICENSE,REVIEW
+PyYAML,6.0.5,MIT,pyyaml-6.0.5.dist-info/licenses/LICENSE,REVIEW
+runtype,0.5.3,MIT,runtype-0.5.3.dist-info/LICENSE,REVIEW
+schemdraw,0.23,MIT,schemdraw-0.23.dist-info/licenses/LICENSE.txt,REVIEW
+scikit-learn,1.10.0,BSD-3-Clause,scikit_learn-1.10.0.dist-info/licenses/COPYING | sklearn/externals/array_api_compat/LICENSE | sklearn/externals/array_api_extra/LICENSE,REVIEW
+scipy,1.18.1,See distribution metadata,scipy-1.18.1.dist-info/LICENSE.txt | scipy/_lib/_uarray/LICENSE | scipy/fft/_duccfft/LICENSE.md | scipy/integrate/LICENSE_DOP | scipy/spatial/qhull_src/COPYING_QHULL.txt,REVIEW
+threadpoolctl,3.8.0,BSD-3-Clause,threadpoolctl-3.8.0.dist-info/licenses/LICENSE,REVIEW
+tinycss2,1.5.1,License :: OSI Approved :: BSD License,tinycss2-1.5.1.dist-info/licenses/LICENSE,REVIEW
+trame,4.0.0,Apache License 2.0,trame-4.0.0.dist-info/licenses/LICENSE,REVIEW
+trame-client,4.1.5,MIT,trame_client-4.1.5.dist-info/licenses/LICENSE,REVIEW
+trame-common,1.3.2,License :: OSI Approved :: Apache Software License,trame_common-1.3.2.dist-info/licenses/LICENSE,REVIEW
+trame-components,2.5.0,Apache License 2.0,trame_components-2.5.0.dist-info/LICENSE | trame_components/LICENSE,REVIEW
+trame-server,4.2.0,Apache License 2.0,trame_server-4.2.0.dist-info/licenses/LICENSE,REVIEW
+trame-vtk,2.11.17,BSD License,trame_vtk-2.11.17.dist-info/licenses/LICENSE,REVIEW
+trame-vuetify,3.3.0,MIT,trame_vuetify-3.3.0.dist-info/licenses/LICENSE,REVIEW
+trimesh,5.2.5,See distribution metadata,trimesh-5.2.5.dist-info/licenses/LICENSE.md,REVIEW
+typing_extensions,4.16.0,PSF-2.0,typing_extensions-4.16.0.dist-info/licenses/LICENSE,REVIEW
+tzdata,2026.6,Apache-2.0,tzdata-2026.6.dist-info/licenses/LICENSE | tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE,REVIEW
+vtk,9.6.2,BSD,vtk-9.6.2.dist-info/licenses/LICENSE,REVIEW
+webencodings,0.6.1,License :: OSI Approved :: BSD License,webencodings-0.6.1.dist-info/licenses/LICENSE,REVIEW
+websockets,17.4,BSD-3-Clause,websockets-17.4.dist-info/licenses/LICENSE,REVIEW
+wslink,2.7.0,License :: OSI Approved :: BSD License,wslink-2.7.0.dist-info/licenses/LICENSE,REVIEW
+yarl,1.25.1,Apache-2.0,yarl-1.25.1.dist-info/licenses/LICENSE | yarl-1.25.1.dist-info/licenses/NOTICE,REVIEW

@@ -1,0 +1,25 @@
+case,burst,big_endian,reason,elapsed_ms,iec_fault,final_phase
+clock,24,0,exposure identity or cadence,7410,3,90
+clock,74,0,exposure identity or cadence,22770,3,90
+clock,91,0,exposure identity or cadence,27290,3,90
+alarm,24,1,encoder fault or frame mismatch,7410,3,90
+alarm,74,1,encoder fault or frame mismatch,22770,3,90
+alarm,91,1,encoder fault or frame mismatch,27290,3,90
+unwitnessed,24,0,encoder fault or frame mismatch,7410,3,90
+unwitnessed,74,0,encoder fault or frame mismatch,22770,3,90
+unwitnessed,91,0,encoder fault or frame mismatch,27290,3,90
+serial,24,1,exposure identity or cadence,7410,3,90
+serial,74,1,exposure identity or cadence,22770,3,90
+serial,91,1,exposure identity or cadence,27290,3,90
+duplicate,24,0,exposure identity or cadence,7410,3,90
+duplicate,74,0,exposure identity or cadence,22770,3,90
+duplicate,91,0,exposure identity or cadence,27290,3,90
+strobe,24,1,exposure identity or cadence,7410,3,90
+strobe,74,1,exposure identity or cadence,22770,3,90
+strobe,91,1,exposure identity or cadence,27290,3,90
+deadline,24,0,no complete burst by deadline,7420,3,90
+deadline,74,0,no complete burst by deadline,22820,3,90
+deadline,91,0,no complete burst by deadline,27310,3,90
+partial,24,1,incomplete or misplaced burst,7410,3,90
+partial,74,1,incomplete or misplaced burst,22770,3,90
+partial,91,1,incomplete or misplaced burst,27290,3,90

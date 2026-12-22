@@ -1,0 +1,11 @@
+case,noise,count,located,flat,max_y_error
+clear,0.003,100,100,0,0.002223
+clear,0.008,100,100,0,0.005117
+partial,0.003,100,0,0,
+partial,0.008,100,0,0,
+tack,0.003,100,0,0,
+tack,0.008,100,0,0,
+margin,0.003,100,0,100,
+margin,0.008,100,0,100,
+tilted,0.003,100,0,0,
+tilted,0.008,100,0,0,

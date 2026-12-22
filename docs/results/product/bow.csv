@@ -1,0 +1,25 @@
+bow,excess,bias,compensated,minimum_gap_mm,result
+0.5,0.3,-0.25,0,0.328482,positive modeled gap
+0.5,0.3,-0.25,1,0.549569,positive modeled gap
+0.5,0.3,0,0,0.328482,positive modeled gap
+0.5,0.3,0,1,0.650609,positive modeled gap
+0.5,0.3,0.25,0,0.328482,positive modeled gap
+0.5,0.3,0.25,1,0.687623,positive modeled gap
+0.5,0.5,-0.25,0,0.128482,positive modeled gap
+0.5,0.5,-0.25,1,0.349569,positive modeled gap
+0.5,0.5,0,0,0.128482,positive modeled gap
+0.5,0.5,0,1,0.450609,positive modeled gap
+0.5,0.5,0.25,0,0.128482,positive modeled gap
+0.5,0.5,0.25,1,0.487623,positive modeled gap
+1.0,0.3,-0.25,0,-0.133378,interference
+1.0,0.3,-0.25,1,0.544599,positive modeled gap
+1.0,0.3,0,0,-0.133378,interference
+1.0,0.3,0,1,0.657346,positive modeled gap
+1.0,0.3,0.25,0,-0.133378,interference
+1.0,0.3,0.25,1,0.689026,positive modeled gap
+1.0,0.5,-0.25,0,-0.333378,interference
+1.0,0.5,-0.25,1,0.344599,positive modeled gap
+1.0,0.5,0,0,-0.333378,interference
+1.0,0.5,0,1,0.457346,positive modeled gap
+1.0,0.5,0.25,0,-0.333378,interference
+1.0,0.5,0.25,1,0.489026,positive modeled gap

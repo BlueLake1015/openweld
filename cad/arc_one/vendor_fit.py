@@ -118,7 +118,7 @@ def verify_assembly(parts, name, folder):
     return count
 
 
-def scanner(shape, folder):
+def scanner(shape, folder, *, parts=None):
     solids = shape.Solids()
     if len(solids) != 23:
         raise ValueError("unexpected scanner topology")
@@ -140,6 +140,8 @@ def scanner(shape, folder):
                     matches.append([tag, ref, round(vol, 6)])
     # Keep only physical geometry in the local assembly. A transparent pane intersects the view by design.
     head["S1-MB25"] = (body, "orange")
+    if parts is not None:
+        parts.update(head)
     return {
         "translation_mm": delta,
         "physical_solids": len(body.Solids()),
@@ -152,7 +154,7 @@ def scanner(shape, folder):
     }
 
 
-def drives(shape, folder, out):
+def drives(shape, folder, out, *, parts=None):
     pattern = holes(shape.Solids()[0], {1.75})
     if pattern != [(x, y) for x in (-56.0, 56.0) for y in (25.3, 47.8)]:
         raise ValueError("drive side pattern")
@@ -184,6 +186,8 @@ def drives(shape, folder, out):
             "bounds_mm": limits(d),
             "bay_margins_mm": margins.round(4).tolist(),
         }
+    if parts is not None:
+        parts.update(slots)
     write(
         out / "D70.csv",
         ["axis", "feature", "local_x", "local_y", "gauge_diameter", "cabinet_x", "cabinet_y"],

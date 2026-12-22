@@ -1,0 +1,7 @@
+a,b,common_frame_x_gap_mm,result
+Z-loop,Z-tray,0.0,nominal contact plane
+Z-loop,Z-fixed,5.0,separated
+Z-loop,Z-moving,0.0,nominal contact plane
+Z-tray,Z-fixed,0.0,nominal contact plane
+Z-tray,Z-moving,100.0,separated
+Z-fixed,Z-moving,105.0,separated

@@ -35,5 +35,13 @@ int main() {
     assert(s.state().fault()==wis::Fault::DOOR && !s.state().outputs().trigger);
     s.step(++now,255,zero);
     assert(!s.state().outputs().trigger);
+    assert(cmd("SIM DIAG")=="DIAG 4 1 0 3");
+    assert(cmd("DIAG")=="ERR SIM_ONLY");
+    bench::Shadow clock;
+    clock.step(UINT32_MAX-1,0,zero);
+    clock.step(2,0,missing);
+    char reply[wis::kMaxResp]={};
+    for(auto byte:std::string("SIM DIAG\n")) clock.command(byte,2,reply,sizeof(reply));
+    assert(std::string(reply)=="DIAG 2 4 1 0");
     puts("256 input combinations, ADC vectors and simulated trigger/door latch passed");
 }

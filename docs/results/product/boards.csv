@@ -1,0 +1,8 @@
+board,placements,dnp,segments,min_trace_mm,plated_hits,nonplated_hits,status
+OW-B22,10,0,21,0.4,42,4,HOLD
+OW-EA4,41,0,68,0.25,50,4,HOLD
+OW-LAT,23,0,32,0.25,61,4,HOLD
+OW-PD2,17,0,46,0.25,30,4,HOLD
+OW-RX4,30,4,92,0.25,60,4,HOLD
+OW-SIM,23,0,32,0.25,61,4,HOLD
+OW-SUP,21,2,70,0.25,76,4,HOLD

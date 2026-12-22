@@ -12,10 +12,9 @@ from pathlib import Path
 
 
 def inspect(db):
-    if (
-        db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]
-        or db.execute("PRAGMA foreign_key_check").fetchall()
-    ):
+    if [tuple(r) for r in db.execute("PRAGMA integrity_check")] != [("ok",)] or db.execute(
+        "PRAGMA foreign_key_check"
+    ).fetchall():
         raise ValueError("database integrity")
     expected = {
         "recipes": "id name rev author content digest reviewer created",

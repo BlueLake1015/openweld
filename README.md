@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batches 16–22** · [Engineering guide](docs/build/23-product.md) · [70-phase register](docs/results/product/phases.csv) · [Downloadable dashboard](docs/results/product/dashboard.html) · [M92 assembly](docs/results/product/assembly.csv) · [PCB checks](docs/results/product/boards.csv) · [Purchasing schedule](docs/results/product/takeoff.csv)
+
+Simulation and engineering review only. The new glare and stripe experiments improve pixel benchmarks. Near scratches still fool the optical detector, and free-running encoder edges can invalidate a capture. All commissioning holds remain open.
+
 **OWLAT3 encoder recorder · v71** · [Timing viewer](docs/results/encoder/inspect.html) · [Firmware and limits](docs/build/22-encoder.md) · [80-case comparison](docs/results/encoder/comparison.csv) · [Buffer tests](docs/results/encoder/staggered.csv)
 
 The new passive recorder reproduced all 80 earlier alias cases at 5 MHz in simulation. The 100 kHz version counted 22 correctly. The hardware throughput and timing checks are still open.

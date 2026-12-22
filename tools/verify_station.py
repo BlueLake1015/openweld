@@ -121,7 +121,30 @@ def verify(full=False):
             ],
             OUT.parent / "encoder",
         )
+        product = OUT.parent / "product"
+        run("product_materials", ["takeoff.csv", "placements.csv"], product)
+        run("access_review", ["doors.csv", "service.csv", "vibration.csv"], product)
+        run("product_page", ["dashboard.html"], product)
         if full:
+            run(
+                "residual_trial",
+                ["residual.csv", "contrast.csv", "trapezoid.csv", "endurance.csv", "bow.csv"],
+                product,
+            )
+            run(
+                "product_audit",
+                [
+                    "travel.csv",
+                    "boards.csv",
+                    "channels.csv",
+                    "diagnostics.csv",
+                    "supply.csv",
+                    "signals.csv",
+                    "async.csv",
+                ],
+                product,
+            )
+            run("transport_trial", ["transport.csv"], product)
             run("coupled", ["coupled.json"], validation)
             run("moving_trial", ["scan.jsonl.gz", "follow.jsonl.gz", "motion.csv", "runs.json"], moving)
             run("variable_trial", ["controller.json", "trace.csv"], digital)
@@ -154,6 +177,7 @@ def verify(full=False):
                 "tests/test_review64.py",
                 "tests/test_vendor.py",
                 "tests/test_edge.py",
+                "tests/test_product.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

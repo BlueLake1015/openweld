@@ -24,7 +24,7 @@ from tools.station_trial import EXPECTED, run
 from tools.travel_review import check, intervals, layout, rail_limits, simulator
 from tools.variable_trial import CASES, simulate
 
-ROLES = ("designer", "reviewer", "operator", "observer")
+ROLES = ("designer", "reviewer", "operator", "observer", "administrator")
 STREAM = "streamed groove"
 VARIABLE = "variable feed"
 MOVING = "moving bursts"
@@ -109,6 +109,9 @@ class Desk:
             raise ValueError("invalid identity")
         self.user, self.role = user, role
         self.db = sqlite3.connect(path)
+        if self.db.execute("PRAGMA user_version").fetchone()[0] not in (0, 1):
+            self.db.close()
+            raise ValueError("unrecognized desk version")
         self.db.row_factory = sqlite3.Row
         self.db.executescript("""
         PRAGMA foreign_keys=ON;

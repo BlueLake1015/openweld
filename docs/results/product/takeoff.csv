@@ -1,0 +1,90 @@
+id,scope,qty,part,related_M92_refs,catalog_each_EUR,constraint,release
+GAN1,cell,1,6e87e99,,,See source-bom.csv for modeled occurrences. Exclude hose clamps and donor welder and original substrate. Exclude replacement motors and separately costed mechanical parts,HOLD
+IPC1,cell,1,UNO-2484G-7531AE,IPC1,,Check current supply storage Linux support real-time jitter and mounting,HOLD
+CNC1,cell,1,7I95T,CNC1-7I95T,318.49,https://www.welectron.com/Mesa-Electronics-7i95T-6-Axis-STEP-DIR-Encoder-Ethernet-Controller_1,HOLD
+D1-D4,cell,4,EM542S,D-X D-Y1 D-Y2 D-Z,46.00,https://www.damencnc.com/en/advanced-digital-stepper-drive-em542s-50v-4-2a-2phase/a3685,HOLD
+BUF1-4,bench,4,OW-PD2 A,,,Dummy loads only. Qualify supply bias transients output loading and timing,HOLD
+ENC1-4,cell,4,QUANTiC digital resolution X termination D,,,Check IP40 protection clocked output cable loss alarm and order code,HOLD
+LS1-4,cell,4,D2VW-01L2-2M-AQ,,,Confirm supply availability contact current overtravel mounting and broken wire response,HOLD
+PS1,cell,1,iWave 300i DC automated,,,https://www.fronius.com/en/welding/products/robotic-welding/iwave-automated,HOLD
+IF1,cell,1,RI FB PRO/i + RI MOD/i CC ProfiNet,,,Confirm GSDML revision configuration module scope and licensing,HOLD
+PLC1,cell,1,6ES7214-1AG40-0XB0,PLC1,399.35,https://www.elektromax24.de/siemens-zentralbaugruppe-6es7214-1ag40-0xb0,HOLD
+T1,cell,1,TTB 450i W R straight study,T1-nozzle-space T1-body-space T1-coupler-space,,TTB 450i W R straight 300 mm study. Confirm exact coupling nozzle stickout and model,HOLD
+CB1,cell,1,CrashBox/i TIG/PAP,CB1-space,,CrashBox/i TIG/PAP family dimensions only. No selection or confirmed mounting,HOLD
+GAS1,cell,1,Unspecified,,,Process and local supplier review,HOLD
+S1,cell,1,LLT3000-25/BL,S1-MB25,,LLT3000-25/BL scanner envelope,HOLD
+SYNC1,cell,1,Exposure ID source,,,Pico records only. Physical latch source and conditioner missing,HOLD
+SR1,cell,1,772100,SR1-safety,1260.50,https://www.demir-int.com/en/manufacturer/pilz/plc-processors/496465/pilz-pnoz-m-b0-ident.no.-772100,HOLD
+SAFE1,cell,1,Unspecified,,,Risk-based evaluation and stopping tests,HOLD
+ZB1,cell,1,Unspecified,,,Loaded axis and loss of power characterization,HOLD
+EX1,cell,1,Unspecified,,,Site airflow and occupational review,HOLD
+CAB1,cell,1,CAB2 layout in CAB1 shell,Cabinet-open-front Backplate,,Excludes separately listed XD and XE terminals and rail,HOLD
+AUX1,cell,1,NDR-120-24,PWR-aux,21.09,https://www.ibv-becker.de/mean-well-ndr-120-24-netzteil-24-v/dc-5-a-120-w,HOLD
+AUX2,cell,1,HDR-30-5,,13.40,https://www.fortec-power.de/Mean-Well-HDR-30-5-Step-Shape-Hutschienennetzteil-DIN-Rail-85-264VAC-5V-3A,HOLD
+DRVPS,cell,1,Unspecified,PWR-drive,,Actual motor and brake measurements needed,HOLD
+ELEC1,cell,1,Unspecified,,,Site electrical study,HOLD
+S03,mechanical,1,S03,S03-window-frame,,Confirm frame and retention at 60 mm lead,HOLD
+S04,mechanical,1,S04,S04-sacrificial-pane,,Verify optical performance,HOLD
+S05,mechanical,1,S05,S05-keeper,,Check service access,HOLD
+S06,mechanical,1,Unspecified,S06-air-knife-reservation,,Air knife remains a space reservation,HOLD
+G01,bench,1,OW-G01,,,cad/arc_one/out/OW-G01.step,HOLD
+FX1,bench,1,FX-riser,,,cad/arc_one/cell/FX-riser.step,HOLD
+FB1-FB2,bench,2,a90f2dd,,,See aggregated parts,HOLD
+OW-RX4,bench,2,Rev A,,,Separate buffered signals only. No connection to Mesa encoder ports,HOLD
+OW-SUP,bench,1,Rev A,,,Alternative to OW-MON,HOLD
+OW-ISO,bench,1,Rev A,,,No connection to OW-SUP,HOLD
+MC1-MC2,bench,2,SC0917,,4.03,https://www.welectron.com/Raspberry-Pi-Pico-H,HOLD
+FIX1,bench,1,Unspecified,,,Verify independent test signals,HOLD
+SC-X,cell,1,RTLC40 and FASTRACK,,,Survey end clearances travel and end covers,HOLD
+SC-Y,cell,2,RTLC40 and FASTRACK,,,Survey end clearances travel and end covers,HOLD
+SC-Z,cell,1,RTLC40 and FASTRACK,,,Survey end clearances travel and end covers,HOLD
+E10,mechanical,4,E10,,,Gantry mating brackets fasteners and protection pending,HOLD
+XT1-4,cell,4,OW-FB4 boundary,,,Alarm receiver and distribution design pending,HOLD
+XT5,cell,1,OW-FB4 boundary,,,Branch protection and terminal hardware pending,HOLD
+F10,mechanical,1,F10 base only,F10-base,,F10C assembly. Remaining items quoted separately,HOLD
+F11,mechanical,2,F11,F11-post--73 F11-post-73,,Machine matched pair after stack measurement,HOLD
+F12,mechanical,1,F12B modified deck,F12-deck,,Replaces F12. Includes four F17 pilot bores,HOLD
+F13,mechanical,2,F13,F13-bar-0 F13-bar-1,,Confirm load distribution on 1 mm sheet,HOLD
+F14,mechanical,2,F14,F14-locator-0 F14-locator-1,,Select fit and retention,HOLD
+F15,mechanical,4,M8 x 80,,,Check grip thread head grade and seat,HOLD
+F16,mechanical,4,M6 x 20,,,Check grip thread head grade and seat,HOLD
+CP1,bench,2,AISI 304,coupon-0 coupon-1,,No weld procedure approval,HOLD
+M1-4,alternative drive,4,23HS22-2804S,,,https://www.omc-stepperonline.com/download/23HS22-2804S.pdf,HOLD
+M01,alternative drive,12,M01,,,Confirm axial datum insertion minimum fastener length and stiffness,HOLD
+M02,alternative drive,12,M5 candidate,,,Verify actual front flange grip and available length,HOLD
+AUX3,bench,1,4.85 V regulated test source,,,Test tolerance and sequencing. Never parallel other supply outputs,HOLD
+OW-LAT,bench,1,Rev A,,,Replaces the original two-axis recorder fixture for this test,HOLD
+LAT-IO,bench,1,Conditioner,,,Condition all inputs and verify source tracking in isolation,HOLD
+OW-EA4,bench,1,Rev A,,,Simulated input and 5 V scope output only,HOLD
+OW-SIM,bench,1,Rev A,,,Mutually exclusive with other latch signal sources,HOLD
+MC3,bench,1,SC0917,,4.03,https://www.welectron.com/Raspberry-Pi-Pico-H,HOLD
+B20,bench,1,B20,,,Nominal insulating plate only,HOLD
+B21,bench,8,6 OD x 10,,,M3 fasteners and stack selection pending,HOLD
+B22,bench,5,2.54 mm pitch,,,Three five-way and two three-way. Verify orientation strain relief and loading,HOLD
+S07,mechanical,1,S07,S07-hood,,60 mm assembly,HOLD
+IPCPS,cell,1,96PSA-A150W24T2,,,Verify scope of supply mains lead mounting connectors and thermal limits,HOLD
+T30,mechanical,1,T30,T30-spine,,Spine with 12 bores,HOLD
+T31,mechanical,1,T31,T31-flange-blank,,Upper shelf blank awaiting insulated OEM flange and retention,HOLD
+T32,mechanical,1,T32,T32-scanner,,Scanner carrier at 60 mm lead only,HOLD
+T33,mechanical,4,T33,T33-post-1 T33-post-2 T33-post-3 T33-post-4,,110 mm posts for scanner plate,HOLD
+T34,mechanical,4,T34,T34-seat-1 T34-seat-2 T34-seat-3 T34-seat-4,,20 mm seats at extrusion,HOLD
+T35,mechanical,4,T35,,,Spine to extrusion fastener sets. Match slots and check grip,HOLD
+T36,mechanical,4,T36,,,Shelf fastener sets and insulation,HOLD
+T37,mechanical,4,T37,,,Through fastener sets across T33 posts,HOLD
+T38,mechanical,1,T38,,,OEM retention insulation and hose support kit,HOLD
+F17,mechanical,2,F17C,F17-0 F17-1,,Relieved stop replaces F17. Check allowance against fixture study,HOLD
+F18,mechanical,4,stop fastener set,,,Provisional M4 pattern. Confirm engagement,HOLD
+G11,mechanical,1,right cover,G11-right,,"Material, access and frame confirmation",HOLD
+G12,mechanical,2,front leaf,G12--1 G12-1,,"Mirrored. Resolve hinge, middle rail and light containment",HOLD
+G13,mechanical,8,leaf backing plate,G13--1-0 G13--1-1 G13--1-2 G13--1-3 G13-1-0 G13-1-1 G13-1-2 G13-1-3,,Fastening and retention design pending,HOLD
+G14,mechanical,1,G14 access kit,pin-1_0 lug-1_0 seat-1_0_0 seat-1_0_1 pin-1_1 lug-1_1 seat-1_1_0 seat-1_1_1 pin-1_2 lug-1_2 seat-1_2_0 seat-1_2_1 pin-1_3 lug-1_3 seat-1_3_0 seat-1_3_1 handle-1 pin1_0 lug1_0 seat1_0_0 seat1_0_1 pin1_1 lug1_1 seat1_1_0 seat1_1_1 pin1_2 lug1_2 seat1_2_0 seat1_2_1 pin1_3 lug1_3 seat1_3_0 seat1_3_1 handle1,,Eight provisional pivot sets and two handles. Frame interfaces pending,HOLD
+C10,mechanical,1,X carrier,C10-X-loop,,Envelope only. Verify hose bend and fill,HOLD
+C11,mechanical,2,carrier plates,C11-fixed C11-moving,,Check end link and support geometry,HOLD
+C12,mechanical,1,C12 service kit,Y-loop Y-tray Z-loop Z-tray,,Two trays and two loops. End pads separate. Frame attachments and X supports pending,HOLD
+XD,cell,16,command positions,XD-01 XD-02 XD-03 XD-04 XD-05 XD-06 XD-07 XD-08 XD-09 XD-10 XD-11 XD-12 XD-13 XD-14 XD-15 XD-16,,Signal qualification required,HOLD
+XE,cell,16,feedback positions,XE-01 XE-02 XE-03 XE-04 XE-05 XE-06 XE-07 XE-08 XE-09 XE-10 XE-11 XE-12 XE-13 XE-14 XE-15 XE-16,,Signal qualification required,HOLD
+XR,cell,1,330 mm rail space,Rail-X,,Profile and fasteners unresolved,HOLD
+OW-B22,bench,2,Rev A detached inspection card,,,Quote as assembled pair priced per card,HOLD
+C13,mechanical,4,End pad,Y-fixed Y-moving Z-fixed Z-moving,,Y and Z service concepts,HOLD
+XP,cell,9,CAB3 branch boundaries,,,No selected protection or terminals. Exclude from CAB1 quote,HOLD
+G15,mechanical,1,Jamb attachment set,,,Exclude from G14 quote. Seat retention and door stops unresolved,HOLD

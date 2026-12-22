@@ -1,0 +1,71 @@
+phase,batch,work,scope,evidence,remaining
+72,16,External image evaluation,study,docs/results/product/ridge.csv,Unseen industrial trials and metric labels
+73,16,Glare segmentation,study,docs/results/product/glare.csv,Real arc-on glare and camera transfer
+74,16,Zero-gap contrast,partial,docs/results/product/contrast.csv,Near scratches remain ambiguous
+75,16,Stripe extraction,study,docs/results/product/ridge.csv,Independent calibration and dropout limit
+76,16,Neural training,study,tools/glare_trial.py,No deployment weights or industrial qualification
+77,16,Geometry and network comparison,study,docs/results/product/fusion.csv,Fusion degraded matched-set error
+78,16,Loss and reacquisition,partial,openweld/tracking/residual.py,New review section required after loss
+79,16,Tacks and endpoints,study,docs/results/product/trapezoid.csv,Physical partial boundaries
+80,16,Joint coverage,partial,docs/results/product/trapezoid.csv,Material and view transfer
+81,16,Error benchmark,partial,docs/results/product/ridge.csv,Traceable millimetre reference
+82,17,Confidence score,study,docs/results/product/residual.csv,Empirical score lacks calibration
+83,17,Registration and latency,study,docs/results/product/endurance.csv,Measured transport distribution
+84,17,Spatial prediction,study,openweld/tracking/residual.py,No prediction through gaps
+85,17,Variable speed,study,docs/results/product/endurance.csv,Real timing and servo response
+86,17,Curved seam,partial,tools/residual_trial.py,Fixed orientation and simulated station frame
+87,17,Height residual,study,docs/results/product/residual.csv,External height reference
+88,17,Bow interpolation,study,docs/results/product/bow.csv,Independent plate survey
+89,17,Multipass clearance,study,docs/results/product/bow.csv,Measured deposition shape
+90,17,Scan and follow correction,study,docs/results/product/residual.csv,Review estimates only
+91,17,Tracking regressions,study,docs/results/product/endurance.csv,Independent short passes
+92,18,Master CAD,study,docs/results/product/assembly.json,Reference pose with provisional components
+93,18,Torch coupling,blocked,cad/arc_one/conversion/T31.step,Manufacturer mount and actual tool datum
+94,18,Scanner protection,partial,docs/results/product/assembly.csv,Air knife remains a reservation
+95,18,Services and trays,partial,docs/results/product/service.csv,Actual bends and anchors
+96,18,Transmission and stock,blocked,docs/results/vendor/motion.csv,Measured leads and supplier stock
+97,18,Guard integration,partial,docs/results/product/doors.csv,Jamb retention and containment
+98,18,Structural analysis,partial,docs/results/product/vibration.csv,Ideal beam only
+99,18,Travel envelopes,partial,docs/results/product/travel.csv,Unresolved candidates and door motion
+100,18,Manufacturing drawings,partial,cad/arc_one/service/service.pdf,Final tolerances and sign-off
+101,18,Mechanical quantities,partial,docs/results/product/takeoff.csv,Fasteners and support geometry
+102,19,Power distribution,partial,docs/results/product/supply.csv,Actual loads and service
+103,19,Protection and bonding,blocked,hardware/arc_one/cell/OW-CAB3/OW-CAB3.kicad_sch,Site service and independent design
+104,19,Drive compatibility,blocked,docs/build/13-drive-bench.md,Loaded waveform and receiver verification
+105,19,Encoder interface,partial,docs/results/product/channels.csv,Alarm and conditioning chain
+106,19,PCB review,study,docs/results/product/boards.csv,Supplier process approval
+107,19,Footprints and candidates,partial,docs/results/product/placements.csv,Lifecycle and component qualification
+108,19,Cabinet heat,partial,hardware/arc_one/cell/CAB3/thermal.csv,Real losses and airflow
+109,19,Terminal schedule,partial,docs/results/product/signals.csv,Conductor routes and connector selection
+110,19,Electrical faults,study,docs/results/product/diagnostics.csv,Hypothetical monitoring only
+111,19,Plot and drill review,study,docs/results/product/boards.csv,Fabrication release held
+112,20,Free-running quadrature,study,docs/results/product/async.csv,Drift causes ambiguity
+113,20,Timing limits,partial,docs/results/product/async.csv,Measured throughput and clock skew
+114,20,Supervisor counters,software,firmware/supervisor_bench/bench.h,Diagnostic bench target only
+115,20,Virtual motion,partial,tools/coupled.py,Mesa hardware and real-time host
+116,20,Scanner integration,blocked,docs/results/vendor/sdk.json,Licensed SDK and verified mode
+117,20,Fieldbus configuration,blocked,tools/vendor_inputs.py,Matching GSDML
+118,20,PLC sequence,partial,docs/results/product/transport.csv,Ordered controller project
+119,20,Acquisition synchronization,study,docs/results/product/transport.csv,Physical clock and independent timing
+120,20,Virtual integration,study,docs/results/product/transport.csv,Hardware loop untested
+121,20,Firmware reproducibility,software,docs/results/product/firmware.csv,Host SDK and target tests required
+122,21,Review dashboard,software,docs/results/product/dashboard.html,Simulation only
+123,21,Rotatable assembly,software,tools/product_page.py,Bounds at nominal pose
+124,21,Profile and quality view,software,docs/results/product/dashboard.html,Saved synthetic frames
+125,21,Teaching and fit review,partial,tools/desk.py,Physical pendant and calibration
+126,21,Revision comparison,software,tools/desk.py,Qualified job approvals
+127,21,Administrative copy migration,software,tools/desk_report.py,Local roles only
+128,21,Alarm review,software,docs/results/product/transport.csv,No field alarm stream
+129,21,Run provenance,software,tools/desk_report.py,Independent archival and identity service
+130,21,Restore and upgrade,software,tools/desk_copy.py,Site recovery exercise
+131,21,Installation and service,partial,tools/desk_check.py,Site deployment and ownership
+132,22,Purchasing schedule,partial,docs/results/product/takeoff.csv,Procurement decisions pending
+133,22,Component alternatives,partial,docs/results/product/placements.csv,Supplier availability unknown
+134,22,Pricing,blocked,docs/results/review/quotes.csv,No formal quotations
+135,22,Dependency inventory,software,docs/results/product/dependencies.csv,Review external toolchains and upstream licenses
+136,22,Assembly guide,partial,docs/build/23-product.md,Fastening and release requirements
+137,22,Electrical documentation,partial,docs/build/23-product.md,Site-approved installation drawings
+138,22,Calibration and commissioning,partial,docs/build/23-product.md,Metrology and witness records
+139,22,Troubleshooting,partial,docs/build/23-product.md,Site service plan
+140,22,Risk and acceptance,partial,docs/results/review/acceptance.csv,Independent review and execution
+141,22,Engineering reproduction,software,tools/verify_station.py,No production release

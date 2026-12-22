@@ -16,7 +16,7 @@ from tools.variable_trial import simulate
 OUT = ROOT / "docs/results/validation"
 
 
-def coupled(case="normal", seed=41, big=False, job=427, reference=None):
+def coupled(case="normal", seed=41, big=False, job=427, reference=None, *, perturb=None):
     rng = np.random.default_rng(seed + 301)
     peak = 0.0
     delays = []
@@ -44,9 +44,20 @@ def coupled(case="normal", seed=41, big=False, job=427, reference=None):
                 row["ready_ns"] += int(rng.integers(0, 5)) * 1000000
             elif case == "late" and row["station"] == 74:
                 row["ready_ns"] = t + 132000000
+            if perturb is not None:
+                perturb(row)
             delays.append((row["ready_ns"] - t) / 1e6)
 
-        result, trace, _ = run(case, seed, big, job, reference, planner=planner, network=network)
+        result, trace, _ = run(
+            case,
+            seed,
+            big,
+            job,
+            reference,
+            planner=planner,
+            network=network,
+            acquisition_test=perturb is not None,
+        )
         motion.stdin.close()
         if motion.wait(timeout=3) != 0:
             raise ValueError("planner failed")

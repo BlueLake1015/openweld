@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWeld · Arc One review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#14282c;font:15px/1.48 system-ui,sans-serif}
+header{background:#102a31;color:white}header div,main{max-width:1220px;margin:auto;padding:20px 4%}
+header div,.bar,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+b{font-weight:650}header b{font-size:20px;letter-spacing:-.7px}em{font:600 11px monospace;letter-spacing:1px;color:#ffce96}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;margin:12px 0 2px}h2{font-size:17px;margin:0}p{color:#51676d;font-size:14px;margin:5px 0}
+.grid,.stats{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin:18px 0}.stats{grid-template-columns:repeat(4,1fr)}
+section,article,.tile{min-width:0;background:white;border-radius:12px;padding:18px;border:1px solid #dae1df}
+.tile{padding:14px 18px;font-size:12px;color:#50666b}.tile strong{display:block;color:#19363c;font:600 25px/1.5 ui-monospace,monospace}
+canvas{display:block;width:100%;height:155px;margin:12px 0;border-radius:8px}#model{height:320px;touch-action:none;cursor:grab}
+button,select,input{font:inherit;max-width:100%;cursor:pointer;color:inherit}button,select{border:1px solid #c9d5d4;border-radius:7px;background:white;padding:6px 12px;font-size:14px}
+button.active,button:hover{background:#10685f;color:white;border-color:#10685f}
+nav{justify-content:start;padding:12px 0}input[type=range]{accent-color:#14766c;flex:1;min-width:90px}
+input[type=search]{border:1px solid #c7d7d2;border-radius:6px;padding:7px;width:240px}
+table{width:100%;font-size:14px;text-align:left;border-collapse:collapse}th,td{padding:9px 10px;border-bottom:1px solid #e4e9e7}th{color:#587077;font-size:12px}td{vertical-align:top}#table{overflow:auto;max-height:430px}caption{text-align:left;padding-bottom:10px}small{font-size:12px;color:#52666b}
+#notice{background:#fbead7;color:#874916;border-radius:6px;padding:5px 10px;font-size:13px}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.tile,article,section{padding:12px}.tile strong{font-size:20px}#model{height:250px}header div{padding:15px}main{padding-top:10px}}
+</style>
+<header><div><b>OpenWeld &nbsp; / &nbsp; Arc One</b><em>OFFLINE REVIEW &nbsp; • &nbsp; NO MACHINE LINK</em></div></header>
+<main><div class="bar"><h1>Seam tracking review</h1><span id="notice">Engineering hold</span></div>
+<p>Recorded simulation · Two seam sections · 80 visible stations · 1 mm spacing</p>
+<div class="stats"><div class="tile">Station X · mm<strong id="pos"></strong></div><div class="tile">Y correction · mm<strong id="dy"></strong></div><div class="tile">Z correction · mm<strong id="dz"></strong></div><div class="tile">Quality score · 0–1<strong id="quality"></strong></div></div>
+<section><div class="bar"><h2>Offline scan and follow estimate</h2><select aria-label="Coordinate" id="axis"><option value="y">Lateral Y</option><option value="z">Height Z</option></select></div>
+<canvas id="path" aria-label="Reference and filtered profiles"></canvas>
+<div class="controls"><button id="prev" aria-label="Previous station">←</button><input id="seek" type="range" min="0" max="79" value="28" aria-label="Visible station"><button id="next" aria-label="Next station">→</button><b id="index"></b></div>
+<p><b style="color:#637e96">━ Offline</b> &nbsp; <b style="color:#087365">━ Follow estimate</b> &nbsp; Shaded gap has no seam targets. Select a station to inspect its burst.</p></section>
+<div class="grid"><article><div class="bar"><h2>M92 assembly</h2><select id="group" aria-label="Assembly group"><option value="cell">Whole cell</option><option value="head">Scanner and tool</option><option value="fixture">Fixture</option><option value="cabinet">Cabinet</option><option value="guard">Guard</option></select></div>
+<canvas id="model" aria-label="Rotatable assembly envelopes"></canvas><div class="controls"><label for="spin">Rotate</label><input id="spin" type="range" min="-180" max="180" value="25"><button id="reset">Reset</button></div><p id="count"></p>
+</article><article><div class="bar"><h2>Laser profile</h2><small>Exposure 3 of 5</small></div>
+<canvas id="profile" aria-label="Simulated transverse height return"></canvas>
+<p>Local height in mm across a 12 mm crop. The burst estimate uses all available returns.</p>
+<table id="detail"></table><p id="delay"></p></article></div>
+<section><div class="bar"><h2>Engineering records</h2><input id="search" type="search" placeholder="Filter records" aria-label="Filter records"></div>
+<nav><button data-name="phases" class="active">Phase register</button><button data-name="alarms">Fault injections</button><button data-name="boards">PCB checks</button></nav>
+<div id="table"></div></section><p>Scores describe the simulation. All physical measurements and approvals remain open.</p></main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id),stations=data.stations;
+function canvas(id,bg='#fff'){
+ const c=el(id),w=c.clientWidth,h=c.clientHeight,d=window.devicePixelRatio||1;
+ c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);g.fillStyle=bg;g.fillRect(0,0,w,h);return [g,w,h];
+}
+function chart(id,x,lines,mark){
+ const [g,w,h]=canvas(id),values=lines.flatMap(a=>a[0]),lo=Math.min(...values)-.03,hi=Math.max(...values)+.03,
+ X=v=>49+(v-x[0])/(x.at(-1)-x[0])*(w-70),Y=v=>h-23-(v-lo)/(hi-lo)*(h-35);
+ if(mark!==undefined){g.fillStyle='#f1f3f3';g.fillRect(X(185),6,X(193)-X(185),h-26)}
+ g.font='11px monospace';g.fillStyle='#587077';g.textAlign='right';
+ for(let i=0;i<4;i++){const v=lo+i*(hi-lo)/3;g.fillText(v.toFixed(2),45,Y(v)+3);g.fillStyle='#e3ecea';g.fillRect(49,Y(v),w-69,1);g.fillStyle='#587077'}
+ g.textAlign='center';for(let i=0;i<=4;i++){const v=x[0]+(x.at(-1)-x[0])*i/4;g.fillText(v.toFixed(1),X(v),h-4)}
+ for(const [a,color] of lines){g.strokeStyle=color;g.lineWidth=2;g.beginPath();a.forEach((v,i)=>{if(!i||x[i]-x[i-1]>1.1)g.moveTo(X(x[i]),Y(v));else g.lineTo(X(x[i]),Y(v))});g.stroke()}
+ if(mark!==undefined){g.fillStyle='#ce682c';g.fillRect(X(x[mark]),6,1,h-25);g.beginPath();g.arc(X(x[mark]),Y(lines.at(-1)[0][mark]),4,0,Math.PI*2);g.fill()}
+}
+function row(t,items,header=false){const tr=t.insertRow();for(const v of items){const td=document.createElement(header?'th':'td');td.textContent=v;tr.appendChild(td)}}
+function show(){
+ const k=+el('seek').value,r=stations[k],a=el('axis').value;
+ for(const [id,n] of Object.entries({pos:r.x,dy:r.review_y-r.scan_y,dz:r.review_z-r.scan_z,quality:r.confidence}))el(id).textContent=n.toFixed(id==='pos'?1:3);
+ el('index').textContent=(k+1)+' / 80';el('prev').disabled=!k;el('next').disabled=k===79;
+ chart('path',stations.map(r=>r.x),[['scan_','#637e96'],['review_','#087365']].map(([q,c])=>[stations.map(s=>s[q+a]),c]),k);
+ chart('profile',r.profile.map((_,j)=>j*.02-6),[[r.profile.map(n=>n*.001),'#087365']]);
+ const table=el('detail');table.replaceChildren();row(table,['Station '+r.station,'Y mm','Z mm'],true);
+ for(const [key,name] of [['scan','Scan'],['raw','Measured in model'],['review','Estimate'],['truth','Synthetic truth']])row(table,[name,r[key+'_y'].toFixed(4),r[key+'_z'].toFixed(4)]);
+ el('delay').textContent='Burst available after '+r.delay_ms.toFixed(1)+' ms';
+}
+function render(){
+ const [g,w,h]=canvas('model','#112c34'),a=el('spin').value*Math.PI/180,c=Math.cos(a),s=Math.sin(a),filter=el('group').value;
+ const palette={head:'#f8a363',fixture:'#e4c15e',cabinet:'#88cbd0',guard:'#6d8e98',carrier:'#ffa269',service:'#ffa269',fixed:'#6995a1',Y:'#79bcb1',XY:'#86c8bc',XYZ:'#cbdcdc'};
+ const blocks=data.parts.filter(r=>filter==='cell'||r[0]===filter).map(([group,id,...b])=>{
+ const points=Array.from({length:8},(_,k)=>{let x=b[k&1?3:0],y=b[k&2?4:1],z=b[k&4?5:2],d=x*s+z*c;return [x*c-z*s,-.94*y+.34*d,.34*y+.94*d]});
+ return {points,color:palette[group],group,depth:(points[0][2]+points[7][2])/2}
+ }).sort((a,b)=>a.depth-b.depth);
+ const pts=blocks.flatMap(b=>b.points),ranges=[0,1].map(j=>{const v=pts.map(p=>p[j]);return [Math.min(...v),Math.max(...v)]});
+ const scale=Math.min(...ranges.map(([lo,hi],i)=>([w,h][i]-32)/(hi-lo)));
+ g.translate(w/2,h/2);g.scale(scale,scale);g.translate(...ranges.map(([lo,hi])=>-(lo+hi)/2));g.lineWidth=.85/scale;
+ for(const {points:p,color,group} of blocks){g.strokeStyle=color;g.fillStyle=color;for(const ids of [[2,3,7,6],c>0?[4,5,7,6]:[0,1,3,2],s>0?[1,3,7,5]:[0,2,6,4]]){
+ g.beginPath();for(const k of ids)g.lineTo(...p[k].slice(0,2));g.closePath();g.globalAlpha=group==='guard'?.045:.15;g.fill();g.globalAlpha=.72;g.stroke()}}
+ el('count').textContent=blocks.length+' component bounds at the reference pose · '+data.assembly.roundtrip.toLocaleString('en-US')+' solids in the full STEP';
+}
+let tab='phases';
+function records(){
+ const filter=el('search').value.toLowerCase(),rows=data[tab].filter(r=>Object.values(r).join(' ').toLowerCase().includes(filter));
+ const t=document.createElement('table');t.createCaption().textContent=rows.length+' records · simulation and design review only';
+ const fields=Object.keys(data[tab][0]).filter(k=>k!=='evidence');
+ row(t,fields.map(k=>k.replaceAll('_',' ')),true);for(const r of rows)row(t,fields.map(k=>r[k]));el('table').replaceChildren(t)
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.name;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));el('search').value='';records()});
+el('search').oninput=records;el('prev').onclick=()=>{el('seek').stepDown();show()};el('next').onclick=()=>{el('seek').stepUp();show()};
+el('axis').onchange=el('seek').oninput=show;el('spin').oninput=el('group').onchange=render;
+el('reset').onclick=()=>{el('spin').value=25;render()};const m=el('model');let start;
+m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);start=[e.clientX,+el('spin').value]};
+m.onpointermove=e=>{if(m.hasPointerCapture(e.pointerId)){el('spin').value=start[1]+e.clientX-start[0];render()}};
+window.onresize=()=>{render();show()};show();render();records();
+</script></html>

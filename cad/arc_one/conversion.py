@@ -116,8 +116,8 @@ def generate():
     return parts
 
 
-def combined(parts, output, *, e24=False):
-    name = "E24" if e24 else "T30"
+def combined(parts, output, *, e24=False, master=None):
+    name = "M92" if master else ("E24" if e24 else "T30")
     with tempfile.TemporaryDirectory() as d, ZipFile(ARC) as z:
         path = Path(d) / "source.step"
         path.write_bytes(z.read("ArcOne Full Assembly.STEP"))
@@ -148,7 +148,12 @@ def combined(parts, output, *, e24=False):
         boxes = [bounds(s) for s in retained]
         added = {k: (s.translate(TIP), c) for k, (s, c) in parts.items()}
         report = OUT
-        if e24:
+        if master:
+            report, additions = master
+            if added.keys() & additions.keys():
+                raise ValueError("duplicate master reference")
+            added.update(additions)
+        elif e24:
             from .extension import OUT as study
             from .extension import carrier, panelboard, panels, stops
 
@@ -185,12 +190,12 @@ def combined(parts, output, *, e24=False):
                     obj = source[i]
                     volume = flag.intersect(obj).Volume() if overlap(bounds(flag), bounds(obj)) else 0
                     samples.append([dz, z_value, i, round(volume, 6)])
-        if not e24:
+        if not e24 and not master:
             write(OUT / "flag.csv", ["z_rebase_mm", "pilot_z_mm", "against", "overlap_mm3"], samples)
         target = Path(d) / f"OpenWeld-{name}-cell.step"
         a.export(str(target))
         n = len(cq.importers.importStep(str(target)).val().Solids())
-        if n != len(retained) + len(added):
+        if n != len(retained) + sum(len(s.Solids()) for s, _ in added.values()):
             raise ValueError(n)
         with ZipFile(output, "x", ZIP_DEFLATED) as archive:
             archive.write(target, target.name)

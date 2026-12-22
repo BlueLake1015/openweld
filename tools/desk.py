@@ -183,11 +183,57 @@ class Window:
         self.button(history, "Record service", self.service)
         self.button(history, "Export review JSON", self.export)
         self.button(history, "Refresh register", self.refresh)
+        reports = self.tab("Diagnostics")
+        row = ttk.Frame(reports)
+        row.pack(fill="x")
+        self.button(row, "Run summary", self.summary, "left")
+        self.button(row, "Compare last two revisions", self.compare, "left")
+        self.button(
+            row,
+            "Tracking dashboard",
+            lambda: webbrowser.open((OUT.parent / "product/dashboard.html").as_uri()),
+            "left",
+        )
+        self.summary_text = tk.Text(
+            reports, wrap="word", font=("DejaVu Sans Mono", 11), state="disabled"
+        )
+        self.summary_text.pack(expand=True, fill="both", pady=12)
         self.panel = RunPanel(self, self.tab("Run review"))
         self.refresh()
         self.show_points()
         self.describe(
             "Select a job to inspect it.\n\nIn the temporary demo, save a draft as designer. Switch to reviewer and review it. Then switch to operator and run a simulation.\n\nAll job numbers and faults are virtual. Export the history before closing a temporary demo."
+        )
+
+    def show_report(self, data):
+        self.summary_text.configure(state="normal")
+        self.summary_text.delete("1.0", "end")
+        self.summary_text.insert("end", json.dumps(data, indent=2, ensure_ascii=False))
+        self.summary_text.configure(state="disabled")
+
+    def summary(self):
+        from tools.desk_report import report
+
+        self.show_report(report(self.desk.db))
+
+    def compare(self):
+        key = self.selected()
+        rows = self.desk.recipes()
+        name = next(r["name"] for r in rows if r["id"] == key)
+        recent = [r for r in rows if r["name"] == name][:2]
+        if len(recent) != 2:
+            raise ValueError("This job needs two revisions to compare")
+        new, old = [json.loads(r["content"]) for r in recent]
+        self.show_report(
+            {
+                "job": name,
+                "revisions": [r["rev"] for r in reversed(recent)],
+                "changes": {
+                    k: {"previous": old.get(k), "latest": new.get(k)}
+                    for k in sorted(old.keys() | new.keys())
+                    if old.get(k) != new.get(k)
+                },
+            }
         )
 
     def tab(self, title):

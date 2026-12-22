@@ -80,7 +80,21 @@ def verify(full=False):
         moving = OUT.parent / "moving"
         run("buildup", ["clearance.json", "strips.csv"], moving)
         run("moving_page", ["inspect.html"], moving)
+        validation = OUT.parent / "validation"
+        run("joint_study", ["joint.csv", "visibility.csv", "distortion.csv"], validation)
+        run("burst_recorder", ["scan.owlat2", "follow.owlat2", "capture.csv"], validation)
+        run(
+            "release64",
+            ["materials.csv", "quotes.csv", "estimate.json", "phases.csv", "fmea.csv", "acceptance.csv"],
+            OUT.parent / "review",
+        )
+        run(
+            "cabinet_study",
+            ["loads.csv", "branches.csv", "pads.csv", "swaps.csv", "faults.csv", "thermal.csv"],
+            ROOT / "hardware/arc_one/cell/CAB3",
+        )
         if full:
+            run("coupled", ["coupled.json"], validation)
             run("moving_trial", ["scan.jsonl.gz", "follow.jsonl.gz", "motion.csv", "runs.json"], moving)
             run("variable_trial", ["controller.json", "trace.csv"], digital)
             run(
@@ -109,6 +123,7 @@ def verify(full=False):
                 "tests/test_moving.py",
                 "tests/test_moving_trial.py",
                 "tests/test_buildup.py",
+                "tests/test_review64.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

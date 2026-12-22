@@ -1,0 +1,18 @@
+id,scope,failure_mode,effect,review_owner,open_action,status
+V01,OW-MON,Header reversal,Feedback recorded incorrectly,Electrical,Pin and voltage budget comparison,OPEN
+V02,Digital feedback,Lost contact supply,Static indication masks disconnect,Controls,Independent loss of supply evidence,OPEN
+V03,Welder data,Wrong process image,Misread power source state,Controls,Confirm ordered variant and word order,OPEN
+V04,Optical calibration,Calibration drift,Biased seam location,Metrology,Withheld datums across field,OPEN
+V05,Registration,Mixed clocks,Correction applied at wrong station,Controls,Counter and time association test,OPEN
+V06,Mount,Unexpected buildup or loose support,Nozzle interference,Mechanical,Solid sweep and measured fit,OPEN
+V07,Controller,Queue starvation,Stale position request,Motion,Monitor worst delay across feed changes,OPEN
+V08,Safeguards,Common failure in final elements,Loss of independent stopping,Safety,Independent review of every required function,OPEN
+V09,Process hazards,Inadequate containment,Personnel exposure,Site,Site hazard assessment and verification,OPEN
+V10,Cabinet,Unknown loads or shared return,Heating or signal corruption,Electrical,Ratings bonding and thermal verification,OPEN
+V11,Tracking,Glare or missing root,False tracking or dropout,Vision,Blind test with labeled negatives,OPEN
+V12,Weld quality,Unqualified procedure,Unacceptable joint,Welding,Separate qualified procedure and inspection,OPEN
+V13,Duet Y endstops,Y pairing mismatch,Gantry skew,Motion,Resolve duplicate assignment and verify both channels,HOLD
+V14,OW-ISO,Output switch stuck,Unintended request,Electrical,Detached dummy fixture and independent failure tests,OPEN
+V15,Motion integration,Missed control deadline,Unbounded following error,Motion,Timing and latched stop evidence,OPEN
+V16,Encoder recorder,Encoder edges lost,Unreported displacement,Instrumentation,Compare counts to independent instrument,OPEN
+V17,OW-G01 coupon,Coupon datum error,Invalid calibration reference,Metrology,Independent geometry report,OPEN

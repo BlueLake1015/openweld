@@ -1,0 +1,37 @@
+phase,batch,packages,validation,evidence,remaining,release
+29,9,P08 P09,V06,cad/arc_one/service/C12.step,Chain selection and attachment interfaces,HOLD
+30,9,P03 P09,V06 V08 V09,cad/arc_one/service/G14-open.step,Hinge seats retention interlocks and site swing,HOLD
+31,9,P09 P24,V06,cad/arc_one/service/fit.csv,Measured preload slip and heat field,HOLD
+32,9,P09 P20,V06,cad/arc_one/service/beam.csv,Assembly stiffness and modal test,HOLD
+33,9,P08,V06,cad/arc_one/service/projection.csv,Sliding and threaded fits and full machine sweep,HOLD
+34,9,P09,V06,cad/arc_one/service/service.pdf,Manufacturing tolerances and final assembly approval,HOLD
+35,10,P03 P04 P05,V08 V10,hardware/arc_one/cell/OW-CAB3/OW-CAB3.kicad_sch,Site service bonding protection and drive circuits,HOLD
+36,10,P01 P05,V02 V10,hardware/arc_one/cell/CAB3/branches.csv,Connector selection conductor sizing and routes,HOLD
+37,10,P01 P02 P15,V01 V14 V16,hardware/arc_one/cell/CAB3/pads.csv,Manufacturer tolerance stack and first article,HOLD
+38,10,P04 P05 P35,V10,hardware/arc_one/cell/CAB3/thermal.csv,Losses cooling EMC and thermal test,HOLD
+39,10,P02 P05 P32,V02 V08 V14,hardware/arc_one/cell/CAB3/faults.csv,Independent diagnostics and fault evidence,HOLD
+40,10,P05 P10,V10,docs/results/review/materials.csv,Board approvals and field drawings,HOLD
+41,11,P17 P19 P33,V04 V11,docs/results/validation/external.json,Independent metric labels on installed equipment,HOLD
+42,11,P07 P17,V09 V11,docs/results/validation/tig.csv,Severe glare remains unresolved,HOLD
+43,11,P18,V11,docs/results/validation/visibility.csv,An invisible joint cannot be localized from a flat profile,HOLD
+44,11,P22 P23,V11,docs/results/validation/joint.csv,Real partial endpoints and tacks,HOLD
+45,11,P19 P20 P21,V04 V11,tools/joint_study.py,Rotating views and field calibration,HOLD
+46,11,P24,V06 V12,docs/results/validation/distortion.csv,Measured buildup and bow,HOLD
+47,12,P12 P20,V07 V15,motion/sim/stream.c,Mesa integration host deadlines and measured stopping,HOLD
+48,12,P01 P06 P11,V05 V13 V16,docs/results/validation/follow.owlat2,Motor currents actual screw lead switch pairing and independent encoders,HOLD
+49,12,P02 P15,V01 V02 V14 V16,firmware/latch/latch.h,Bench timing and hardware mapping,HOLD
+50,12,P14 P35,V03 V07 V15,docs/results/validation/coupled.json,Motion re-indexed and active PLC retained only in simulation,HOLD
+51,12,P13 P16,V05 V07,tools/coupled.py,SDK GSDML network transport and clock characterization,HOLD
+52,12,P16 P32,V07 V15,docs/results/validation/capture.csv,Hardware in the loop,HOLD
+53,13,P25,V07,tools/run_panel.py,Physical status and assessed controls,HOLD
+54,13,P26 P29,V04 V17,tools/desk.py,Physical teaching and measured extrinsics,HOLD
+55,13,P27,V07,tools/workflow.py,Qualified job lifecycle and review system,HOLD
+56,13,P25 P27,V07,tools/workflow.py,Site identity and independent authorization service,HOLD
+57,13,P28,V07,tools/desk_copy.py,Independent archival retention and restore audit,HOLD
+58,13,P30,V07,tools/review_bundle.py,Site installation and maintenance release,HOLD
+59,14,P10 P31,V06 V10,docs/results/review/materials.csv,Actual stock and procurement,HOLD
+60,14,P10,V10,docs/results/review/quotes.csv,Supplier quotes and stock conflicts,HOLD
+61,14,P03 P32,V08 V09,docs/results/review/fmea.csv,Team review and independent risk determination,HOLD
+62,14,P28 P36,V07 V15,docs/results/review/phases.csv,Acceptance owner and approved requirements,HOLD
+63,14,P32 P33 P34 P36,V08 V11 V12,docs/results/review/acceptance.csv,Factory site and process qualification,HOLD
+64,14,P30 P36,V07 V08 V10 V11 V12,tools/verify_station.py,All commissioning records unresolved,HOLD

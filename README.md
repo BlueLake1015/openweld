@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One engineering review · v64** · [Build guide and limitations](docs/build/20-engineering.md) · [Phases 29–64](docs/results/review/phases.csv) · [Mechanical drawings](cad/arc_one/service/service.pdf) · [Harness drawings](hardware/arc_one/cell/CAB3/harness.pdf) · [KiCad DC study](hardware/arc_one/cell/OW-CAB3/) · [Materials](docs/results/review/materials.csv)
+
+The desktop now supports variable-feed simulation with LinuxCNC offset planners. Image experiments found severe glare sensitivity. Extra buildup and bow can cause interference even on the revised trajectory. All 17 commissioning records remain unresolved.
+
 **Arc One moving profile review · v28** · [Guide](docs/build/19-moving.md) · [Offline inspector](docs/results/moving/inspect.html) · [Controller trials](docs/results/moving/runs.json) · [Clearance study](docs/results/moving/clearance.json) · [STEP comparisons](cad/arc_one/buildup/)
 
 Download the inspector and open it locally to compare 950 simulated exposures across the reference and follow passes. The original three-pass path intersects a modeled 3 mm buildup. An alternative path is included for review. All commissioning holds remain in place.

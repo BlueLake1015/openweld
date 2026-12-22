@@ -1,0 +1,28 @@
+{
+  "machine_release": false,
+  "purchase_authorized": false,
+  "complete_cell_cost": null,
+  "catalog_net_eur_by_scope": {
+    "cell": {
+      "lines": 33,
+      "unpriced": 27,
+      "catalog_subtotal": "2196.83"
+    },
+    "bench": {
+      "lines": 20,
+      "unpriced": 18,
+      "catalog_subtotal": "12.09"
+    },
+    "mechanical": {
+      "lines": 33,
+      "unpriced": 33,
+      "catalog_subtotal": "0"
+    },
+    "alternative drive": {
+      "lines": 3,
+      "unpriced": 3,
+      "catalog_subtotal": "0"
+    }
+  },
+  "basis": "Inherited catalog examples only. Do not sum alternative scopes or add board details to assembled cards."
+}

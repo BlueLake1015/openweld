@@ -1,0 +1,266 @@
+level,assembly,scope_or_ref,quantity,description,cost_basis,note
+equipment,GAN1,cell,1,6e87e99,quote,See source-bom.csv for modeled occurrences. Exclude hose clamps and donor welder and original substrate. Exclude replacement motors and separately costed mechanical parts
+equipment,IPC1,cell,1,UNO-2484G-7531AE,quote,Check current supply storage Linux support real-time jitter and mounting
+equipment,CNC1,cell,1,7I95T,quote,https://www.welectron.com/Mesa-Electronics-7i95T-6-Axis-STEP-DIR-Encoder-Ethernet-Controller_1
+equipment,D1-D4,cell,4,EM542S,quote,https://www.damencnc.com/en/advanced-digital-stepper-drive-em542s-50v-4-2a-2phase/a3685
+equipment,BUF1-4,bench,4,OW-PD2 A,quote,Dummy loads only. Qualify supply bias transients output loading and timing
+equipment,ENC1-4,cell,4,QUANTiC digital resolution X termination D,quote,Check IP40 protection clocked output cable loss alarm and order code
+equipment,LS1-4,cell,4,D2VW-01L2-2M-AQ,quote,Confirm supply availability contact current overtravel mounting and broken wire response
+equipment,PS1,cell,1,iWave 300i DC automated,quote,https://www.fronius.com/en/welding/products/robotic-welding/iwave-automated
+equipment,IF1,cell,1,RI FB PRO/i + RI MOD/i CC ProfiNet,quote,Confirm GSDML revision configuration module scope and licensing
+equipment,PLC1,cell,1,6ES7214-1AG40-0XB0,quote,https://www.elektromax24.de/siemens-zentralbaugruppe-6es7214-1ag40-0xb0
+equipment,T1,cell,1,TTB 450i W R straight study,quote,TTB 450i W R straight 300 mm study. Confirm exact coupling nozzle stickout and model
+equipment,CB1,cell,1,CrashBox/i TIG/PAP,quote,CrashBox/i TIG/PAP family dimensions only. No selection or confirmed mounting
+equipment,GAS1,cell,1,Unspecified,quote,Process and local supplier review
+equipment,S1,cell,1,LLT3000-25/BL,quote,LLT3000-25/BL scanner envelope
+equipment,SYNC1,cell,1,Exposure ID source,quote,Pico records only. Physical latch source and conditioner missing
+equipment,SR1,cell,1,772100,quote,https://www.demir-int.com/en/manufacturer/pilz/plc-processors/496465/pilz-pnoz-m-b0-ident.no.-772100
+equipment,SAFE1,cell,1,Unspecified,quote,Risk-based evaluation and stopping tests
+equipment,ZB1,cell,1,Unspecified,quote,Loaded axis and loss of power characterization
+equipment,EX1,cell,1,Unspecified,quote,Site airflow and occupational review
+equipment,CAB1,cell,1,CAB2 layout in CAB1 shell,quote,Excludes separately listed XD and XE terminals and rail
+equipment,AUX1,cell,1,NDR-120-24,quote,https://www.ibv-becker.de/mean-well-ndr-120-24-netzteil-24-v/dc-5-a-120-w
+equipment,AUX2,cell,1,HDR-30-5,quote,https://www.fortec-power.de/Mean-Well-HDR-30-5-Step-Shape-Hutschienennetzteil-DIN-Rail-85-264VAC-5V-3A
+equipment,DRVPS,cell,1,Unspecified,quote,Actual motor and brake measurements needed
+equipment,ELEC1,cell,1,Unspecified,quote,Site electrical study
+equipment,S03,mechanical,1,S03,quote,Confirm frame and retention at 60 mm lead
+equipment,S04,mechanical,1,S04,quote,Verify optical performance
+equipment,S05,mechanical,1,S05,quote,Check service access
+equipment,S06,mechanical,1,Unspecified,quote,Air knife remains a space reservation
+equipment,G01,bench,1,OW-G01,quote,cad/arc_one/out/OW-G01.step
+equipment,FX1,bench,1,FX-riser,quote,cad/arc_one/cell/FX-riser.step
+equipment,FB1-FB2,bench,2,a90f2dd,quote,See aggregated parts
+equipment,OW-RX4,bench,2,Rev A,quote,Separate buffered signals only. No connection to Mesa encoder ports
+equipment,OW-SUP,bench,1,Rev A,quote,Alternative to OW-MON
+equipment,OW-ISO,bench,1,Rev A,quote,No connection to OW-SUP
+equipment,MC1-MC2,bench,2,SC0917,quote,https://www.welectron.com/Raspberry-Pi-Pico-H
+equipment,FIX1,bench,1,Unspecified,quote,Verify independent test signals
+equipment,SC-X,cell,1,RTLC40 and FASTRACK,quote,Survey end clearances travel and end covers
+equipment,SC-Y,cell,2,RTLC40 and FASTRACK,quote,Survey end clearances travel and end covers
+equipment,SC-Z,cell,1,RTLC40 and FASTRACK,quote,Survey end clearances travel and end covers
+equipment,E10,mechanical,4,E10,quote,Gantry mating brackets fasteners and protection pending
+equipment,XT1-4,cell,4,OW-FB4 boundary,quote,Alarm receiver and distribution design pending
+equipment,XT5,cell,1,OW-FB4 boundary,quote,Branch protection and terminal hardware pending
+equipment,F10,mechanical,1,F10 base only,quote,F10C assembly. Remaining items quoted separately
+equipment,F11,mechanical,2,F11,quote,Machine matched pair after stack measurement
+equipment,F12,mechanical,1,F12B modified deck,quote,Replaces F12. Includes four F17 pilot bores
+equipment,F13,mechanical,2,F13,quote,Confirm load distribution on 1 mm sheet
+equipment,F14,mechanical,2,F14,quote,Select fit and retention
+equipment,F15,mechanical,4,M8 x 80,quote,Check grip thread head grade and seat
+equipment,F16,mechanical,4,M6 x 20,quote,Check grip thread head grade and seat
+equipment,CP1,bench,2,AISI 304,quote,No weld procedure approval
+equipment,M1-4,alternative drive,4,23HS22-2804S,quote,https://www.omc-stepperonline.com/download/23HS22-2804S.pdf
+equipment,M01,alternative drive,12,M01,quote,Confirm axial datum insertion minimum fastener length and stiffness
+equipment,M02,alternative drive,12,M5 candidate,quote,Verify actual front flange grip and available length
+equipment,AUX3,bench,1,4.85 V regulated test source,quote,Test tolerance and sequencing. Never parallel other supply outputs
+equipment,OW-LAT,bench,1,Rev A,quote,Replaces the original two-axis recorder fixture for this test
+equipment,LAT-IO,bench,1,Conditioner,quote,Condition all inputs and verify source tracking in isolation
+equipment,OW-EA4,bench,1,Rev A,quote,Simulated input and 5 V scope output only
+equipment,OW-SIM,bench,1,Rev A,quote,Mutually exclusive with other latch signal sources
+equipment,MC3,bench,1,SC0917,quote,https://www.welectron.com/Raspberry-Pi-Pico-H
+equipment,B20,bench,1,B20,quote,Nominal insulating plate only
+equipment,B21,bench,8,6 OD x 10,quote,M3 fasteners and stack selection pending
+equipment,B22,bench,5,2.54 mm pitch,quote,Three five-way and two three-way. Verify orientation strain relief and loading
+equipment,S07,mechanical,1,S07,quote,60 mm assembly
+equipment,IPCPS,cell,1,96PSA-A150W24T2,quote,Verify scope of supply mains lead mounting connectors and thermal limits
+equipment,T30,mechanical,1,T30,quote,Spine with 12 bores
+equipment,T31,mechanical,1,T31,quote,Upper shelf blank awaiting insulated OEM flange and retention
+equipment,T32,mechanical,1,T32,quote,Scanner carrier at 60 mm lead only
+equipment,T33,mechanical,4,T33,quote,110 mm posts for scanner plate
+equipment,T34,mechanical,4,T34,quote,20 mm seats at extrusion
+equipment,T35,mechanical,4,T35,quote,Spine to extrusion fastener sets. Match slots and check grip
+equipment,T36,mechanical,4,T36,quote,Shelf fastener sets and insulation
+equipment,T37,mechanical,4,T37,quote,Through fastener sets across T33 posts
+equipment,T38,mechanical,1,T38,quote,OEM retention insulation and hose support kit
+equipment,F17,mechanical,2,F17C,quote,Relieved stop replaces F17. Check allowance against fixture study
+equipment,F18,mechanical,4,stop fastener set,quote,Provisional M4 pattern. Confirm engagement
+equipment,G11,mechanical,1,right cover,quote,"Material, access and frame confirmation"
+equipment,G12,mechanical,2,front leaf,quote,"Mirrored. Resolve hinge, middle rail and light containment"
+equipment,G13,mechanical,8,leaf backing plate,quote,Fastening and retention design pending
+equipment,G14,mechanical,1,G14 access kit,quote,Eight provisional pivot sets and two handles. Frame interfaces pending
+equipment,C10,mechanical,1,X carrier,quote,Envelope only. Verify hose bend and fill
+equipment,C11,mechanical,2,carrier plates,quote,Check end link and support geometry
+equipment,C12,mechanical,1,C12 service kit,quote,Two trays and two loops. End pads separate. Frame attachments and X supports pending
+equipment,XD,cell,16,command positions,quote,Signal qualification required
+equipment,XE,cell,16,feedback positions,quote,Signal qualification required
+equipment,XR,cell,1,330 mm rail space,quote,Profile and fasteners unresolved
+equipment,OW-B22,bench,2,Rev A detached inspection card,quote,Quote as assembled pair priced per card
+equipment,C13,mechanical,4,End pad,quote,Y and Z service concepts
+equipment,XP,cell,9,CAB3 branch boundaries,quote,No selected protection or terminals. Exclude from CAB1 quote
+equipment,G15,mechanical,1,Jamb attachment set,quote,Exclude from G14 quote. Seat retention and door stops unresolved
+donor,GAN1,T30 occurrence,1,0.050aluminum,reference only,review
+donor,GAN1,T30 occurrence,2,1_2.PRT.stp,reference only,reference only
+donor,GAN1,T30 occurrence,0,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",reference only,excluded in T30
+donor,GAN1,T30 occurrence,0,AS 1420 - 1973 - M5 x 14.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,1,Aluminum Back Plate,reference only,review
+donor,GAN1,T30 occurrence,0,Bottom Sleeve.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,2,Bottom V-Slot 40x40x1100 Linear Rail,reference only,check measured length
+donor,GAN1,T30 occurrence,2,Bottom V-Slot 40x40x1200 Linear Rail,reference only,check measured length
+donor,GAN1,T30 occurrence,0,Build Platform,reference only,excluded in T30
+donor,GAN1,T30 occurrence,39,Cast Corner Bracket,reference only,review
+donor,GAN1,T30 occurrence,0,Collar.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,0,Copper Tube_6 in,reference only,excluded in T30
+donor,GAN1,T30 occurrence,1,Duet3D-6HC-Simplified,reference only,reference only
+donor,GAN1,T30 occurrence,1,Electronics Panel,reference only,review
+donor,GAN1,T30 occurrence,2,EnclosureWeldScreen,reference only,review
+donor,GAN1,T30 occurrence,1,FAN_4715KL40WB30_2.PRT.stp,reference only,reference only
+donor,GAN1,T30 occurrence,0,Fixed Tubing.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,4,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,reference only,review
+donor,GAN1,T30 occurrence,2,Hex Nut,reference only,review
+donor,GAN1,T30 occurrence,0,Hose Clamp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,1,Leadscrew - T8x4 - 800mm,reference only,description conflict
+donor,GAN1,T30 occurrence,1,Leadscrew - T8x4 - 810mm,reference only,description conflict
+donor,GAN1,T30 occurrence,2,Leadscrew - T8x4 - 960mm,reference only,description conflict
+donor,GAN1,T30 occurrence,4,Leadscrew Nut Block - T8x4 - Anti Backlash,reference only,description conflict
+donor,GAN1,T30 occurrence,4,Linear Rail - MGN12R - 700mm_700mm,reference only,description conflict
+donor,GAN1,T30 occurrence,2,Linear Rail - MGN12R 800mm_800mm,reference only,description conflict
+donor,GAN1,T30 occurrence,12,Linear Rail Guide - MGN12H,reference only,description conflict
+donor,GAN1,T30 occurrence,2,Middle V-Slot 40x40x1100 Linear Rail,reference only,check measured length
+donor,GAN1,T30 occurrence,2,Middle V-Slot 40x40x1200 Linear Rail,reference only,check measured length
+donor,GAN1,T30 occurrence,4,Mount Plate - Nema 23 - 6.35mm Modified,reference only,review
+donor,GAN1,T30 occurrence,2,Mount Plate - Nema 23 - Stock OpenBuilds,reference only,review
+donor,GAN1,T30 occurrence,1,NEW Duet3D-6HC-MountingBracket,reference only,reference only
+donor,GAN1,T30 occurrence,30,Nut - M5 - Nylock,reference only,review
+donor,GAN1,T30 occurrence,0,Nylon Insert Lock Nut M5.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,1,P1.PRT.stp,reference only,reference only
+donor,GAN1,T30 occurrence,1,P2.PRT.stp,reference only,reference only
+donor,GAN1,T30 occurrence,8,Radial Ball Bearing 8 x 16 x 5 mm,reference only,review
+donor,GAN1,T30 occurrence,16,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,reference only,review
+donor,GAN1,T30 occurrence,176,Screw - M3 x 9 mm - Socket Head Cap_9 mm,reference only,review
+donor,GAN1,T30 occurrence,32,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,reference only,review
+donor,GAN1,T30 occurrence,8,Screw - M5 - Low Profile_M5 x 14,reference only,review
+donor,GAN1,T30 occurrence,24,Screw - M5 - Low Profile_M5 x 20,reference only,review
+donor,GAN1,T30 occurrence,36,Screw - M5 - Low Profile_M5 x 35,reference only,review
+donor,GAN1,T30 occurrence,24,Screw - M5 - Low Profile_M5 x 55,reference only,review
+donor,GAN1,T30 occurrence,8,Screw - M5 - Low Profile_M5 x 60,reference only,review
+donor,GAN1,T30 occurrence,12,Screw - M5 - Low Profile_M5 x 65,reference only,review
+donor,GAN1,T30 occurrence,64,Screw - M5 - Low Profile_M5 x 8,reference only,review
+donor,GAN1,T30 occurrence,16,Shaft Lock Collar 8mm - 14 x 7 mm,reference only,review
+donor,GAN1,T30 occurrence,32,Spacer - M3 - 6 x 6 mm,reference only,review
+donor,GAN1,T30 occurrence,16,Spacer - M5 - 6 x 10 mm,reference only,review
+donor,GAN1,T30 occurrence,12,Spacer - M5 - 6 x 40 mm,reference only,review
+donor,GAN1,T30 occurrence,4,Stepper Motor - Nema 23,reference only,reference only
+donor,GAN1,T30 occurrence,2,Stud 3in,reference only,review
+donor,GAN1,T30 occurrence,2,T-Nut,reference only,review
+donor,GAN1,T30 occurrence,1,T-Slot Table,reference only,review
+donor,GAN1,T30 occurrence,1,TN_1_1_1.PRT.stp,reference only,reference only
+donor,GAN1,T30 occurrence,176,Tee Nut - M3,reference only,review
+donor,GAN1,T30 occurrence,73,Tee Nut - M5,reference only,review
+donor,GAN1,T30 occurrence,8,Thrust Bearing - 8 x 16 x 5 mm,reference only,review
+donor,GAN1,T30 occurrence,2,Top V-Slot 40x40x1100 Linear Rail,reference only,check measured length
+donor,GAN1,T30 occurrence,2,Top V-Slot 40x40x1200 Linear Rail,reference only,check measured length
+donor,GAN1,T30 occurrence,0,Top sleeve.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,4,V-Slot 20x40x1000 Linear Rail,reference only,review
+donor,GAN1,T30 occurrence,1,V-Slot 20x40x750 Linear Rail,reference only,review
+donor,GAN1,T30 occurrence,2,V-Slot 20x80x750 Linear Rail,reference only,review
+donor,GAN1,T30 occurrence,4,V-Slot 40x40x1600 Linear Rail,reference only,check measured length
+donor,GAN1,T30 occurrence,4,V-Slot 40x40x825 Linear Rail,reference only,review
+donor,GAN1,T30 occurrence,4,V-Slot 40x40x825 Linear Rail - Assembly Holes,reference only,review
+donor,GAN1,T30 occurrence,1,VacuumMount,reference only,review
+donor,GAN1,T30 occurrence,100,Washer 15 x 5 x 2,reference only,review
+donor,GAN1,T30 occurrence,0,Welder Face.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,0,Welder Sheath Bottom V6.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,0,Welder Sheath Top V6.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,0,Welder Tip.stp,reference only,excluded in T30
+donor,GAN1,T30 occurrence,1,X - Y Mounting Plate_LH,reference only,review
+donor,GAN1,T30 occurrence,1,X - Y Mounting Plate_RH,reference only,review
+donor,GAN1,T30 occurrence,2,X - Z Mount Plate,reference only,review
+donor,GAN1,T30 occurrence,1,_S___S_O_S_JL.PRT.stp,reference only,reference only
+donor,GAN1,T30 occurrence,2,end hold down short,reference only,review
+donor,GAN1,T30 occurrence,3,limitSwitch,reference only,review
+donor,GAN1,T30 occurrence,1,limitSwitchReversed,reference only,review
+donor,GAN1,T30 occurrence,1,limitSwitchSpacer,reference only,review
+donor,GAN1,T30 occurrence,3,limitSwitchWasher,reference only,review
+donor,GAN1,T30 occurrence,1,power box mount,reference only,review
+donor,GAN1,T30 occurrence,2,step block medium,reference only,review
+donor,GAN1,T30 occurrence,2,x limit switch standoff,reference only,review
+donor,GAN1,T30 occurrence,1,y-axis drag chain mount,reference only,review
+donor,GAN1,T30 occurrence,1,z-axis drag chain bracket,reference only,review
+donor,GAN1,T30 occurrence,1,z-limit switch mount,reference only,review
+board,OW-RX4 x2,J9 J5 J6 J7 J8,10,LOGIC,included in board,H2 REVIEW
+board,OW-RX4 x2,J10,2,FIELD,included in board,H2 REVIEW
+board,OW-RX4 x2,U1 U2 U3 U4,8,ISO1430DWR,included in board,SO16 REVIEW
+board,OW-RX4 x2,J1 J2 J3 J4,8,FIELD,included in board,H3 REVIEW
+board,OW-RX4 x2,R1 R2 R3 R4,8,33R,included in board,RC REVIEW
+board,OW-RX4 x2,R5 R6 R7 R8,0,120R DNP,included in board,RT DNP
+board,OW-RX4 x2,C1 C2 C3 C4 C5 C6 C7 C8,16,100n,included in board,CV REVIEW
+board,OW-SUP,J3,1,PICO LEFT,included in board,H20 REVIEW
+board,OW-SUP,J4,1,PICO RIGHT,included in board,H20 REVIEW
+board,OW-SUP,J1,1,FEEDBACK A,included in board,H6 REVIEW
+board,OW-SUP,J2,1,FEEDBACK B,included in board,H5 REVIEW
+board,OW-SUP,J6,1,TOUCH TEST,included in board,H2 REVIEW
+board,OW-SUP,J5,1,TEST ONLY,included in board,H4 REVIEW
+board,OW-SUP,R1 R2,0,DNP,included in board,RC DNP
+board,OW-SUP,J7,1,LOGIC PROBE,included in board,H7 REVIEW
+board,OW-SUP,J8,1,V TEST,included in board,H2 REVIEW
+board,OW-SUP,R3 R5 R7,3,10k,included in board,RC REVIEW
+board,OW-SUP,R4 R6 R8,3,15k,included in board,RV REVIEW
+board,OW-SUP,C1 C2 C3,3,100n,included in board,CV REVIEW
+board,OW-SUP,J9,1,SUP TEST,included in board,H2 REVIEW
+board,OW-SUP,J10,1,I TEST,included in board,H2 REVIEW
+board,OW-ISO,J1,1,3V3 FIXTURE,included in board,Header4 REVIEW
+board,OW-ISO,C1,1,100n,included in board,Film REVIEW
+board,OW-ISO,R1 R4,2,47k,included in board,Axial REVIEW
+board,OW-ISO,R2 R5,2,4k7,included in board,Axial REVIEW
+board,OW-ISO,R3 R6,2,270R,included in board,Axial REVIEW
+board,OW-ISO,Q1 Q3 Q2 Q4,4,DMG2302UK,included in board,SOT23 REVIEW
+board,OW-ISO,U1 U2,2,AQY212EH,included in board,DIP4 REVIEW
+board,OW-ISO,J2,1,TEST A,included in board,Header2 REVIEW
+board,OW-ISO,J3,1,TEST B,included in board,Header2 REVIEW
+board,OW-PD2 x4,J5,4,SUPPLY,included in board,H2 REVIEW
+board,OW-PD2 x4,J1,4,STEP IN,included in board,H3 REVIEW
+board,OW-PD2 x4,U1 U2,8,THVD1450DR,included in board,SO8 REVIEW
+board,OW-PD2 x4,C1 C2,8,100n,included in board,CV REVIEW
+board,OW-PD2 x4,R1 R4,8,680R,included in board,RC REVIEW
+board,OW-PD2 x4,R2 R5,8,47k,included in board,RV REVIEW
+board,OW-PD2 x4,Q1 Q2,8,AO3401A,included in board,PMOS REVIEW
+board,OW-PD2 x4,R3 R6,8,1k,included in board,RV REVIEW
+board,OW-PD2 x4,J3,4,STEP LOAD,included in board,H2 REVIEW
+board,OW-PD2 x4,J2,4,DIR IN,included in board,H3 REVIEW
+board,OW-PD2 x4,J4,4,DIR LOAD,included in board,H2 REVIEW
+board,OW-LAT,J1,1,PICO LEFT,included in board,H20 REVIEW
+board,OW-LAT,J2,1,PICO RIGHT,included in board,H20 REVIEW
+board,OW-LAT,J3,1,RX A,included in board,H5 REVIEW
+board,OW-LAT,R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R13 R14 R16 R15,16,1k,included in board,RC REVIEW
+board,OW-LAT,J4,1,RX B,included in board,H5 REVIEW
+board,OW-LAT,J5,1,SYNC,included in board,H5 REVIEW
+board,OW-LAT,J6,1,ID L,included in board,H3 REVIEW
+board,OW-LAT,J7,1,ID H,included in board,H3 REVIEW
+board,OW-EA4,J9,1,5V,included in board,H2 REVIEW
+board,OW-EA4,J1,1,X IN,included in board,H2 REVIEW
+board,OW-EA4,J5,1,X OUT,included in board,H2 REVIEW
+board,OW-EA4,U1 U2 U3 U4,4,TLV1701AIDBVR,included in board,DBV5 REVIEW
+board,OW-EA4,R1 R3 R5 R6 R8 R10 R11 R13 R15 R16 R18 R20,12,4k7,included in board,RV REVIEW
+board,OW-EA4,R2 R7 R12 R17,4,1k8,included in board,RV REVIEW
+board,OW-EA4,R4 R9 R14 R19,4,100R,included in board,RC REVIEW
+board,OW-EA4,C1 C2 C3 C4 C5 C6 C7 C8,8,100n,included in board,CV REVIEW
+board,OW-EA4,J2,1,Y1 IN,included in board,H2 REVIEW
+board,OW-EA4,J6,1,Y1 OUT,included in board,H2 REVIEW
+board,OW-EA4,J3,1,Y2 IN,included in board,H2 REVIEW
+board,OW-EA4,J7,1,Y2 OUT,included in board,H2 REVIEW
+board,OW-EA4,J4,1,Z IN,included in board,H2 REVIEW
+board,OW-EA4,J8,1,Z OUT,included in board,H2 REVIEW
+board,OW-SIM,J1,1,PICO LEFT,included in board,H20 REVIEW
+board,OW-SIM,J2,1,PICO RIGHT,included in board,H20 REVIEW
+board,OW-SIM,J3,1,TEST A,included in board,H5 REVIEW
+board,OW-SIM,R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R13 R14 R16 R15,16,1k,included in board,RC REVIEW
+board,OW-SIM,J4,1,TEST B,included in board,H5 REVIEW
+board,OW-SIM,J5,1,SYNC,included in board,H5 REVIEW
+board,OW-SIM,J6,1,ID L,included in board,H3 REVIEW
+board,OW-SIM,J7,1,ID H,included in board,H3 REVIEW
+board,FB1-FB2,C35,2,10uF,included in board,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder UPSTREAM
+board,FB1-FB2,"C36,C37,C38",6,100nF,included in board,C_0603_1608Metric_Pad1.08x0.95mm_HandSolder UPSTREAM
+board,FB1-FB2,D5,2,SM712 (RS485 surge),included in board,SOT-23 UPSTREAM
+board,FB1-FB2,J4,2,Digital in 24 V,included in board,"PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal UPSTREAM"
+board,FB1-FB2,J5,2,Current clamps,included in board,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal UPSTREAM"
+board,FB1-FB2,J6,2,RS485,included in board,"PhoenixContact_MC_1,5_3-G-3.81_1x03_P3.81mm_Horizontal UPSTREAM"
+board,FB1-FB2,J8,2,To MCU,included in board,PinHeader_1x12_P2.54mm_Vertical UPSTREAM
+board,FB1-FB2,"R23,R24,R25,R26",8,4.7k 0.5W,included in board,R_1206_3216Metric_Pad1.30x1.75mm_HandSolder UPSTREAM
+board,FB1-FB2,"R27,R28,R29,R30,R33,R34,R37",14,10k,included in board,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder UPSTREAM
+board,FB1-FB2,"R31,R32",4,33R burden,included in board,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder UPSTREAM
+board,FB1-FB2,"R35,R36",4,1k,included in board,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder UPSTREAM
+board,FB1-FB2,R38,2,120R term,included in board,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder UPSTREAM
+board,FB1-FB2,U8,2,TLP290-4,included in board,SOP-16_4.55x10.3mm_P1.27mm UPSTREAM
+board,FB1-FB2,U9,2,MAX3485,included in board,SOIC-8_3.9x4.9mm_P1.27mm UPSTREAM
+board,OW-B22 x2,J6 J16 J7 J17,8,2.54 mm header,included in board,H3 REVIEW
+board,OW-B22 x2,J3 J13 J4 J14 J5 J15,12,2.54 mm header,included in board,H5 REVIEW

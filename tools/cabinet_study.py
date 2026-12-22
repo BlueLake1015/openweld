@@ -1,9 +1,11 @@
 """CAB3 supply sensitivities and detached wiring evidence. No power connections."""
 
 # SPDX-License-Identifier: Apache-2.0
+import argparse
 import math
 import re
 from itertools import combinations, product
+from pathlib import Path
 
 from hardware.arc_one.cell.allocation import BANKS, branches
 from tools.terminal_review import CELL, read, schedule, write
@@ -148,4 +150,6 @@ def generate(out=OUT):
 
 
 if __name__ == "__main__":
-    generate()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, default=OUT)
+    generate(p.parse_args().out)

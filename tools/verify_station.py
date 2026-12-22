@@ -4,6 +4,7 @@
 import argparse
 import gzip
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -12,11 +13,30 @@ from pathlib import Path
 from tools.station_trial import OUT, ROOT
 
 
+def same_geometry(left, right):
+    """Allow only sub-picometre float variation across BLAS implementations."""
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(
+            same_geometry(value, right[k]) for k, value in left.items()
+        )
+    if isinstance(left, list):
+        return len(left) == len(right) and all(
+            same_geometry(x, y) for x, y in zip(left, right, strict=True)
+        )
+    if isinstance(left, float):
+        return abs(left - right) <= 1e-12
+    return left == right
+
+
 def verify(full=False):
     checks = []
 
     def execute(*args):
-        subprocess.run(args, cwd=ROOT, check=True)
+        env = os.environ.copy()
+        env["PATH"] = str(Path(sys.executable).parent) + os.pathsep + env["PATH"]
+        subprocess.run(args, cwd=ROOT, check=True, env=env)
 
     with tempfile.TemporaryDirectory() as directory:
         folder = Path(directory)
@@ -29,7 +49,10 @@ def verify(full=False):
                 left, right = (dest / filename).read_bytes(), (files / filename).read_bytes()
                 if filename.endswith(".gz"):
                     left, right = gzip.decompress(left), gzip.decompress(right)
-                if left != right:
+                if left != right and not (
+                    filename in {"curve-review.json", "path.json", "curve.json.gz", "fiducials.json"}
+                    and same_geometry(json.loads(left), json.loads(right))
+                ):
                     raise ValueError(f"{filename} differs from recorded evidence")
                 checks.append(filename)
 

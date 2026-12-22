@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One digital engineering review · v24** · [Guide and limits](docs/build/18-digital.md) · [Interactive gantry replay](docs/results/digital/twin.html) · [Assembly and placement drawings](cad/arc_one/extension/E24.pdf) · [CAD](cad/arc_one/extension/) · [KiCad](hardware/arc_one/cell/README.md) · [Equipment](docs/results/digital/equipment.csv) · [Phase coverage](docs/results/digital/coverage.csv)
+
+Download the replay and open it locally to compare variable-feed tracking and two three-layer plans. The controller and sensor inputs are simulated. All commissioning holds remain in place.
+
 **Arc One station review · v9–v12** · [Build and operation](docs/build/16-station.md) · [Offline results](docs/results/station/station.html) · [Software acceptance and remaining evidence](docs/build/17-acceptance.md) · [Priorities](docs/results/priorities.csv)
 
 The dry station connects paired scan observations, four simulated encoders, Y/Z corrections and a virtual process PLC. The Linux desktop manages review jobs and local histories. Download the HTML to inspect the coupled trials and the separate curved-seam study without a build. No physical machinery is needed for either demonstration. The 17 commissioning checks remain unresolved.

@@ -116,12 +116,13 @@ def generate():
     return parts
 
 
-def combined(parts, output):
+def combined(parts, output, *, e24=False):
+    name = "E24" if e24 else "T30"
     with tempfile.TemporaryDirectory() as d, ZipFile(ARC) as z:
         path = Path(d) / "source.step"
         path.write_bytes(z.read("ArcOne Full Assembly.STEP"))
         source = cq.importers.importStep(str(path)).val().Solids()
-        a = cq.Assembly(name="T30-cell")
+        a = cq.Assembly(name=name + "-cell")
         records = read(OUT / "source-solids.csv")
         groups = {k: [] for k in ("fixed", "Y", "XY", "XYZ")}
         for i, (obj, r) in enumerate(zip(source, records, strict=True)):
@@ -146,10 +147,21 @@ def combined(parts, output):
         retained = [s for group in groups.values() for s in group]
         boxes = [bounds(s) for s in retained]
         added = {k: (s.translate(TIP), c) for k, (s, c) in parts.items()}
-        added.update({k: (world(s), c) for k, (s, c) in fixture().items()})
-        added.update(cabinet())
+        report = OUT
+        if e24:
+            from .extension import OUT as study
+            from .extension import carrier, panelboard, panels, stops
+
+            report = study
+            for batch in (stops(), panelboard(), panels(), carrier()):
+                if added.keys() & batch.keys():
+                    raise ValueError("duplicate assembly part")
+                added.update(batch)
+        else:
+            added.update({k: (world(s), c) for k, (s, c) in fixture().items()})
+            added.update(cabinet())
         hits = pair_check(added)
-        indices = [i for i in range(len(source)) if grouping(i) != "removed"]
+        indices = [i for g in groups for i in range(len(source)) if grouping(i) == g]
         for n, (s, c) in added.items():
             bb = bounds(s)
             for i, b in enumerate(boxes):
@@ -173,8 +185,9 @@ def combined(parts, output):
                     obj = source[i]
                     volume = flag.intersect(obj).Volume() if overlap(bounds(flag), bounds(obj)) else 0
                     samples.append([dz, z_value, i, round(volume, 6)])
-        write(OUT / "flag.csv", ["z_rebase_mm", "pilot_z_mm", "against", "overlap_mm3"], samples)
-        target = Path(d) / "OpenWeld-T30-cell.step"
+        if not e24:
+            write(OUT / "flag.csv", ["z_rebase_mm", "pilot_z_mm", "against", "overlap_mm3"], samples)
+        target = Path(d) / f"OpenWeld-{name}-cell.step"
         a.export(str(target))
         n = len(cq.importers.importStep(str(target)).val().Solids())
         if n != len(retained) + len(added):
@@ -190,7 +203,7 @@ def combined(parts, output):
             "source_shift_mm": SHIFT,
             "nominal_tip_mm": TIP,
         }
-        (OUT / "assembly.json").write_text(json.dumps(summary, indent=2) + "\n")
+        (report / "assembly.json").write_text(json.dumps(summary, indent=2) + "\n")
         print(summary)
 
 

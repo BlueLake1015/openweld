@@ -65,3 +65,15 @@ def test_cabinet_sheet():
         assert rows[1]["device"] + "-" + rows[1]["pin"] == terminal
         if terminal.startswith("XE"):
             assert rows[2]["device"] + "." + rows[2]["pin"] == end
+
+
+def test_assembly_records():
+    import json
+
+    report = json.loads((CAD / "assembly.json").read_text())
+    assert report["roundtrip"] == report["retained"] + report["added"] == 1334
+    assert report["new_part_intersections"] == [] and not report["machine_release"]
+    cq = pytest.importorskip("cadquery")
+    for name, count in (("G10", 11), ("C10", 3), ("F10B", 12), ("CAB2", 54)):
+        obj = cq.importers.importStep(str(CAD / (name + ".step"))).val()
+        assert obj.isValid() and len(obj.Solids()) == count

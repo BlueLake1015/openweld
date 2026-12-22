@@ -1,6 +1,7 @@
 """E24 additions to the T30 study. World STEP axes X, up, -Y. Dimensions in mm."""
 
 # SPDX-License-Identifier: Apache-2.0
+import argparse
 import math
 from pathlib import Path
 
@@ -170,4 +171,12 @@ def generate():
 
 
 if __name__ == "__main__":
-    generate()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--combined", type=Path)
+    opt = parser.parse_args()
+    if opt.combined:
+        from .conversion import combined, conversion
+
+        combined(conversion(), opt.combined, e24=True)
+    else:
+        generate()

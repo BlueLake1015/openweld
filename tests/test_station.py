@@ -16,6 +16,7 @@ from tools.registration_trial import records
 from tools.spatial_trial import example
 from tools.station_page import render
 from tools.station_trial import EXPECTED, OUT, run
+from tools.verify_station import same_geometry
 from tools.workflow import STREAM, Desk, teaching
 
 
@@ -87,7 +88,7 @@ def test_curve_review():
     for i, link in enumerate(data["return_previews_mm"]):
         assert link[0] == data["layers_mm"][i][-1] and link[-1] == data["layers_mm"][i + 1][0]
     with gzip.open(OUT / "curve.json.gz", "rt") as f:
-        assert json.load(f) == job
+        assert same_geometry(json.load(f), job)
 
 
 @pytest.mark.parametrize(

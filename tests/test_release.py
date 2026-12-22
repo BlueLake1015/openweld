@@ -88,3 +88,12 @@ def test_other_database(tmp_path):
         db.execute("CREATE TABLE unrelated(n INTEGER)")
     with pytest.raises(ValueError):
         duplicate(f, tmp_path / "rejected")
+
+
+def test_geometry_comparison():
+    from tools.verify_station import same_geometry
+
+    assert same_geometry({"p": [0.1]}, {"p": [0.1 + 1e-14]})
+    for other in ({"p": [0.1 + 1e-10]}, {"p": [0.1, 0.2]}, {"q": [0.1]}, {"p": [float("nan")]}):
+        assert not same_geometry({"p": [0.1]}, other)
+    assert not same_geometry({"release": False}, {"release": 0})

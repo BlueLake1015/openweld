@@ -1,11 +1,11 @@
-"""Variable-feed, encoder-indexed groove review. No transport or machine commands."""
+"""Variable-feed, encoder-indexed joint review. No transport or machine commands."""
 
 # SPDX-License-Identifier: Apache-2.0
 from dataclasses import dataclass
 
 import numpy as np
 
-from .metric import GRID, feature, scalar
+from .metric import GRID, KINDS, feature, scalar
 from .passes import obstruction
 
 
@@ -19,10 +19,13 @@ class Burst:
     z_mm: float
     profiles: tuple
     offsets_yz: tuple | None = None
+    intensities: tuple | None = None
 
 
-def resolve(profiles, offsets_yz=None):
+def resolve(profiles, offsets_yz=None, kind="groove", intensities=None):
     """Five registered repeats per station. A missing repeat has value None."""
+    if kind not in KINDS or (kind == "contrast" and (intensities is None or len(intensities) != 5)):
+        raise ValueError("joint or intensity layout")
     if len(profiles) != 5:
         raise ValueError("burst size")
     offsets = None if offsets_yz is None else np.asarray(offsets_yz, dtype=float)
@@ -39,7 +42,7 @@ def resolve(profiles, offsets_yz=None):
         if row.shape != GRID.shape:
             raise ValueError("profile layout")
         try:
-            root = feature("groove", row)
+            root = feature(kind, row, intensities[j] if kind == "contrast" else None)
         except ValueError:
             hint = obstruction({"height_mm": row})
             if "tack" in hint:
@@ -64,7 +67,10 @@ def resolve(profiles, offsets_yz=None):
 class Review:
     """One reference or follow pass. A rejected pass cannot supply more targets."""
 
-    def __init__(self, reference=None):
+    def __init__(self, reference=None, *, kind="groove"):
+        if kind not in KINDS or (reference is not None and kind != reference.kind):
+            raise ValueError("reference joint mismatch")
+        self.kind = kind
         self.base = None if reference is None else reference.finish()["observations"]
         self.records = []
         self.closed = False
@@ -85,7 +91,7 @@ class Review:
         previous = self.records[-1] if i else None
         if previous and not 0.199 <= t - previous["capture_s"] <= 0.601:
             raise ValueError("encoder cadence")
-        root, score = resolve(burst.profiles, burst.offsets_yz)
+        root, score = resolve(burst.profiles, burst.offsets_yz, self.kind, burst.intensities)
         observed = None if root is None else root + [y, z]
         base = None if self.base is None else self.base[i]["measured"]
         if self.base is not None and (base is None) != (root is None):

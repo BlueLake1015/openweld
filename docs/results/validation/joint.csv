@@ -1,0 +1,16 @@
+model,case,stations_before_end,outcome,peak_Y_mm,peak_Z_mm
+groove,normal,87,complete,0.007598,0.004432
+groove,endpoint,4,lost seam or changed endpoint,,
+groove,tack,40,raised obstruction / possible tack,,
+fillet,normal,87,complete,0.005997,0.003772
+fillet,endpoint,4,lost seam or changed endpoint,,
+fillet,tack,40,raised obstruction / possible tack,,
+corner,normal,87,complete,0.006198,0.003769
+corner,endpoint,4,lost seam or changed endpoint,,
+corner,tack,40,raised obstruction / possible tack,,
+lap,normal,87,complete,0.014227,0.004035
+lap,endpoint,4,lost seam or changed endpoint,,
+lap,tack,40,raised obstruction / possible tack,,
+contrast,normal,87,complete,0.006473,0.003435
+contrast,endpoint,4,lost seam or changed endpoint,,
+contrast,tack,40,raised obstruction / possible tack,,

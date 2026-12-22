@@ -1,0 +1,51 @@
+{
+  "simulation_only": true,
+  "machine_release": false,
+  "tig_revision": "bed7fed3eea64c15aa5a181bf365f1d32c9fb918",
+  "laser_revision": "4fe19470f5a4548e9c85bf3b461d90bacd0aae9b",
+  "tig_mean_iou": {
+    "position": 0.380161,
+    "held": 0.519277,
+    "stress": 0.000471,
+    "augmented": 0.443392,
+    "augmented_stress": 0.051852
+  },
+  "stripe": {
+    "all": {
+      "columns": 87618,
+      "accepted": 79162,
+      "within5": 66123,
+      "brightest_within5": 45165
+    },
+    "0": {
+      "columns": 3188,
+      "accepted": 2898,
+      "within5": 1953,
+      "brightest_within5": 1602
+    },
+    "1": {
+      "columns": 23400,
+      "accepted": 23352,
+      "within5": 22255,
+      "brightest_within5": 15173
+    },
+    "2": {
+      "columns": 23600,
+      "accepted": 23533,
+      "within5": 14803,
+      "brightest_within5": 6648
+    },
+    "3": {
+      "columns": 19754,
+      "accepted": 12359,
+      "within5": 11821,
+      "brightest_within5": 9232
+    },
+    "4": {
+      "columns": 17676,
+      "accepted": 17020,
+      "within5": 15291,
+      "brightest_within5": 12510
+    }
+  }
+}

@@ -3,6 +3,7 @@
 import copy
 import csv
 import json
+import math
 import subprocess
 from pathlib import Path
 
@@ -68,6 +69,14 @@ def test_stream_and_planner(exe, lead):
     damaged["scan"][15]["witness"]["valid"] = False
     with pytest.raises(ValueError, match="reference witness"):
         Shadow(config, "two", damaged)
+    original = events[8]["target"]["baseline_yz_mm"]
+    events[8]["target"]["baseline_yz_mm"] = [math.nextafter(original[0], math.inf), original[1]]
+    assert len(list(inputs(reference, events))) == 96
+    for changed in ([original[0] + 1e-10, original[1]], [original[0]], [original[0], float("nan")]):
+        events[8]["target"]["baseline_yz_mm"] = changed
+        with pytest.raises(ValueError):
+            list(inputs(reference, events))
+    events[8]["target"]["baseline_yz_mm"] = original
     events[8]["target"]["baseline_yz_mm"][0] += 0.001
     with pytest.raises(ValueError):
         list(inputs(reference, events))

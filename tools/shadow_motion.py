@@ -44,11 +44,23 @@ def inputs(reference, events):
             raise ValueError("invalid arrival")
         t = event["target"]
         if start <= i <= end:
-            if not t or t["id"] != i or t["x_mm"] != 143 + i or t["baseline_yz_mm"] != base.tolist():
+            if not t or t["id"] != i or t["x_mm"] != 143 + i:
+                raise ValueError("unexpected reference or missing correction")
+            # A recomputed least-squares fit can differ by one representable float
+            # across BLAS targets. Preserve the recorded reference for replay.
+            saved = t["baseline_yz_mm"]
+            if (
+                not isinstance(saved, list)
+                or len(saved) != 2
+                or any(
+                    abs(scalar(v) - float(b)) > 2 * math.ulp(float(b))
+                    for v, b in zip(saved, base, strict=True)
+                )
+            ):
                 raise ValueError("unexpected reference or missing correction")
             if scalar(t["margin_s"]) <= 0 or abs(scalar(t["due_s"]) - (lead + i) / 3) > 1e-8:
                 raise ValueError("invalid target timing")
-            offset = [scalar(v) - float(b) for v, b in zip(t["target_yz_mm"], base, strict=True)]
+            offset = [scalar(v) - float(b) for v, b in zip(t["target_yz_mm"], saved, strict=True)]
         elif t is not None:
             raise ValueError("unexpected target outside seam")
         # No actuation on the margins. Simulated offsets hold the last value after the seam.

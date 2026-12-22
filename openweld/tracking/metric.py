@@ -125,16 +125,16 @@ def station(row, i, kind, lead):
     return result
 
 
-def analyze(job):
-    """Build the offline path, then correct its Y and Z in a second recorded pass."""
+def baseline_path(job):
+    """Validate a first pass independently of any follow measurements."""
     if job["schema"] != "openweld.metric.v1" or job["joint"] not in KINDS:
         raise ValueError("unsupported experiment")
     if type(job["lead_mm"]) is not int or job["lead_mm"] not in (30, 60):
         raise ValueError("expected 30 or 60 mm lead")
     kind, lead = job["joint"], job["lead_mm"]
     scan = job["scan"]
-    if len(scan) != 95 or len(job["follow"]) != 95:
-        raise ValueError("expected two complete passes")
+    if len(scan) != 95:
+        raise ValueError("expected one complete scan")
     baseline = [station(row, i, kind, lead) for i, row in enumerate(scan)]
     valid = [i for i, p in enumerate(baseline) if p is not None]
     if len(valid) < 5 or len(valid) != valid[-1] - valid[0] + 1:
@@ -142,16 +142,44 @@ def analyze(job):
     start, end = valid[0], valid[-1]
     if start < 2 or end > 92:
         raise ValueError("unconfirmed seam boundary")
-    targets = []
-    correction = np.zeros(2)
-    last = None
-    for i, row in enumerate(job["follow"]):
+    for i in range(start + 1, end + 1):
+        if np.any(abs(baseline[i] - baseline[i - 1]) > [0.5, 0.3]):
+            raise ValueError(f"station {i}: baseline jump")
+    return baseline, start, end
+
+
+class Follower:
+    """One bounded forward pass. Discard the instance after any rejected observation."""
+
+    def __init__(self, job):
+        self.baseline, self.start, self.end = baseline_path(job)
+        self.kind, self.lead = job["joint"], job["lead_mm"]
+        self.correction = np.zeros(2)
+        self.last = None
+        self.index = 0
+        self.failed = False
+        self.targets = []
+
+    def step(self, row):
+        if self.failed or self.index >= 95:
+            raise ValueError("closed follow pass")
+        self.failed = True
+        target = self._observe(self.index, row)
+        if target is not None:
+            self.targets.append(target)
+        self.index += 1
+        self.failed = False
+        return target
+
+    def _observe(self, i, row):
+        kind, lead, baseline = self.kind, self.lead, self.baseline
+        correction, last = self.correction, self.last
         observed = station(row, i, kind, lead)
         base = baseline[i]
         if (base is None) != (observed is None):
             raise ValueError(f"station {i}: boundary changed or seam lost")
         if base is None:
-            continue
+            return None
         residual = observed - base
         if np.any(abs(residual) > [1.25, 0.75]):
             raise ValueError(f"station {i}: excessive displacement")
@@ -163,31 +191,42 @@ def analyze(job):
             for now, before in zip((base, observed, target), last, strict=True):
                 if np.any(abs(now - before) > [0.5, 0.3]):
                     raise ValueError(f"station {i}: path jump")
-        last = base, observed, target
+        self.last = base, observed, target
         due = (lead + i) / 3
         margin = due - 1 / 3 - 0.5 - row["ready_s"]
         if margin <= 0:
             raise ValueError("missed segment commit")
-        targets.append(
-            {
-                "id": i,
-                "x_mm": 143 + i,
-                "baseline_yz_mm": base.tolist(),
-                "measured_yz_mm": observed.tolist(),
-                "target_yz_mm": target.tolist(),
-                "due_s": due,
-                "margin_s": margin,
-            }
-        )
-    return {
-        "schema": "openweld.metric.review.v1",
-        "simulation_only": True,
-        "joint": kind,
-        "lead_mm": lead,
-        "first_x_mm": 143 + start,
-        "last_x_mm": 143 + end,
-        "targets": targets,
-    }
+        return {
+            "id": i,
+            "x_mm": 143 + i,
+            "baseline_yz_mm": base.tolist(),
+            "measured_yz_mm": observed.tolist(),
+            "target_yz_mm": target.tolist(),
+            "due_s": due,
+            "margin_s": margin,
+        }
+
+    def review(self):
+        if self.failed or self.index != 95:
+            raise ValueError("incomplete follow pass")
+        kind, lead, start, end, targets = self.kind, self.lead, self.start, self.end, self.targets
+        return {
+            "schema": "openweld.metric.review.v1",
+            "simulation_only": True,
+            "joint": kind,
+            "lead_mm": lead,
+            "first_x_mm": 143 + start,
+            "last_x_mm": 143 + end,
+            "targets": targets,
+        }
+
+
+def analyze(job):
+    """Build the offline path, then correct its Y and Z in a second recorded pass."""
+    follower = Follower(job)
+    for row in job["follow"]:
+        follower.step(row)
+    return follower.review()
 
 
 def load_scans(setup, kind, before, follow):

@@ -3,8 +3,8 @@ CFLAGS ?= -O2 -Wall -Wextra -std=c11
 UPSTREAM = ../third_party/linuxcnc
 BUILD = ../build/motion
 .PHONY: all test
-all: $(BUILD)/replay $(BUILD)/feedback $(BUILD)/metric
-$(BUILD)/%: sim/%.c linuxcnc/ow_offset.h linuxcnc/ow_feedback.h $(wildcard sim/shim/*.h) $(wildcard $(UPSTREAM)/*.[ch])
+all: $(BUILD)/replay $(BUILD)/feedback $(BUILD)/metric $(BUILD)/shadow
+$(BUILD)/%: sim/%.c $(wildcard linuxcnc/*.h) $(wildcard sim/shim/*.h) $(wildcard $(UPSTREAM)/*.[ch])
 	mkdir -p $(BUILD)
 	$(CC) $(CFLAGS) -Isim/shim -Ilinuxcnc -I$(UPSTREAM) $< $(UPSTREAM)/simple_tp.c -lm -o $@
 test: all
@@ -21,3 +21,5 @@ hal-check:
 	mkdir -p $(BUILD)
 	$(HALCOMPILE) --preprocess --outfile=$(BUILD)/ow_track.c linuxcnc/ow_track.comp
 	$(CC) -std=gnu11 -I$(LCNC_INCLUDE) -Ilinuxcnc -DRTAPI -D_GNU_SOURCE -DUSPACE -fPIC -shared $(BUILD)/ow_track.c -o $(BUILD)/ow_track.so -lm
+	$(HALCOMPILE) --preprocess --outfile=$(BUILD)/ow_shadow.c linuxcnc/ow_shadow.comp
+	$(CC) -std=gnu11 -I$(LCNC_INCLUDE) -Ilinuxcnc -DRTAPI -D_GNU_SOURCE -DUSPACE -fPIC -shared $(BUILD)/ow_shadow.c -o $(BUILD)/ow_shadow.so -lm

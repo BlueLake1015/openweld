@@ -1,0 +1,20 @@
+{
+  "review_only": true,
+  "removed_solid": 1071,
+  "world_origin_mm": [
+    359.47862202,
+    183.2,
+    -416.221703235
+  ],
+  "post_mm": 56.94254703000003,
+  "nominal_surface_gap_mm": 3,
+  "vertical_study_mm": 2,
+  "lateral_study_mm": 5,
+  "source_interferences": [],
+  "swept_box_candidates": {
+    "30": [],
+    "60": []
+  },
+  "fixture_solids": 10,
+  "encoder_study_solids": 5
+}

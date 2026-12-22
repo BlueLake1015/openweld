@@ -1,4 +1,6 @@
-# Arc One Y correction on a simulated LinuxCNC axis
+# Arc One correction on simulated LinuxCNC axes
+
+The [ROS 2 paired Y/Z trial](../docs/build/12-streaming-station.md) uses `ow_shadow.comp` logic, a shared sequence and the separate `shadow` simulator. The original Y-only experiment follows.
 
 This is a **controller alternative** for evaluation. The Duet controller remains separate. No HAL session, drives, G-code, fieldbus or welder are accessed by these commands. Run from the repository root with a C11 compiler and Make.
 

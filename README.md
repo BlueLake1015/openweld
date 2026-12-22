@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One XYZ development update** · [Streaming test and fixture guide](docs/build/12-streaming-station.md) · [Feedback schematic](hardware/arc_one/cell/OW-FB4/OW-FB4.pdf) · [Fixture and bracket drawings](cad/arc_one/station/station-review.pdf) · [Loopback results](docs/results/shadow/results.json)
+
+The ROS 2 receiver processes paired profiles and position records as they arrive. A synthetic V-groove trial closes the Y/Z feedback loop through a separate LinuxCNC simulation. Physical exposure registration, live drive control and zero-gap tracking remain unverified. The F10 fixture replaces the calibration stack in the optional cell variant.
+
 **Arc One cell engineering package** · [Design decisions and remaining work](docs/build/11-cell-review.md) · [Combined STEP](cad/arc_one/cell/OpenWeld-cell.step.zip) · [KiCad boards](hardware/arc_one/cell/README.md) · [Offline console](docs/results/metric/console.html) · [Priority ledger](docs/results/priorities.csv)
 
 ![Integrated layout](cad/arc_one/cell/assembly.png)
@@ -9,6 +13,8 @@
 [Two-way motion and calibration bench](docs/build/10-feedback-bench.md) · [Passive encoder recorder](firmware/recorder/) · [Calibration coupon drawing](cad/arc_one/out/OW-G01.pdf) · [STEP model](cad/arc_one/out/OW-G01.step)
 
 [LinuxCNC motion simulation](motion/README.md) · [Isolated test PCB](hardware/arc_one/pilot/outputs/README.md) · [Seven cabinet sheets](hardware/arc_one/pilot/cabinet/cabinet-review.pdf) · [Validation register](hardware/arc_one/pilot/validation.csv)
+
+## Separate PAROL6 prototype
 
 **An open, teachable robotic TIG welding cell built on the [PAROL6](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm) 6-axis arm.**
 

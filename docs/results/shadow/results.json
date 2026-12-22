@@ -1,0 +1,131 @@
+{
+  "synthetic_only": true,
+  "scan": {
+    "pairs": 95,
+    "targets": 0,
+    "peak_processed_ms": 8.041222
+  },
+  "follow": {
+    "pairs": 95,
+    "targets": 87,
+    "peak_processed_ms": 3.158759,
+    "motion": {
+      "simulation_only": true,
+      "fault": 0,
+      "ack": 95,
+      "finished": true,
+      "last_counts": [
+        48,
+        24
+      ],
+      "peak_lag_mm": [
+        0.00565925707,
+        0.00358755529
+      ]
+    },
+    "diagnostics": {
+      "none": {
+        "simulation_only": true,
+        "fault": 0,
+        "ack": 95,
+        "finished": true,
+        "last_counts": [
+          48,
+          24
+        ],
+        "peak_lag_mm": [
+          0.00565925707,
+          0.00358755529
+        ]
+      },
+      "loss": {
+        "simulation_only": true,
+        "fault": 6,
+        "ack": 45,
+        "finished": false,
+        "last_counts": [
+          48,
+          24
+        ],
+        "peak_lag_mm": [
+          0.00565925707,
+          0.00358755529
+        ]
+      },
+      "jump": {
+        "simulation_only": true,
+        "fault": 32,
+        "ack": 45,
+        "finished": false,
+        "last_counts": [
+          48,
+          24
+        ],
+        "peak_lag_mm": [
+          0.00565925707,
+          0.00358755529
+        ]
+      },
+      "limit": {
+        "simulation_only": true,
+        "fault": 8,
+        "ack": 45,
+        "finished": false,
+        "last_counts": [
+          48,
+          24
+        ],
+        "peak_lag_mm": [
+          0.00565925707,
+          0.00358755529
+        ]
+      },
+      "skew": {
+        "simulation_only": true,
+        "fault": 30,
+        "ack": 45,
+        "finished": false,
+        "last_counts": [
+          48,
+          24
+        ],
+        "peak_lag_mm": [
+          0.00565925707,
+          0.00358755529
+        ]
+      },
+      "vertical": {
+        "simulation_only": true,
+        "fault": 31,
+        "ack": 45,
+        "finished": false,
+        "last_counts": [
+          48,
+          24
+        ],
+        "peak_lag_mm": [
+          0.00565925707,
+          0.00358755529
+        ]
+      },
+      "stale": {
+        "simulation_only": true,
+        "fault": 20,
+        "ack": 45,
+        "finished": false,
+        "last_counts": [
+          48,
+          24
+        ],
+        "peak_lag_mm": [
+          0.00565925707,
+          0.00358755529
+        ]
+      }
+    },
+    "peak_error_mm": [
+      0.024000107385854785,
+      0.012000416019288307
+    ]
+  }
+}

@@ -4,8 +4,8 @@ IPC1,cell,1,Open,PREEMPT_RT,Industrial LinuxCNC host with independent motion and
 CNC1,cell,1,Mesa,7I95T,Step direction and position interface,Selected,318.49,https://www.welectron.com/Mesa-Electronics-7i95T-6-Axis-STEP-DIR-Encoder-Ethernet-Controller_1
 D1-D4,cell,4,Leadshine,EM542S,Stepper drives,Candidate HOLD,,https://www.leadshine.com/product-detail/stepper-drive/stepper/EM542S.html
 BUF1,cell,1,Open,Unspecified,Drive interface compatibility review,HOLD,,Verify loading and levels before choosing direct interface or buffer
-ENC1-4,cell,4,Open,RS-422 incremental,Independent X Y1 Y2 Z measurement,HOLD,,Confirm line count reference index length accuracy ingress protection and brackets
-LS1-4,cell,4,Open,Unspecified,Independent X Y1 Y2 Z reference switches,HOLD,,Verify polarities and independent squaring
+ENC1-4,cell,4,Renishaw,QUANTiC digital resolution X termination D,Independent X Y1 Y2 Z measurement,Candidate HOLD,,Check IP40 protection clocked output cable loss alarm and order code
+LS1-4,cell,4,Open,NC dry contact study,Independent X Y1 Y2 Z reference switches,HOLD,,Check travel overrun contact current polarity independent squaring and wire break diagnosis
 PS1,cell,1,Fronius,iWave 300i DC automated,TIG power supply and automation options,RFQ,,https://www.fronius.com/en/welding/products/robotic-welding/iwave-automated
 IF1,cell,1,Fronius,RI FB PRO/i + RI MOD/i CC ProfiNet,Copper system order reference 4.044.016,RFQ,,Confirm GSDML revision configuration module scope and licensing
 PLC1,cell,1,Siemens,6ES7214-1AG40-0XB0,CPU 1214C process PLC only,Candidate,,https://sieportal.siemens.com/en-se/products-services/detail/6ES72141AG400XB0
@@ -37,3 +37,17 @@ OW-SUP,bench,1,OpenWeld,Rev A,Input and WIS diagnostic board,Unbuilt,,Alternativ
 OW-ISO,bench,1,OpenWeld,Rev A,Standalone dummy-load fixture,Unbuilt,,No connection to OW-SUP
 MC1-MC2,bench,2,Raspberry Pi,SC0917,Pico H recorder and supervisor,Candidate,4.03,https://www.welectron.com/Raspberry-Pi-Pico-H
 FIX1,bench,1,Open,Unspecified,Separate supplies conditioned strobe gate and load witnesses,HOLD,,Verify independent test signals
+SC-X,cell,1,Renishaw,RTLC40 and FASTRACK,X scale study 420 mm carrier 396 mm,HOLD,,Survey end clearances travel and end covers
+SC-Y,cell,2,Renishaw,RTLC40 and FASTRACK,Y1 and Y2 scale study 620 mm carrier 596 mm,HOLD,,Survey end clearances travel and end covers
+SC-Z,cell,1,Renishaw,RTLC40 and FASTRACK,Z scale study 285 mm carrier 261 mm,HOLD,,Survey end clearances travel and end covers
+E10,mechanical,4,OpenWeld,E10,Readhead adjustment plate,Concept,,Gantry mating brackets fasteners and protection pending
+XT1-4,cell,4,Open,OW-FB4 boundary,Protected encoder feeds D15 mating harness and shield termination,HOLD,,Alarm receiver and distribution design pending
+XT5,cell,1,Open,OW-FB4 boundary,Reference contact field feed and termination,HOLD,,Branch protection and terminal hardware pending
+F10,mechanical,1,OpenWeld,F10,Replacement substrate plate,Concept,,Replaces raised Arc One print plate in fixture variant
+F11,mechanical,2,OpenWeld,F11,Fixture post,Concept,,Machine matched pair after stack measurement
+F12,mechanical,1,OpenWeld,F12,Relieved coupon deck,Concept,,Heat distortion and underside clearance review
+F13,mechanical,2,OpenWeld,F13,Stepped toe bar,Concept,,Confirm load distribution on 1 mm sheet
+F14,mechanical,2,OpenWeld,F14,End locators 4 x 12 mm,Concept,,Select fit and retention
+F15,mechanical,4,Open,M8 x 80,Deck fasteners,HOLD,,Check grip thread head grade and seat
+F16,mechanical,4,Open,M6 x 20,Clamp fasteners,HOLD,,Check grip thread head grade and seat
+CP1,bench,2,Open,AISI 304,100 x 50 x 1 coupon stock,Concept,,No weld procedure approval

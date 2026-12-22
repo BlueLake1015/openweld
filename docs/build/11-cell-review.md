@@ -1,5 +1,7 @@
 # OpenWeld cell engineering review
 
+See the [streaming and fixture update](12-streaming-station.md) for the later ROS 2 trial, encoder candidate, fixture and power schedule changes.
+
 **No machine release.** LinuxCNC with a Mesa 7I95T is the selected development architecture. It can reserve Y and Z planner capacity for external corrections. The existing Duet setup is retained for comparison. No dual-controller arrangement is proposed. The [legacy homing hold](../../hardware/arc_one/pilot/cabinet/README.md) remains in force. Software, board design and an equipment choice do not establish physical weld quality.
 
 [Combined STEP and rendering](../../cad/arc_one/README.md) · [Receiver and supervisor boards](../../hardware/arc_one/cell/README.md) · [Interface drawings](../../hardware/arc_one/cell/interfaces.pdf) · [Review console](../results/metric/console.html) · [36-priority ledger](../results/priorities.csv)
@@ -75,6 +77,6 @@ python -m tools.build_console
 
 [Equipment register](../../hardware/arc_one/cell/equipment.csv) · [Board component roll-up](../../hardware/arc_one/cell/board-bom.csv) · [Partial totals](../../hardware/arc_one/cell/summary.json)
 
-The 38 equipment lines separate the cell, custom mechanical parts and bench fixtures. The 44 board lines include reference designators, quantities and unpopulated parts. The equipment register treats the original gantry as one assembly. Reconcile its purchased parts, fasteners, cabling, local fabrication, terminal sets, wiring labour and enclosure hardware before ordering. The mechanics are not a complete vendor BOM.
+The 52 equipment lines separate the cell, custom mechanical parts and bench fixtures. The 44 board lines include reference designators, quantities and unpopulated parts. The equipment register treats the original gantry as one assembly. Reconcile its purchased parts, fasteners, cabling, local fabrication, terminal sets, wiring labour and enclosure hardware before ordering. The mechanics are not a complete vendor BOM.
 
 Indicative prices excluding VAT on the review date are €318.49 for a [Mesa 7I95T](https://www.welectron.com/Mesa-Electronics-7i95T-6-Axis-STEP-DIR-Encoder-Ethernet-Controller_1), €1,260.50 for a [Pilz base](https://www.demir-int.com/en/manufacturer/pilz/plc-processors/496465/pilz-pnoz-m-b0-ident.no.-772100) and €4.03 each for two [Pico H boards](https://www.welectron.com/Raspberry-Pi-Pico-H). Only these three lines are priced. The €1,587.05 sum is not a machine estimate. Availability, authorization, delivery and configuration remain unverified. Enter actual net quotations and load data in equipment.csv and power.csv, then run `python -m tools.cell_package` with CairoSVG and pdfunite to regenerate the summaries and interface drawings. No purchase was made.

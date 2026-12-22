@@ -122,7 +122,7 @@ def sheets():
         ),
         (
             "Encoder assignment",
-            "Four independent measurement channels proposed. Index, supply, common and shield mapping remain open.",
+            "See OW-FB4 for proposed index, dedicated supply, return and shield mapping. No release.",
             enc,
         ),
         (

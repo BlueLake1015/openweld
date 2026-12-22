@@ -1,0 +1,44 @@
+component ow_shadow "One-pass two-axis diagnostic for LinuxCNC simulation only";
+license "GPLv2";
+option singleton yes;
+pin in bit sample-active;
+pin in bit sample-homed;
+pin in bit sample-limited;
+pin in bit sample-abort-request;
+pin in bit sample-feedback-valid;
+pin in u32 sample-frame;
+pin in u32 sample-sequence;
+pin in u32 sample-heartbeat;
+pin in float sample-lead;
+pin in float sample-command-x;
+pin in float sample-command-y;
+pin in float sample-command-z;
+pin in float sample-x;
+pin in float sample-y1;
+pin in float sample-y2;
+pin in float sample-z;
+pin in float sample-delta-y;
+pin in float sample-delta-z;
+pin in float sample-applied-y;
+pin in float sample-applied-z;
+pin out u32 acknowledged;
+pin out s32 shadow-y;
+pin out s32 shadow-z;
+pin out u32 fault-code;
+pin out bit finished;
+function _;
+;;
+#include "ow_pair.h"
+static ow_pair state;
+FUNCTION(_) {
+    if (!sample_active && !state.y.started && !state.fault) return;
+    if (period!=1000000 && !state.fault) state.fault=OW_CLOCK;
+    ow_input sample={sample_x,sample_lead,sample_delta_y,sample_applied_y,sample_sequence,sample_heartbeat,sample_active,sample_homed,sample_limited};
+    ow_feedback fb={sample_frame,sample_feedback_valid,sample_abort_request,sample_command_x,sample_command_y,sample_x,sample_y1};
+    ow_pair_tick(&state,sample,fb,sample_y2,sample_command_z,sample_z,sample_delta_z,sample_applied_z);
+    acknowledged=state.ack;
+    shadow_y=state.y_out;
+    shadow_z=state.z_out;
+    fault_code=state.fault;
+    finished=state.z.done && !state.fault;
+}

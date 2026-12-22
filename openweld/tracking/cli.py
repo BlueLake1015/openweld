@@ -17,8 +17,16 @@ SCHEMA = "openweld.arc_one.dry_plan.v1"
 
 
 def add_tracking(sub):
-    root = sub.add_parser("track", help="Arc One offline and online tracking (no hardware)")
+    root = sub.add_parser("track", help="Arc One tracking and read-only scanner observation")
     commands = root.add_subparsers(dest="action", required=True)
+    shadow = commands.add_parser("shadow", help="observe a synchronized ROS 2 pass, no machine commands")
+    shadow.add_argument("--config", type=Path, required=True)
+    shadow.add_argument("--baseline", type=Path, help="first pass JSON for streaming follow mode")
+    shadow.add_argument("--run-id", required=True)
+    shadow.add_argument("--cloud", default="/openweld/cloud")
+    shadow.add_argument("--witness", default="/openweld/witness")
+    shadow.add_argument("--out", type=Path, required=True)
+    shadow.set_defaults(fn=run)
     metric = commands.add_parser("metric", help="review two registered X/Y/Z passes, offline only")
     metric.add_argument("--input", type=Path, required=True)
     metric.add_argument("--out", type=Path, required=True)
@@ -143,6 +151,12 @@ def measurements(a, setup, expected=None):
 
 def run(a):
     try:
+        if a.action == "shadow":
+            from .shadow import listen
+
+            write(a.out, listen(a))
+            print(f"OBSERVATION COMPLETE -> {a.out}", file=sys.stderr)
+            return 0
         if a.action == "metric":
             from .metric import analyze, load_scans
 
@@ -221,6 +235,9 @@ def run(a):
             write(a.out, report(rows, frames is not None))
             result = {"stations": len(rows), "feedback": frames is not None}
     except ImportError as exc:
+        if a.action == "shadow":
+            print(f"Shadow requires ROS 2 rclpy, sensor_msgs and std_msgs ({exc})", file=sys.stderr)
+            return 2
         print(f"Tracking dependencies missing ({exc}). Install openweld[tracking].", file=sys.stderr)
         return 2
     except (OSError, EOFError, ValueError, TypeError, KeyError, OverflowError, yaml.YAMLError) as exc:

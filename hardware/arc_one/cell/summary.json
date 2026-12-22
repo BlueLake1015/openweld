@@ -38,7 +38,21 @@
       "OW-RX4",
       "OW-SUP",
       "OW-ISO",
-      "FIX1"
+      "FIX1",
+      "SC-X",
+      "SC-Y",
+      "SC-Z",
+      "E10",
+      "XT1-4",
+      "XT5",
+      "F10",
+      "F11",
+      "F12",
+      "F13",
+      "F14",
+      "F15",
+      "F16",
+      "CP1"
     ],
     "priced_subtotals": {
       "cell": "1578.99",
@@ -58,10 +72,10 @@
       ]
     },
     "5V": {
-      "known_A": 0.5,
-      "known_W": 2.5,
+      "known_A": 1.3,
+      "known_W": 6.5,
       "unknown": [
-        "Encoders and accessories"
+        "Encoder peak overhead and accessories"
       ]
     },
     "3V3_BENCH": {

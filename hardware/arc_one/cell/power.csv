@@ -4,7 +4,8 @@ rail,load,qty,volts,amps_each,evidence
 24V,SR1 with expansion and final elements,1,24,,pending configuration
 24V,Auxiliary sensors and valves,1,24,,unknown
 5V,CNC1,1,5,0.5,Mesa maximum without external loads
-5V,Encoders and accessories,4,5,,unknown
+5V,QUANTiC digital,4,5,0.2,Typical fully terminated only per M-9417-9248-05-A p38
+5V,Encoder peak overhead and accessories,4,5,,Maximum load and cable drop unknown
 3V3_BENCH,ISO1430 logic,4,3.3,0.0037,TI test condition 12 Mbps and 15 pF
 5V_BENCH,ISO1430 field,4,5,0.0045,TI driver disabled
 USB_BENCH,Pico carriers and peripherals,2,5,,unknown

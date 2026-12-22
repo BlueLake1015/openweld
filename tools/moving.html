@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld • Moving profile inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f40;background:#eef3f6;font:15px/1.45 system-ui,sans-serif}
+header{background:#102e41;color:white;padding:18px 0}main,.bar{width:min(1150px,94%);margin:auto}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:750;letter-spacing:1.6px}.tag{color:#a6f1dc;font-size:13px;font-weight:650}
+main{padding:24px 0}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);line-height:1.2}
+h2{font-size:18px;line-height:1.2}p,.muted{color:#4a6474;font-size:14px}
+section{background:white;border:1px solid #d5e0e6;border-radius:12px;padding:18px;min-width:0}
+.flow{display:grid;grid-template-columns:1.6fr 1fr;gap:15px;margin-top:16px}
+.wide{grid-column:1/-1}.legend,.btns{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+button,select{background:#f3f7fa;border:1px solid #bfced7;color:#17364a;font:inherit;font-weight:550;padding:6px 12px;border-radius:7px;cursor:pointer}
+button[aria-pressed=true],#play{background:#116963;color:white;border-color:#116963}
+input{accent-color:#116963;flex:1;min-width:100px}output{font-variant-numeric:tabular-nums;font-weight:650}
+canvas{display:block;width:100%;height:173px;margin:9px 0}#path{cursor:crosshair;height:186px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.grid div{padding:9px 11px;background:#eff5f7;border-radius:6px;font-size:13px;color:#496374}
+b{display:block;color:#123442;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.leg{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 6px}
+#gap{font-size:22px;font-weight:700}#phase{font:600 14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+#alarm{margin:9px 0}.note{margin-top:15px}.small{font-size:13px}
+@media(max-width:840px){.flow{grid-template-columns:100%}section{padding:14px}.grid div{padding:8px}b{font-size:16px}.row{gap:9px}button,select{padding:6px 9px}}
+</style>
+<header><div class="bar"><span class="brand">OPENWELD &nbsp; / &nbsp; T30</span><span class="tag">SIMULATION ONLY &nbsp; · &nbsp; v28</span></div></header>
+<main>
+<div class="row"><h1>Moving profile inspector</h1><div class="btns" id="axis"><button>Y · lateral</button><button>Z · height</button></div></div>
+<div class="flow">
+<section class="wide">
+<div class="row"><h2>Seam position along X</h2><p class="legend"><span><i class="leg" style="background:#496caa"></i>Offline scan</span><span><i class="leg" style="background:#00867e"></i>Follow target</span><span><i class="leg" style="background:#f9e3be"></i>Flat margin or gap</span></p></div>
+<canvas id="path" aria-label="Scan and follow targets in millimetres. Use the station slider to inspect the two sections."></canvas>
+<div class="row"><button id="play">Play</button><input id="seek" aria-label="Station index" type="range" min="0" max="94" value="36"><output id="station"></output></div>
+</section>
+<section>
+<div class="row"><h2>Exposure profile</h2><div class="btns" id="pass"><button>Scan</button><button>Follow</button></div></div>
+<canvas id="shape" aria-label="Raw local height versus transverse distance in millimetres"></canvas>
+<div class="row"><div id="rep" class="btns"><span class="muted">Repeat</span><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div><output id="frame"></output></div>
+<p class="note" id="sample"></p>
+</section>
+<section>
+<h2>Station timing</h2><div id="stats" class="grid"></div>
+<p id="timing"></p><p class="small note">The virtual tool trails the scanner by 60 mm. Timing uses the first exposure of five. Playback steps by station.</p>
+</section>
+<section>
+<div class="row"><h2>Material clearance</h2><select id="config" aria-label="Material study"><option value="high">3 mm · original</option><option value="raised">3 mm · raised</option><option value="low">1.5 mm · original</option></select></div>
+<div class="grid"><div>Minimum modeled gap<b id="gap"></b></div><div>Solid overlap at leg 244<b id="overlap"></b></div></div>
+<p id="summary"></p><p class="note small">Separate three-pass study with assumed material heights. The provisional nozzle and flat coupons cannot establish machine clearance.</p>
+</section>
+<section>
+<h2>Controller trials</h2>
+<div class="btns note"><select id="test" aria-label="Controller scenario"></select><select id="order" aria-label="Byte order"><option>Little endian</option><option>Big endian</option></select></div>
+<b id="alarm"></b><div id="phase"></div><p id="reason" class="note"></p>
+</section></div>
+<p class="note">The charts show one normal synthetic run. Controller trials and material studies are independent comparisons. No machine connection or commissioning approval.</p>
+</main>
+<script>
+"use strict";
+const D=__DATA__, el=id=>document.getElementById(id);
+let axis=0, follow=1, rep=2, timer=null;
+function buttons(id,initial,set){
+ const group=[...el(id).querySelectorAll('button')];
+ function choose(i){group.forEach((b,k)=>b.setAttribute("aria-pressed",k===i));set(i)}
+ group.forEach((b,i)=>b.onclick=()=>{choose(i);render()});choose(initial)
+}
+buttons('axis',0,i=>axis=i);buttons('pass',1,i=>follow=i);buttons('rep',2,i=>rep=i);
+function graph(id,x0,x1,y0,y1,xt,yt){
+ const c=el(id),w=c.clientWidth,h=c.clientHeight,r=window.devicePixelRatio||1;
+ c.width=w*r;c.height=h*r;const g=c.getContext("2d");g.scale(r,r);
+ const x=t=>58+(w-76)*(t-x0)/(x1-x0),y=t=>h-29-(h-45)*(t-y0)/(y1-y0);
+ function line(points,color,width=2){
+  g.beginPath();let fresh=true;
+  for(const p of points){if(!p){fresh=true;continue}
+    if(fresh)g.moveTo(x(p[0]),y(p[1]));else g.lineTo(x(p[0]),y(p[1]));fresh=false}
+  g.strokeStyle=color;g.lineWidth=width;g.stroke()
+ }
+ g.font="12px system-ui";g.fillStyle="#486274";g.textAlign="right";
+ for(const n of yt){line([[x0,n],[x1,n]],"#d9e3ea",1);g.fillText(n,49,y(n)+4)}
+ g.textAlign="center";for(const n of xt)g.fillText(n,x(n),h-7);
+ return {g,x,y,line,w,h}
+}
+function render(){
+ const i=+el("seek").value,a=D.scan[i],b=D.follow[i],v=follow?b:a,p=v.poses[rep],raw=v.raw[rep];
+ const yt=axis?[98.8,99,99.2,99.4,99.6]:[289.2,289.6,290,290.4,290.8,291.2],
+ xt=el("path").clientWidth<500?[143,165,190,215,237]:[143,155,165,175,185,193,203,213,223,237];
+ const lo=yt[0],hi=yt.at(-1),q=graph("path",143,237,lo,hi,xt,yt);
+ for(const [l,h] of [[143,147],[185,193],[233,237]]){
+  q.g.fillStyle="#f9e3be99";q.g.fillRect(q.x(l),q.y(hi),q.x(h)-q.x(l),q.y(lo)-q.y(hi))
+ }
+ q.line([[v.x,lo],[v.x,hi]],"#9c4822",1.3);
+ for(const [set,col] of [[D.scan,"#496caa"],[D.follow,"#00867e"]]){
+  q.line(set.map(r=>r.point?[r.x,r.point[axis]]:null),col,2.6);
+  if(set[i].point){q.g.fillStyle=col;q.g.beginPath();q.g.arc(q.x(v.x),q.y(set[i].point[axis]),4.5,0,Math.PI*2);q.g.fill()}
+ }
+ el("station").textContent="X "+v.x+" mm   ·   "+(i+1)+" / 95";
+ const clipped=raw&&raw.some(n=>Math.abs(n)>7500);
+ const ticks=clipped?[-2,0,2,4,6,8]:[-1.5,-1,-.5,0,.5,1,1.5];
+ const f=graph("shape",-6,6,ticks[0],ticks.at(-1),[-6,-4,-2,0,2,4,6],ticks);
+ if(raw)f.line(raw.map((n,j)=>[j*.02-6,n/1000]),clipped?"#af4829":follow?"#00867e":"#496caa");
+ else f.g.fillText("No optical return",f.w/2,f.h/2);
+ el("frame").textContent="ID "+(v.id+rep)+" · "+(!raw?"Missing":clipped?"Clipped":"Recorded");
+ el("sample").textContent="Local height vs transverse position in mm. At "+(v.start+2*rep).toFixed(1)+" ms the head was at X "+p[0].toFixed(4)+", mean Y "+((p[1]+p[2])/2).toFixed(4)+" and Z "+p[3].toFixed(4)+" mm.";
+ const k=D.trace.findIndex(r=>r[1]>=v.x),t=D.trace[k],prev=D.trace[k-1],arrive=prev[0]+(t[0]-prev[0])*(v.x-prev[1])/(t[1]-prev[1]);
+ const label=axis?"Z":"Y",val=r=>r.point?r.point[axis].toFixed(4)+" mm":"Flat";
+ el("stats").replaceChildren();
+ for(const [key,value] of [["Scan "+label,val(a)],["Follow "+label,val(b)],["First exposure",(v.start/1000).toFixed(4)+" s"],["Burst latency",(v.ready-v.start).toFixed(1)+" ms"],["Repeat span",(v.poses[4][0]-v.poses[0][0]).toFixed(4)+" mm"],["Agreement score",v.score.toFixed(3)]]){
+  const cell=document.createElement("div"),bold=document.createElement("b");cell.textContent=key;bold.textContent=value;cell.append(bold);el("stats").append(cell)
+ }
+ el("timing").textContent=follow?"The tool reaches this X near "+(arrive/1000).toFixed(3)+" s, about "+((arrive-v.ready)/1000).toFixed(3)+" s after the burst is available.":"The first pass supplies the offline reference for the follow run.";
+}
+function study(){
+ const key=el('config').value, obj=D.plans[key==='raised'?'raised':'updated'][key==='low'?'low':'high'],m=obj.minimum;
+ el('gap').textContent=m.gap_mm.toFixed(4)+' mm';el('gap').style.color=m.gap_mm<=0?'#ab4124':'#116963';
+ el('overlap').textContent=D.solids[key].nozzle_overlap_mm3.toFixed(3)+' mm³';
+ el('summary').textContent=(m.gap_mm<=0?'Interference detected. ':'Positive modeled gap. ')+'The first minimum occurs in pass '+m.pass+', section '+m.section+' near X '+m.position_mm[0].toFixed(2)+' mm. Solid comparisons use the same XY at leg 244.';
+}
+for(const r of D.runs.filter(r=>!r.big_endian))el("test").add(new Option(r.case,r.case));
+function trials(){
+ const r=D.runs.find(r=>r.case===el("test").value&&r.big_endian===!!el("order").selectedIndex);
+ el("alarm").textContent=(r.fault?"Latched fault "+r.fault:"Completed")+" · "+(r.elapsed_ms/1000).toFixed(3)+" s";
+ el("phase").textContent="PLC  "+r.phases.map(p=>p[1]).join(" → ");
+ el("reason").textContent=(r.rejection?r.rejection+". ":"")+r.frames+" bursts accepted. "+(r.fault?"The latch held for 100 start challenges.":"One controller instance spans both sections.")
+}
+el("config").onchange=study;el("test").onchange=el("order").onchange=trials;
+el("seek").oninput=render;window.addEventListener("resize",render);
+el("path").onclick=e=>{el("seek").value=Math.round((e.offsetX-58)*94/(e.currentTarget.clientWidth-76));render()};
+el("play").onclick=()=>{if(timer){clearInterval(timer);timer=null}else timer=setInterval(()=>{el("seek").value=(+el("seek").value+1)%95;render()},160);el("play").textContent=timer?"Pause":"Play"};
+render();study();trials();
+</script></html>

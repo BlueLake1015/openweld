@@ -133,6 +133,20 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
             )
             return list(map(int, line(peer)))
 
+        def snapshot():
+            return [
+                tick,
+                round(x, 6),
+                left,
+                right,
+                height,
+                len(records),
+                phase,
+                fault,
+                round(yy, 6),
+                round(zz, 6),
+            ]
+
         for tick in range(last + 1):
             x = min(237.0, float(xs[tick]))
             poses.append((x, l, r, z))
@@ -155,6 +169,7 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
                     pending = None
             yy, zz = interpolate(x, records)
             left, right, height = round(l, 3), round(r, 3), round(z, 3)
+
             if tick % 10 == 0:
                 c = tick // 10
                 bad = c >= (
@@ -171,20 +186,7 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
                 if not phases or phase != phases[-1][1]:
                     phases.append([tick, *state])
                 if tick % 50 == 0 or fault or phases[-1][0] == tick:
-                    trace.append(
-                        [
-                            tick,
-                            round(x, 6),
-                            left,
-                            right,
-                            height,
-                            len(records),
-                            phase,
-                            fault,
-                            round(yy, 6),
-                            round(zz, 6),
-                        ]
-                    )
+                    trace.append(snapshot())
                 if fault:
                     if phase != 90 or ready or start:
                         raise ValueError("fault outputs")
@@ -194,6 +196,8 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
                     break
                 if (phase == 30) != (begin <= c < stop or resume <= c < end):
                     raise ValueError("unexpected active interval")
+            if tick == last and trace[-1][0] != tick:
+                trace.append(snapshot())
             if phase == 30:
                 if not (147 <= x <= 185 or 193 <= x <= 233):
                     raise ValueError("active outside section")

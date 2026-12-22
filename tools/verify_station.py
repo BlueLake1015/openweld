@@ -77,7 +77,11 @@ def verify(full=False):
         digital = OUT.parent / "digital"
         run("digital_trial", ["path.json"], digital)
         run("material_review", ["equipment.csv", "components.csv", "cost.json"], digital)
+        moving = OUT.parent / "moving"
+        run("buildup", ["clearance.json", "strips.csv"], moving)
+        run("moving_page", ["inspect.html"], moving)
         if full:
+            run("moving_trial", ["scan.jsonl.gz", "follow.jsonl.gz", "motion.csv", "runs.json"], moving)
             run("variable_trial", ["controller.json", "trace.csv"], digital)
             run(
                 "dry_acceptance",
@@ -102,6 +106,9 @@ def verify(full=False):
                 "tests/test_extension.py",
                 "tests/test_variable.py",
                 "tests/test_release.py",
+                "tests/test_moving.py",
+                "tests/test_moving_trial.py",
+                "tests/test_buildup.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

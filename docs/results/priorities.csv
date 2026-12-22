@@ -6,24 +6,24 @@ P04,Power,143.68 W shared allocation rejected and separate 150 W host candidate 
 P05,Cabinet,Eight interface sheets plus FB4 and PD2 with 290-terminal offline equivalence audit including B22,Service and protection coordination terminal selection installable drawings and test records
 P06,Y endstops,Legacy Duet hold plus XYYZ homing with simulated offset home switches,Physical pairing polarity squaring and stop proof
 P07,Scanner protection,S07 removable hood for 30 and 60 mm studies plus window and air-knife reservation,Optical thermal and gas interaction tests
-P08,Collision,T30 full travel box analysis and 894 sampled solid checks in restricted simulation,Obtain OEM flange and tool geometry and verify all services guards stops and physical travel
+P08,Collision,T30 box and sampled solid checks plus continuous X carrier envelope and three nozzle solid comparisons,Obtain OEM flange and tool geometry and verify all services guards stops and physical travel
 P09,Assembly,1286-solid T30 study plus four drawing sheets and partial head mass scenarios,Confirm slot interfaces strength fasteners torch cooling hoses extraction and doors
 P10,BOM,89 source names and T30-specific 73-line quote workbook with expiry checks,Supplier quotes and stock conflicts including guide family screw lead and ten extrusion lengths
 P11,Controller,7I95T and EM542S study with 16 torque scenarios and 32 pulse circuit sweeps,Verify actual screw leads drive waveforms and real-time host performance
 P12,Motion,Limited T30 replay plus 1 ms native model with full baseline and four simulated encoders,Mesa machine integration independent scales latency and stop tests
-P13,Acquisition,Read-only profile and count registration with clock and counter rejection plus callback patch,Licensed vendor SDK and exact scanner mode timestamp acquisition and measured exposure chain
-P14,Power source,Virtual 40-byte process peer and compiled IEC block synchronized with tracking,Exact GSDML options OEM field mapping controller project and independent plant tests
+P13,Acquisition,Moving profile reader with five independent signed encoder brackets per station and paired replay,Licensed vendor SDK and exact scanner mode timestamp acquisition and measured exposure chain
+P14,Power source,Compiled virtual IEC instance retaining heartbeat and job across two sections and gap faults,Exact GSDML options OEM field mapping controller project and independent plant tests
 P15,Firmware,Four Pico firmware targets cross-built plus host replay tests,Board-level testing and final hardware mapping
-P16,HIL,Coupled virtual scanner motion and PLC trials including fault propagation,Physical loop and timing qualification
+P16,HIL,Virtual scanner and lagged axes coupled to a persistent peer in 34 moving trials,Physical loop and timing qualification
 P17,Arc light,Burst consensus and controlled reflections plus learned detector benchmark,Independent labeled industrial data and measured false accept rates
 P18,Zero gap,Visible-line height and intensity experiments,Unmarked stainless detection and physical trials
 P19,More joints,Five profile models and held-out neural comparison on 60 unlabeled records,Physical views labeled reference data and material coverage
-P20,Height,Full baseline Y and Z tracking with separate simulated drive lag and feedback,Independent axis and physical distance measurements
+P20,Height,Variable feed Y and Z feedback with delayed observations from simulated head positions,Independent axis and physical distance measurements
 P21,Curves,Non-monotonic spatial reconstruction with equal arc spacing and local orientation frames,Actual orientable head or fixed-axis scan strategy and swept arm validation
 P22,Endpoints,Contiguous seam detection with flat margins,Real endpoints and partial visibility
 P23,Tacks,Raised obstacle hints and burst rejection in synthetic profiles,Tack labels and validated response for actual materials
-P24,Multipass,Three adaptive height previews and two return paths on a curved seam,Verified returns deposition model and physical process qualification
-P25,HMI,Desktop review workflow plus portable displays for coupled motion and spatial profiles,Production access control physical status and commissioning
+P24,Multipass,Chronological strip model finds interference at 3 mm buildup and compares raised path at same XY,Verified returns deposition model and physical process qualification
+P25,HMI,Desktop jobs for moving bursts and standalone profile and controller inspector,Production access control physical status and commissioning
 P26,Teach,Constrained virtual jog and saved annotation points,Physical pendant and assessed jog functions
 P27,Jobs,SQLite revisions with distinct review and execution roles on simulated jobs,Site identity services and qualified job management
 P28,Traceability,Local recipe digests workpiece history alarm records and review export,Production identity and independent archival assurance
@@ -33,5 +33,5 @@ P31,Prototype,Digital assembly only,Procure build and inspect
 P32,Safety tests,Recovery rule model and evidence completeness checks,Independent machine and site review with signed test evidence
 P33,Accuracy,Virtual closed-loop root residuals plus spatial fit and learned detector diagnostics,Traceable physical error distributions
 P34,Welding qualification,No release,Physical welding excluded from this scope
-P35,Endurance,128 reset-to-reset simulated passes with 6570880 virtual ticks,EMC thermal load duty cycle and long-duration machine trials
-P36,Acceptance,Rebuild and compare software evidence including 220 staged and 46 coupled cases,Independent FAT and site acceptance with physical proof
+P35,Endurance,2000 simulated re-indexed passes with active resets and a separate persistent idle peer,EMC thermal load duty cycle and long-duration machine trials
+P36,Acceptance,Rebuild software evidence including 220 staged and 46 coupled and 34 moving cases,Independent FAT and site acceptance with physical proof

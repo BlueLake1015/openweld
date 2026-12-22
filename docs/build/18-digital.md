@@ -1,5 +1,7 @@
 # OpenWeld v24 digital engineering review
 
+**Later finding.** The [v28 material study](19-moving.md#batch-7--material-and-head-clearance) found interference with a 3 mm buildup using the original pass offsets on the moving profile example. The replay below omits this material.
+
 Download the [gantry replay](../results/digital/twin.html) and open it locally in a WebGL browser. Select **Machine**, **Tool** or **Seam**, drag to rotate, and click the chart to move the replay. **Variable feed** shows sensor and controller simulation. **Offline plan** and **Updated plan** show geometric previews before and after the synthetic displacement. The viewer embeds its own data and has no machine connection.
 
 **Engineering hold.** All [17 commissioning records](../../hardware/arc_one/pilot/validation.csv) remain unresolved. The [coverage table](../results/digital/coverage.csv) maps phases 13–24 to the [36 work packages](../results/priorities.csv), evidence, tests and remaining dependencies. This version extends the Arc One T30 study. The separate historical PAROL6 live commands are outside this workflow.

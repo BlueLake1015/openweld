@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One moving profile review · v28** · [Guide](docs/build/19-moving.md) · [Offline inspector](docs/results/moving/inspect.html) · [Controller trials](docs/results/moving/runs.json) · [Clearance study](docs/results/moving/clearance.json) · [STEP comparisons](cad/arc_one/buildup/)
+
+Download the inspector and open it locally to compare 950 simulated exposures across the reference and follow passes. The original three-pass path intersects a modeled 3 mm buildup. An alternative path is included for review. All commissioning holds remain in place.
+
 **Arc One digital engineering review · v24** · [Guide and limits](docs/build/18-digital.md) · [Interactive gantry replay](docs/results/digital/twin.html) · [Assembly and placement drawings](cad/arc_one/extension/E24.pdf) · [CAD](cad/arc_one/extension/) · [KiCad](hardware/arc_one/cell/README.md) · [Equipment](docs/results/digital/equipment.csv) · [Phase coverage](docs/results/digital/coverage.csv)
 
 Download the replay and open it locally to compare variable-feed tracking and two three-layer plans. The controller and sensor inputs are simulated. All commissioning holds remain in place.

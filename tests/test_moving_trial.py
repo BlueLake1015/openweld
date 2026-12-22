@@ -85,3 +85,16 @@ def test_moving_desk(tmp_path):
             assert status == ("completed" if case == "normal" else "latched")
             assert r["fault"] == CASES[case] and r["job"] == 998 and r["big_endian"]
         assert desk.snapshot()["alarms"] == 2
+
+
+def test_viewer_coverage():
+    from tools.moving_page import payload
+
+    data = payload(OUT)
+    assert data["trace"][0][1] == 83 and data["trace"][-1][1] == 237
+    assert data["trace"][-1][0] == data["runs"][0]["elapsed_ms"]
+    for row in data["follow"]:
+        assert any(p[1] >= row["x"] for p in data["trace"])
+        assert len(row["raw"]) == 5
+    assert data["plans"]["updated"]["high"]["minimum"]["gap_mm"] < 0
+    assert data["plans"]["raised"]["high"]["minimum"]["gap_mm"] > 0

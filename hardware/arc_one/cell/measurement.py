@@ -9,8 +9,6 @@ import xml.etree.ElementTree as ET
 from .boards import ROOT, font, ident, point
 
 NAME = "OW-FB4"
-OUT = ROOT / NAME
-SHEET = ident(NAME)
 AXES = ("X", "Y1", "Y2", "Z")
 
 
@@ -55,7 +53,9 @@ def assignments(i):
 
 
 class Sheet:
-    def __init__(self):
+    def __init__(self, project=NAME):
+        self.project = project
+        self.sheet = ident(project)
         self.items = []
         self.library = []
         self.pins = {}
@@ -63,7 +63,7 @@ class Sheet:
 
     def uid(self):
         self.serial += 1
-        return ident(NAME + str(self.serial))
+        return ident(self.project + str(self.serial))
 
     def text(self, x, y, msg, h=1.45):
         self.items.append(
@@ -101,7 +101,10 @@ class Sheet:
                 self.items.append(f"(no_connect (at {point(x + 6, cy)}) (uuid {self.uid()}))")
         self.library.append("\n".join(lib + ["))"]))
         self.items.extend(
-            inst + [f'(instances (project "{NAME}" (path "/{SHEET}" (reference "{ref}") (unit 1)))))']
+            inst
+            + [
+                f'(instances (project "{self.project}" (path "/{self.sheet}" (reference "{ref}") (unit 1)))))'
+            ]
         )
 
     def draw(self):
@@ -151,14 +154,15 @@ class Sheet:
         return self
 
     def save(self):
-        OUT.mkdir(exist_ok=True)
-        (OUT / (NAME + ".kicad_pro")).write_text(
-            '{"meta":{"filename":"OW-FB4.kicad_pro","version":1}}\n'
+        folder = ROOT / self.project
+        folder.mkdir(exist_ok=True)
+        (folder / (self.project + ".kicad_pro")).write_text(
+            '{"meta":{"filename":"' + self.project + '.kicad_pro","version":1}}\n'
         )
-        (OUT / "sym-lib-table").write_text(
+        (folder / "sym-lib-table").write_text(
             '(sym_lib_table (lib (name "OW")(type "KiCad")(uri "${KIPRJMOD}/OW.kicad_sym")(options "")(descr "")))\n'
         )
-        (OUT / "OW.kicad_sym").write_text(
+        (folder / "OW.kicad_sym").write_text(
             "\n".join(
                 [
                     "(kicad_symbol_lib (version 20230121) (generator kicad_symbol_editor)",
@@ -168,11 +172,11 @@ class Sheet:
             )
             + "\n"
         )
-        sch = NAME + ".kicad_sch"
-        (OUT / sch).write_text(
+        sch = self.project + ".kicad_sch"
+        (folder / sch).write_text(
             "\n".join(
                 [
-                    f'(kicad_sch (version 20230121) (generator eeschema) (uuid {SHEET}) (paper "A3") (title_block (title "OW-FB4 / Feedback review HOLD") (rev "A"))',
+                    f'(kicad_sch (version 20230121) (generator eeschema) (uuid {self.sheet}) (paper "A3") (title_block (title "{self.project} / Signal review HOLD") (rev "A"))',
                     "(lib_symbols",
                     *(s.replace('(symbol "', '(symbol "OW:', 1) for s in self.library),
                     ")",
@@ -184,10 +188,10 @@ class Sheet:
         )
 
         def cli(*args):
-            subprocess.run(["kicad-cli", "sch", *args, sch], cwd=OUT, check=True)
+            subprocess.run(["kicad-cli", "sch", *args, sch], cwd=folder, check=True)
 
         cli("erc", "--exit-code-violations", "-o", "erc.rpt")
-        cli("export", "pdf", "-o", NAME + ".pdf")
+        cli("export", "pdf", "-o", self.project + ".pdf")
         with tempfile.TemporaryDirectory() as d:
             xml = d + "/pins.xml"
             cli("export", "netlist", "--format", "kicadxml", "-o", xml)
@@ -198,13 +202,15 @@ class Sheet:
             }
         if set(actual) != set(self.pins):
             raise ValueError("unaccounted pin")
-        with (OUT / "pins.csv").open("w") as f:
+        with (folder / "pins.csv").open("w") as f:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(["ref", "pin", "device", "function", "net"])
             for pair, (value, name, net) in self.pins.items():
                 if actual[pair] != net and not (net is None and actual[pair].startswith("unconnected-")):
                     raise ValueError(pair)
                 writer.writerow([*pair, value, name, actual[pair]])
+        if self.project != NAME:
+            return
         with (ROOT / "interfaces.csv").open() as f:
             rows = [r for r in csv.DictReader(f) if r["sheet"] == "LC-02"]
         if len(rows) != 16:

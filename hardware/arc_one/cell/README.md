@@ -39,3 +39,19 @@ Run `python -m pytest tests/test_cell.py` to check the exported pin maps against
 ## Alarm and synthetic exposure fixtures
 
 See the [dry replay guide](../../../docs/build/14-dry-acceptance.md) for [OW-EA4](OW-EA4/) and [OW-SIM](OW-SIM/), the new B20 mounting plate, B22 harness, circuit sweep and firmware. OW-SIM is a separate **output** board for the OW-LAT recorder only. Both carry a Pico but require different firmware. Keep the 5 V EA4 fixture completely separate. The [updated interface schedule](interfaces.pdf) splits the candidate host and control supplies.
+
+## E24 terminal and inspection studies
+
+[OW-CAB2](OW-CAB2/OW-CAB2.kicad_pro) is an editable allocation drawing for 32 signal positions. It maps the command and A/B feedback subset of [interfaces.csv](interfaces.csv) to the lower rail in [CAB2 STEP](../../../cad/arc_one/extension/CAB2.step). Use [terminals.csv](CAB2/terminals.csv) for the tags. Each three-node net represents a proposed signal path. Drive endpoints are logical placeholders. Signal levels, shield and return continuity, high-speed terminal suitability and cable ratings remain open. No drive interface, mains or protective circuit is released.
+
+[OW-B22](OW-B22/OW-B22.kicad_pro) is a pair of identical passive 64 × 98 mm breakout cards for examining a detached B22 harness. J3–J7 represent cable ends and J13–J17 represent corresponding probe points. Each pin 1 stays independent to expose crossed returns. J7 carries GRAY4 before GRAY3. No powered connection is intended. Review connector gender, pin numbering, 2.54 mm pitch and 1 mm drill fit. The common board template has four copper layers. Only the front carries traces here. The schematic, board, [review plots](OW-B22/review-plots.zip) and [placement drawings](../../../cad/arc_one/extension/E24.pdf) are preliminary.
+
+Run the following at the project root using KiCad CLI 10.0.9. The Python generators overwrite their derived files. The shell check reruns ERC, DRC and schematic parity without saving the boards. Inspect the ignored checks in each report. The relocated CLI warned about a missing API schema while successfully exporting and checking the projects.
+
+```bash
+python -m tools.terminal_review
+python -m hardware.arc_one.cell.signal_sheet
+python -m hardware.arc_one.cell.breakout
+bash hardware/arc_one/cell/verify.sh
+python -m pytest tests/test_extension.py
+```

@@ -20,7 +20,7 @@ def example():
     samples = []
     for x, z in [(y, z) for y in (-10, -4, 4, 10) for z in (-3, 0, 3)]:
         a = np.array([0, x, z, 1])
-        samples.append([*a[:3].tolist(), *((mount @ a)[:3] + rng.normal(0, 0.002, 3))])
+        samples.append([*a[:3].tolist(), *((mount @ a)[:3] + rng.normal(0, 0.002, 3)).tolist()])
     data = {
         "schema": "openweld.fiducials.v1",
         "serial": serial,

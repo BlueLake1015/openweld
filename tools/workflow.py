@@ -8,9 +8,13 @@ import pwd
 import re
 import sqlite3
 import subprocess
+from pathlib import Path
+
+import numpy as np
 
 from openweld.tracking.metric import KINDS
 from openweld.tracking.spatial import calibrate
+from tools.coupled import coupled
 from tools.digital_trial import run as variable_path
 from tools.integration import FAULTS, review
 from tools.metric_trials import fixture
@@ -24,10 +28,13 @@ ROLES = ("designer", "reviewer", "operator", "observer")
 STREAM = "streamed groove"
 VARIABLE = "variable feed"
 MOVING = "moving bursts"
-MODES = (STREAM, VARIABLE, MOVING, *KINDS)
+COUPLED = "LinuxCNC bursts"
+MODES = (STREAM, VARIABLE, MOVING, COUPLED, *KINDS)
 
 
 def scenarios(mode):
+    if mode == COUPLED:
+        return {**MOVING_CASES, "jitter": 0}
     if mode == MOVING:
         return MOVING_CASES
     if mode == VARIABLE:
@@ -76,8 +83,28 @@ def teaching(points):
             raise ValueError("possible modeled interference")
 
 
+def project_sensor(pose, point, fiducials):
+    """Fixed tool orientation, translated by the current virtual carriage pose."""
+    if len(point) != 3 or any(type(v) not in (int, float) or not np.isfinite(v) for v in point):
+        raise ValueError("enter three finite sensor coordinates")
+    teaching([pose])
+    fit = calibrate(fiducials)
+    local = np.array(fit["sensor_to_tool"]) @ [*point, 1]
+    result = (local[:3] + pose).round(6).tolist()
+    teaching([pose, result])
+    return result
+
+
+def policy_identity(policy):
+    data = json.loads(Path(policy).read_text())
+    if not isinstance(data, dict) or not all(isinstance(k, str) and v in ROLES for k, v in data.items()):
+        raise ValueError("invalid review roles")
+    return actor(data)
+
+
 class Desk:
-    def __init__(self, path, user, role):
+    def __init__(self, path, user, role, *, policy=None):
+        self.policy = policy
         if role not in ROLES or not user:
             raise ValueError("invalid identity")
         self.user, self.role = user, role
@@ -97,6 +124,8 @@ class Desk:
         """)
 
     def require(self, role):
+        if self.policy and policy_identity(self.policy) != (self.user, self.role):
+            raise PermissionError("Role changed. Reopen this station.")
         if self.role != role:
             raise PermissionError(f"Requires {role} role")
 
@@ -169,20 +198,34 @@ class Desk:
             self.db.execute("UPDATE recipes SET reviewer=? WHERE id=?", (self.user, rid))
             self.log("review", f"Simulation only · revision {rid} · {row['digest']}")
 
+    def withdraw(self, rid):
+        self.require("reviewer")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            row = self.current(rid)
+            if row["reviewer"] != self.user:
+                raise PermissionError("Only the reviewer can withdraw this approval")
+            self.db.execute("UPDATE recipes SET reviewer=NULL WHERE id=?", (rid,))
+            self.log("withdraw", f"Revision {rid} · {row['digest']}")
+
     def execute(self, rid, part, case):
         self.require("operator")
         label(part)
         row = self.current(rid)
         if not row["reviewer"]:
             raise ValueError("unreviewed job")
+        if self.user in (row["author"], row["reviewer"]):
+            raise PermissionError("A separate operator is required")
         job = json.loads(row["content"])
         online = job["mode"] == STREAM
         if case not in scenarios(job["mode"]):
             raise ValueError("unknown scenario")
         # No recipe edits or point lists are forwarded to a physical device.
         try:
-            if job["mode"] == MOVING:
-                result, _, _ = moving_trial(case, job["seed"], job["big"], job["job"])
+            if job["mode"] in (MOVING, COUPLED):
+                runner = coupled if job["mode"] == COUPLED else moving_trial
+                result, trace, *_ = runner(case, job["seed"], job["big"], job["job"])
+                result["trace"] = trace
                 fault = result["fault"]
             elif job["mode"] == VARIABLE:
                 data = variable_path(job["seed"], inject=False)
@@ -202,8 +245,12 @@ class Desk:
             result = {"reason": str(exc), "machine_release": False}
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            if self.current(rid)["digest"] != row["digest"]:
+            self.require("operator")
+            current = self.current(rid)
+            if current["digest"] != row["digest"] or current["reviewer"] != row["reviewer"]:
                 raise ValueError("job changed during run")
+            result["revision_digest"] = row["digest"]
+            result["reviewed_by"] = row["reviewer"]
             key = self.db.execute(
                 "INSERT INTO runs(recipe,part,operator,scenario,status,detail) VALUES (?,?,?,?,?,?)",
                 (rid, part, self.user, case, status, encode(result)),

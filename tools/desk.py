@@ -11,6 +11,7 @@ from pathlib import Path
 from tkinter import filedialog, ttk
 
 from openweld.tracking.spatial import calibrate
+from tools.run_panel import RunPanel
 from tools.station_trial import OUT
 from tools.workflow import (
     EXPECTED,
@@ -19,8 +20,9 @@ from tools.workflow import (
     ROLES,
     STREAM,
     Desk,
-    actor,
     encode,
+    policy_identity,
+    project_sensor,
     scenarios,
     teaching,
 )
@@ -164,6 +166,10 @@ class Window:
         self.button(cal, "Load local calibration JSON", self.load, "left")
         self.button(cal, "Inspect residuals", self.inspect, "left")
         self.button(cal, "Remove attachment", self.detach, "left")
+        self.sensor = self.field(
+            teach, "Sensor XYZ in mm at the current pose (fixed orientation)", "0 0 0"
+        )
+        self.button(teach, "Record projected annotation", self.project)
         self.fit_text = tk.StringVar()
         ttk.Label(teach, textvariable=self.fit_text, wraplength=900, font=("DejaVu Sans Mono", 10)).pack(
             anchor="w"
@@ -177,6 +183,7 @@ class Window:
         self.button(history, "Record service", self.service)
         self.button(history, "Export review JSON", self.export)
         self.button(history, "Refresh register", self.refresh)
+        self.panel = RunPanel(self, self.tab("Run review"))
         self.refresh()
         self.show_points()
         self.describe(
@@ -442,6 +449,16 @@ class Window:
         self.fit_text.set(self.fit_summary(fit))
         self.status.set("Review only. Calibration is attached when a new revision is saved.")
 
+    def project(self):
+        self.desk.require("designer")
+        if not self.data:
+            raise ValueError("Load a calibration first")
+        point = project_sensor(self.pose, [float(v) for v in self.sensor.get().split()], self.data)
+        teaching(self.points + [point])
+        self.points.append(point)
+        self.show_points()
+        self.status.set(f"Projected annotation {point} mm. Virtual carriage pose unchanged.")
+
     def detach(self):
         self.data = None
         self.fit_text.set("No calibration attached")
@@ -473,6 +490,7 @@ class Window:
 
     def events(self):
         snap = self.desk.snapshot()
+        self.panel.update(snap["runs"])
         self.stats.set(
             f"{len(snap['runs'])} trials     /     {snap['alarms']} alarms     /     {snap['since_service']} trials since service"
         )
@@ -503,8 +521,8 @@ if __name__ == "__main__":
     opt = p.parse_args()
     if bool(opt.db) != bool(opt.roles):
         p.error("provide both --db and --roles or neither for demo")
-    who = actor(json.loads(opt.roles.read_text())) if opt.roles else ("demo-designer", "designer")
-    desk = Desk(opt.db or ":memory:", *who)
+    who = policy_identity(opt.roles) if opt.roles else ("demo-designer", "designer")
+    desk = Desk(opt.db or ":memory:", *who, policy=opt.roles)
     root = tk.Tk()
     try:
         Window(root, desk, not opt.db)

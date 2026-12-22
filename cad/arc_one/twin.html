@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWeld • E24 • Gantry replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153245;font:15px/1.48 system-ui,sans-serif;background:#f1f5f7}
+header{background:#102e41;color:white;padding:16px 5%;font-weight:650;letter-spacing:.3px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+header span{font-size:12px;color:#ffd69a;text-transform:uppercase;letter-spacing:1.6px}
+main{max-width:1280px;padding:24px;margin:auto}h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:16px;margin-bottom:8px}
+p,small{color:#4d6574}article{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+section,aside{background:white;border:1px solid #d5e0e5;border-radius:12px;padding:18px;min-width:0}
+section{padding:0;overflow:hidden}canvas{display:block;width:100%;height:clamp(400px,59vh,660px);background:linear-gradient(140deg,#f9fcff,#dae6eb);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}.bar{display:flex;align-items:center;gap:10px;padding:13px 15px;flex-wrap:wrap}.bar+div{padding-top:0}
+button,select{font:inherit;padding:7px 12px;border:1px solid #c6d5dc;background:white;color:#1b3d51;border-radius:6px;cursor:pointer}
+button:hover{background:#e2eff2}#play{background:#08736b;color:white;min-width:80px}input{accent-color:#08736b}input[type=range]{flex:1;min-width:70px}label{display:flex;align-items:center;gap:5px}
+output,.figures{font-variant-numeric:tabular-nums}.figures{display:flex;justify-content:space-between;margin:9px 0}
+.figures b{font-size:18px;display:block}aside div+div,aside p+h2{margin-top:16px}aside h2:not(:first-child){border-top:1px solid #dae4e8;padding-top:15px}
+i{border-radius:3px;display:inline-block;width:11px;height:11px;margin-right:8px}#status{color:#007067;font-weight:650}
+.note{margin-top:14px;font-size:13px}#no{color:#9e3e1a;padding:20px}
+@media(max-width:850px){article{grid-template-columns:1fr}main{padding:14px}.bar{font-size:14px}canvas{height:440px}aside{font-size:14px}}
+#chart{width:100%;height:auto;display:block;cursor:crosshair}
+#mode{font-weight:600;max-width:100%}.bar{font-size:14px}
+#traces{padding:10px 20px 4px;background:#102e41;color:#fafafa;font-size:13px}
+#traces span{color:#a7e5df}#status{font-size:18px}button:focus-visible{outline:2px solid teal}
+</style>
+<header>OpenWeld &nbsp; / &nbsp; Arc One <span>Simulation only · Commissioning on hold</span></header>
+<main><h1>Gantry replay</h1><p>Explore the two groove sections on the F10B fixture. Drag to rotate or choose a close-up.</p>
+<article><section>
+<div class="bar"><button id="iso">Machine</button><button id="front">Tool</button><button id="side">Seam</button>
+<label>Zoom<input id="zoom" type="range" min="60" max="800" value="100" aria-label="Zoom"></label>
+<select id="mode" aria-label="Playback mode"><option>Variable feed</option><option>Offline plan</option><option>Updated plan</option></select></div>
+<p id="no" hidden>WebGL is unavailable. Use trace.csv and path.json to review the replay.</p>
+<canvas id="model" aria-label="Gantry CAD replay"></canvas>
+<div class="bar"><button id="play">Play</button><input id="frame" aria-label="Position" type="range" min="0" step="1">
+<output id="time"></output><select id="speed" aria-label="Speed"><option value="1">1×</option><option selected value="2">2×</option><option value="5">5×</option><option value="12">12×</option></select></div>
+<div class="bar"><label><input id="gantry" type="checkbox" checked>Frame</label><label><input id="head" type="checkbox" checked>Tool</label><label><input id="sensor" type="checkbox" checked>Scanner</label><label><input id="fixture" type="checkbox" checked>Fixture</label><label><input id="line" type="checkbox" checked>Path overlay</label></div>
+<div id="traces">Transverse offset <span>· mm from Y 290 · select a point to seek</span><svg id="chart" viewBox="0 0 800 94"></svg></div></section>
+<aside><h2>Simulated position · mm</h2><p id="status"></p><div id="coords" class="figures"></div>
+<h2 id="label">Profile feedback</h2><div class="figures" id="feedback"></div><p id="description"></p>
+<h2>Trial evidence</h2><p id="counts"></p><p class="note">Accelerated playback repeats one capture set. The process block starts fresh for each section. A separate idle instance persists.</p>
+<h2>Geometry and clearance</h2><p id="screen"></p><p class="note">Orange marks the tip path. Cyan marks the nominal scan plane at 60 mm lead. Both are drawn through solid objects for visibility.</p>
+<p class="note">Partial gantry CAD, simplified torch, fixed orientation. Hoses and services omitted. No measured clearance or stopping evidence.</p>
+</aside></article><p class="note">Synthetic profiles · Reference design only · No machine connection</p></main>
+<script>
+const meshes=__GEOMETRY__,trial=__TRIAL__;
+const $=id=>document.getElementById(id),canvas=$('model'),gl=canvas.getContext('webgl',{antialias:true,preserveDrawingBuffer:true});
+if(!gl){$('no').hidden=false;canvas.hidden=true}else{
+const shader=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+const program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+attribute vec3 p,n;
+uniform vec3 move,shade,center;
+uniform vec2 angles,scale;
+varying vec3 rgb;
+vec3 rot(vec3 a) {
+float c=cos(angles.x),s=sin(angles.x),u=cos(angles.y),v=sin(angles.y);
+vec3 q=vec3(c*a.x-s*a.z,a.y,s*a.x+c*a.z);
+return vec3(q.x,u*q.y-v*q.z,v*q.y+u*q.z);
+}
+void main(){vec3 b=rot(p+move-center);gl_Position=vec4(b.xy*scale,-b.z/1500.,1.);
+vec3 normal=rot(n);float d=max(0.,dot(normal,normalize(vec3(-0.4,0.8,0.6))));
+rgb=shade*(0.62+0.5*d)+vec3(0.055*max(normal.z,0.));}`));
+gl.attachShader(program,shader(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 rgb;void main(){gl_FragColor=vec4(rgb,1.);}'));
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('WebGL program');gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+const loc=name=>gl.getUniformLocation(program,name),p=gl.getAttribLocation(program,'p'),n=gl.getAttribLocation(program,'n');
+gl.enableVertexAttribArray(p);gl.enableVertexAttribArray(n);
+const colors=document.createElement('canvas').getContext('2d');
+const parts=meshes.map(([name,move,color,vertices,faces])=>{
+ const data=[];
+ for(const face of faces){
+ const [a,b,c]=face.map(i=>vertices[i]),u=b.map((v,i)=>v-a[i]),v=c.map((v,i)=>v-a[i]);
+ const k=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],length=Math.hypot(...k);
+ if(length>0)for(const pt of [a,b,c])data.push(...pt,...k.map(x=>x/length));
+ }
+ colors.fillStyle=color;colors.fillRect(0,0,1,1);
+ const rgb=Array.from(colors.getImageData(0,0,1,1).data.slice(0,3),v=>v/255);
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ return {move,buffer,count:data.length/6,rgb,group:name}
+});
+const frame=$('frame'),zoom=$('zoom'),run=trial.runs[0];
+$('counts').textContent=run.loops.toLocaleString('en-US')+' virtual passes · '+run.frames.toLocaleString('en-US')+' bursts · '+trial.runs.filter(r=>r.fault).length+' injected controller faults latched.';
+const lines=gl.createBuffer();
+function stroke(pts,color){
+ gl.bindBuffer(gl.ARRAY_BUFFER,lines);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.DYNAMIC_DRAW);
+ gl.uniform3fv(loc('move'),[0,0,0]);gl.uniform3fv(loc('shade'),color);
+ gl.disableVertexAttribArray(n);gl.vertexAttrib3f(n,0,1,0);gl.vertexAttribPointer(p,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.LINES,0,pts.length/3);gl.enableVertexAttribArray(n)
+}
+let yaw=-.48,pitch=.28,drag=null,playing=false,then,path,overlay,mode,focus=0,elapsed=0,animation;
+const stats=(id,names,values)=>$(id).innerHTML=values.map((v,j)=>'<small>'+names[j]+'<b>'+v+'</b></small>').join('');
+function change(){
+ stop(); mode=$('mode').selectedIndex;overlay=[];
+ if(!mode){
+  path=trial.trace;
+  $('label').textContent='Profile feedback';
+  $('description').textContent='Measured positions in the virtual model. PLC phase 30 marks the active window. The planned gap has no profile targets.';
+ }else{
+  const job=mode===1?trial.offline:trial.updated;
+  let time=0;
+  path=job.route.map(([op,layer,section,x,y,z],i)=>{
+    if(i){const a=job.route[i-1];time+=Math.hypot(x-a[3],y-a[4],z-a[5])/(op==='track'?3:20)}
+    return [time,x,y,z,layer,section,op]
+  });
+  $('label').textContent='Three-layer preview';
+  $('description').textContent=job.length_mm.toFixed(1)+' mm including returns. Illustrative timing at 3 mm/s along sections and 20 mm/s elsewhere. No deposition model.';
+ }
+ const report=(mode===1?trial.offline:trial.updated).screen;
+ $('screen').textContent='Planned route · '+report.added_box_candidates.length+' added and '+report.reference_box_candidates+' original box candidates. Original pairs require separate review.';
+ const world=q=>[q[1]-190,q[3]-100,290-q[2]];
+ for(let i=1;i<path.length;i++){
+  if(mode || path[i][5]===30)overlay.push(...world(path[i-1]),...world(path[i]));
+ }
+ frame.max=path.length-1;frame.value=mode?2:path.findIndex(q=>q[1]>=155);
+ const point=(r,i)=>[10+780*i/(path.length-1),47-(r[2]-290)*24].join(',');
+ $('chart').innerHTML='<path d="M10 47H790" stroke="#698594"/><polyline fill="none" stroke="#5dd8c3" stroke-width="2.5" points="'+path.map(point).join(' ')+'"/><path id="cursor" stroke="#ffc376" stroke-width="2"/>';
+ draw()
+}
+function draw(){
+ const [t,x,y,z,i,j,v]=path[+frame.value];
+ stats('coords','XYZ',[x,y,z].map(q=>q.toFixed(3)));
+ $('time').textContent=t.toFixed(2)+' s';
+ $('status').textContent=mode?v.charAt(0).toUpperCase()+v.slice(1):j===30?'Tracking section '+(x<190?1:2):x<147?'Lead-in':x<193?'Section gap':'Lead-out';
+ if(mode)stats('feedback',['Layer','Section'],[i||'—',j||'—']);
+ else stats('feedback',['Bursts','Phase','Feed'],[i+' / 95',j,v.toFixed(2)+' mm/s']);
+ const cx=10+780*frame.value/frame.max;
+ $('cursor').setAttribute('d','M'+cx+' 4V90');
+ const w=canvas.width,h=canvas.height,k=Math.min(w/1370,h/1600)*2*+zoom.value/100;
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform3fv(loc('center'),[[0,240,-10],[0,195,-10],[0,28,0]][focus]);
+ gl.uniform2f(loc('angles'),yaw,pitch);gl.uniform2f(loc('scale'),k/w,k/h);
+ for(const q of parts){
+  if(!$(q.group).checked)continue;
+  const m=q.move;
+  gl.uniform3fv(loc('move'),[m.includes('X')?x-190:0,m.includes('Z')?z-100:0,m.includes('Y')?290-y:0]);
+  gl.uniform3fv(loc('shade'),q.rgb);gl.bindBuffer(gl.ARRAY_BUFFER,q.buffer);
+  gl.vertexAttribPointer(p,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(n,3,gl.FLOAT,false,24,12);gl.drawArrays(gl.TRIANGLES,0,q.count);
+ }
+ gl.disable(gl.DEPTH_TEST);
+ if($('line').checked)stroke(overlay,[1,.42,.04]);
+ if($('sensor').checked){
+  const u=x-130,a=z-100,b=290-y;
+  stroke([u,a+60,b,u,a-2,b-12,u,a+60,b,u,a-2,b+12,u,a-2,b-12,u,a-2,b+12],[0,.91,1])
+ }
+ gl.enable(gl.DEPTH_TEST)
+}
+new ResizeObserver(()=>{canvas.width=canvas.clientWidth*2;canvas.height=canvas.clientHeight*2;draw()}).observe(canvas);
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){yaw=drag[2]-(e.clientX-drag[0])*.009;pitch=drag[3]+(e.clientY-drag[1])*.009;draw()}};
+canvas.onlostpointercapture=()=>drag=null;
+for(const [j,id,a,b,k] of [[0,'iso',-.48,.28,100],[1,'front',-.4,.17,260],[2,'side',.24,.5,640]]){
+ $(id).onclick=()=>{focus=j;yaw=a;pitch=b;zoom.value=k;draw()};
+}
+function stop(){playing=false;cancelAnimationFrame(animation);$('play').textContent='Play'}
+function tick(now){
+ if(!playing)return;
+ elapsed+=(now-then)*+$('speed').value/1000;then=now;
+ let j=+frame.value;
+ while(j<path.length-1&&path[j+1][0]<=elapsed)j++;
+ if(+frame.value!==j){frame.value=j;draw()}
+ if(j===path.length-1)stop();else animation=requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{if(playing)return stop();if(+frame.value>=path.length-1)frame.value=0;elapsed=path[+frame.value][0];playing=true;then=performance.now();$('play').textContent='Pause';animation=requestAnimationFrame(tick)};
+frame.oninput=()=>{stop();draw()};
+$('chart').onclick=e=>{const r=$('chart').getBoundingClientRect();frame.value=Math.round(((e.clientX-r.left)*800/r.width-10)/780*frame.max);frame.oninput()};
+$('mode').onchange=change;
+for(const id of ['line','head','gantry','sensor','fixture','zoom'])$(id).oninput=draw;
+change();
+}
+</script></html>

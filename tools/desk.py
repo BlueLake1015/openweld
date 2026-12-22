@@ -14,7 +14,6 @@ from openweld.tracking.spatial import calibrate
 from tools.station_trial import OUT
 from tools.workflow import (
     EXPECTED,
-    FAULTS,
     HOME,
     MODES,
     ROLES,
@@ -22,6 +21,7 @@ from tools.workflow import (
     Desk,
     actor,
     encode,
+    scenarios,
     teaching,
 )
 
@@ -105,7 +105,7 @@ class Window:
         self.button(
             left,
             "Open recorded 3D viewer",
-            lambda: webbrowser.open((OUT.parent / "travel/viewer.html").as_uri()),
+            lambda: webbrowser.open((OUT.parent / "digital/twin.html").as_uri()),
         )
         ttk.Label(right, text="Revision register", font=("DejaVu Sans", 14, "bold")).pack(anchor="w")
         self.table = self.tree(right, ("Job", "Revision", "Profile", "Author", "Reviewer"), 8)
@@ -146,15 +146,24 @@ class Window:
                 )
         self.button(jog, "Record", self.record, "left")
         self.button(jog, "Clear", self.clear, "left")
-        self.pointlist = tk.Listbox(teach, height=7, font=("DejaVu Sans Mono", 11), relief="flat")
+        self.graph = tk.Canvas(teach, height=148, background="#15364a", highlightthickness=0)
+        self.graph.pack(fill="x", pady=(10, 0))
+        self.graph.bind("<Configure>", lambda _: self.plot_points())
+        self.graph.bind("<Button-1>", lambda e: self.action(lambda: self.pick(e)))
+        self.button(jog, "Undo", self.undo, "left")
+        self.pointlist = tk.Listbox(teach, height=3, font=("DejaVu Sans Mono", 11), relief="flat")
         self.pointlist.pack(fill="x", pady=12)
         ttk.Label(
             teach,
             text="1. Load a fiducial file.   2. Inspect fit and withheld errors.   3. Save a new job revision.",
             wraplength=900,
         ).pack(anchor="w")
-        self.button(teach, "Load reference example", lambda: self.load(OUT / "fiducials.json"))
-        self.button(teach, "Load local calibration JSON", self.load)
+        cal = ttk.Frame(teach)
+        cal.pack(fill="x")
+        self.button(cal, "Load reference example", lambda: self.load(OUT / "fiducials.json"), "left")
+        self.button(cal, "Load local calibration JSON", self.load, "left")
+        self.button(cal, "Inspect residuals", self.inspect, "left")
+        self.button(cal, "Remove attachment", self.detach, "left")
         self.fit_text = tk.StringVar()
         ttk.Label(teach, textvariable=self.fit_text, wraplength=900, font=("DejaVu Sans Mono", 10)).pack(
             anchor="w"
@@ -184,6 +193,7 @@ class Window:
             parent,
             text=text,
             style="Accent.TButton" if text == "Run simulation" else "TButton",
+            width=7 if side == "left" and len(text) <= 6 else None,
             command=lambda: self.action(callback),
         ).pack(side=side, fill="x", pady=3)
 
@@ -246,7 +256,7 @@ class Window:
         self.events()
 
     def scenarios(self):
-        self.case.configure(values=tuple(EXPECTED) if self.mode.get() == STREAM else FAULTS)
+        self.case.configure(values=tuple(scenarios(self.mode.get())))
         self.case.set("normal")
 
     def selected(self):
@@ -314,6 +324,17 @@ class Window:
             if r.get("peak_yz_mm"):
                 dy, dz = r["peak_yz_mm"]
                 detail.append(f"Peak simulated error     Y {dy:.4f} mm    Z {dz:.4f} mm")
+        elif "frames" in r:
+            detail.extend(
+                [
+                    f"Bursts acknowledged      {r['frames']} / 95",
+                    f"Reference sections       {r['section_sizes']}",
+                    f"PLC fault                {r['fault']}",
+                    f"Simulated elapsed time   {r['elapsed_ms'] / 1000:.3f} s",
+                ]
+            )
+            if not r["fault"]:
+                detail.append(f"Peak follow residual     {r['peak_follow_mm']:.5f} mm")
         elif "accepted_targets" in r:
             detail.extend(
                 [
@@ -344,7 +365,59 @@ class Window:
         self.pose = list(HOME)
         self.show_points()
 
+    def undo(self):
+        self.desk.require("designer")
+        if self.points:
+            self.points.pop()
+        self.pose = list(self.points[-1] if self.points else HOME)
+        self.show_points()
+
+    def pick(self, event):
+        self.desk.require("designer")
+        w = self.graph.winfo_width()
+        if not (32 <= event.x <= w - 32 and 34 <= event.y <= 124):
+            return
+        pos = [
+            round(75 + (event.x - 32) * 175 / (w - 64), 3),
+            round(295 - (event.y - 34) / 9, 3),
+            self.pose[2],
+        ]
+        teaching(self.points + [pos])
+        self.pose = pos
+        self.show_points()
+
+    def plot_points(self):
+        c = self.graph
+        w = c.winfo_width()
+        if w < 100:
+            return
+        c.delete("all")
+        c.create_text(
+            32,
+            16,
+            text="Plan view   /   Click to position X and Y, jog Z, then record. Axes scaled independently.",
+            anchor="w",
+            fill="white",
+        )
+        c.create_rectangle(32, 34, w - 32, 124, outline="#8db5c4")
+        for y in (285, 290, 295):
+            cy = 34 + (295 - y) * 9
+            c.create_text(15, cy, text=str(y), fill="#aac9d3")
+        for x in range(75, 251, 25):
+            cx = 32 + (x - 75) * (w - 64) / 175
+            c.create_text(cx, 136, text=str(x), fill="#aac9d3")
+            c.create_line(cx, 35, cx, 123, fill="#36566b")
+        last = None
+        for i, (x, y, _) in enumerate([*self.points, self.pose]):
+            u, v = 32 + (x - 75) * (w - 64) / 175, 34 + (295 - y) * 9
+            ink = "#ffc36e" if i == len(self.points) else "#68e6d3"
+            if last:
+                c.create_line(*last, u, v, fill=ink, width=2)
+            c.create_oval(u - 4, v - 4, u + 4, v + 4, fill=ink, outline="")
+            last = (u, v)
+
     def show_points(self):
+        self.plot_points()
         self.display.set("   ".join(f"{k}  {v:7.3f} mm" for k, v in zip("XYZ", self.pose, strict=True)))
         self.pointlist.delete(0, "end")
         for j, p in enumerate(self.points):
@@ -365,6 +438,35 @@ class Window:
         self.data = data
         self.fit_text.set(self.fit_summary(fit))
         self.status.set("Review only. Calibration is attached when a new revision is saved.")
+
+    def detach(self):
+        self.data = None
+        self.fit_text.set("No calibration attached")
+
+    def inspect(self):
+        if not self.data:
+            raise ValueError("load a fiducial file first")
+        import numpy as np
+
+        fit = calibrate(self.data)
+        win = tk.Toplevel(self.root)
+        win.title("Calibration review")
+        label = ttk.Label(win, text=self.fit_summary(fit), padding=14)
+        label.pack()
+        table = self.tree(win, ("Set", "Point", "X error", "Y error", "Z error", "Norm (mm)"), 12)
+        m = np.asarray(fit["sensor_to_tool"])
+        for group in ("fit", "check"):
+            for i, pt in enumerate(self.data[group], 1):
+                error = (m @ [*pt[:3], 1])[:3] - pt[3:]
+                table.insert(
+                    "", "end", values=(group, i, *[f"{v:.5f}" for v in [*error, np.linalg.norm(error)]])
+                )
+        scroll = ttk.Scrollbar(win, orient="vertical", command=table.yview)
+        table.pack_forget()
+        scroll.pack(side="right", fill="y")
+        table.pack(fill="both", expand=True)
+        table.configure(yscrollcommand=scroll.set)
+        self.button(win, "Close review", win.destroy)
 
     def events(self):
         snap = self.desk.snapshot()

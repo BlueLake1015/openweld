@@ -123,12 +123,12 @@ def plan(segments, layers=3, keepouts=()):
     }
 
 
-def run(seed=41):
+def run(seed=41, inject=True):
     scan = Review()
     for b in synthetic(seed, False):
         scan.push(b)
     cases = {}
-    for case, reason in FAULTS.items():
+    for case, reason in FAULTS.items() if inject else ():
         follower = Review(scan)
         try:
             for b in synthetic(seed, True, case):

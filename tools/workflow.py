@@ -11,14 +11,29 @@ import subprocess
 
 from openweld.tracking.metric import KINDS
 from openweld.tracking.spatial import calibrate
+from tools.digital_trial import run as variable_path
 from tools.integration import FAULTS, review
 from tools.metric_trials import fixture
 from tools.station_trial import EXPECTED, run
 from tools.travel_review import check, intervals, layout, rail_limits, simulator
+from tools.variable_trial import CASES, simulate
 
 ROLES = ("designer", "reviewer", "operator", "observer")
 STREAM = "streamed groove"
-MODES = (STREAM, *KINDS)
+VARIABLE = "variable feed"
+MODES = (STREAM, VARIABLE, *KINDS)
+
+
+def scenarios(mode):
+    if mode == VARIABLE:
+        return CASES
+    if mode == STREAM:
+        return EXPECTED
+    if mode not in KINDS:
+        raise ValueError("invalid mode")
+    return FAULTS
+
+
 HOME = (77.0, 290.0, 128.0)
 
 
@@ -157,11 +172,16 @@ class Desk:
             raise ValueError("unreviewed job")
         job = json.loads(row["content"])
         online = job["mode"] == STREAM
-        if case not in (EXPECTED if online else FAULTS):
+        if case not in scenarios(job["mode"]):
             raise ValueError("unknown scenario")
         # No recipe edits or point lists are forwarded to a physical device.
         try:
-            if online:
+            if job["mode"] == VARIABLE:
+                data = variable_path(job["seed"], inject=False)
+                result, _ = simulate(data, case, job["job"], job["big"])
+                result["section_sizes"] = data["summary"]["segments"]
+                fault = result["fault"]
+            elif online:
                 result, _ = run(case, job["seed"], job["big"], job["job"])
                 fault = result["plc_fault"]
             else:

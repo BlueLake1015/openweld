@@ -39,7 +39,11 @@ def verify(full=False):
         run("station_trial", ["stream.json", "stream.csv"])
         run("commission_review", ["commission.json", "evidence-template.csv"])
         run("spatial_trial", ["curve-review.json", "curve.json.gz", "fiducials.json"])
+        digital = OUT.parent / "digital"
+        run("digital_trial", ["path.json"], digital)
+        run("material_review", ["equipment.csv", "components.csv", "cost.json"], digital)
         if full:
+            run("variable_trial", ["controller.json", "trace.csv"], digital)
             run(
                 "dry_acceptance",
                 ["matrix.csv", "report.json", "replay.html"],
@@ -53,7 +57,17 @@ def verify(full=False):
             checks.append("endurance.json")
             execute(sys.executable, "-m", "pytest")
         else:
-            execute(sys.executable, "-m", "pytest", "tests/test_station.py", "tests/test_travel.py")
+            execute(
+                sys.executable,
+                "-m",
+                "pytest",
+                "tests/test_station.py",
+                "tests/test_travel.py",
+                "tests/test_digital.py",
+                "tests/test_extension.py",
+                "tests/test_variable.py",
+                "tests/test_release.py",
+            )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 
 

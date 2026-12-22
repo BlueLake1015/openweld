@@ -1,0 +1,20 @@
+name: Digital review
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3.12-venv python3-tk automake bison flex build-essential libcairo2 libgl1 libxrender1 libxext6
+      - run: bash tools/install_review.sh
+      - run: build/review-env/bin/python -m tools.verify_station --full

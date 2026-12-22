@@ -1,0 +1,13 @@
+phase,scope,priorities,evidence,test,open
+13,Geometry,P07 P08 P09,cad/arc_one/extension/screen.csv,tests/test_extension.py,OEM attachment carrier supports access and service routing
+14,Cabinet,P03 P04 P05,hardware/arc_one/cell/OW-CAB2/pins.csv,tests/test_extension.py,Site protection power termination and ratings
+15,PCB,P01 P02 P15,hardware/arc_one/cell/OW-B22/review-plots.zip,tests/test_extension.py,Component fit and electrical measurements
+16,Profile bursts,P17 P18 P19 P22 P23,openweld/tracking/adaptive.py,tests/test_digital.py,Independent labels and unmarked zero gap detection
+17,Variable feed,P12 P13 P20,docs/results/digital/path.json,tests/test_digital.py,SDK exposure and measured timing
+18,Segmented planning,P21 P24,tools/digital_trial.py,tests/test_digital.py,Deposited geometry and verified return clearance
+19,Gantry replay,P08 P12,docs/results/digital/twin.html,tests/test_variable.py,Partial model and no physical validation
+20,Controller,P06 P11 P14 P15 P16 P35,docs/results/digital/controller.json,tests/test_variable.py,Drive integration GSDML actual plant and host timing
+21,Desktop,P25 P26 P27 P28 P29,tools/desk.py,tests/test_variable.py,Site roles calibrated teaching and pendant
+22,Materials,P10 P31,docs/results/digital/equipment.csv,tests/test_release.py,Quotes procurement and build
+23,Installation and recovery,P28 P30 P35,tools/desk_copy.py,tests/test_release.py,Site-specific deployment and archival controls
+24,Software acceptance,P32 P33 P34 P36,tools/verify_station.py,tests/test_release.py,Physical qualification and independent acceptance excluded

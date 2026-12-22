@@ -1,0 +1,10 @@
+design,footprint,value,candidate,review_before_substitution,source
+OW-PD2 x4,RC,680R,ERJ-6ENF6800V,Check 0805 pad and pulse dissipation,https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-6ENF6800V/1746891
+OW-PD2 x4,RV,47k,ERJ-6ENF4702V,Check 0805 pad and tolerance,https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-6ENF4702V/1746509
+OW-PD2 x4,RV,1k,ERJ-6ENF1001V,Check 0805 pad and load dissipation,https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-6ENF1001V/111281
+OW-LAT,RC,1k,ERJ-6ENF1001V,Check 0805 pad and pulse response,https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-6ENF1001V/111281
+OW-SIM,RC,1k,ERJ-6ENF1001V,Check 0805 pad and source timing,https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-6ENF1001V/111281
+OW-SUP,RC,10k,ERJ-6ENF1002V,Review 0805 pad and divider error budget,https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERJ-6ENF1002V/111474
+OW-SUP,RV,15k,ERJ-6ENF1502V,Review 0805 pad and divider error budget,https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERJ-6ENF1502V/111508
+OW-B22 x2,H3,2.54 mm header,TSW-103-07-G-S,Check drill fit mating length and connector gender,https://www.samtec.com/products/tsw-103-07-g-s
+OW-B22 x2,H5,2.54 mm header,TSW-105-07-G-S,Check drill fit mating length and connector gender,https://www.samtec.com/products/tsw-105-07-g-s

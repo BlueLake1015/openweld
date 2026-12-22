@@ -58,8 +58,8 @@ def template():
     return rows
 
 
-def estimate(rows, as_of):
-    expected = {r["id"]: r for r in template()}
+def estimate(rows, as_of, baseline=None):
+    expected = {r["id"]: r for r in (template() if baseline is None else baseline)}
     missing = []
     expired = []
     totals = {}

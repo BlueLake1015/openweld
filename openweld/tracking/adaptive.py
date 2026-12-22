@@ -18,15 +18,21 @@ class Burst:
     y_mm: float
     z_mm: float
     profiles: tuple
+    offsets_yz: tuple | None = None
 
 
-def resolve(profiles):
+def resolve(profiles, offsets_yz=None):
     """Five registered repeats per station. A missing repeat has value None."""
     if len(profiles) != 5:
         raise ValueError("burst size")
+    offsets = None if offsets_yz is None else np.asarray(offsets_yz, dtype=float)
+    if offsets is not None and (
+        offsets.shape != (5, 2) or not np.isfinite(offsets).all() or np.max(abs(offsets)) > 0.21
+    ):
+        raise ValueError("invalid repeat displacement")
     roots = []
     flats = 0
-    for raw in profiles:
+    for j, raw in enumerate(profiles):
         if raw is None:
             continue
         row = np.asarray(raw, dtype=float)
@@ -42,7 +48,7 @@ def resolve(profiles):
         if root is None:
             flats += 1
         else:
-            roots.append(root)
+            roots.append(root if offsets is None else root + offsets[j])
     if flats and roots:
         raise ValueError("mixed endpoint evidence")
     if flats >= 3:
@@ -79,7 +85,7 @@ class Review:
         previous = self.records[-1] if i else None
         if previous and not 0.199 <= t - previous["capture_s"] <= 0.601:
             raise ValueError("encoder cadence")
-        root, score = resolve(burst.profiles)
+        root, score = resolve(burst.profiles, burst.offsets_yz)
         observed = None if root is None else root + [y, z]
         base = None if self.base is None else self.base[i]["measured"]
         if self.base is not None and (base is None) != (root is None):

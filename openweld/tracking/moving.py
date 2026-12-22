@@ -1,0 +1,112 @@
+"""Read-only registration of five moving line profiles per encoder station."""
+
+# SPDX-License-Identifier: Apache-2.0
+import gzip
+import json
+
+import numpy as np
+
+from .adaptive import Burst, Review
+from .metric import GRID
+from .recorder import fit_axis
+from .registration import AXES, bracket
+from .shadow import natural
+
+SCHEMA = "openweld.moving.v1"
+
+
+class MovingReview:
+    """A complete scan or follow stream. Every frame carries its own encoder pair."""
+
+    def __init__(self, header, reference=None):
+        if header["schema"] != SCHEMA or header["simulation_only"] is not True:
+            raise ValueError("expected simulation log")
+        survey = header["survey"]
+        self.run_id = survey["run_id"]
+        self.serial = survey["serial"]
+        self.clock = survey["clock"]
+        if not all(isinstance(s, str) and s.strip() for s in (self.run_id, self.serial, self.clock)):
+            raise ValueError("missing acquisition identity")
+        self.axes = [fit_axis(**survey["gauges"][a]) for a in AXES]
+        if any(abs(abs(a.mm_per_count) - 0.001) > 0.000005 for a in self.axes):
+            raise ValueError("unsupported resolution")
+        if reference is not None:
+            reference.finish()
+            if (
+                reference.run_id == self.run_id
+                or self.serial != reference.serial
+                or self.axes != reference.axes
+            ):
+                raise ValueError("incompatible reference")
+        self.review = Review(reference.review if reference else None)
+        self.counter = natural(survey["first_exposure_id"])
+        self.sequence = None
+        self.failed = False
+
+    def push(self, row):
+        if self.failed:
+            raise ValueError("closed stream")
+        self.failed = True
+        i = len(self.review.records)
+        ready = natural(row["ready_ns"])
+        frames = row["frames"]
+        if natural(row["station"]) != i or not isinstance(frames, list) or len(frames) != 5:
+            raise ValueError("incomplete or misplaced burst")
+        first = natural(frames[0]["capture_ns"])
+        if not 0 <= ready - first <= 100_000_000:
+            raise ValueError("burst latency")
+        positions, profiles = [], []
+        for j, frame in enumerate(frames):
+            t = natural(frame["capture_ns"])
+            if (
+                natural(frame["id"]) != self.counter
+                or frame["serial"] != self.serial
+                or frame["clock"] != self.clock
+                or frame["run_id"] != self.run_id
+                or frame["valid"] is not True
+                or t != first + j * 2_000_000
+            ):
+                raise ValueError("exposure identity or cadence")
+            before, after = frame["before"], frame["after"]
+            pose = bracket(self.axes, self.clock, self.run_id, self.sequence, t, ready, before, after)
+            self.sequence = after["sequence"]
+            self.counter += 1
+            x, y1, y2, z = pose
+            if (
+                not 285 <= min(y1, y2) <= max(y1, y2) <= 295
+                or not 98 <= z <= 105
+                or (positions and not 0.001 <= x - positions[-1][0] <= 0.0111)
+                or (positions and np.max(np.abs(np.subtract(pose, positions[-1]))) > 0.0521)
+            ):
+                raise ValueError("implausible exposure motion")
+            positions.append(pose)
+            raw = frame["height_um"]
+            if raw is not None and (
+                not isinstance(raw, list)
+                or len(raw) != GRID.size
+                or any(type(v) != int or abs(v) > 32767 for v in raw)
+            ):
+                raise ValueError("invalid height payload")
+            profiles.append(None if raw is None else np.asarray(raw) * 0.001)
+        x, y1, y2, z = positions[0]
+        y = (y1 + y2) / 2
+        offsets = tuple(((a + b) / 2 - y, c - z) for _, a, b, c in positions)
+        result = self.review.push(Burst(i, first / 1e9, ready / 1e9, x, y, z, tuple(profiles), offsets))
+        result.update(first_id=self.counter - 5, span_mm=positions[-1][0] - x, poses=positions)
+        self.failed = False
+        return result
+
+    def finish(self):
+        if self.failed:
+            raise ValueError("rejected stream")
+        return self.review.finish()
+
+
+def read_pass(path, reference=None):
+    """Each gzip JSONL contains one header and 95 bursts. Reject truncated or extra rows."""
+    with gzip.open(path, "rt", encoding="utf-8") as stream:
+        receiver = MovingReview(json.loads(stream.readline()), reference)
+        for line in stream:
+            receiver.push(json.loads(line))
+        receiver.finish()
+        return receiver

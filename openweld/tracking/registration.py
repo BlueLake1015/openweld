@@ -53,37 +53,7 @@ class Registration:
         digest = hashlib.sha256(base64.b64decode(cloud["data"], validate=True)).hexdigest()
         if exposure["payload_sha256"] != digest:
             raise ValueError("unmatched payload")
-        t0, t1 = (natural(r["time_ns"]) for r in (left, right))
-        if (
-            not t0 <= t <= t1
-            or not 1 <= t1 - t0 <= 1_100_000
-            or t1 > stamp
-            or (self.sequence is not None and natural(left["sequence"]) <= self.sequence)
-            or natural(right["sequence"]) != natural(left["sequence"]) + 1
-        ):
-            raise ValueError("missing encoder bracket")
-        points = []
-        for r in (left, right):
-            if (
-                r["valid"] is not True
-                or r["clock"] != self.clock
-                or r["run_id"] != self.run_id
-                or natural(r["alarms"])
-                or set(r["counts"]) != set(AXES)
-            ):
-                raise ValueError("encoder fault or frame mismatch")
-            counts = [r["counts"][a] for a in AXES]
-            if any(type(c) != int for c in counts):
-                raise ValueError("expected integer relative counts")
-            p = [scale.position(c) for scale, c in zip(self.axes, counts, strict=True)]
-            if abs(p[1] - p[2]) > 0.05:
-                raise ValueError("dual-Y skew")
-            points.append(p)
-        pose = []
-        for a, b in zip(*points, strict=True):
-            if abs(a - b) > 0.002 + 25 * (t1 - t0) / 1e9:
-                raise ValueError("excessive counter change")
-            pose.append(scalar(a + (b - a) * ((t - t0) / (t1 - t0))))
+        pose = bracket(self.axes, self.clock, self.run_id, self.sequence, t, stamp, left, right)
         self.index += 1
         self.last = t
         self.sequence = right["sequence"]
@@ -104,3 +74,40 @@ class Registration:
     def finish(self):
         if self.failed or self.index != 95:
             raise ValueError("incomplete or rejected registration")
+
+
+def bracket(axes, clock, run_id, sequence, t, stamp, left, right):
+    """Interpolate signed axis counts at exposure, independently of profile format."""
+    natural(left["sequence"])
+    t0, t1 = (natural(r["time_ns"]) for r in (left, right))
+    if (
+        not t0 <= t <= t1
+        or not 1 <= t1 - t0 <= 1_100_000
+        or t1 > stamp
+        or (sequence is not None and natural(left["sequence"]) <= sequence)
+        or natural(right["sequence"]) != natural(left["sequence"]) + 1
+    ):
+        raise ValueError("missing encoder bracket")
+    points = []
+    for r in (left, right):
+        if (
+            r["valid"] is not True
+            or r["clock"] != clock
+            or r["run_id"] != run_id
+            or natural(r["alarms"])
+            or set(r["counts"]) != set(AXES)
+        ):
+            raise ValueError("encoder fault or frame mismatch")
+        counts = [r["counts"][a] for a in AXES]
+        if any(type(c) != int for c in counts):
+            raise ValueError("expected integer relative counts")
+        p = [scale.position(c) for scale, c in zip(axes, counts, strict=True)]
+        if abs(p[1] - p[2]) > 0.05:
+            raise ValueError("dual-Y skew")
+        points.append(p)
+    pose = []
+    for a, b in zip(*points, strict=True):
+        if abs(a - b) > 0.002 + 25 * (t1 - t0) / 1e9:
+            raise ValueError("excessive counter change")
+        pose.append(scalar(a + (b - a) * ((t - t0) / (t1 - t0))))
+    return pose

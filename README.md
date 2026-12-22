@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One vendor review · v70** · [Build guide and open inputs](docs/build/21-vendor.md) · [Interface drawings](docs/results/vendor/interfaces.pdf) · [CAD fit results](cad/arc_one/vendor/fit.json) · [Candidate components](docs/results/vendor/selection.csv) · [Independent review register](docs/results/vendor/independent.csv)
+
+The local CAD generator fits the manufacturer’s MB25 scanner family and four EM542S drives into the existing studies. The passive recorder can miss closely spaced encoder transitions. The torch interface, vendor software, site data and independent review remain open.
+
 **Arc One engineering review · v64** · [Build guide and limitations](docs/build/20-engineering.md) · [Phases 29–64](docs/results/review/phases.csv) · [Mechanical drawings](cad/arc_one/service/service.pdf) · [Harness drawings](hardware/arc_one/cell/CAB3/harness.pdf) · [KiCad DC study](hardware/arc_one/cell/OW-CAB3/) · [Materials](docs/results/review/materials.csv)
 
 The desktop now supports variable-feed simulation with LinuxCNC offset planners. Image experiments found severe glare sensitivity. Extra buildup and bow can cause interference even on the revised trajectory. All 17 commissioning records remain unresolved.

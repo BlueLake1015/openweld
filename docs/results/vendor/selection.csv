@@ -1,0 +1,10 @@
+tag,quantity,prior_candidate,review_option,remaining,status
+S1,1,LLT3000-25/BL,LLT30xx MB25 family,Compare exact BL configuration and connectors. SDK 1.0.1 link test outstanding,HOLD
+T1,1,TTB 450i W R straight study,TTB 450i W R straight,"Exclude pneumatic clamping unit 44,0350,8686 for the zero degree version. Require TCP and STEP",HOLD
+CB1,1,CrashBox/i TIG/PAP,Unselected,PAP suitability for this gantry not established. T31 remains a blank,HOLD
+IF1,1,RI FB PRO/i + RI MOD/i CC ProfiNet,Copper study 4.044.016,Vendor 0x01B0 device 0x0320. Require exact GSDML DAP firmware and ordered mapping,HOLD
+PLC1,1,6ES7214-1AG40-0XB0,1214C study,Require actual project and selected PROFINET configuration,HOLD
+CNC1,1,7I95T,7I95T,Verify hardware and firmware revision with count rate and differential signal measurements,HOLD
+D1-D4,4,EM542S,EM542S V3.0,Geometric fit only. Direct interface not established at specified load,HOLD
+M1-4,4,23HS22-2804S,23HS22-2804S,Confirm motor curve at speed real inertia screw lead and current convention,HOLD
+ENC1-4,4,QUANTiC digital resolution X termination D,Q4BCX10D01A,One metre screening code only. Confirm cable route selector magnet alarm interface and vendor configuration,HOLD

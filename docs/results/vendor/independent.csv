@@ -1,0 +1,18 @@
+id,prior_status,discipline,action,evidence_needed,reviewer,record_reference,date,disposition
+V01,OPEN,Electrical,Pin and voltage budget comparison,Independent schematic and current budget review plus continuity record,,,,UNREVIEWED
+V02,OPEN,Controls,Independent loss of supply evidence,Pin-by-pin trace including power-up disconnect and no actuator paths,,,,UNREVIEWED
+V03,OPEN,Controls,Confirm ordered variant and word order,OEM mapping plus recorded known states and meter comparison,,,,UNREVIEWED
+V04,OPEN,Metrology,Withheld datums across field,Error distribution plus invalid rate and calibration record,,,,UNREVIEWED
+V05,OPEN,Controls,Counter and time association test,Common-time capture trace with real latency bounds including losses,,,,UNREVIEWED
+V06,OPEN,Mechanical,Solid sweep and measured fit,Full swept clearance plus fastener access load stiffness and focus evidence,,,,UNREVIEWED
+V07,OPEN,Motion,Monitor worst delay across feed changes,Deadline misses stale inputs and commanded vs actual positions,,,,UNREVIEWED
+V08,OPEN,Safety,Independent review of every required function,Qualified review of required risk reduction stop time Z retention and restart prevention,,,,UNREVIEWED
+V09,OPEN,Site,Site hazard assessment and verification,Qualified acceptance of guarding ventilation and site protections,,,,UNREVIEWED
+V10,OPEN,Electrical,Ratings bonding and thermal verification,Released electrical drawings and signed electrical test record,,,,UNREVIEWED
+V11,OPEN,Vision,Blind test with labeled negatives,Error dropout false-root and recovery performance by joint type,,,,UNREVIEWED
+V12,OPEN,Welding,Separate qualified procedure and inspection,Approved procedure and signed weld inspection records,,,,UNREVIEWED
+V13,HOLD,Motion,Resolve duplicate assignment and verify both channels,Installed firmware and independent polarity plus open-wire and stopping evidence,,,,UNREVIEWED
+V14,OPEN,Electrical,Detached dummy fixture and independent failure tests,Independent test of sequencing overlap open-wire stuck requests and failed shunts,,,,UNREVIEWED
+V15,OPEN,Motion,Timing and latched stop evidence,Measured control timing and physical stop records with no automatic restart,,,,UNREVIEWED
+V16,OPEN,Instrumentation,Compare counts to independent instrument,Count direction and rate sweep plus dropped edges and host framing records,,,,UNREVIEWED
+V17,OPEN,Metrology,Independent geometry report,As-built metrology plus repeatability and withheld errors at both leads,,,,UNREVIEWED

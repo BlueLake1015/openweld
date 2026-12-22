@@ -1,0 +1,5 @@
+case,samples,min_x,max_x,min_range_mm,max_range_mm,in_field,assumption
+scan,475,143.002,237.0235,87.88,88.12,475,flat plate only
+follow,475,143.002,237.0235,87.066,88.0,475,flat plate only
+centre at Z 100,1,190,190,88.0,88.0,1,flat plate only
+centre at Z 128,1,190,190,116.0,116.0,0,flat plate only

@@ -1,0 +1,81 @@
+spacing_ns,edges,phase_offset_ns,state,expected_count,recorded_count
+1038,1,100,partial,1,1
+1038,1,600,partial,1,1
+1038,1,1100,partial,1,1
+1038,1,1600,partial,1,1
+1038,1,2100,partial,1,1
+1038,1,2600,partial,1,1
+1038,1,3100,partial,1,1
+1038,1,3600,partial,1,1
+1038,1,4100,partial,1,1
+1038,1,4600,partial,1,1
+1038,1,5100,partial,1,1
+1038,1,5600,partial,1,1
+1038,1,6100,partial,1,1
+1038,1,6600,partial,1,1
+1038,1,7100,partial,1,1
+1038,1,7600,partial,1,1
+1038,1,8100,partial,1,1
+1038,1,8600,partial,1,1
+1038,1,9100,partial,1,1
+1038,1,9600,partial,1,1
+1038,2,100,phase fault,2,
+1038,2,600,phase fault,2,
+1038,2,1100,phase fault,2,
+1038,2,1600,phase fault,2,
+1038,2,2100,phase fault,2,
+1038,2,2600,phase fault,2,
+1038,2,3100,phase fault,2,
+1038,2,3600,phase fault,2,
+1038,2,4100,phase fault,2,
+1038,2,4600,phase fault,2,
+1038,2,5100,phase fault,2,
+1038,2,5600,phase fault,2,
+1038,2,6100,phase fault,2,
+1038,2,6600,phase fault,2,
+1038,2,7100,phase fault,2,
+1038,2,7600,phase fault,2,
+1038,2,8100,phase fault,2,
+1038,2,8600,phase fault,2,
+1038,2,9100,partial,2,2
+1038,2,9600,partial,2,2
+1038,3,100,partial,3,-1
+1038,3,600,partial,3,-1
+1038,3,1100,partial,3,-1
+1038,3,1600,partial,3,-1
+1038,3,2100,partial,3,-1
+1038,3,2600,partial,3,-1
+1038,3,3100,partial,3,-1
+1038,3,3600,partial,3,-1
+1038,3,4100,partial,3,-1
+1038,3,4600,partial,3,-1
+1038,3,5100,partial,3,-1
+1038,3,5600,partial,3,-1
+1038,3,6100,partial,3,-1
+1038,3,6600,partial,3,-1
+1038,3,7100,partial,3,-1
+1038,3,7600,partial,3,-1
+1038,3,8100,phase fault,3,
+1038,3,8600,phase fault,3,
+1038,3,9100,phase fault,3,
+1038,3,9600,phase fault,3,
+1038,4,100,partial,4,0
+1038,4,600,partial,4,0
+1038,4,1100,partial,4,0
+1038,4,1600,partial,4,0
+1038,4,2100,partial,4,0
+1038,4,2600,partial,4,0
+1038,4,3100,partial,4,0
+1038,4,3600,partial,4,0
+1038,4,4100,partial,4,0
+1038,4,4600,partial,4,0
+1038,4,5100,partial,4,0
+1038,4,5600,partial,4,0
+1038,4,6100,partial,4,0
+1038,4,6600,partial,4,0
+1038,4,7100,partial,4,0
+1038,4,7600,partial,4,0
+1038,4,8100,phase fault,4,
+1038,4,8600,phase fault,4,
+1038,4,9100,partial,4,0
+1038,4,9600,partial,4,0

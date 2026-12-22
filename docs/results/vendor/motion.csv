@@ -1,0 +1,9 @@
+axis,speed_mm_s,lead_mm,pulses_per_mm,shaft_rpm,pulse_Hz,half_period_us,nominal_counts_s,frequency_width_only,status
+X,25.0,4,800,375.0,20000.0,25.0,25000,True,HOLD
+X,25.0,8,400,187.5,10000.0,50.0,25000,True,HOLD
+Y1,25.0,4,800,375.0,20000.0,25.0,25000,True,HOLD
+Y1,25.0,8,400,187.5,10000.0,50.0,25000,True,HOLD
+Y2,25.0,4,800,375.0,20000.0,25.0,25000,True,HOLD
+Y2,25.0,8,400,187.5,10000.0,50.0,25000,True,HOLD
+Z,16.666,4,800,249.99,13332.8,37.5015,16666,True,HOLD
+Z,16.666,8,400,124.995,6666.4,75.003,16666,True,HOLD

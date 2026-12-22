@@ -93,6 +93,19 @@ def verify(full=False):
             ["loads.csv", "branches.csv", "pads.csv", "swaps.csv", "faults.csv", "thermal.csv"],
             ROOT / "hardware/arc_one/cell/CAB3",
         )
+        run(
+            "vendor_review",
+            [
+                "clock.csv",
+                "motion.csv",
+                "optics.csv",
+                "selection.csv",
+                "independent.csv",
+                "intake.json",
+                "alias.csv",
+            ],
+            OUT.parent / "vendor",
+        )
         if full:
             run("coupled", ["coupled.json"], validation)
             run("moving_trial", ["scan.jsonl.gz", "follow.jsonl.gz", "motion.csv", "runs.json"], moving)
@@ -124,6 +137,7 @@ def verify(full=False):
                 "tests/test_moving_trial.py",
                 "tests/test_buildup.py",
                 "tests/test_review64.py",
+                "tests/test_vendor.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

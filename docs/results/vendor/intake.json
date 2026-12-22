@@ -1,0 +1,83 @@
+{
+  "machine_release": false,
+  "purchase_authorized": false,
+  "reviewed": false,
+  "sections": {
+    "65_geometry": {
+      "missing": [
+        "scanner_variant",
+        "torch_order_id",
+        "torch_step_file",
+        "coupling_order_id",
+        "coupling_step_file",
+        "mount_drawing_file",
+        "tool_datum_file",
+        "service_envelopes_file"
+      ],
+      "files": {},
+      "status": "incomplete"
+    },
+    "66_scanner": {
+      "missing": [
+        "sdk_version",
+        "sdk_manifest_file",
+        "sdk_link_log_file",
+        "scanner_firmware",
+        "profile_mode",
+        "timebase_evidence_file"
+      ],
+      "files": {},
+      "status": "incomplete"
+    },
+    "67_fieldbus": {
+      "missing": [
+        "module_order_id",
+        "module_firmware",
+        "gsdml_file",
+        "access_point",
+        "image_and_word_order",
+        "controller_export_file",
+        "known_states_file"
+      ],
+      "files": {},
+      "status": "incomplete"
+    },
+    "68_motion": {
+      "missing": [
+        "controller_revision",
+        "motor_and_drive_order_ids",
+        "encoder_codes",
+        "lead_survey_file",
+        "drive_interface_file",
+        "scale_and_alarm_review_file"
+      ],
+      "files": {},
+      "status": "incomplete"
+    },
+    "69_facility": {
+      "missing": [
+        "jurisdiction",
+        "service_and_frequency",
+        "facility_single_line_file",
+        "fault_level_and_protection_file",
+        "earthing_and_bonding_file",
+        "environment_and_emc_file",
+        "ventilation_and_containment_file"
+      ],
+      "files": {},
+      "status": "incomplete"
+    },
+    "70_independent_review": {
+      "missing": [
+        "configuration_revision",
+        "mechanical_disposition_file",
+        "electrical_disposition_file",
+        "safety_assessment_file",
+        "independent_test_plan_file",
+        "outstanding_actions_file"
+      ],
+      "files": {},
+      "status": "incomplete"
+    }
+  }
+}

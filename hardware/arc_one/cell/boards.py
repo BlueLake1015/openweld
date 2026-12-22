@@ -168,6 +168,11 @@ class Board:
             mod = [
                 f'(footprint "{k}" (version 20211014) (generator pcbnew) (layer "F.Cu") (attr {attr})'
             ]
+            if k in ("SO8", "PMOS"):
+                px, py = (-2.7, -1.05) if k == "SO8" else (1.0, 1.94)
+                line = f'(fp_line (start {px - 0.35} {py}) (end {px + 0.35} {py}) (layer "F.SilkS") (width .25))'
+                mod.append(line)
+                fp.append(line)
             if k == "SO16":
                 for coord in [(-4.8, -1.3), (0, -1.3), (0, 10.2)]:
                     a, c = coord
@@ -235,13 +240,18 @@ class Board:
                 if ic
                 else ["~"] * n
             )
+            if k == "SO8":
+                pins = ["R", "~{RE}", "DE", "D", "GND", "A", "B", "VCC"]
+                ic = True
+            if k == "PMOS":
+                pins = ["G", "S", "D"]
             shape = "IC" if ic else ("RC" if k in ("RT", "CV", "RC", "RV") else "header")
             w = 5 if ic else 2
-            span = 7 if ic else n - 1
+            span = n // 2 - 1 if ic else n - 1
             coords = []
             for j in range(n):
-                sign = 1 if ic and j >= 8 else -1
-                coords.append((sign * (w + 2), 15 - j if sign == 1 else j, sign))
+                sign = 1 if ic and j >= n // 2 else -1
+                coords.append((sign * (w + 2), n - 1 - j if sign == 1 else j, sign))
             lib = [
                 f'(symbol "{key}" (pin_names (offset .65)) (in_bom yes) (on_board yes)',
                 f'(property "Reference" "X" (at 0 5.08 0) {font()}) (property "Value" "{key}" (at 0 2.54 0) {font()}) (symbol "{key}_1_1"',
@@ -271,7 +281,7 @@ class Board:
                     f"(rectangle (start {point(-w, 0.6)}) (end {point(w, -span - 0.6)}) (stroke (width .25) (type default)) (fill (type background)))"
                 )
             for j, (a, b, sgn) in enumerate(coords):
-                kind = "output" if ic and j == 2 else "passive"
+                kind = "output" if (k == "SO16" and j == 2) or (k == "SO8" and j == 0) else "passive"
                 lib.append(
                     f'(pin {kind} line (at {point(a, -b)} {180 if sgn == 1 else 0}) (length 5.08) (name "{pins[j]}" {font(0.95)}) (number "{j + 1}" {font(0.85)}))'
                 )

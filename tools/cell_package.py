@@ -48,7 +48,7 @@ def power(rows):
 
 def boards():
     lines = []
-    for name in ("OW-RX4", "OW-SUP", "OW-ISO"):
+    for name in ("OW-RX4", "OW-SUP", "OW-ISO", "OW-PD2", "OW-LAT"):
         folder = OUT / name if name != "OW-ISO" else HW / "pilot/outputs"
         grouped = defaultdict(list)
         for p in read(folder / "parts.csv"):
@@ -58,15 +58,25 @@ def boards():
             pn = {"DMG2302UK": "DMG2302UK-7", "ISO1430DWR": "ISO1430DWR", "AQY212EH": "AQY212EH"}.get(
                 val, ""
             )
+            count = {"OW-PD2": 4, "OW-RX4": 2}.get(name, 1)
+            if name in ("OW-PD2", "OW-LAT"):
+                pn = {
+                    "THVD1450DR": "THVD1450DR",
+                    "AO3401A": "AO3401A",
+                    "680R": "RC0805FR-07680RL",
+                    "47k": "RC0805FR-0747KL",
+                    "1k": "RC0805FR-071KL",
+                    "100n": "CL21B104KBCNNNC",
+                }.get(val, "")
             lines.append(
                 [
-                    name,
+                    name if count == 1 else f"{name} x{count}",
                     " ".join(refs),
                     val,
                     foot,
                     pn,
-                    len(refs),
-                    0 if skip else len(refs),
+                    count * len(refs),
+                    0 if skip else count * len(refs),
                     "DNP" if skip else "REVIEW",
                 ]
             )

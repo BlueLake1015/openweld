@@ -2,12 +2,11 @@
   "review_only": true,
   "pricing": {
     "currency": "EUR excluding VAT",
-    "priced_lines": 3,
+    "priced_lines": 5,
     "unpriced_ids": [
       "GAN1",
       "IPC1",
-      "D1-D4",
-      "BUF1",
+      "BUF1-4",
       "ENC1-4",
       "LS1-4",
       "PS1",
@@ -23,7 +22,6 @@
       "EX1",
       "CAB1",
       "AUX1",
-      "AUX2",
       "DRVPS",
       "ELEC1",
       "S01B",
@@ -52,23 +50,30 @@
       "F14",
       "F15",
       "F16",
-      "CP1"
+      "CP1",
+      "M1-4",
+      "M01",
+      "M02",
+      "AUX3",
+      "OW-LAT",
+      "LAT-IO"
     ],
     "priced_subtotals": {
-      "cell": "1578.99",
+      "cell": "1776.39",
       "bench": "8.06"
     },
-    "partial_sum": "1587.05",
+    "partial_sum": "1784.45",
     "total": null
   },
   "loads": {
     "24V": {
-      "known_A": 0.5,
-      "known_W": 12.0,
+      "known_A": 0.52,
+      "known_W": 12.48,
       "unknown": [
         "PLC1 with peripherals",
         "SR1 with expansion and final elements",
-        "Auxiliary sensors and valves"
+        "Auxiliary sensors and valves",
+        "IPC1 and storage"
       ]
     },
     "5V": {
@@ -79,13 +84,13 @@
       ]
     },
     "3V3_BENCH": {
-      "known_A": 0.0148,
-      "known_W": 0.04884,
+      "known_A": 0.0296,
+      "known_W": 0.09768,
       "unknown": []
     },
     "5V_BENCH": {
-      "known_A": 0.018,
-      "known_W": 0.09,
+      "known_A": 0.036,
+      "known_W": 0.18,
       "unknown": []
     },
     "USB_BENCH": {
@@ -109,6 +114,13 @@
         "PS1 and cooling",
         "Extraction plus fans",
         "Power supplies and host"
+      ]
+    },
+    "V485_BENCH": {
+      "known_A": 0.192,
+      "known_W": 0.9311999999999999,
+      "unknown": [
+        "Gate and cable transients"
       ]
     }
   }

@@ -1,20 +1,20 @@
 id,work_package,engineering_result,remaining_evidence
-P01,Encoder interface,OW-FB4 schematic and E10 candidate optical interface plus separate RX4 test board,Verify signals termination EMC and physical fixture
+P01,Encoder interface,OW-FB4 and E10 candidate interface plus two RX4 and one LAT bench carrier,Verify signals termination EMC and physical fixture
 P02,Supervisor,OW-SUP carrier and compiled diagnostic firmware,Validate physical input chain and independent final elements
 P03,Protection,Ten protective functions and offline trace checks,Qualified safety design and validation
 P04,Power,Energy domains and partial load schedule,Service data protection coordination bonding heat rise
-P05,Cabinet,Six system sheets plus KiCad OW-FB4 feedback and home schematic with 128 pin records,Installable terminal and wiring release
-P06,Y endstops,Legacy defect reproduced and review candidate tested,Physical pairing polarity squaring and stop proof
+P05,Cabinet,Six system sheets plus FB4 and PD2 with 60 drive cross-references,Installable terminal and wiring release
+P06,Y endstops,Legacy Duet hold plus XYYZ homing with simulated offset home switches,Physical pairing polarity squaring and stop proof
 P07,Scanner protection,Window carrier keeper and air-knife envelope,Optical thermal and gas interaction tests
 P08,Collision,CrashBox family flagged,Exact variant CAD and physical stop validation
-P09,Assembly,Combined STEP and alternative F10 coupon fixture with source and head clearance checks,Actual torch and devices cables doors full sweep
-P10,BOM,52 equipment lines and 44 grouped board lines,49 unpriced equipment rows and detailed base-machine procurement
-P11,Controller,LinuxCNC plus 7I95T selected for development,Drive levels and real-time host qualification
-P12,Motion,ROS 2 paired observations driving Y/Z virtual feedback loop and compiled shadow HAL,Real feedback and drives with actual timing
-P13,Acquisition,ROS 2 Jazzy subscriber and synthetic paired exposure trial,Working camera and common hardware exposure clock
-P14,Power source,Read-only process-image audit,OEM program and tested bidirectional PLC link
-P15,Firmware,Pico diagnostic builds plus LinuxCNC simulation,Complete device integration
-P16,HIL,Two-way ROS 2 loopback with simulator and six fault replays,Physical hardware loop
+P09,Assembly,F10 layout plus four motor and coupling envelope studies,Actual torch and devices cables doors full sweep
+P10,BOM,58 equipment lines and 63 grouped board lines,53 unpriced equipment rows and detailed base-machine procurement
+P11,Controller,7I95T and EM542S candidate with OW-PD2 dummy interface and 32 behavioral sweeps,Verify actual screw leads drive waveforms and real-time host performance
+P12,Motion,Isolated LinuxCNC HAL replay and virtual four-joint homing,Real feedback and drives with actual timing
+P13,Acquisition,ROS subscriber with optional callback patch and LAT post-pass witness audit,Vendor SDK build and exposure counter conditioner with common clock
+P14,Power source,40-byte recording audit and IEC Structured Text virtual PLC trials,OEM program and tested bidirectional PLC link
+P15,Firmware,Pico supervisor and quadrature latch cross-builds,Complete device integration
+P16,HIL,Two-way ROS simulation and isolated HAL fault replay,Physical hardware loop
 P17,Arc light,Outlier and model rejection with reflection trials,Held-out arc-on glare data
 P18,Zero gap,Visible-line height and intensity experiments,Unmarked stainless detection and physical trials
 P19,More joints,Fillet corner lap and V profiles tested synthetically,Physical views and material range
@@ -23,10 +23,10 @@ P21,Curves,Curved paths represented as Y and Z versus X,General curves beyond mo
 P22,Endpoints,Contiguous seam detection with flat margins,Real endpoints and partial visibility
 P23,Tacks,Tested obstruction rejection,Tack classification and qualified response
 P24,Multipass,No release,Pass geometry and qualified adaptive process recipes
-P25,HMI,Local console and CSV export,Industrial controls permissions and live status
+P25,HMI,Read-only observation server plus browser playback and simulated PLC history,Operator authorization physical machine status and controls
 P26,Teach,Station stepping in review only,Physical pendant and safe jog mode
-P27,Jobs,Example job selection and review import,Approved recipe storage and revision control
-P28,Traceability,Review reports and sample trace exports,Measured production history and workpiece identity
+P27,Jobs,Locally revisioned review settings grouped by job ID,Controlled production recipes and approval workflow
+P28,Traceability,Workpiece annotations and timestamped observation export,Measured production history and workpiece identity
 P29,Calibration,OW-G01 coupon signed gauge checks and translation fit,Independent physical references and uncertainty
 P30,Service,Design guides and reproducible checks,As-built installation and service manuals
 P31,Prototype,Digital assembly only,Procure build and inspect

@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Drive and tracking bench** · [Build guide and open decisions](docs/build/13-drive-bench.md) · [Station observer](docs/results/bench/station.html) · [STEP/DIR board](hardware/arc_one/cell/OW-PD2/) · [Exposure recorder board](hardware/arc_one/cell/OW-LAT/) · [Motor studies](cad/arc_one/drivetrain/)
+
+**Motion scale unresolved.** Arc One describes an 8 mm screw lead while its STEP names 4 mm parts. Confirm all four screws independently. The LinuxCNC configuration in this repository uses simulated switches and feedback. Keep all physical equipment disconnected.
+
 **Arc One XYZ development update** · [Streaming test and fixture guide](docs/build/12-streaming-station.md) · [Feedback schematic](hardware/arc_one/cell/OW-FB4/OW-FB4.pdf) · [Fixture and bracket drawings](cad/arc_one/station/station-review.pdf) · [Loopback results](docs/results/shadow/results.json)
 
 The ROS 2 receiver processes paired profiles and position records as they arrive. A synthetic V-groove trial closes the Y/Z feedback loop through a separate LinuxCNC simulation. Physical exposure registration, live drive control and zero-gap tracking remain unverified. The F10 fixture replaces the calibration stack in the optional cell variant.

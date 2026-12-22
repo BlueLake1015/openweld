@@ -1,0 +1,14 @@
+{
+  "observation_only": true,
+  "pairs": 95,
+  "peak_us": 3.333,
+  "peak_mm": {
+    "X": 0.0,
+    "Y1": 0.0,
+    "Y2": 0.0,
+    "Z": 0.0
+  },
+  "run_id": "follow",
+  "full_id_source": "external anchor and witness",
+  "machine_release": false
+}

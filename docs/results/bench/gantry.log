@@ -1,0 +1,21 @@
+Machine configuration file is 'gantry.ini'
+Starting LinuxCNC...
+linuxcnc TPMOD=tpmod HOMEMOD=homemod EMCMOT=motmod
+Note: Using POSIX non-realtime
+Found file(REL): ./gantry.hal
+Virtual joints 4 /tmp/gantry.ini (0, 0, 0, 0)
+task: main loop took 0.105919 seconds
+simulation ready
+Homed (1, 1, 1, 1) (1.9999999778626059, 1.9999999778626059, 1.9999999778626059, 243.00000002213736)
+Power command off in virtual instance
+Shutting down and cleaning up LinuxCNC...
+task: 745 cycles, min=0.000002, max=0.105919, avg=0.009994, 1 latency excursions (> 10x expected cycle time of 0.010000s)
+
+identityKinematicsSetup: coordinates:xyyz
+   Joint 0 ==> Axis X
+   Joint 1 ==> Axis Y
+   Joint 2 ==> Axis Y
+   Joint 3 ==> Axis Z
+
+Note: Using POSIX non-realtime
+STATUS=0

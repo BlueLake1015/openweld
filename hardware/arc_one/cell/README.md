@@ -2,10 +2,12 @@
 
 [System architecture](../../../docs/build/11-cell-review.md) · [Equipment](equipment.csv) · [Board BOM](board-bom.csv) · [Interfaces](interfaces.pdf) · [Safety requirements](functions.csv)
 
-**Bench review only.** Both boards are new designs. Neither has been fabricated or commissioned. They belong to independent low-voltage test setups. They provide no safe stop function, rated insulation claim, welder enable or field power distribution. The [homing hold](../pilot/cabinet/README.md) remains open.
+**Bench review only.** All custom boards are unbuilt. They belong to independent low-voltage test setups. They provide no safe stop function, rated insulation claim, welder enable or field power distribution. The [homing hold](../pilot/cabinet/README.md) remains open.
 
 | Board | Design | Outputs |
 |---|---|---|
+| OW-PD2 A | [Project](OW-PD2/OW-PD2.kicad_pro) · [Schematic](OW-PD2/OW-PD2.pdf) · [Drive study](../../../docs/build/13-drive-bench.md) | [Harness](OW-PD2/harness.csv) · [Review plots](OW-PD2/review-plots.zip) |
+| OW-LAT A | [Project](OW-LAT/OW-LAT.kicad_pro) · [Schematic](OW-LAT/OW-LAT.pdf) · [Firmware](../../../firmware/latch/) | [Harness](OW-LAT/harness.csv) · [Review plots](OW-LAT/review-plots.zip) |
 | OW-RX4 A | [KiCad project](OW-RX4/OW-RX4.kicad_pro) · [schematic](OW-RX4/OW-RX4.pdf) · [copper](OW-RX4/layers.pdf) | [Parts](OW-RX4/parts.csv) · [pin table](OW-RX4/pins.csv) · [review Gerbers and drills](OW-RX4/review-plots.zip) |
 | OW-SUP A | [KiCad project](OW-SUP/OW-SUP.kicad_pro) · [schematic](OW-SUP/OW-SUP.pdf) · [copper](OW-SUP/layers.pdf) | [Parts](OW-SUP/parts.csv) · [pin table](OW-SUP/pins.csv) · [review Gerbers and drills](OW-SUP/review-plots.zip) |
 
@@ -28,6 +30,8 @@ The firmware was cross-linked using the same RP2040 SDK and GNU Arm 10.3.1 as th
 
 ## Reproduction and limits
 
-From the repository root, `python hardware/arc_one/cell/boards.py` regenerates both projects and libraries, overwriting local edits. Follow with `python hardware/arc_one/cell/review.py` to fill zones and export the reports and plots. Use KiCad CLI 10.0.9. [RX4 DRC](OW-RX4/drc.rpt), [RX4 ERC](OW-RX4/erc.rpt), [SUP DRC](OW-SUP/drc.rpt) and [SUP ERC](OW-SUP/erc.rpt) report zero violations and the boards have no unrouted or mismatched nets. A temporary 9 mm negative control tripped the RX4 field-to-logic rule. The 6 mm layout rule has no isolation qualification. The relocatable CLI logged a missing system API schema at startup but completed the checks. Custom pin types and default exclusions limit ERC and DRC coverage. No stackup, impedance, EMC, fault tolerance, creepage certification or as-built verification is implied. DNP designations are in the parts tables. Review plots include pads and paste for unpopulated parts. Do not send the plots to production.
+From the repository root, `python hardware/arc_one/cell/boards.py` regenerates the RX4 and SUP projects and libraries, overwriting local edits. Follow with `python hardware/arc_one/cell/review.py` to fill zones and export the reports and plots. Use KiCad CLI 10.0.9. [RX4 DRC](OW-RX4/drc.rpt), [RX4 ERC](OW-RX4/erc.rpt), [SUP DRC](OW-SUP/drc.rpt) and [SUP ERC](OW-SUP/erc.rpt) report zero violations and the boards have no unrouted or mismatched nets. A temporary 9 mm negative control tripped the RX4 field-to-logic rule. The 6 mm layout rule has no isolation qualification. The relocatable CLI logged a missing system API schema at startup but completed the checks. Custom pin types and default exclusions limit ERC and DRC coverage. No stackup, impedance, EMC, fault tolerance, creepage certification or as-built verification is implied. DNP designations are in the parts tables. Review plots include pads and paste for unpopulated parts. Do not send the plots to production.
+
+For PD2 and LAT, follow the [drive bench guide](../../../docs/build/13-drive-bench.md).
 
 Run `python -m pytest tests/test_cell.py` to check the exported pin maps against the firmware, instrument harness and receiver truth table. The schematic uses labelled nets. The new design generators are Apache-2.0 and the OpenWeld electronics are CERN-OHL-S-2.0.

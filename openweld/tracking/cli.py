@@ -19,6 +19,12 @@ SCHEMA = "openweld.arc_one.dry_plan.v1"
 def add_tracking(sub):
     root = sub.add_parser("track", help="Arc One tracking and read-only scanner observation")
     commands = root.add_subparsers(dest="action", required=True)
+    latch = commands.add_parser(
+        "audit-latch", help="compare OWLAT1 counts to a recorded ROS follow pass"
+    )
+    for option in ("input", "survey", "follow", "out"):
+        latch.add_argument("--" + option, type=Path, required=True)
+    latch.set_defaults(fn=run)
     shadow = commands.add_parser("shadow", help="observe a synchronized ROS 2 pass, no machine commands")
     shadow.add_argument("--config", type=Path, required=True)
     shadow.add_argument("--baseline", type=Path, help="first pass JSON for streaming follow mode")
@@ -151,6 +157,15 @@ def measurements(a, setup, expected=None):
 
 def run(a):
     try:
+        if a.action == "audit-latch":
+            from .latch import compare
+            from .shadow import read_baseline
+
+            with a.input.open() as stream:
+                data = compare(stream, read_baseline(a.follow), json.loads(a.survey.read_text()))
+            write(a.out, data)
+            print(json.dumps(data, indent=2))
+            return 0
         if a.action == "shadow":
             from .shadow import listen
 

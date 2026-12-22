@@ -1,0 +1,34 @@
+Realtime Threads:
+     Period  FP     Name               (     Time, Max-Time )
+    1000000  YES          servo-thread (      152,     6194 )
+                  1 ow-fixture
+                  2 ow-shadow
+
+Component Pins:
+Owner   Type  Dir         Value  Name
+    11  u32   OUT    0x00000001  ow-shadow.acknowledged
+    11  u32   OUT    0x0000001E  ow-shadow.fault-code
+    11  bit   OUT         FALSE  ow-shadow.finished
+    11  bit   IN          FALSE  ow-shadow.sample-abort-request
+    11  bit   IN           TRUE  ow-shadow.sample-active
+    11  float IN              0  ow-shadow.sample-applied-y <== sim-ay
+    11  float IN              0  ow-shadow.sample-applied-z <== sim-az
+    11  float IN        115.901  ow-shadow.sample-command-x <== sim-x
+    11  float IN            290  ow-shadow.sample-command-y <== sim-y
+    11  float IN            100  ow-shadow.sample-command-z <== sim-z
+    11  float IN              0  ow-shadow.sample-delta-y <== sim-dy
+    11  float IN              0  ow-shadow.sample-delta-z <== sim-dz
+    11  bit   IN           TRUE  ow-shadow.sample-feedback-valid
+    11  u32   IN     0x000003C7  ow-shadow.sample-frame <== sim-frame
+    11  u32   IN     0x00000030  ow-shadow.sample-heartbeat <== sim-beat
+    11  bit   IN           TRUE  ow-shadow.sample-homed
+    11  float IN             30  ow-shadow.sample-lead
+    11  bit   IN          FALSE  ow-shadow.sample-limited
+    11  u32   IN     0x00000003  ow-shadow.sample-sequence <== sim-seq
+    11  float IN        115.901  ow-shadow.sample-x <== sim-x
+    11  float IN            290  ow-shadow.sample-y1 <== sim-y
+    11  float IN          290.1  ow-shadow.sample-y2 <== sim-y2
+    11  float IN            100  ow-shadow.sample-z <== sim-z
+    11  s32   OUT             0  ow-shadow.shadow-y ==> sim-result-y
+    11  s32   OUT             0  ow-shadow.shadow-z ==> sim-result-z
+    11  s32   OUT            38  ow-shadow.time

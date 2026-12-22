@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+cmake_minimum_required(VERSION 3.13)
+include($ENV{PICO_SDK_PATH}/pico_sdk_init.cmake)
+project(ow_latch C CXX ASM)
+pico_sdk_init()
+add_executable(ow_latch latch.c)
+target_link_libraries(ow_latch pico_stdlib hardware_pio hardware_clocks)
+pico_enable_stdio_usb(ow_latch 1)
+pico_enable_stdio_uart(ow_latch 0)
+pico_add_extra_outputs(ow_latch)

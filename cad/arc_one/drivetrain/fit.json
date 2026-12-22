@@ -1,0 +1,83 @@
+{
+  "engineering_only": true,
+  "model": "23HS22-2804S dimensional study",
+  "shim_mm": 2.5,
+  "candidate_shaft_from_face_mm": [
+    20,
+    22
+  ],
+  "axes": {
+    "X": {
+      "origin_mm": [
+        -65.35,
+        682.5,
+        -458.52322
+      ],
+      "source_motor": 529,
+      "fasteners_to_reselect": [
+        582,
+        583,
+        584
+      ],
+      "unshimmed_min_gap_mm": -1.4,
+      "shimmed_min_gap_mm": 1.1,
+      "min_insertion_mm": 9.401,
+      "max_insertion_mm": 11.401,
+      "envelope_intersections_mm3": []
+    },
+    "Y1": {
+      "origin_mm": [
+        -25.35,
+        615.5,
+        -957.35
+      ],
+      "source_motor": 44,
+      "fasteners_to_reselect": [
+        357,
+        359,
+        360
+      ],
+      "unshimmed_min_gap_mm": -1.4,
+      "shimmed_min_gap_mm": 1.1,
+      "min_insertion_mm": 9.401,
+      "max_insertion_mm": 11.401,
+      "envelope_intersections_mm3": []
+    },
+    "Y2": {
+      "origin_mm": [
+        749.35,
+        615.5,
+        -957.35
+      ],
+      "source_motor": 55,
+      "fasteners_to_reselect": [
+        363,
+        365,
+        367
+      ],
+      "unshimmed_min_gap_mm": -1.4,
+      "shimmed_min_gap_mm": 1.1,
+      "min_insertion_mm": 9.401,
+      "max_insertion_mm": 11.401,
+      "envelope_intersections_mm3": []
+    },
+    "Z": {
+      "origin_mm": [
+        203.37475,
+        1248.83255,
+        -428.52322
+      ],
+      "source_motor": 824,
+      "fasteners_to_reselect": [
+        839,
+        847,
+        848
+      ],
+      "unshimmed_min_gap_mm": -1.4,
+      "shimmed_min_gap_mm": 1.1,
+      "min_insertion_mm": 9.401,
+      "max_insertion_mm": 11.401,
+      "envelope_intersections_mm3": []
+    }
+  }
+}

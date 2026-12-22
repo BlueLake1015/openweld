@@ -6,10 +6,15 @@ rail,load,qty,volts,amps_each,evidence
 5V,CNC1,1,5,0.5,Mesa maximum without external loads
 5V,QUANTiC digital,4,5,0.2,Typical fully terminated only per M-9417-9248-05-A p38
 5V,Encoder peak overhead and accessories,4,5,,Maximum load and cable drop unknown
-3V3_BENCH,ISO1430 logic,4,3.3,0.0037,TI test condition 12 Mbps and 15 pF
-5V_BENCH,ISO1430 field,4,5,0.0045,TI driver disabled
+3V3_BENCH,ISO1430 logic,8,3.3,0.0037,TI test condition 12 Mbps and 15 pF
+5V_BENCH,ISO1430 field,8,5,0.0045,TI driver disabled
 USB_BENCH,Pico carriers and peripherals,2,5,,unknown
 DRIVE,D1 through D4,4,,,Motor data and regeneration study required
 SITE,PS1 and cooling,1,,,Exact regional configuration unknown
 SITE,Extraction plus fans,1,,,Unknown
 SITE,Power supplies and host,1,,,Unknown
+24V,Home contacts at CNC1,4,24,0.005,Typical Mesa input current at 24 V
+24V,IPC1 and storage,1,24,,Host configuration not finalized
+V485_BENCH,THVD1450 budget,8,4.85,0.003,Conservative IC allocation excluding dynamic and load current
+V485_BENCH,PD2 pulldown and dummy load,8,4.85,0.021,Nominal arithmetic allowance per continuously asserted channel
+V485_BENCH,Gate and cable transients,8,4.85,,Peak and turn-on current unknown

@@ -1,0 +1,23 @@
+# Isolated POSIX test instance only. No driver or motion inputs/outputs.
+loadrt threads name1=servo-thread period1=1000000
+loadrt ow_fixture
+loadrt ow_shadow
+addf ow-fixture servo-thread
+addf ow-shadow servo-thread
+net sim-x ow-fixture.fixture-x => ow-shadow.sample-x ow-shadow.sample-command-x
+net sim-y ow-fixture.fixture-y => ow-shadow.sample-y1 ow-shadow.sample-command-y
+net sim-y2 ow-fixture.fixture-y2 => ow-shadow.sample-y2
+net sim-z ow-fixture.fixture-z => ow-shadow.sample-z ow-shadow.sample-command-z
+net sim-frame ow-fixture.frame-id => ow-shadow.sample-frame
+net sim-seq ow-fixture.station-number => ow-shadow.sample-sequence
+net sim-beat ow-fixture.beat => ow-shadow.sample-heartbeat
+net sim-dy ow-fixture.residual-y => ow-shadow.sample-delta-y
+net sim-dz ow-fixture.residual-z => ow-shadow.sample-delta-z
+net sim-ay ow-fixture.applied-y => ow-shadow.sample-applied-y
+net sim-az ow-fixture.applied-z => ow-shadow.sample-applied-z
+net sim-result-y ow-shadow.shadow-y => ow-fixture.last-y
+net sim-result-z ow-shadow.shadow-z => ow-fixture.last-z
+setp ow-shadow.sample-lead 30
+setp ow-shadow.sample-active true
+setp ow-shadow.sample-homed true
+setp ow-shadow.sample-feedback-valid true

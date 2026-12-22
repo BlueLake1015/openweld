@@ -1,0 +1,22 @@
+carrier,logic_signal,pico_gpio,fixture_source,hold
+J3.1,GND,,RX4-A logic ground,shared logic
+J3.2,XA,2,RX4-A J5.1,independent fixture signal
+J3.3,XB,3,RX4-A J6.1,independent fixture signal
+J3.4,Y1A,4,RX4-A J7.1,independent fixture signal
+J3.5,Y1B,5,RX4-A J8.1,independent fixture signal
+J4.1,GND,,RX4-B logic ground,shared logic
+J4.2,Y2A,6,RX4-B J5.1,independent fixture signal
+J4.3,Y2B,7,RX4-B J6.1,independent fixture signal
+J4.4,ZA,8,RX4-B J7.1,independent fixture signal
+J4.5,ZB,9,RX4-B J8.1,independent fixture signal
+J5.1,GND,,LAT-IO return,shared logic
+J5.2,STROBE,10,LAT-IO,conditioner and clock missing
+J5.3,WINDOW,11,LAT-IO,conditioner missing
+J5.4,VALID,12,LAT-IO,link supervision missing
+J5.5,GRAY0,13,LAT-IO,exposure tag source missing
+J6.1,GND,,LAT-IO return,shared logic
+J6.2,GRAY1,14,LAT-IO,exposure tag source missing
+J6.3,GRAY2,15,LAT-IO,exposure tag source missing
+J7.1,GND,,LAT-IO return,shared logic
+J7.2,GRAY4,17,LAT-IO,exposure tag source missing
+J7.3,GRAY3,16,LAT-IO,exposure tag source missing

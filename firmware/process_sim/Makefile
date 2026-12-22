@@ -1,0 +1,8 @@
+MATIEC ?= /opt/matiec
+OUT ?= ../../build/process
+.PHONY: test
+test:
+	mkdir -p $(OUT)
+	$(MATIEC)/iec2c -I $(MATIEC)/lib -T $(OUT) process.st
+	$(CC) -std=gnu11 -O2 -I$(MATIEC)/lib/C -I$(OUT) trial.c -lm -o $(OUT)/trial
+	$(OUT)/trial > $(OUT)/trials.csv

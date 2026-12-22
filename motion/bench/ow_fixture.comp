@@ -1,0 +1,39 @@
+component ow_fixture "Memory-only source for the ROS 2 loopback recording";
+license "GPLv2";
+option singleton yes;
+pin in s32 last-y;
+pin in s32 last-z;
+pin in bit inject-skew;
+pin out u32 frame-id;
+pin out u32 station-number;
+pin out u32 beat;
+pin out float fixture-x;
+pin out float fixture-y;
+pin out float fixture-y2;
+pin out float fixture-z;
+pin out float applied-y;
+pin out float applied-z;
+pin out float residual-y;
+pin out float residual-z;
+function _;
+;;
+#include "ow_events.h"
+static unsigned tick, station;
+FUNCTION(_) {
+    if (tick > 41334u) return;
+    if (station<95 && tick>=arrivals[station]) {
+        residual_y=changes[station][0];
+        residual_z=changes[station][1];
+        station++;
+    }
+    beat=tick/20;
+    frame_id=tick;
+    station_number=station;
+    fixture_x=(tick==41334u)?237.:113.+tick*.003;
+    applied_y=last_y*.0025;
+    applied_z=last_z*.0025;
+    fixture_y=290.+applied_y;
+    fixture_y2=fixture_y+(inject_skew && tick>=150 ? .1 : 0.);
+    fixture_z=100.+applied_z;
+    tick++;
+}

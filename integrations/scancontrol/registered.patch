@@ -1,0 +1,65 @@
+--- a/third_party/scancontrol/micro_epsilon_scancontrol_driver/src/driver.cpp
++++ b/third_party/scancontrol/micro_epsilon_scancontrol_driver/src/driver.cpp
+@@ -1,6 +1,9 @@
+ #include "micro_epsilon_scancontrol_driver/driver.h"
+
+ #include <rcpputils/join.hpp>
++#include <algorithm>
++#include <cmath>
++// OpenWeld change: reject incomplete measurements on the fixed 2048-point fixture.
+
+ namespace scancontrol_driver
+ {
+@@ -430,11 +433,27 @@
+ int ScanControlDriver::Profile2PointCloud()
+ {
+   auto resolution = this->get_parameter("resolution").as_int();
++  if (resolution != 2048 || t_partial_profile_.nPointCount != 2048 ||
++      t_partial_profile_.nStartPoint != 0 || t_partial_profile_.nStartPointData != 0 ||
++      t_partial_profile_.nPointDataWidth != 8 || lost_values != 2 ||
++      value_x.size() != 2048 || value_z.size() != 2048 ||
++      maximum_intensity.size() != 2048 || threshold.size() != 2048 ||
++      point_cloud_msg->points.size() != 2048)
++    return GENERAL_FUNCTION_FAILED;
++
++  std::fill(value_x.begin(), value_x.end(), std::numeric_limits<double>::quiet_NaN());
++  std::fill(value_z.begin(), value_z.end(), std::numeric_limits<double>::quiet_NaN());
++  std::fill(maximum_intensity.begin(), maximum_intensity.end(), 0);
+   int ret_code = device_interface_ptr->ConvertPartProfile2Values(
+       &profile_buffer[0], profile_buffer.size(), &t_partial_profile_, device_type, 0, NULL, &maximum_intensity[0],
+       &threshold[0], &value_x[0], &value_z[0], NULL, NULL);
++  if (ret_code <= 0)
++    return GENERAL_FUNCTION_FAILED;
+   for (int i = 0; i < resolution; i++)
+   {
++    if (i < resolution - lost_values && (!std::isfinite(value_x[i]) || !std::isfinite(value_z[i])))
++      return GENERAL_FUNCTION_FAILED;
++    point_cloud_msg->points[i].intensity = 0;
+     point_cloud_msg->points[i].x = value_x[i] / 1000;
+
+     // Fill in NaN if the scanner is to close or far away (sensor returns ~32.232) and for the final few points which
+@@ -455,17 +474,14 @@
+ /* Process and publish profile */
+ int ScanControlDriver::ProcessAndPublishProfile(const void* data, size_t data_size)
+ {
+-  // Timestamp
++  if (!data || !point_cloud_msg || data_size != 2048 * 8 || data_size != profile_buffer.size())
++    return GENERAL_FUNCTION_FAILED;
++
++  // Callback timestamp only. The exposure witness is still required.
+   pcl_conversions::toPCL(this->get_clock()->now(), point_cloud_msg->header.stamp);
+-
+-  // Copy sensor data to local buffer
+-  if (data != NULL && data_size == profile_buffer.size())
+-  {
+-    memcpy(&profile_buffer[0], data, data_size);
+-  }
+-
+-  // Process buffer and publish point cloud
+-  ScanControlDriver::Profile2PointCloud();
++  memcpy(profile_buffer.data(), data, data_size);
++  if (Profile2PointCloud() != GENERAL_FUNCTION_OK)
++    return GENERAL_FUNCTION_FAILED;
+   // TODO: Is their a better way as long as pcl_ros is not ported to ROS2
+   sensor_msgs::msg::PointCloud2 output_msg;
+   pcl::toROSMsg<pcl::PointXYZI>(*point_cloud_msg, output_msg);

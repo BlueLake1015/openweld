@@ -23,3 +23,9 @@ hal-check:
 	$(CC) -std=gnu11 -I$(LCNC_INCLUDE) -Ilinuxcnc -DRTAPI -D_GNU_SOURCE -DUSPACE -fPIC -shared $(BUILD)/ow_track.c -o $(BUILD)/ow_track.so -lm
 	$(HALCOMPILE) --preprocess --outfile=$(BUILD)/ow_shadow.c linuxcnc/ow_shadow.comp
 	$(CC) -std=gnu11 -I$(LCNC_INCLUDE) -Ilinuxcnc -DRTAPI -D_GNU_SOURCE -DUSPACE -fPIC -shared $(BUILD)/ow_shadow.c -o $(BUILD)/ow_shadow.so -lm
+
+.PHONY: bench-check
+bench-check: hal-check
+	cd .. && python3 -m tools.hal_events > $(abspath $(BUILD))/ow_events.h
+	$(HALCOMPILE) --preprocess --outfile=$(BUILD)/ow_fixture.c bench/ow_fixture.comp
+	$(CC) -std=gnu11 -I$(LCNC_INCLUDE) -I$(BUILD) -DRTAPI -D_GNU_SOURCE -DUSPACE -fPIC -shared $(BUILD)/ow_fixture.c -o $(BUILD)/ow_fixture.so -lm

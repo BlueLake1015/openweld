@@ -1,0 +1,6 @@
+(footprint "PMOS" (version 20211014) (generator pcbnew) (layer "F.Cu") (attr smd)
+(fp_line (start 0.65 1.94) (end 1.35 1.94) (layer "F.SilkS") (width .25))
+(pad "1" smd rect (at 1.0 0.95) (size 1.3 0.65) (layers "F.Cu" "F.Paste" "F.Mask"))
+(pad "2" smd rect (at 1.0 -0.95) (size 1.3 0.65) (layers "F.Cu" "F.Paste" "F.Mask"))
+(pad "3" smd rect (at -1.0 0) (size 1.3 0.65) (layers "F.Cu" "F.Paste" "F.Mask"))
+)

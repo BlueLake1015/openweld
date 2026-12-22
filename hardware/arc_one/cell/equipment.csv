@@ -8,7 +8,7 @@ ENC1-4,cell,4,Renishaw,QUANTiC digital resolution X termination D,Independent X 
 LS1-4,cell,4,Omron,D2VW-01L2-2M-AQ,NC reference switch candidate,HOLD,,Confirm supply availability contact current overtravel mounting and broken wire response
 PS1,cell,1,Fronius,iWave 300i DC automated,TIG power supply and automation options,RFQ,,https://www.fronius.com/en/welding/products/robotic-welding/iwave-automated
 IF1,cell,1,Fronius,RI FB PRO/i + RI MOD/i CC ProfiNet,Copper system order reference 4.044.016,RFQ,,Confirm GSDML revision configuration module scope and licensing
-PLC1,cell,1,Siemens,6ES7214-1AG40-0XB0,CPU 1214C process PLC only,Candidate,,https://sieportal.siemens.com/en-se/products-services/detail/6ES72141AG400XB0
+PLC1,cell,1,Siemens,6ES7214-1AG40-0XB0,CPU 1214C process PLC only,Candidate,399.35,https://www.elektromax24.de/siemens-zentralbaugruppe-6es7214-1ag40-0xb0
 T1,cell,1,Fronius,TTBi W R family,Machine torch and appropriate cooling,RFQ,,https://manuals.fronius.com/html/4204260434/en-US.html
 CB1,cell,1,Fronius,CrashBox/i TIG/PAP,Collision protection candidate,HOLD,,Confirm gantry adaptation TCP change load envelope and stopping function
 GAS1,cell,1,Open,Unspecified,Gas train flow proof and hoses,RFQ,,Process and local supplier review
@@ -19,7 +19,7 @@ SAFE1,cell,1,Open,Unspecified,Emergency devices guards reset expansion and monit
 ZB1,cell,1,Open,Unspecified,Vertical restraint and monitoring,HOLD,,Loaded axis and loss of power characterization
 EX1,cell,1,Open,Unspecified,Fume extraction and proof system,HOLD,,Site airflow and occupational review
 CAB1,cell,1,Open,1000x1200x350 layout,Enclosure mounting plate trunking and cooling,Concept,,Validate space ingress protection and heat rise
-AUX1,cell,1,Mean Well,NDR-120-24,24 V auxiliary supply only,Candidate,,https://www.meanwell.com/Upload/PDF/NDR-120/NDR-120-SPEC.PDF
+AUX1,cell,1,Mean Well,NDR-120-24,24 V auxiliary supply only,Candidate,21.09,https://www.ibv-becker.de/mean-well-ndr-120-24-netzteil-24-v/dc-5-a-120-w
 AUX2,cell,1,Mean Well,HDR-30-5,Motion logic and encoder rail candidate,HOLD,13.40,https://www.fortec-power.de/Mean-Well-HDR-30-5-Step-Shape-Hutschienennetzteil-DIN-Rail-85-264VAC-5V-3A
 DRVPS,cell,1,Open,Unspecified,Drive supplies and regeneration management,HOLD,,Actual motor and brake measurements needed
 ELEC1,cell,1,Open,Unspecified,Disconnect protection bonding EMC wiring and terminals,HOLD,,Site electrical study
@@ -57,3 +57,11 @@ M02,mechanical,12,Open,M5 candidate,Replacement motor fasteners,HOLD,,Verify act
 AUX3,bench,1,Open,4.85 V regulated test source,Common signal rail for four PD2 boards,HOLD,,Test tolerance and sequencing. Never parallel other supply outputs
 OW-LAT,bench,1,OpenWeld,Rev A,Alternative four-axis input carrier for recorder Pico,Unbuilt,,Replaces the original two-axis recorder fixture for this test
 LAT-IO,bench,1,Open,Conditioner,Exposure strobe gate validity and Gray tag source,HOLD,,Condition all inputs and verify source tracking in isolation
+OW-EA4,bench,1,OpenWeld,Rev A,Four single-ended alarm test channels,Unbuilt,,Simulated input and 5 V scope output only
+OW-SIM,bench,1,OpenWeld,Rev A,OW-LAT test pattern source,Unbuilt,,Mutually exclusive with other latch signal sources
+MC3,bench,1,Raspberry Pi,SC0917,Pico H fixture source,Candidate,4.03,https://www.welectron.com/Raspberry-Pi-Pico-H
+B20,bench,1,OpenWeld,B20,Paired Pico fixture base,Concept,,Nominal insulating plate only
+B21,bench,8,Open,6 OD x 10,Insulating spacers,Concept,,M3 fasteners and stack selection pending
+B22,bench,5,Open,2.54 mm pitch,Pin-for-pin signal harness set,HOLD,,Three five-way and two three-way. Verify orientation strain relief and loading
+S07,mechanical,1,OpenWeld,S07,Removable scanner hood study,HOLD,,Confirm optics mounting face fastener reach thermal load and cable access
+IPCPS,cell,1,Advantech,96PSA-A150W24T2,Separate 150 W host adapter study,HOLD,,Verify scope of supply mains lead mounting connectors and thermal limits

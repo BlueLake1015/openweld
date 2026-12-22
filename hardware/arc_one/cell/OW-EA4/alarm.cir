@@ -1,0 +1,23 @@
+OW-EA4 one simulated channel / ideal comparator with switched output
+.param vcc=5 cap=100n high=4 a=1 b=1 fault=50
+Vdd v 0 {vcc}
+R1 v ref {4700*a}
+R2 ref 0 {1800*b}
+Vtest src 0 pulse({high} 0.4 2m 100n 100n 16m 50m)
+Vgate gate 0 pulse(5 0 2m 100n 100n 16m 50m)
+Ssource src raw gate 0 driver
+.model driver sw(ron=49.99 roff={fault} vt=2)
+R3 raw 0 {4700*b}
+R4 raw lp {100*a}
+C1 lp 0 {cap}
+C2 v 0 100n
+R5 v out 4700
+Scompare out 0 lp ref sink
+.model sink sw(ron=30 roff=1e10 vt=0)
+Cload out 0 100p
+.tran 1u 20m
+.meas tran before find v(out) at=1m
+.meas tran during find v(out) at=17m
+.meas tran delay trig v(gate) val=2 fall=1 targ v(out) val=2 rise=1
+.meas tran clear trig v(gate) val=2 rise=1 targ v(out) val=2 fall=1
+.end

@@ -4,12 +4,27 @@
 from .boards import Board
 
 
-def build():
+def build(source=False):
     b = Board(
-        "OW-LAT",
+        "OW-SIM" if source else "OW-LAT",
         88,
         68,
         [
+            (20, 18, "OW-SIM A   /   Synthetic quadrature and Gray tag source   /   USB powered"),
+            (
+                20,
+                25,
+                "J1 pin 1 = Pico pin 1. J2 pin 1 = Pico pin 40. GP2 to GP17 outputs only after local test request.",
+            ),
+            (20, 161, "J3 to J7 mate one to one with OW-LAT only. Remove all other signal sources."),
+            (
+                20,
+                168,
+                "3.3 V logic. No field devices, scanner, motor, actuator, or controller connection.",
+            ),
+        ]
+        if source
+        else [
             (20, 18, "OW-LAT A    /    Pico H exposure recorder    /    Passive fixture"),
             (
                 20,
@@ -73,7 +88,9 @@ def build():
         yy = clock + (start - 1) * 2.54
         b.add(
             head,
-            ("RX A", "RX B", "SYNC", "ID L", "ID H")[i],
+            ("TEST A", "TEST B", "SYNC", "ID L", "ID H")[i]
+            if source
+            else ("RX A", "RX B", "SYNC", "ID L", "ID H")[i],
             "H" + str(count),
             161 if right else 87,
             yy,
@@ -105,9 +122,15 @@ def build():
             b.connect(ref + (".1" if right else ".2"), f"J{2 if right else 1}.{start + j}")
     b.silk(124, 44, "USB")
     b.silk(107, 44, "PIN 1")
-    b.silk(145, 53, "OW-LAT A", 1.3)
-    b.silk(145, 57, "INPUTS ONLY")
-    b.silk(124, 103, "CONDITIONED 3V3 ONLY    /    NO FIELD INPUTS")
+    b.silk(145, 53, "OW-SIM A" if source else "OW-LAT A", 1.3)
+    b.silk(145, 57, "TEST OUTPUT" if source else "INPUTS ONLY")
+    b.silk(
+        124,
+        103,
+        "OW-LAT ONLY    /    NO FIELD CONNECTION"
+        if source
+        else "CONDITIONED 3V3 ONLY    /    NO FIELD INPUTS",
+    )
     b.save()
 
 

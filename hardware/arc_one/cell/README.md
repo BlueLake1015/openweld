@@ -35,3 +35,7 @@ From the repository root, `python hardware/arc_one/cell/boards.py` regenerates t
 For PD2 and LAT, follow the [drive bench guide](../../../docs/build/13-drive-bench.md).
 
 Run `python -m pytest tests/test_cell.py` to check the exported pin maps against the firmware, instrument harness and receiver truth table. The schematic uses labelled nets. The new design generators are Apache-2.0 and the OpenWeld electronics are CERN-OHL-S-2.0.
+
+## Alarm and synthetic exposure fixtures
+
+See the [dry replay guide](../../../docs/build/14-dry-acceptance.md) for [OW-EA4](OW-EA4/) and [OW-SIM](OW-SIM/), the new B20 mounting plate, B22 harness, circuit sweep and firmware. OW-SIM is a separate **output** board for the OW-LAT recorder only. Both carry a Pico but require different firmware. Keep the 5 V EA4 fixture completely separate. The [updated interface schedule](interfaces.pdf) splits the candidate host and control supplies.

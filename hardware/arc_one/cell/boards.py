@@ -168,6 +168,10 @@ class Board:
             mod = [
                 f'(footprint "{k}" (version 20211014) (generator pcbnew) (layer "F.Cu") (attr {attr})'
             ]
+            if k == "DBV5":
+                mark = '(fp_line (start -1.7 -1.85) (end -1 -1.85) (layer "F.SilkS") (width .25))'
+                mod.append(mark)
+                fp.append(mark)
             if k in ("SO8", "PMOS"):
                 px, py = (-2.7, -1.05) if k == "SO8" else (1.0, 1.94)
                 line = f'(fp_line (start {px - 0.35} {py}) (end {px + 0.35} {py}) (layer "F.SilkS") (width .25))'
@@ -240,6 +244,9 @@ class Board:
                 if ic
                 else ["~"] * n
             )
+            if k == "DBV5":
+                pins = ["IN+", "V-", "IN-", "OUT", "V+"]
+                ic = True
             if k == "SO8":
                 pins = ["R", "~{RE}", "DE", "D", "GND", "A", "B", "VCC"]
                 ic = True
@@ -247,10 +254,10 @@ class Board:
                 pins = ["G", "S", "D"]
             shape = "IC" if ic else ("RC" if k in ("RT", "CV", "RC", "RV") else "header")
             w = 5 if ic else 2
-            span = n // 2 - 1 if ic else n - 1
+            span = (n - 1) // 2 if ic else n - 1
             coords = []
             for j in range(n):
-                sign = 1 if ic and j >= n // 2 else -1
+                sign = 1 if ic and j > span else -1
                 coords.append((sign * (w + 2), n - 1 - j if sign == 1 else j, sign))
             lib = [
                 f'(symbol "{key}" (pin_names (offset .65)) (in_bom yes) (on_board yes)',
@@ -282,6 +289,8 @@ class Board:
                 )
             for j, (a, b, sgn) in enumerate(coords):
                 kind = "output" if (k == "SO16" and j == 2) or (k == "SO8" and j == 0) else "passive"
+                if k == "DBV5" and j == 3:
+                    kind = "open_collector"
                 lib.append(
                     f'(pin {kind} line (at {point(a, -b)} {180 if sgn == 1 else 0}) (length 5.08) (name "{pins[j]}" {font(0.95)}) (number "{j + 1}" {font(0.85)}))'
                 )

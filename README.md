@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One integrated dry replay** · [Engineering guide](docs/build/14-dry-acceptance.md) · [Interactive replay](docs/results/integration/replay.html) · [220 software trials](docs/results/integration/matrix.csv) · [Mechanical drawings](cad/arc_one/bench/review.pdf) · [Alarm circuit](hardware/arc_one/cell/OW-EA4/) · [Recorder test source](hardware/arc_one/cell/OW-SIM/) · [Remaining work](docs/results/priorities.csv)
+
+The new simulation combines joint identification, two-pass tracking, path checks against the F10 fixture, virtual PLC feedback and local trace storage. All 17 commissioning checks remain open or on hold. The PC now has a separate candidate supply. Download the HTML and open it locally for playback.
+
 **Drive and tracking bench** · [Build guide and open decisions](docs/build/13-drive-bench.md) · [Station observer](docs/results/bench/station.html) · [STEP/DIR board](hardware/arc_one/cell/OW-PD2/) · [Exposure recorder board](hardware/arc_one/cell/OW-LAT/) · [Motor studies](cad/arc_one/drivetrain/)
 
 **Motion scale unresolved.** Arc One describes an 8 mm screw lead while its STEP names 4 mm parts. Confirm all four screws independently. The LinuxCNC configuration in this repository uses simulated switches and feedback. Keep all physical equipment disconnected.

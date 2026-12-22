@@ -1,7 +1,7 @@
 rail,load,qty,volts,amps_each,evidence
 24V,LLT3000-25/BL,1,24,0.5,OEM nominal current allocation
-24V,PLC1 with peripherals,1,24,,pending configuration
-24V,SR1 with expansion and final elements,1,24,,pending configuration
+24V,PLC1 with expansions,1,24,1.5,CPU 1214C expansion maximum per Siemens sheet p1. External field loads separate
+SAFETY_TBD,SR1 with expansion and final elements,1,24,,pending configuration
 24V,Auxiliary sensors and valves,1,24,,unknown
 5V,CNC1,1,5,0.5,Mesa maximum without external loads
 5V,QUANTiC digital,4,5,0.2,Typical fully terminated only per M-9417-9248-05-A p38
@@ -14,7 +14,10 @@ SITE,PS1 and cooling,1,,,Exact regional configuration unknown
 SITE,Extraction plus fans,1,,,Unknown
 SITE,Power supplies and host,1,,,Unknown
 24V,Home contacts at CNC1,4,24,0.005,Typical Mesa input current at 24 V
-24V,IPC1 and storage,1,24,,Host configuration not finalized
+24V_IPC,IPC1,1,24,3.966666666666667,Advantech UNO-2484G 95.2 W maximum allocated at 24 V
+24V_IPC,Additional storage and peripherals,1,24,,Verify host options against consumption specification
 V485_BENCH,THVD1450 budget,8,4.85,0.003,Conservative IC allocation excluding dynamic and load current
 V485_BENCH,PD2 pulldown and dummy load,8,4.85,0.021,Nominal arithmetic allowance per continuously asserted channel
 V485_BENCH,Gate and cable transients,8,4.85,,Peak and turn-on current unknown
+USB_BENCH,MC3 test source,1,5,,USB budget and relative ground potential pending
+5V_BENCH,OW-EA4,1,5,,Separate fixture rail loading and startup review pending

@@ -1,0 +1,146 @@
+{
+  "scope": "software replay only",
+  "machine_release": false,
+  "scenarios": 220,
+  "nominal": 22,
+  "latched": 198,
+  "pattern": {
+    "observation_only": true,
+    "pairs": 95,
+    "peak_us": 3.333,
+    "peak_mm": {
+      "X": 0.0,
+      "Y1": 0.0,
+      "Y2": 0.0,
+      "Z": 0.0
+    },
+    "run_id": "follow",
+    "full_id_source": "external anchor and witness",
+    "machine_release": false,
+    "clock_screen": [
+      [
+        -100,
+        95,
+        "exposure time disagreement at 4"
+      ],
+      [
+        -75,
+        95,
+        "exposure time disagreement at 5"
+      ],
+      [
+        -50,
+        95,
+        "exposure time disagreement at 7"
+      ],
+      [
+        -25,
+        95,
+        "exposure time disagreement at 13"
+      ],
+      [
+        0,
+        95,
+        "within synthetic screen"
+      ],
+      [
+        25,
+        95,
+        "exposure time disagreement at 13"
+      ],
+      [
+        50,
+        95,
+        "exposure time disagreement at 7"
+      ],
+      [
+        75,
+        95,
+        "exposure time disagreement at 4"
+      ],
+      [
+        100,
+        95,
+        "exposure time disagreement at 4"
+      ]
+    ],
+    "synthetic_anchored_ppm_period_ns_peak_us": [
+      [
+        -100,
+        9999.0,
+        7.179
+      ],
+      [
+        -75,
+        9999.25,
+        8.173
+      ],
+      [
+        -50,
+        9999.5,
+        0.178
+      ],
+      [
+        -25,
+        9999.75,
+        6.73575
+      ],
+      [
+        0,
+        10000.0,
+        3.333
+      ],
+      [
+        25,
+        10000.25,
+        5.04875
+      ],
+      [
+        50,
+        10000.5,
+        6.765
+      ],
+      [
+        75,
+        10000.75,
+        8.33175
+      ],
+      [
+        100,
+        10001.0,
+        0.2
+      ]
+    ]
+  },
+  "clock_offsets_ppm": [
+    -100,
+    -75,
+    -50,
+    -25,
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "pattern_faults": 7,
+  "open_or_held": [
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17"
+  ]
+}

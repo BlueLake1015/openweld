@@ -1,37 +1,37 @@
 id,work_package,engineering_result,remaining_evidence
-P01,Encoder interface,OW-FB4 and E10 candidate interface plus two RX4 and one LAT bench carrier,Verify signals termination EMC and physical fixture
+P01,Encoder interface,FB4 assignment and EA4 simulated alarm channels with independent RX4 recorder fixture,Verify signals termination EMC and physical fixture
 P02,Supervisor,OW-SUP carrier and compiled diagnostic firmware,Validate physical input chain and independent final elements
 P03,Protection,Ten protective functions and offline trace checks,Qualified safety design and validation
-P04,Power,Energy domains and partial load schedule,Service data protection coordination bonding heat rise
-P05,Cabinet,Six system sheets plus FB4 and PD2 with 60 drive cross-references,Installable terminal and wiring release
+P04,Power,143.68 W shared allocation rejected and separate 150 W host candidate added,Service data protection coordination bonding heat rise
+P05,Cabinet,Eight interface sheets plus FB4 and PD2 with 60 drive cross-references,Installable terminal and wiring release
 P06,Y endstops,Legacy Duet hold plus XYYZ homing with simulated offset home switches,Physical pairing polarity squaring and stop proof
-P07,Scanner protection,Window carrier keeper and air-knife envelope,Optical thermal and gas interaction tests
-P08,Collision,CrashBox family flagged,Exact variant CAD and physical stop validation
-P09,Assembly,F10 layout plus four motor and coupling envelope studies,Actual torch and devices cables doors full sweep
-P10,BOM,58 equipment lines and 63 grouped board lines,53 unpriced equipment rows and detailed base-machine procurement
-P11,Controller,7I95T and EM542S candidate with OW-PD2 dummy interface and 32 behavioral sweeps,Verify actual screw leads drive waveforms and real-time host performance
+P07,Scanner protection,S07 removable hood for 30 and 60 mm studies plus window and air-knife reservation,Optical thermal and gas interaction tests
+P08,Collision,Segment box checks against F10 on scan and follow and three path previews,Actual torch and CrashBox variant with full envelope and physical stop validation
+P09,Assembly,1301-solid S07 variant plus B20 recorder base and separate drivetrain studies,Actual torch and devices cables doors full sweep
+P10,BOM,66 equipment lines and 85 grouped board lines,58 unpriced lines and detailed base-machine procurement
+P11,Controller,7I95T and EM542S study with 16 torque scenarios and 32 pulse circuit sweeps,Verify actual screw leads drive waveforms and real-time host performance
 P12,Motion,Isolated LinuxCNC HAL replay and virtual four-joint homing,Real feedback and drives with actual timing
-P13,Acquisition,ROS subscriber with optional callback patch and LAT post-pass witness audit,Vendor SDK build and exposure counter conditioner with common clock
-P14,Power source,40-byte recording audit and IEC Structured Text virtual PLC trials,OEM program and tested bidirectional PLC link
-P15,Firmware,Pico supervisor and quadrature latch cross-builds,Complete device integration
-P16,HIL,Two-way ROS simulation and isolated HAL fault replay,Physical hardware loop
+P13,Acquisition,Independent tag source simulation and optional two-point timebase fit with two checks,Vendor SDK build and exposure counter conditioner with common clock
+P14,Power source,Selected 40-byte feedback fields and virtual PLC driven by tracking fault timeline,OEM program and tested bidirectional PLC link
+P15,Firmware,Pico supervisor and quadrature latch and synthetic pattern cross-builds,Complete device integration
+P16,HIL,Two-way ROS simulation plus OW-SIM to LAT host replay and seven digital faults,Physical hardware loop
 P17,Arc light,Outlier and model rejection with reflection trials,Held-out arc-on glare data
 P18,Zero gap,Visible-line height and intensity experiments,Unmarked stainless detection and physical trials
-P19,More joints,Fillet corner lap and V profiles tested synthetically,Physical views and material range
+P19,More joints,Automatic first-pass model selection for five supported synthetic profile types,Physical views and material range
 P20,Height,Streamed Y/Z correction and synthetic carriage feedback,Independent Z feedback and arc-length validation
 P21,Curves,Curved paths represented as Y and Z versus X,General curves beyond monotonic X and orientation planning
 P22,Endpoints,Contiguous seam detection with flat margins,Real endpoints and partial visibility
-P23,Tacks,Tested obstruction rejection,Tack classification and qualified response
-P24,Multipass,No release,Pass geometry and qualified adaptive process recipes
-P25,HMI,Read-only observation server plus browser playback and simulated PLC history,Operator authorization physical machine status and controls
+P23,Tacks,Raised obstruction and clipping hints on rejected test profiles,Tack classification and qualified response
+P24,Multipass,Three geometric previews at fixed tool attitude with CAD box screening,Pass transitions bead shape deposition model and process qualification
+P25,HMI,Read-only stream observer and linked profile and PLC replay with fault export,Operator authorization physical machine status and controls
 P26,Teach,Station stepping in review only,Physical pendant and safe jog mode
 P27,Jobs,Locally revisioned review settings grouped by job ID,Controlled production recipes and approval workflow
-P28,Traceability,Workpiece annotations and timestamped observation export,Measured production history and workpiece identity
+P28,Traceability,SQLite workpiece and input fingerprints with phase and diagnostic histories,Measured production history and workpiece identity
 P29,Calibration,OW-G01 coupon signed gauge checks and translation fit,Independent physical references and uncertainty
 P30,Service,Design guides and reproducible checks,As-built installation and service manuals
 P31,Prototype,Digital assembly only,Procure build and inspect
 P32,Safety tests,Commissioning holds remain,Independent assessment and site tests
 P33,Accuracy,Simulations only,Traceable physical error distributions
-P34,Welding qualification,No release,Approved process and coupon inspection
+P34,Welding qualification,No release,Physical welding excluded from this scope
 P35,Endurance,No release,Thermal EMC duty cycle and endurance records
-P36,Acceptance,Open evidence register,FAT and applicable compliance assessment
+P36,Acceptance,220 software replay scenarios plus separate 17-item evidence register,FAT and applicable compliance assessment

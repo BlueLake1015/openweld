@@ -2,7 +2,7 @@
   "review_only": true,
   "pricing": {
     "currency": "EUR excluding VAT",
-    "priced_lines": 5,
+    "priced_lines": 8,
     "unpriced_ids": [
       "GAN1",
       "IPC1",
@@ -11,7 +11,6 @@
       "LS1-4",
       "PS1",
       "IF1",
-      "PLC1",
       "T1",
       "CB1",
       "GAS1",
@@ -21,7 +20,6 @@
       "ZB1",
       "EX1",
       "CAB1",
-      "AUX1",
       "DRVPS",
       "ELEC1",
       "S01B",
@@ -56,24 +54,35 @@
       "M02",
       "AUX3",
       "OW-LAT",
-      "LAT-IO"
+      "LAT-IO",
+      "OW-EA4",
+      "OW-SIM",
+      "B20",
+      "B21",
+      "B22",
+      "S07",
+      "IPCPS"
     ],
     "priced_subtotals": {
-      "cell": "1776.39",
-      "bench": "8.06"
+      "cell": "2196.83",
+      "bench": "12.09"
     },
-    "partial_sum": "1784.45",
+    "partial_sum": "2208.92",
     "total": null
   },
   "loads": {
     "24V": {
-      "known_A": 0.52,
-      "known_W": 12.48,
+      "known_A": 2.02,
+      "known_W": 48.48,
       "unknown": [
-        "PLC1 with peripherals",
-        "SR1 with expansion and final elements",
-        "Auxiliary sensors and valves",
-        "IPC1 and storage"
+        "Auxiliary sensors and valves"
+      ]
+    },
+    "SAFETY_TBD": {
+      "known_A": 0.0,
+      "known_W": 0.0,
+      "unknown": [
+        "SR1 with expansion and final elements"
       ]
     },
     "5V": {
@@ -91,13 +100,16 @@
     "5V_BENCH": {
       "known_A": 0.036,
       "known_W": 0.18,
-      "unknown": []
+      "unknown": [
+        "OW-EA4"
+      ]
     },
     "USB_BENCH": {
       "known_A": 0.0,
       "known_W": 0.0,
       "unknown": [
-        "Pico carriers and peripherals"
+        "Pico carriers and peripherals",
+        "MC3 test source"
       ]
     },
     "DRIVE": {
@@ -114,6 +126,13 @@
         "PS1 and cooling",
         "Extraction plus fans",
         "Power supplies and host"
+      ]
+    },
+    "24V_IPC": {
+      "known_A": 3.966666666666667,
+      "known_W": 95.2,
+      "unknown": [
+        "Additional storage and peripherals"
       ]
     },
     "V485_BENCH": {

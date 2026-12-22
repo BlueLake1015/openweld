@@ -7,6 +7,33 @@ from .shadow import natural
 AXES = ("X", "Y1", "Y2", "Z")
 
 
+def reference_period(survey):
+    """Fit the gate and a closing reference only. Hold out two interior edges."""
+    start = natural(survey["gate_ns"])
+    clock = survey["clock"]
+    if (
+        not isinstance(clock, dict)
+        or clock["schema"] != "openweld.clock.v1"
+        or clock["run_id"] != survey["run_id"]
+        or clock["serial"] != survey["serial"]
+        or not isinstance(clock["instrument"], str)
+        or not clock["instrument"].strip()
+        or len(clock["checks"]) != 2
+    ):
+        raise ValueError("unmatched clock reference")
+    ticks, stop = map(natural, clock["closing"])
+    if not 3000000 <= ticks <= 4000000 or abs(stop - start - ticks * 10000) > 2 * ticks:
+        raise ValueError("reference period outside study")
+    period = (stop - start) / ticks
+    for (tick, stamp), low, high in zip(clock["checks"], (0.2, 0.6), (0.4, 0.8), strict=True):
+        if (
+            not low * ticks <= natural(tick) <= high * ticks
+            or abs(natural(stamp) - start - period * tick) > 20000
+        ):
+            raise ValueError("independent clock check failed")
+    return period, ticks
+
+
 def compare(stream, review, survey):
     if (
         review["schema"] != "openweld.metric.review.v1"
@@ -22,6 +49,7 @@ def compare(stream, review, survey):
     if any(abs(abs(g.mm_per_count) - 0.001) > 0.000005 for g in gauges):
         raise ValueError("expected nominal one micrometre counts")
     start_ns = natural(survey["gate_ns"])
+    period, limit = reference_period(survey) if "clock" in survey else (10000, 4000000)
     first = natural(survey["first_exposure_id"])
     peak = [0.0] * 4
     peak_us = 0
@@ -31,7 +59,7 @@ def compare(stream, review, survey):
         index, tick, tag, *counts = map(int, next(stream, "").strip().split(","))
         if (
             index != i
-            or not 1 <= tick < 4000000
+            or not 1 <= tick < limit
             or len(counts) != 4
             or tag != ((first + i) & 31)
             or natural(w["exposure_id"]) != first + i
@@ -52,7 +80,7 @@ def compare(stream, review, survey):
         if any(abs(c) > tick for c in counts):
             raise ValueError("impossible displacement from gate")
         last = tick, counts
-        delta = abs(natural(w["capture_ns"]) - start_ns - tick * 10000) / 1000
+        delta = abs(natural(w["capture_ns"]) - start_ns - tick * period) / 1000
         if delta > 100:
             raise ValueError(f"exposure time disagreement at {i}")
         peak_us = max(peak_us, delta)
@@ -66,7 +94,7 @@ def compare(stream, review, survey):
             peak[j] = max(peak[j], error)
     if next(stream, "").strip() != "END,95" or any(s.strip() for s in stream):
         raise ValueError("bad latch trailer")
-    return {
+    report = {
         "observation_only": True,
         "pairs": 95,
         "peak_us": peak_us,
@@ -75,3 +103,7 @@ def compare(stream, review, survey):
         "full_id_source": "external anchor and witness",
         "machine_release": False,
     }
+    if "clock" in survey:
+        report["reference_period_ns"] = period
+        report["reference_instrument"] = survey["clock"]["instrument"]
+    return report

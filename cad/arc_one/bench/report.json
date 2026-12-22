@@ -1,0 +1,16 @@
+{
+  "review_only": true,
+  "B20_solids": 25,
+  "lead": {
+    "30": {
+      "source_intersections": [],
+      "solids": 9,
+      "box_pairs": 260
+    },
+    "60": {
+      "source_intersections": [],
+      "solids": 9,
+      "box_pairs": 260
+    }
+  }
+}

@@ -48,7 +48,7 @@ def power(rows):
 
 def boards():
     lines = []
-    for name in ("OW-RX4", "OW-SUP", "OW-ISO", "OW-PD2", "OW-LAT"):
+    for name in ("OW-RX4", "OW-SUP", "OW-ISO", "OW-PD2", "OW-LAT", "OW-EA4", "OW-SIM"):
         folder = OUT / name if name != "OW-ISO" else HW / "pilot/outputs"
         grouped = defaultdict(list)
         for p in read(folder / "parts.csv"):
@@ -59,10 +59,14 @@ def boards():
                 val, ""
             )
             count = {"OW-PD2": 4, "OW-RX4": 2}.get(name, 1)
-            if name in ("OW-PD2", "OW-LAT"):
+            if name in ("OW-PD2", "OW-LAT", "OW-EA4", "OW-SIM"):
                 pn = {
                     "THVD1450DR": "THVD1450DR",
                     "AO3401A": "AO3401A",
+                    "TLV1701AIDBVR": "TLV1701AIDBVR",
+                    "4k7": "RC0805FR-074K7L",
+                    "1k8": "RC0805FR-071K8L",
+                    "100R": "RC0805FR-07100RL",
                     "680R": "RC0805FR-07680RL",
                     "47k": "RC0805FR-0747KL",
                     "1k": "RC0805FR-071KL",
@@ -184,6 +188,42 @@ def sheets():
             ],
         ),
     ]
+    groups.extend(
+        [
+            (
+                "Control and host supply allocation",
+                "AUX1 excludes the PC. Provisional branches only. Return topology, mains service, derating and protection remain open.",
+                [
+                    ("AUX1 / 120 W", "24 V / 12 W nominal", "S1 measurement", "HOLD"),
+                    ("AUX1 / 120 W", "24 V / 36 W allowance", "PLC1 + expansion", "HOLD"),
+                    ("AUX1 / 120 W", "24 V / 0.48 W typical", "Home contacts", "HOLD"),
+                    ("AUX1 / 120 W", "Unknown demand", "Field devices", "HOLD"),
+                    ("Safety branch TBD", "Unknown demand", "SR1 + final elements", "HOLD"),
+                    ("IPCPS / 150 W", "24 V / 95.2 W study", "IPC1 only", "HOLD"),
+                    ("AUX1", "Shared supply rejected", "IPC1", "BLOCKED"),
+                    ("AUX2", "5 V / 2.5 W max", "CNC1 board only", "HOLD"),
+                    ("AUX2", "5 V / 4 W typical", "ENC1 through ENC4", "HOLD"),
+                ],
+            ),
+            (
+                "Independent bench instruments",
+                "Two distinct tests. SIM replaces all RX4 and tag sources at LAT. EA4 has no logic connection to LAT, SIM or the machine.",
+                [
+                    *[
+                        (f"OW-SIM J{i}", f"B22-{i} pin for pin", f"OW-LAT J{i}", "BENCH")
+                        for i in range(3, 8)
+                    ],
+                    *[
+                        (f"Simulated {axis} E-", "Test input only", f"OW-EA4 J{i}", "BENCH")
+                        for i, axis in enumerate(("X", "Y1", "Y2", "Z"), 1)
+                    ],
+                    ("OW-EA4 J5 to J8", "5 V scope points", "Test instrument", "BENCH"),
+                    ("Separate test source", "5 V and return", "OW-EA4 J9", "BENCH"),
+                    ("OW-FB4 XT1 to XT4", "Parked alarms", "No connection", "BLOCKED"),
+                ],
+            ),
+        ]
+    )
     return groups
 
 
@@ -218,7 +258,7 @@ def main():
                 .replace("OW-MON A", "OW-SUP A")
                 .replace("OW-ISO A", "OW-RX4 A")
                 .replace("EC-", "LC-")
-                .replace("CONCEPT A", "REFERENCE B")
+                .replace("CONCEPT A", "REFERENCE C")
             )
             pdf.append(Path(d) / f"{i}.pdf")
             cairosvg.svg2pdf(bytestring=svg.encode(), write_to=str(pdf[-1]))

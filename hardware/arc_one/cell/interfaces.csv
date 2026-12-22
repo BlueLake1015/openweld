@@ -67,3 +67,24 @@ LC-06,W605,Auxiliary branch,24 V DC,Control and field loads,HOLD
 LC-06,W606,Logic branch,5 V DC,CNC1 and encoders,HOLD
 LC-06,W607,Extraction branch,Run-on policy,EX1 and flow proof,HOLD
 LC-06,W608,Measurement bench,Separate supplies,Inert fixtures only,BENCH
+LC-07,W701,AUX1 / 120 W,24 V / 12 W nominal,S1 measurement,HOLD
+LC-07,W702,AUX1 / 120 W,24 V / 36 W allowance,PLC1 + expansion,HOLD
+LC-07,W703,AUX1 / 120 W,24 V / 0.48 W typical,Home contacts,HOLD
+LC-07,W704,AUX1 / 120 W,Unknown demand,Field devices,HOLD
+LC-07,W705,Safety branch TBD,Unknown demand,SR1 + final elements,HOLD
+LC-07,W706,IPCPS / 150 W,24 V / 95.2 W study,IPC1 only,HOLD
+LC-07,W707,AUX1,Shared supply rejected,IPC1,BLOCKED
+LC-07,W708,AUX2,5 V / 2.5 W max,CNC1 board only,HOLD
+LC-07,W709,AUX2,5 V / 4 W typical,ENC1 through ENC4,HOLD
+LC-08,W801,OW-SIM J3,B22-3 pin for pin,OW-LAT J3,BENCH
+LC-08,W802,OW-SIM J4,B22-4 pin for pin,OW-LAT J4,BENCH
+LC-08,W803,OW-SIM J5,B22-5 pin for pin,OW-LAT J5,BENCH
+LC-08,W804,OW-SIM J6,B22-6 pin for pin,OW-LAT J6,BENCH
+LC-08,W805,OW-SIM J7,B22-7 pin for pin,OW-LAT J7,BENCH
+LC-08,W806,Simulated X E-,Test input only,OW-EA4 J1,BENCH
+LC-08,W807,Simulated Y1 E-,Test input only,OW-EA4 J2,BENCH
+LC-08,W808,Simulated Y2 E-,Test input only,OW-EA4 J3,BENCH
+LC-08,W809,Simulated Z E-,Test input only,OW-EA4 J4,BENCH
+LC-08,W810,OW-EA4 J5 to J8,5 V scope points,Test instrument,BENCH
+LC-08,W811,Separate test source,5 V and return,OW-EA4 J9,BENCH
+LC-08,W812,OW-FB4 XT1 to XT4,Parked alarms,No connection,BLOCKED

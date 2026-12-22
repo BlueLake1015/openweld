@@ -1,0 +1,221 @@
+trial,joint,big_endian,case,status,fault,last_tick_10ms,accepted_targets,detail
+groove-30,groove,0,normal,simulation,0,4013,87,
+groove-30,groove,0,gas,latched,2,2567,0,
+groove-30,groove,0,flow,latched,2,2567,0,
+groove-30,groove,0,heartbeat,latched,1,2626,0,
+groove-30,groove,0,link,latched,1,2567,0,
+groove-30,groove,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+groove-30,groove,0,late,latched,3,1578,0,capture clock or latency
+groove-30,groove,0,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / raised obstruction / possible tack"
+groove-30,groove,0,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+groove-30,groove,0,skew,latched,3,1578,0,Y skew witness
+groove-30,groove,1,normal,simulation,0,4013,87,
+groove-30,groove,1,gas,latched,2,2567,0,
+groove-30,groove,1,flow,latched,2,2567,0,
+groove-30,groove,1,heartbeat,latched,1,2626,0,
+groove-30,groove,1,link,latched,1,2567,0,
+groove-30,groove,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+groove-30,groove,1,late,latched,3,1578,0,capture clock or latency
+groove-30,groove,1,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / raised obstruction / possible tack"
+groove-30,groove,1,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+groove-30,groove,1,skew,latched,3,1578,0,Y skew witness
+fillet-30,fillet,0,normal,simulation,0,4013,87,
+fillet-30,fillet,0,gas,latched,2,2567,0,
+fillet-30,fillet,0,flow,latched,2,2567,0,
+fillet-30,fillet,0,heartbeat,latched,1,2626,0,
+fillet-30,fillet,0,link,latched,1,2567,0,
+fillet-30,fillet,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+fillet-30,fillet,0,late,latched,3,1578,0,capture clock or latency
+fillet-30,fillet,0,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+fillet-30,fillet,0,clipping,latched,3,1578,0,inconsistent flank slopes / possible clipping
+fillet-30,fillet,0,skew,latched,3,1578,0,Y skew witness
+fillet-30,fillet,1,normal,simulation,0,4013,87,
+fillet-30,fillet,1,gas,latched,2,2567,0,
+fillet-30,fillet,1,flow,latched,2,2567,0,
+fillet-30,fillet,1,heartbeat,latched,1,2626,0,
+fillet-30,fillet,1,link,latched,1,2567,0,
+fillet-30,fillet,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+fillet-30,fillet,1,late,latched,3,1578,0,capture clock or latency
+fillet-30,fillet,1,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+fillet-30,fillet,1,clipping,latched,3,1578,0,inconsistent flank slopes / possible clipping
+fillet-30,fillet,1,skew,latched,3,1578,0,Y skew witness
+corner-30,corner,0,normal,simulation,0,4013,87,
+corner-30,corner,0,gas,latched,2,2567,0,
+corner-30,corner,0,flow,latched,2,2567,0,
+corner-30,corner,0,heartbeat,latched,1,2626,0,
+corner-30,corner,0,link,latched,1,2567,0,
+corner-30,corner,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+corner-30,corner,0,late,latched,3,1578,0,capture clock or latency
+corner-30,corner,0,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+corner-30,corner,0,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+corner-30,corner,0,skew,latched,3,1578,0,Y skew witness
+corner-30,corner,1,normal,simulation,0,4013,87,
+corner-30,corner,1,gas,latched,2,2567,0,
+corner-30,corner,1,flow,latched,2,2567,0,
+corner-30,corner,1,heartbeat,latched,1,2626,0,
+corner-30,corner,1,link,latched,1,2567,0,
+corner-30,corner,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+corner-30,corner,1,late,latched,3,1578,0,capture clock or latency
+corner-30,corner,1,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+corner-30,corner,1,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+corner-30,corner,1,skew,latched,3,1578,0,Y skew witness
+lap-30,lap,0,normal,simulation,0,4013,87,
+lap-30,lap,0,gas,latched,2,2567,0,
+lap-30,lap,0,flow,latched,2,2567,0,
+lap-30,lap,0,heartbeat,latched,1,2626,0,
+lap-30,lap,0,link,latched,1,2567,0,
+lap-30,lap,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+lap-30,lap,0,late,latched,3,1578,0,capture clock or latency
+lap-30,lap,0,tack,latched,3,1578,0,inconsistent lap faces / unresolved observation
+lap-30,lap,0,clipping,latched,3,1578,0,inconsistent lap faces / possible clipping
+lap-30,lap,0,skew,latched,3,1578,0,Y skew witness
+lap-30,lap,1,normal,simulation,0,4013,87,
+lap-30,lap,1,gas,latched,2,2567,0,
+lap-30,lap,1,flow,latched,2,2567,0,
+lap-30,lap,1,heartbeat,latched,1,2626,0,
+lap-30,lap,1,link,latched,1,2567,0,
+lap-30,lap,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+lap-30,lap,1,late,latched,3,1578,0,capture clock or latency
+lap-30,lap,1,tack,latched,3,1578,0,inconsistent lap faces / unresolved observation
+lap-30,lap,1,clipping,latched,3,1578,0,inconsistent lap faces / possible clipping
+lap-30,lap,1,skew,latched,3,1578,0,Y skew witness
+contrast-30,contrast,0,normal,simulation,0,4013,87,
+contrast-30,contrast,0,gas,latched,2,2567,0,
+contrast-30,contrast,0,flow,latched,2,2567,0,
+contrast-30,contrast,0,heartbeat,latched,1,2626,0,
+contrast-30,contrast,0,link,latched,1,2567,0,
+contrast-30,contrast,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+contrast-30,contrast,0,late,latched,3,1578,0,capture clock or latency
+contrast-30,contrast,0,tack,latched,3,1578,0,expected flat height and normalized intensity / raised obstruction / possible tack
+contrast-30,contrast,0,clipping,latched,3,1578,0,expected flat height and normalized intensity / possible clipping
+contrast-30,contrast,0,skew,latched,3,1578,0,Y skew witness
+contrast-30,contrast,1,normal,simulation,0,4013,87,
+contrast-30,contrast,1,gas,latched,2,2567,0,
+contrast-30,contrast,1,flow,latched,2,2567,0,
+contrast-30,contrast,1,heartbeat,latched,1,2626,0,
+contrast-30,contrast,1,link,latched,1,2567,0,
+contrast-30,contrast,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+contrast-30,contrast,1,late,latched,3,1578,0,capture clock or latency
+contrast-30,contrast,1,tack,latched,3,1578,0,expected flat height and normalized intensity / raised obstruction / possible tack
+contrast-30,contrast,1,clipping,latched,3,1578,0,expected flat height and normalized intensity / possible clipping
+contrast-30,contrast,1,skew,latched,3,1578,0,Y skew witness
+groove-60,groove,0,normal,simulation,0,5013,87,
+groove-60,groove,0,gas,latched,2,3567,0,
+groove-60,groove,0,flow,latched,2,3567,0,
+groove-60,groove,0,heartbeat,latched,1,3626,0,
+groove-60,groove,0,link,latched,1,3567,0,
+groove-60,groove,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+groove-60,groove,0,late,latched,3,1578,0,capture clock or latency
+groove-60,groove,0,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / raised obstruction / possible tack"
+groove-60,groove,0,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+groove-60,groove,0,skew,latched,3,1578,0,Y skew witness
+groove-60,groove,1,normal,simulation,0,5013,87,
+groove-60,groove,1,gas,latched,2,3567,0,
+groove-60,groove,1,flow,latched,2,3567,0,
+groove-60,groove,1,heartbeat,latched,1,3626,0,
+groove-60,groove,1,link,latched,1,3567,0,
+groove-60,groove,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+groove-60,groove,1,late,latched,3,1578,0,capture clock or latency
+groove-60,groove,1,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / raised obstruction / possible tack"
+groove-60,groove,1,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+groove-60,groove,1,skew,latched,3,1578,0,Y skew witness
+fillet-60,fillet,0,normal,simulation,0,5013,87,
+fillet-60,fillet,0,gas,latched,2,3567,0,
+fillet-60,fillet,0,flow,latched,2,3567,0,
+fillet-60,fillet,0,heartbeat,latched,1,3626,0,
+fillet-60,fillet,0,link,latched,1,3567,0,
+fillet-60,fillet,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+fillet-60,fillet,0,late,latched,3,1578,0,capture clock or latency
+fillet-60,fillet,0,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+fillet-60,fillet,0,clipping,latched,3,1578,0,inconsistent flank slopes / possible clipping
+fillet-60,fillet,0,skew,latched,3,1578,0,Y skew witness
+fillet-60,fillet,1,normal,simulation,0,5013,87,
+fillet-60,fillet,1,gas,latched,2,3567,0,
+fillet-60,fillet,1,flow,latched,2,3567,0,
+fillet-60,fillet,1,heartbeat,latched,1,3626,0,
+fillet-60,fillet,1,link,latched,1,3567,0,
+fillet-60,fillet,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+fillet-60,fillet,1,late,latched,3,1578,0,capture clock or latency
+fillet-60,fillet,1,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+fillet-60,fillet,1,clipping,latched,3,1578,0,inconsistent flank slopes / possible clipping
+fillet-60,fillet,1,skew,latched,3,1578,0,Y skew witness
+corner-60,corner,0,normal,simulation,0,5013,87,
+corner-60,corner,0,gas,latched,2,3567,0,
+corner-60,corner,0,flow,latched,2,3567,0,
+corner-60,corner,0,heartbeat,latched,1,3626,0,
+corner-60,corner,0,link,latched,1,3567,0,
+corner-60,corner,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+corner-60,corner,0,late,latched,3,1578,0,capture clock or latency
+corner-60,corner,0,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+corner-60,corner,0,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+corner-60,corner,0,skew,latched,3,1578,0,Y skew witness
+corner-60,corner,1,normal,simulation,0,5013,87,
+corner-60,corner,1,gas,latched,2,3567,0,
+corner-60,corner,1,flow,latched,2,3567,0,
+corner-60,corner,1,heartbeat,latched,1,3626,0,
+corner-60,corner,1,link,latched,1,3567,0,
+corner-60,corner,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+corner-60,corner,1,late,latched,3,1578,0,capture clock or latency
+corner-60,corner,1,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / unresolved observation"
+corner-60,corner,1,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+corner-60,corner,1,skew,latched,3,1578,0,Y skew witness
+lap-60,lap,0,normal,simulation,0,5013,87,
+lap-60,lap,0,gas,latched,2,3567,0,
+lap-60,lap,0,flow,latched,2,3567,0,
+lap-60,lap,0,heartbeat,latched,1,3626,0,
+lap-60,lap,0,link,latched,1,3567,0,
+lap-60,lap,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+lap-60,lap,0,late,latched,3,1578,0,capture clock or latency
+lap-60,lap,0,tack,latched,3,1578,0,inconsistent lap faces / unresolved observation
+lap-60,lap,0,clipping,latched,3,1578,0,inconsistent lap faces / possible clipping
+lap-60,lap,0,skew,latched,3,1578,0,Y skew witness
+lap-60,lap,1,normal,simulation,0,5013,87,
+lap-60,lap,1,gas,latched,2,3567,0,
+lap-60,lap,1,flow,latched,2,3567,0,
+lap-60,lap,1,heartbeat,latched,1,3626,0,
+lap-60,lap,1,link,latched,1,3567,0,
+lap-60,lap,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+lap-60,lap,1,late,latched,3,1578,0,capture clock or latency
+lap-60,lap,1,tack,latched,3,1578,0,inconsistent lap faces / unresolved observation
+lap-60,lap,1,clipping,latched,3,1578,0,inconsistent lap faces / possible clipping
+lap-60,lap,1,skew,latched,3,1578,0,Y skew witness
+contrast-60,contrast,0,normal,simulation,0,5013,87,
+contrast-60,contrast,0,gas,latched,2,3567,0,
+contrast-60,contrast,0,flow,latched,2,3567,0,
+contrast-60,contrast,0,heartbeat,latched,1,3626,0,
+contrast-60,contrast,0,link,latched,1,3567,0,
+contrast-60,contrast,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+contrast-60,contrast,0,late,latched,3,1578,0,capture clock or latency
+contrast-60,contrast,0,tack,latched,3,1578,0,expected flat height and normalized intensity / raised obstruction / possible tack
+contrast-60,contrast,0,clipping,latched,3,1578,0,expected flat height and normalized intensity / possible clipping
+contrast-60,contrast,0,skew,latched,3,1578,0,Y skew witness
+contrast-60,contrast,1,normal,simulation,0,5013,87,
+contrast-60,contrast,1,gas,latched,2,3567,0,
+contrast-60,contrast,1,flow,latched,2,3567,0,
+contrast-60,contrast,1,heartbeat,latched,1,3626,0,
+contrast-60,contrast,1,link,latched,1,3567,0,
+contrast-60,contrast,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+contrast-60,contrast,1,late,latched,3,1578,0,capture clock or latency
+contrast-60,contrast,1,tack,latched,3,1578,0,expected flat height and normalized intensity / raised obstruction / possible tack
+contrast-60,contrast,1,clipping,latched,3,1578,0,expected flat height and normalized intensity / possible clipping
+contrast-60,contrast,1,skew,latched,3,1578,0,Y skew witness
+ros-30,groove,0,normal,simulation,0,4013,87,
+ros-30,groove,0,gas,latched,2,2567,0,
+ros-30,groove,0,flow,latched,2,2567,0,
+ros-30,groove,0,heartbeat,latched,1,2626,0,
+ros-30,groove,0,link,latched,1,2567,0,
+ros-30,groove,0,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+ros-30,groove,0,late,latched,3,1578,0,capture clock or latency
+ros-30,groove,0,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / raised obstruction / possible tack"
+ros-30,groove,0,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+ros-30,groove,0,skew,latched,3,1578,0,Y skew witness
+ros-30,groove,1,normal,simulation,0,4013,87,
+ros-30,groove,1,gas,latched,2,2567,0,
+ros-30,groove,1,flow,latched,2,2567,0,
+ros-30,groove,1,heartbeat,latched,1,2626,0,
+ros-30,groove,1,link,latched,1,2567,0,
+ros-30,groove,1,missing,latched,3,1578,0,station 47: boundary changed or seam lost / unresolved observation
+ros-30,groove,1,late,latched,3,1578,0,capture clock or latency
+ros-30,groove,1,tack,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / raised obstruction / possible tack"
+ros-30,groove,1,clipping,latched,3,1578,0,"unmodeled joint, obstruction or multiple returns / possible clipping"
+ros-30,groove,1,skew,latched,3,1578,0,Y skew witness

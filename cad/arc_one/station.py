@@ -105,7 +105,7 @@ def world(part):
     return part.rotate((0, 0, 0), (1, 0, 0), -90).translate(BED)
 
 
-def combined(source, fx, destination):
+def combined(source, fx, destination, hood=None):
     """Emit the complete static cell variant without duplicating vendor STEP in git."""
     folder = OUT.parent / "cell"
     additions = cq.importers.importStep(str(folder / "additions.step")).val().Solids()
@@ -123,13 +123,18 @@ def combined(source, fx, destination):
         if overlap(bounds(fx), bounds(obj)) and fx.intersect(obj).Volume() > 0.0001:
             raise ValueError(name)
         assembly.add(obj, name=name, color=cq.Color("steelblue"))
+    if hood is not None:
+        for obj in [*source, *additions, fx]:
+            if overlap(bounds(obj), bounds(hood)) and hood.intersect(obj).Volume() > 0.0001:
+                raise ValueError("S07 interference")
+        assembly.add(hood, name="S07-hood", color=cq.Color("teal"))
     for name, (obj, col) in fixture().items():
         assembly.add(world(obj), name=name, color=cq.Color(col))
     with tempfile.TemporaryDirectory() as td:
-        step = Path(td) / "OpenWeld-F10-cell.step"
+        step = Path(td) / ("OpenWeld-S07-cell.step" if hood is not None else "OpenWeld-F10-cell.step")
         assembly.export(str(step))
         n = len(cq.importers.importStep(str(step)).val().Solids())
-        if n != 1300:
+        if n != 1300 + int(hood is not None):
             raise ValueError(n)
         with ZipFile(destination, "x", ZIP_DEFLATED) as z:
             z.write(step, step.name)

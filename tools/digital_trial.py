@@ -72,9 +72,9 @@ def synthetic(seed, follow, case="normal"):
         yield Burst(i, capture, capture + delay, float(x[k]), float(py), float(pz), tuple(raw))
 
 
-def plan(segments, layers=3, keepouts=()):
+def plan(segments, layers=3, keepouts=(), *, rises=(0, 0.5, 0.5)):
     """Connect ordered groove sections at clearance height. Screen every linear segment."""
-    if type(layers) != int or not 1 <= layers <= 3 or not segments:
+    if type(layers) != int or not 1 <= layers <= 3 or not segments or len(rises) != 3:
         raise ValueError("invalid plan")
     lo, hi, home = simulator("t30.ini")
     route = [["home", 0, 0, *home.tolist()]]
@@ -89,7 +89,8 @@ def plan(segments, layers=3, keepouts=()):
                 {
                     "simulation_only": True,
                     "targets": [{"x_mm": p[0], "target_yz_mm": p[1:]} for p in segment],
-                }
+                },
+                offsets=tuple(zip((0, -0.6, 0.6), rises, strict=True)),
             )[:layers]
         )
     for layer in range(layers):

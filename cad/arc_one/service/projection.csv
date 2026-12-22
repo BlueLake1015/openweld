@@ -1,0 +1,277 @@
+first,second,axis,gap_mm,projected_overlap_mm2,classification
+41,533,Y,0.0,0.0,review
+41,534,Y,0.0,0.0,review
+41,535,Y,0.0,0.0,review
+41,541,Y,0.0,0.0,review
+41,542,Y,0.0,0.0,review
+41,543,Y,0.0,0.0,review
+41,544,Y,0.0,0.0,review
+41,545,Y,0.0,0.0,review
+41,551,Y,0.0,0.0,review
+41,552,Y,0.0,0.0,review
+46,573,Y,0.0,0.003469,review
+53,574,Y,0.0,0.003469,review
+416,543,Y,1.5,0.0,separated mesh
+416,551,Y,1.5,0.0,separated mesh
+417,543,Y,1.5,0.0,separated mesh
+418,533,Y,1.5,0.0,separated mesh
+418,541,Y,1.5,0.0,separated mesh
+418,542,Y,1.5,0.0,separated mesh
+419,533,Y,1.5,0.0,separated mesh
+480,563,Y,1.5,0.0,separated mesh
+480,571,Y,1.5,0.0,separated mesh
+481,563,Y,1.5,0.0,separated mesh
+482,553,Y,1.5,0.0,separated mesh
+482,561,Y,1.5,0.0,separated mesh
+482,562,Y,1.5,0.0,separated mesh
+483,553,Y,1.5,0.0,separated mesh
+507,553,Y,0.0,0.0,review
+507,554,Y,0.0,0.0,review
+507,555,Y,0.0,0.0,review
+507,561,Y,0.0,0.0,review
+507,562,Y,0.0,0.0,review
+507,563,Y,0.0,0.0,review
+507,564,Y,0.0,0.0,review
+507,565,Y,0.0,0.0,review
+507,571,Y,0.0,0.0,review
+507,572,Y,0.0,0.0,review
+521,742,X,0.0,0.0,review
+521,743,X,0.0,0.0,review
+521,744,X,0.0,0.0,review
+521,750,X,0.0,0.0,review
+521,751,X,0.0,0.0,review
+521,752,X,0.0,0.0,review
+521,753,X,0.0,0.0,review
+521,754,X,0.0,0.0,review
+521,760,X,0.0,0.0,review
+521,761,X,0.0,0.0,review
+522,762,X,0.0,0.0,review
+522,763,X,0.0,0.0,review
+522,764,X,0.0,0.0,review
+522,770,X,0.0,0.0,review
+522,771,X,0.0,0.0,review
+522,772,X,0.0,0.0,review
+522,773,X,0.0,0.0,review
+522,774,X,0.0,0.0,review
+522,780,X,0.0,0.0,review
+522,781,X,0.0,0.0,review
+523,786,X,0.0,0.003666,review
+694,742,X,1.5,0.0,separated mesh
+694,750,X,1.5,0.0,separated mesh
+694,751,X,1.5,0.0,separated mesh
+695,772,X,1.5,0.0,separated mesh
+695,780,X,1.5,0.0,separated mesh
+695,781,X,1.5,0.0,separated mesh
+696,742,X,1.5,0.0,separated mesh
+696,750,X,1.5,0.0,separated mesh
+696,751,X,1.5,0.0,separated mesh
+697,772,X,1.5,0.0,separated mesh
+697,780,X,1.5,0.0,separated mesh
+697,781,X,1.5,0.0,separated mesh
+698,742,X,1.5,0.0,separated mesh
+698,743,X,1.5,0.0,separated mesh
+698,744,X,1.5,0.0,separated mesh
+698,750,X,1.5,0.0,separated mesh
+698,751,X,1.5,0.0,separated mesh
+699,772,X,1.5,0.0,separated mesh
+699,773,X,1.5,0.0,separated mesh
+699,774,X,1.5,0.0,separated mesh
+699,780,X,1.5,0.0,separated mesh
+699,781,X,1.5,0.0,separated mesh
+700,742,X,1.5,0.0,separated mesh
+700,743,X,1.5,0.0,separated mesh
+700,744,X,1.5,0.0,separated mesh
+700,750,X,1.5,0.0,separated mesh
+700,751,X,1.5,0.0,separated mesh
+700,752,X,1.5,0.0,separated mesh
+700,760,X,1.5,0.0,separated mesh
+700,761,X,1.5,0.0,separated mesh
+701,762,X,1.5,0.0,separated mesh
+701,770,X,1.5,0.0,separated mesh
+701,771,X,1.5,0.0,separated mesh
+701,772,X,1.5,0.0,separated mesh
+701,773,X,1.5,0.0,separated mesh
+701,774,X,1.5,0.0,separated mesh
+701,780,X,1.5,0.0,separated mesh
+701,781,X,1.5,0.0,separated mesh
+702,742,X,1.5,0.0,separated mesh
+702,743,X,1.5,0.0,separated mesh
+702,744,X,1.5,0.0,separated mesh
+702,750,X,1.5,0.0,separated mesh
+702,751,X,1.5,0.0,separated mesh
+702,752,X,1.5,0.0,separated mesh
+702,760,X,1.5,0.0,separated mesh
+702,761,X,1.5,0.0,separated mesh
+703,762,X,1.5,0.0,separated mesh
+703,770,X,1.5,0.0,separated mesh
+703,771,X,1.5,0.0,separated mesh
+703,772,X,1.5,0.0,separated mesh
+703,773,X,1.5,0.0,separated mesh
+703,774,X,1.5,0.0,separated mesh
+703,780,X,1.5,0.0,separated mesh
+703,781,X,1.5,0.0,separated mesh
+704,742,X,1.5,0.0,separated mesh
+704,743,X,1.5,0.0,separated mesh
+704,744,X,1.5,0.0,separated mesh
+704,750,X,1.5,0.0,separated mesh
+704,751,X,1.5,0.0,separated mesh
+704,752,X,1.5,0.0,separated mesh
+704,753,X,1.5,0.0,separated mesh
+704,754,X,1.5,0.0,separated mesh
+704,760,X,1.5,0.0,separated mesh
+704,761,X,1.5,0.0,separated mesh
+705,762,X,1.5,0.0,separated mesh
+705,763,X,1.5,0.0,separated mesh
+705,764,X,1.5,0.0,separated mesh
+705,770,X,1.5,0.0,separated mesh
+705,771,X,1.5,0.0,separated mesh
+705,772,X,1.5,0.0,separated mesh
+705,773,X,1.5,0.0,separated mesh
+705,774,X,1.5,0.0,separated mesh
+705,780,X,1.5,0.0,separated mesh
+705,781,X,1.5,0.0,separated mesh
+706,742,X,1.5,0.0,separated mesh
+706,743,X,1.5,0.0,separated mesh
+706,744,X,1.5,0.0,separated mesh
+706,750,X,1.5,0.0,separated mesh
+706,751,X,1.5,0.0,separated mesh
+706,752,X,1.5,0.0,separated mesh
+706,753,X,1.5,0.0,separated mesh
+706,754,X,1.5,0.0,separated mesh
+706,760,X,1.5,0.0,separated mesh
+706,761,X,1.5,0.0,separated mesh
+707,762,X,1.5,0.0,separated mesh
+707,763,X,1.5,0.0,separated mesh
+707,764,X,1.5,0.0,separated mesh
+707,770,X,1.5,0.0,separated mesh
+707,771,X,1.5,0.0,separated mesh
+707,772,X,1.5,0.0,separated mesh
+707,773,X,1.5,0.0,separated mesh
+707,774,X,1.5,0.0,separated mesh
+707,780,X,1.5,0.0,separated mesh
+707,781,X,1.5,0.0,separated mesh
+708,742,X,1.5,0.0,separated mesh
+708,743,X,1.5,0.0,separated mesh
+708,744,X,1.5,0.0,separated mesh
+708,752,X,1.5,0.0,separated mesh
+708,753,X,1.5,0.0,separated mesh
+708,754,X,1.5,0.0,separated mesh
+708,760,X,1.5,0.0,separated mesh
+708,761,X,1.5,0.0,separated mesh
+709,762,X,1.5,0.0,separated mesh
+709,763,X,1.5,0.0,separated mesh
+709,764,X,1.5,0.0,separated mesh
+709,770,X,1.5,0.0,separated mesh
+709,771,X,1.5,0.0,separated mesh
+709,772,X,1.5,0.0,separated mesh
+709,773,X,1.5,0.0,separated mesh
+709,774,X,1.5,0.0,separated mesh
+710,752,X,1.5,0.0,separated mesh
+710,753,X,1.5,0.0,separated mesh
+710,754,X,1.5,0.0,separated mesh
+710,760,X,1.5,0.0,separated mesh
+710,761,X,1.5,0.0,separated mesh
+711,762,X,1.5,0.0,separated mesh
+711,763,X,1.5,0.0,separated mesh
+711,764,X,1.5,0.0,separated mesh
+711,770,X,1.5,0.0,separated mesh
+711,771,X,1.5,0.0,separated mesh
+712,752,X,1.5,0.0,separated mesh
+712,753,X,1.5,0.0,separated mesh
+712,754,X,1.5,0.0,separated mesh
+712,760,X,1.5,0.0,separated mesh
+712,761,X,1.5,0.0,separated mesh
+713,762,X,1.5,0.0,separated mesh
+713,763,X,1.5,0.0,separated mesh
+713,764,X,1.5,0.0,separated mesh
+713,770,X,1.5,0.0,separated mesh
+713,771,X,1.5,0.0,separated mesh
+714,752,X,1.5,0.0,separated mesh
+714,753,X,1.5,0.0,separated mesh
+714,754,X,1.5,0.0,separated mesh
+715,762,X,1.5,0.0,separated mesh
+715,763,X,1.5,0.0,separated mesh
+715,764,X,1.5,0.0,separated mesh
+976,821,Z,0.0,0.0,review
+976,888,Z,1.5,0.0,separated mesh
+976,890,Z,1.5,0.0,separated mesh
+976,892,Z,1.5,0.0,separated mesh
+977,821,Z,0.0,0.0,review
+977,892,Z,1.5,0.0,separated mesh
+978,821,Z,0.0,0.0,review
+978,892,Z,1.5,0.0,separated mesh
+984,821,Z,0.0,0.0,review
+984,888,Z,1.5,0.0,separated mesh
+984,890,Z,1.5,0.0,separated mesh
+985,821,Z,0.0,0.0,review
+985,888,Z,1.5,0.0,separated mesh
+985,890,Z,1.5,0.0,separated mesh
+986,821,Z,0.0,0.0,review
+986,896,Z,1.5,0.0,separated mesh
+986,898,Z,1.5,0.0,separated mesh
+987,821,Z,0.0,0.0,review
+987,898,Z,1.5,0.0,separated mesh
+987,900,Z,1.5,0.0,separated mesh
+988,821,Z,0.0,0.0,review
+988,898,Z,1.5,0.0,separated mesh
+988,900,Z,1.5,0.0,separated mesh
+994,821,Z,0.0,0.0,review
+994,894,Z,1.5,0.0,separated mesh
+994,896,Z,1.5,0.0,separated mesh
+995,821,Z,0.0,0.0,review
+995,894,Z,1.5,0.0,separated mesh
+995,896,Z,1.5,0.0,separated mesh
+996,822,Z,0.0,0.0,review
+996,897,Z,1.5,0.0,separated mesh
+996,899,Z,1.5,0.0,separated mesh
+997,822,Z,0.0,0.0,review
+997,899,Z,1.5,0.0,separated mesh
+997,901,Z,1.5,0.0,separated mesh
+998,822,Z,0.0,0.0,review
+998,899,Z,1.5,0.0,separated mesh
+998,901,Z,1.5,0.0,separated mesh
+1004,822,Z,0.0,0.0,review
+1004,895,Z,1.5,0.0,separated mesh
+1004,897,Z,1.5,0.0,separated mesh
+1005,822,Z,0.0,0.0,review
+1005,895,Z,1.5,0.0,separated mesh
+1005,897,Z,1.5,0.0,separated mesh
+1006,822,Z,0.0,0.0,review
+1006,889,Z,1.5,0.0,separated mesh
+1006,891,Z,1.5,0.0,separated mesh
+1006,893,Z,1.5,0.0,separated mesh
+1007,822,Z,0.0,0.0,review
+1007,893,Z,1.5,0.0,separated mesh
+1008,822,Z,0.0,0.0,review
+1008,893,Z,1.5,0.0,separated mesh
+1014,822,Z,0.0,0.0,review
+1014,889,Z,1.5,0.0,separated mesh
+1014,891,Z,1.5,0.0,separated mesh
+1015,822,Z,0.0,0.0,review
+1015,889,Z,1.5,0.0,separated mesh
+1015,891,Z,1.5,0.0,separated mesh
+1020,826,Z,0.0,0.004947,review
+1122,820,Z,10.0,0.0,separated mesh
+1122,821,Z,32.175,0.0,separated mesh
+1122,822,Z,14.0,0.0,separated mesh
+1122,826,Z,23.175003,0.0,separated mesh
+1122,888,Z,33.675,0.0,separated mesh
+1122,889,Z,17.253605,0.0,separated mesh
+1122,890,Z,33.675,0.0,separated mesh
+1122,891,Z,17.253605,0.0,separated mesh
+1122,944,Z,41.975,0.0,separated mesh
+1122,945,Z,15.0,0.0,separated mesh
+1122,946,Z,41.975,0.0,separated mesh
+1122,947,Z,15.0,0.0,separated mesh
+1123,820,Z,37.0,0.0,separated mesh
+1123,821,Z,29.0,0.0,separated mesh
+1123,822,Z,29.0,0.0,separated mesh
+1123,826,Z,20.000003,0.0,separated mesh
+1123,888,Z,30.5,0.0,separated mesh
+1123,889,Z,30.5,0.0,separated mesh
+1123,890,Z,30.5,0.0,separated mesh
+1123,891,Z,30.5,0.0,separated mesh
+1123,944,Z,38.8,0.0,separated mesh
+1123,945,Z,38.8,0.0,separated mesh
+1123,946,Z,38.8,0.0,separated mesh
+1123,947,Z,38.8,0.0,separated mesh

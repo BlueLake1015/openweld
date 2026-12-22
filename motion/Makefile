@@ -3,7 +3,7 @@ CFLAGS ?= -O2 -Wall -Wextra -std=c11
 UPSTREAM = ../third_party/linuxcnc
 BUILD = ../build/motion
 .PHONY: all test
-all: $(BUILD)/replay $(BUILD)/feedback $(BUILD)/metric $(BUILD)/shadow $(BUILD)/station
+all: $(BUILD)/stream $(BUILD)/replay $(BUILD)/feedback $(BUILD)/metric $(BUILD)/shadow $(BUILD)/station
 $(BUILD)/%: sim/%.c $(wildcard linuxcnc/*.h) $(wildcard sim/shim/*.h) $(wildcard $(UPSTREAM)/*.[ch])
 	mkdir -p $(BUILD)
 	$(CC) $(CFLAGS) -Isim/shim -Ilinuxcnc -I$(UPSTREAM) $< $(UPSTREAM)/simple_tp.c -lm -o $@

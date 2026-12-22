@@ -78,9 +78,10 @@ def interpolate(x, records):
     )
 
 
-def run(case="normal", seed=41, big=False, job=427, reference=None):
+def run(case="normal", seed=41, big=False, job=427, reference=None, *, planner=None, network=None):
     if (
         case not in CASES
+        and not (case == "jitter" and network is not None)
         or type(big) != bool
         or type(job) != int
         or not 1 <= job <= 1000
@@ -90,6 +91,7 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
         raise ValueError("unexpected simulation")
     if reference is None:
         reference, _ = scan(seed)
+    baseline = reference.finish()["observations"]
     segments = reference.finish()["segments"]
     edges = [p[0] for s in segments for p in (s[0], s[-1])]
     if edges != [147, 185, 193, 233]:
@@ -153,7 +155,9 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
             i = len(records)
             if not rejection and i < 95 and tick == triggers[i] + 9:
                 pending = capture(i, triggers[i], poses, rng, True)
-                if i == 74:
+                if network is not None:
+                    network(pending)
+                if i == 74 and not (case == "late" and network is not None):
                     inject(pending, case, triggers[i])
             if pending is not None and not rejection:
                 if tick - triggers[i] > 100:
@@ -168,6 +172,8 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
                     rows.append(pending)
                     pending = None
             yy, zz = interpolate(x, records)
+            if planner is not None:
+                yy, zz = planner(tick, interpolate(x, baseline), (yy, zz))
             left, right, height = round(l, 3), round(r, 3), round(z, 3)
 
             if tick % 10 == 0:
@@ -209,7 +215,7 @@ def run(case="normal", seed=41, big=False, job=427, reference=None):
         if peer.wait(timeout=3):
             raise RuntimeError("incomplete peer replay")
     if (
-        fault != CASES[case]
+        fault != CASES.get(case, 0)
         or bool(rejection) != (case in OPTICAL)
         or peak > 0.05
         or (not fault and (phase != 50 or tick != last or ready or start))

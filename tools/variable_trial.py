@@ -14,9 +14,11 @@ from tools.pilot_cabinet import ROOT, write
 CASES = {"normal": 0, "link": 1, "gas": 2, "drop": 3, "skew": 3}
 
 
-def simulate(data, case="normal", job=427, big=False, loops=1):
+def simulate(data, case="normal", job=427, big=False, loops=1, *, continuous=False):
     if case not in CASES or data.get("simulation_only") is not True:
         raise ValueError("unexpected test")
+    if continuous and case != "normal":
+        raise ValueError("endurance requires nominal input")
     t, x, _ = drive()
     # Gate the simulated active phase inside both visible sections, rounded inwards to PLC ticks.
     edges = [int(np.searchsorted(x, p[0])) for seg in data["segments"] for p in (seg[0], seg[-1])]
@@ -38,7 +40,7 @@ def simulate(data, case="normal", job=427, big=False, loops=1):
             )
         )
     out = subprocess.run(
-        [ROOT / "build/process/variable", case],
+        [ROOT / "build/process/variable", "continuous" if continuous else case],
         input="\n".join(lines) + "\n",
         stdout=subprocess.PIPE,
         text=True,
@@ -75,6 +77,8 @@ def simulate(data, case="normal", job=427, big=False, loops=1):
         raise ValueError("missing final state")
     if detail["fault"] != CASES[case]:
         raise ValueError(detail)
+    if continuous:
+        detail.update(active_instances=1, final_fault=1, held_start_checks=100)
     return detail, [s.split()[1:] for s in trace]
 
 

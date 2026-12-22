@@ -1,0 +1,9 @@
+stream,case,record
+scan,normal,"OWLAT2,100000,475"
+scan,tag,"OWLAT2,FAULT,6,2271750"
+scan,cadence,"OWLAT2,FAULT,8,2272155"
+scan,gap,"OWLAT2,FAULT,8,2331750"
+follow,normal,"OWLAT2,100000,475"
+follow,tag,"OWLAT2,FAULT,6,2271750"
+follow,cadence,"OWLAT2,FAULT,8,2272155"
+follow,gap,"OWLAT2,FAULT,8,2331750"

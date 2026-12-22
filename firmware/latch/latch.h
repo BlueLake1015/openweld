@@ -5,7 +5,14 @@
 
 enum latch_state { INITIAL, LOW, RUN, DONE, DISCONNECT, PHASE, CODE, WIDTH,
                    DEADLINE, LENGTH, STALLED };
-enum { L_PULSE=256, L_GATE=512, L_VALID=1024, L_RATE=100000, L_COUNT=95 };
+#ifdef OW_MOVING_CAPTURE
+#define L_FORMAT "OWLAT2"
+enum { L_COUNT=475 };
+#else
+#define L_FORMAT "OWLAT1"
+enum { L_COUNT=95 };
+#endif
+enum { L_PULSE=256, L_GATE=512, L_VALID=1024, L_RATE=100000 };
 typedef struct {
     uint32_t tick;
     int32_t position[4];
@@ -57,7 +64,16 @@ static inline void sample_latch(latch *s, uint16_t bits) {
                     exposure *prev=s->rows+s->count-1;
                     if (tag!=((prev->tag+1u)&31u)) {s->state=CODE; return;}
                     unsigned dt=s->tick-prev->tick;
+#ifdef OW_MOVING_CAPTURE
+                    // 2 ms repeats. The gap excludes the previous four intervals.
+                    if ((s->count%5) ? (dt<199 || dt>201) :
+                        (s->tick-s->rows[s->count-5].tick<19900 ||
+                         s->tick-s->rows[s->count-5].tick>60100)) {
+                        s->state=DEADLINE; return;
+                    }
+#else
                     if (dt<31333 || dt>35334) {s->state=DEADLINE; return;}
+#endif
                 }
                 exposure *r=s->rows+s->count++;
                 r->tick=s->tick;
@@ -75,10 +91,10 @@ static inline void sample_latch(latch *s, uint16_t bits) {
 
 static inline void print_latch(const latch *s) {
     if (s->state!=DONE) {
-        printf("OWLAT1,FAULT,%u,%u\n",(unsigned)s->state,s->tick);
+        printf(L_FORMAT ",FAULT,%u,%u\n",(unsigned)s->state,s->tick);
         return;
     }
-    printf("OWLAT1,%u,%u\n",L_RATE,s->count);
+    printf(L_FORMAT ",%u,%u\n",L_RATE,s->count);
     for (unsigned i=0;i<s->count;i++) {
         const exposure *r=s->rows+i;
         printf("%u,%lu,%u",i,(unsigned long)r->tick,(unsigned)r->tag);

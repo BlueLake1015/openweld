@@ -1,0 +1,1680 @@
+{
+  "runs": [
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "normal",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 0,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          33130,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          33230,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          33390,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          46040,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          46170,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 47345,
+      "peak_follow_mm": 0.004144,
+      "peak_target_mm": [
+        0.003497,
+        0.001877
+      ],
+      "peak_station_mm": [
+        0.004734,
+        0.002856
+      ],
+      "max_burst_span_mm": 0.0375,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "normal",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 0,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          33130,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          33230,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          33390,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          46040,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          46170,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 47345,
+      "peak_follow_mm": 0.004144,
+      "peak_target_mm": [
+        0.003497,
+        0.001877
+      ],
+      "peak_station_mm": [
+        0.004734,
+        0.002856
+      ],
+      "max_burst_span_mm": 0.0375,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "jitter",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 0,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          33130,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          33230,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          33390,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          46040,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          46170,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 47345,
+      "peak_follow_mm": 0.004144,
+      "peak_target_mm": [
+        0.003497,
+        0.001877
+      ],
+      "peak_station_mm": [
+        0.004734,
+        0.002856
+      ],
+      "max_burst_span_mm": 0.0375,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 98.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "jitter",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 0,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          33130,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          33230,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          33390,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          46040,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          46170,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 47345,
+      "peak_follow_mm": 0.004144,
+      "peak_target_mm": [
+        0.003497,
+        0.001877
+      ],
+      "peak_station_mm": [
+        0.004734,
+        0.002856
+      ],
+      "max_burst_span_mm": 0.0375,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 98.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "late",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 3,
+      "rejection": "no complete burst by deadline",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22820,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22820,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 132.0,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "late",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 3,
+      "rejection": "no complete burst by deadline",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22820,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22820,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 132.0,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "missing",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 3,
+      "rejection": "incomplete or misplaced burst",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22770,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22770,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "missing",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 3,
+      "rejection": "incomplete or misplaced burst",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22770,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22770,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "gap-link",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 1,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31980,
+          90,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 31980,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "gap-link",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 1,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31980,
+          90,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 31980,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "skew",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 3,
+      "rejection": "dual-Y skew",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22770,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22770,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "skew",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 3,
+      "rejection": "dual-Y skew",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22770,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22770,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "heartbeat",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 1,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          20260,
+          90,
+          1,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 69,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 20260,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "heartbeat",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 1,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          33130,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          33230,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          33390,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          34760,
+          90,
+          1,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 34760,
+      "peak_follow_mm": 0.004144,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "counter",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 3,
+      "rejection": "exposure identity or cadence",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22770,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22770,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "counter",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 3,
+      "rejection": "exposure identity or cadence",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          22770,
+          90,
+          3,
+          0,
+          0,
+          1234,
+          456
+        ]
+      ],
+      "frames": 74,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 22770,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.00125,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "held-next",
+      "job": 427,
+      "seed": 41,
+      "big_endian": false,
+      "fault": 15,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31890,
+          90,
+          15,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 31890,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    },
+    {
+      "machine_release": false,
+      "simulation_only": true,
+      "case": "held-next",
+      "job": 427,
+      "seed": 41,
+      "big_endian": true,
+      "fault": 15,
+      "rejection": "",
+      "phases": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18640,
+          10,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          18740,
+          20,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          18900,
+          30,
+          0,
+          1,
+          1,
+          1234,
+          456
+        ],
+        [
+          31380,
+          40,
+          0,
+          1,
+          0,
+          1234,
+          456
+        ],
+        [
+          31510,
+          50,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31880,
+          55,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          31890,
+          90,
+          15,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "frames": 95,
+      "section_sizes": [
+        39,
+        41
+      ],
+      "elapsed_ms": 31890,
+      "peak_follow_mm": 0.004044,
+      "peak_planner_mm": 0.001275,
+      "max_transport_ms": 95.5,
+      "planner": "LinuxCNC axis.c"
+    }
+  ],
+  "endurance": {
+    "machine_release": false,
+    "simulation_only": true,
+    "case": "normal",
+    "job": 427,
+    "big_endian": false,
+    "loops": 2000,
+    "fault": 0,
+    "elapsed_ms": 94692000,
+    "plc_cycles": 9470000,
+    "standby_cycles": 9469200,
+    "standby_final_fault": 1,
+    "sections": 4000,
+    "peak_follow_mm": 0.002254,
+    "peak_skew_mm": 0.001,
+    "frames": 190000,
+    "active_instances": 1,
+    "final_fault": 1,
+    "held_start_checks": 100
+  }
+}

@@ -30,7 +30,12 @@ int main(void) {
         unsigned tag;
         int target[4];
         if (scanf("%u%d%d%d%d",&tag,target,target+1,target+2,target+3)!=5) return 2;
+#ifdef OW_MOVING_CAPTURE
+        unsigned trigger;
+        if (scanf("%u",&trigger)!=1 || trigger>4000000) return 2;
+#else
         unsigned trigger=200+(100000*i+1)/3;
+#endif
         while (s.tick<trigger && s.state==RUN) {
             for (int j=0;j<4;j++)
                 if (!(s.tick%4)) position[j]+=(target[j]>position[j])-(target[j]<position[j]);
@@ -41,7 +46,7 @@ int main(void) {
         for (unsigned high=0;high<5;high++) sample_latch(&s,bus(tag,position)|L_PULSE);
         sample_latch(&s,bus(tag,position));
     }
-    sample_latch(&s,L_VALID);
+    sample_latch(&s,s.last & ~L_GATE);
     print_latch(&s);
     return s.state==DONE ? 0 : 3;
 }

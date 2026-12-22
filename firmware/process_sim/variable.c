@@ -64,12 +64,17 @@ int main(int argc,char **argv) {
     OW_PROCESS_data__ standby={0};
     OW_PROCESS_init__(&standby,0);
     double peak=0,skew=0;
+    int persistent=!strcmp(test,"continuous");
+    OW_PROCESS_data__ s={0};
+    OW_PROCESS_init__(&s,0);
     for (unsigned loop=0;loop<loops;loop++) {
         // The simulated fixture is re-indexed between runs. No return stroke here.
         double x=83,y1=290,y2=290,z=100;
         unsigned next=0,ack=0,phase=0,section=0,on=0,tail=0;
-        OW_PROCESS_data__ s={0};
-        OW_PROCESS_init__(&s,0);
+        if (!persistent && loop) {
+            memset(&s,0,sizeof(s)); OW_PROCESS_init__(&s,0);
+        }
+        if (persistent && loop && s.PHASE.value!=50) return 13;
         for (unsigned i=0;i<60000;i++,clock++) {
             double t=i*.001;
             double v=3.25+1.10*sin(t*.8)+.35*cos(t*2.7);
@@ -102,16 +107,18 @@ int main(int argc,char **argv) {
             if (clock%10==0 && cycle(&standby,clock/10,0,0,1,1,1,big,0,job)!=0) return 11;
             if (i%10==0) {
                 unsigned c=i/10;
+                s.NEXTSECTION.value=persistent && loop && c==0;
                 if (phase==50 && !section && c>=stop[0]+50) {
                     segments++; section=1;
-                    memset(&s,0,sizeof(s)); OW_PROCESS_init__(&s,0);
+                    if (persistent) s.NEXTSECTION.value=1;
+                    else { memset(&s,0,sizeof(s)); OW_PROCESS_init__(&s,0); }
                 }
                 if (s.SIMSTART.value) {
                     if (++on>=16) tail=13;
                 } else {
                     on=0; if (tail) --tail;
                 }
-                phase=cycle(&s,clock/10,c==start[section]-26,c>=stop[section],valid,
+                phase=cycle(&s,persistent?scans:clock/10,c==start[section]-26,c>=stop[section],valid,
                         !(injected && !strcmp(test,"gas")),!(injected && !strcmp(test,"link")),
                         big,tail>0,job);
                 scans++;
@@ -140,6 +147,12 @@ int main(int argc,char **argv) {
         if (segments!=2*(loop+1)) return 10;
     }
     if (cycle(&standby,clock/10,0,0,1,1,0,big,0,job)!=90 || standby.FAULT.value!=1) return 12;
+    if (persistent) {
+        s.NEXTSECTION.value=0;
+        if (cycle(&s,scans,0,0,1,1,0,big,0,job)!=90 || s.FAULT.value!=1) return 14;
+        for (int j=1;j<=100;j++)
+            if (cycle(&s,scans+j,1,0,1,1,1,big,0,job)!=90 || s.FAULT.value!=1) return 15;
+    }
     printf("END %u %u %u %.6f %.6f\n",clock,scans,segments,peak,skew);
     return 0;
 }

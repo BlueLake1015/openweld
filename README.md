@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batch 28** · [Clearance dashboard](docs/results/clearance/review.html) · [Method and limits](docs/build/29-clearance.md) · [Route comparisons](docs/results/clearance/cases.csv) · [M92 geometry checks](cad/arc_one/m92/)
+
+The simulated multipass planner removed the original high-buildup interference in both replays. The revised nominal gap is 0.700 mm. Changes to clamp placement or actual buildup can still cause interference. Sixty-four donor pairs and physical validation remain open.
+
 **Arc One · Batch 27** · [Zero-gap dashboard](docs/results/zero_gap/review.html) · [Method and limits](docs/build/28-zero-gap.md) · [Line comparison](docs/results/zero_gap/comparison.csv) · [Recovery trials](docs/results/zero_gap/held_out.csv)
 
 In simulation, the optical reviewer rejected all 240 scratches at a 90 µm offset with five independent survey readings. Smaller offsets and shared survey errors still fooled it. Reacquisition starts a new review section and leaves the virtual controller fault latched.

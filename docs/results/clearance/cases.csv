@@ -1,0 +1,15 @@
+mode,case,status,reason,before_mm,leg,obstacle,after_mm,guarded_mm,scanner_guarded_mm,lift_mm,transfer_mm,legs,donor_pairs,rail_x,rail_y,rail_z
+offline,low,proposal,,0.919438,201,strip-190,0.919438,0.719438,71.719438,0.0,128.0,253,276,170.2786,220.42848,140.9674
+offline,high,proposal,,-0.580562,201,strip-190,0.7,0.5,71.719438,1.280562,128.0,253,276,170.2786,220.42848,140.9674
+offline,bow,proposal,,-1.2612131,206,strip-205,0.7,0.5,71.911262,1.9612131,128.0,253,276,170.2786,220.42848,140.9674
+offline,excess,blocked,tracking lift,-2.9501865,209,strip-208,,,,,,,,,,
+offline,clamp,blocked,tracking lift,-8.080562,33,F13-bar-1,,,,,,,,,,
+offline,post,proposal,,-0.580562,201,strip-190,0.7,0.5,71.719438,1.280562,128.6,255,278,170.2786,220.42848,140.3674
+offline,tall post,blocked,transfer ceiling,-1.8,1,test-post,,,,,,,,,,
+online,low,proposal,,0.943506,244,strip-232,0.943506,0.743506,71.865566,0.0,128.0,253,276,170.2786,220.12967,140.9674
+online,high,proposal,,-0.556494,244,strip-232,0.7,0.5,71.865566,1.256494,128.0,253,276,170.2786,220.12967,140.9674
+online,bow,proposal,,-1.100122,205,strip-204,0.7,0.5,71.959431,1.800122,128.0,253,276,170.2786,220.12967,140.9674
+online,excess,blocked,tracking lift,-2.7801448,209,strip-208,,,,,,,,,,
+online,clamp,blocked,tracking lift,-8.056494,76,F13-bar-1,,,,,,,,,,
+online,post,proposal,,-0.556494,244,strip-232,0.7,0.5,71.865566,1.256494,128.6,255,278,170.2786,220.12967,140.3674
+online,tall post,blocked,transfer ceiling,-1.8,1,test-post,,,,,,,,,,

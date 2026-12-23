@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld · M92 clearance review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#edf2f2;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:28px auto}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.04em;margin:8px 0}
+h2{font-size:21px;margin:0 0 12px}section{background:white;border:1px solid #d5e0e1;border-radius:16px;padding:clamp(12px,3vw,26px);margin:14px 0}
+small{font-size:13px;font-weight:700;color:#116963;letter-spacing:.07em}p{margin:10px 0;color:#365660}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end}label{display:block;font-weight:600}select{font:inherit;color:inherit;background:white;border:1px solid #91a6aa;padding:7px;border-radius:6px;max-width:100%;display:block}
+input{width:100%;accent-color:#14766f}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #e1eaec}th:first-child,td:first-child{text-align:left;padding-left:0}
+.good{color:#076b61}.bad{color:#ae3e24}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0;gap:8px}article{background:#edf5f5;padding:12px;border-radius:8px}strong{font-size:clamp(17px,3vw,29px);display:block;letter-spacing:-.03em}
+svg{display:block;width:100%}#detail,#result{padding:10px 12px;background:#edf5f5;border-radius:8px;margin-top:12px}.key{display:flex;gap:25px;font-weight:600}
+@media(max-width:540px){table{font-size:13px}th,td{padding:6px 3px}main{margin:14px auto}.metrics{font-size:13px;gap:4px}article{padding:7px}.key{font-size:13px}.row{gap:9px}}
+</style>
+<main>
+<small>OPENWELD &nbsp; / &nbsp; M92 &nbsp; / &nbsp; BATCH 28</small>
+<h1>Multipass clearance</h1>
+<p>Simulation only. A negative gap means modeled interference. The proposed paths have no machine output or welding qualification.</p>
+<section><div class="row"><label>Acquisition<select id="mode"><option>online</option><option>offline</option></select></label>
+<label>Study<select id="study"><option value="high">High buildup</option><option value="bow">Variable crown</option><option value="low">Low buildup</option><option value="post">Transfer post</option></select></label></div>
+<div class="metrics"><article>Before · mm<strong id="before"></strong></article><article>After · mm<strong id="after" class="good"></strong></article><article>With offsets · mm<strong id="budget"></strong></article></div>
+<h2>Minimum gap on each tracking leg</h2>
+<div class="key"><span class="bad">Original</span><span class="good">Revised</span><span>mm</span></div>
+<svg id="plot" viewBox="0 0 720 226" role="img" aria-label="Original and revised vertical separation across three passes"></svg>
+<label for="leg" id="caption"></label><input id="leg" type="range" min="1" value="244">
+<div id="detail" aria-live="polite"></div>
+<p id="info"></p>
+<p>The chart shows the 234 tracking legs. The slider also covers transfers, approaches and retracts. The offset test expands obstacle footprints by 0.25 mm and raises their tops by 0.20 mm.</p></section>
+<section><h2>When the assumed geometry changes</h2>
+<p>Keep the variable-crown path fixed. Shift obstacle bounds to see when the proposed clearance is lost.</p>
+<div class="row"><label>XY margin (mm)<select id="xy"><option>0.25</option><option>1</option><option>2</option></select></label>
+<label>Extra height (mm)<select id="z"><option>0</option><option selected>0.2</option><option>0.5</option><option>0.75</option></select></label>
+<label>Clamp travel (mm)<select id="bar"><option>0</option><option>21</option></select></label></div>
+<div id="result" aria-live="polite"></div>
+<h2 style="margin-top:24px">Moving clamp</h2>
+<p>A simulated clamp moves inward 25 mm and returns during one leg. Both endpoints miss the intermediate interference on the two tracking legs.</p>
+<table><thead><tr><th>Leg</th><th>Endpoint hits</th><th>Mid-leg minimum</th></tr></thead><tbody id="stroke"></tbody></table>
+</section>
+<section><h2>Blocked proposals</h2>
+<table><thead><tr><th>Condition</th><th>Before</th><th>Limit reached</th></tr></thead><tbody id="holds"></tbody></table>
+<p>Tracking lift is capped at 2.5 mm. Transfers must stay at or below Z 130 mm. These values are study assumptions.</p>
+<h2 style="margin-top:24px">Assembly coverage</h2>
+<p>Of 298 donor box warnings across the study range, 234 pairs separated in the projected mesh check. The remaining 64 require review. The CAD checks sampled three positions per unresolved pair.</p>
+<p>One 7 mm cable and one 10 mm hose occupy each carrier study. Connections between carriers, actual fittings and dynamic behavior remain open.</p></section>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), value=id=>el(id).value;
+const mm=x=>Number(x).toFixed(3);
+let tracks,paths;
+function setStudy(){
+ const mode=value('mode'),study=value('study'),row=data.cases.find(r=>r.mode===mode&&r.case===study);
+ paths=data.paths.filter(p=>p[0]===mode&&p[1]===study);
+ for(const id of ['before','after'])el(id).textContent=mm(row[id+'_mm']);
+ el('before').className=+row.before_mm<0?'bad':'good';el('budget').textContent=mm(row.guarded_mm);
+ el('leg').max=row.legs;el('leg').value=study==='post'?2:row.leg;
+ el('info').textContent=`Peak added lift ${mm(row.lift_mm)} mm · Transfer plane ${row.transfer_mm} mm · Minimum scanner body gap with offsets ${mm(row.scanner_guarded_mm)} mm`;
+ el('holds').innerHTML=data.cases.filter(r=>r.mode===mode&&r.status==='blocked').map(r=>`<tr><td>${r.case}</td><td class="bad">${mm(r.before_mm)} mm</td><td>${r.reason}</td></tr>`).join('');
+ el('stroke').innerHTML=data.clamps.filter(r=>r.mode===mode&&r.stroke_mm==='25').map(r=>`<tr><td>${r.leg} · ${r.action}</td><td>${r.endpoint_hits}</td><td class="${+r.interference?'bad':'good'}">${mm(r.gap_mm)} mm</td></tr>`).join('');
+ tracks=paths.filter(p=>p[4]==='track');inspect();stress();
+}
+function inspect(){
+ const i=+value('leg'),p=paths.find(r=>r[2]==='after'&&+r[3]===i);
+ el('caption').textContent=`Leg ${i} / ${el('leg').max} · ${p[4]} · Layer ${p[5]||'—'}`;
+ const gap=v=>v===''?'no XY overlap':mm(v)+' mm';
+ el('detail').textContent=`Revised endpoint XYZ in mm · ${p.slice(7,10).map(mm).join(' / ')} · Head gap ${gap(p[10])} · Scanner gap ${gap(p[11])}`;
+ const x=j=>44+666*j/233,y=v=>135-v*40;
+ let plot='';
+ for(const n of [-1,0,1,2,3])plot+=`<path d="M44 ${y(n)}H710" stroke="${n===0?'#687c88':'#d4dfe3'}"/><text x="12" y="${y(n)+6}" font-size="17">${n}</text>`;
+ for(let k=0;k<3;k++){
+  const left=x(k*78);
+  plot+=`<path d="M${left} 12V195" stroke="#a3b2b9" stroke-dasharray="4 4"/><text x="${left+78}" y="218" font-size="17">Pass ${k+1}</text>`;
+  for(const [v,color] of [['before','#bd4825'],['after','#087268']]){
+   const rows=tracks.filter(t=>t[2]===v&&+t[5]===k+1);
+   for(const [start,count] of [[0,38],[38,40]])plot+=`<polyline points="${rows.slice(start,start+count).map((r,j)=>x(k*78+start+j)+','+y(+r[10])).join(' ')}" fill="none" stroke="${color}" stroke-width="3"/>`;
+  }
+ }
+ if(p[4]==='track'){
+ const j=tracks.filter(t=>t[2]==='after').indexOf(p);
+ plot+=`<path d="M${x(j)} 10V197" stroke="#142e38"/><circle cx="${x(j)}" cy="${y(p[10])}" r="6" fill="#087268"/>`;
+ }
+ el('plot').innerHTML=plot;
+}
+function stress(){
+ const r=data.tolerance.find(r=>r.mode===value('mode')&&+r.xy_mm===+value('xy')&&+r.z_mm===+value('z')&&+r.clamp_mm===+value('bar'));
+ el('result').className=+r.gap_mm>=.5?'good':'bad';
+ el('result').textContent=`${mm(r.gap_mm)} mm · ${r.result} · Leg ${r.leg} · ${r.obstacle}`;
+}
+for(const id of ['mode','study'])el(id).onchange=setStudy;
+for(const id of ['xy','z','bar'])el(id).onchange=stress;
+el('leg').oninput=inspect;setStudy();
+</script></html>

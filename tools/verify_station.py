@@ -193,6 +193,19 @@ def verify(full=False):
                 ],
                 OUT.parent / "zero_gap",
             )
+            run(
+                "clearance_trial",
+                [
+                    "cases.csv",
+                    "paths.csv",
+                    "tolerance.csv",
+                    "sweep.csv",
+                    "clamps.csv",
+                    "summary.json",
+                    "review.html",
+                ],
+                OUT.parent / "clearance",
+            )
             run("trace_trial", ["timing.csv", "ambiguous.owtrace", "done.owtrace"], commissioning)
             run(
                 "bias_trial",
@@ -289,6 +302,7 @@ def verify(full=False):
                 "tests/test_datum.py",
                 "tests/test_synchronization.py",
                 "tests/test_zero_gap.py",
+                "tests/test_clearance.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

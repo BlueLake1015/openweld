@@ -1,0 +1,49 @@
+mode,xy_mm,z_mm,clamp_mm,gap_mm,leg,part,obstacle,result
+offline,0.25,0.0,0.0,0.7,23,T1-nozzle-space,strip-22,within model
+offline,0.25,0.0,21.0,0.7,23,T1-nozzle-space,strip-22,within model
+offline,0.25,0.2,0.0,0.5,23,T1-nozzle-space,strip-22,within model
+offline,0.25,0.2,21.0,0.5,23,T1-nozzle-space,strip-22,within model
+offline,0.25,0.5,0.0,0.2,23,T1-nozzle-space,strip-22,below target
+offline,0.25,0.5,21.0,0.2,23,T1-nozzle-space,strip-22,below target
+offline,0.25,0.75,0.0,-0.05,23,T1-nozzle-space,strip-22,interference
+offline,0.25,0.75,21.0,-0.05,23,T1-nozzle-space,strip-22,interference
+offline,1.0,0.0,0.0,0.6995513,244,T1-nozzle-space,strip-230,within model
+offline,1.0,0.0,21.0,-6.8543932,160,T1-nozzle-space,F13-bar-1,interference
+offline,1.0,0.2,0.0,0.4995513,244,T1-nozzle-space,strip-230,below target
+offline,1.0,0.2,21.0,-7.0543932,160,T1-nozzle-space,F13-bar-1,interference
+offline,1.0,0.5,0.0,0.1995513,244,T1-nozzle-space,strip-230,below target
+offline,1.0,0.5,21.0,-7.3543932,160,T1-nozzle-space,F13-bar-1,interference
+offline,1.0,0.75,0.0,-0.0504487,244,T1-nozzle-space,strip-230,interference
+offline,1.0,0.75,21.0,-7.6043932,160,T1-nozzle-space,F13-bar-1,interference
+offline,2.0,0.0,0.0,0.6760694,248,T1-nozzle-space,strip-233,within model
+offline,2.0,0.0,21.0,-7.995268,82,T1-nozzle-space,F13-bar-1,interference
+offline,2.0,0.2,0.0,0.4760694,248,T1-nozzle-space,strip-233,below target
+offline,2.0,0.2,21.0,-8.195268,82,T1-nozzle-space,F13-bar-1,interference
+offline,2.0,0.5,0.0,0.1760694,248,T1-nozzle-space,strip-233,below target
+offline,2.0,0.5,21.0,-8.495268,82,T1-nozzle-space,F13-bar-1,interference
+offline,2.0,0.75,0.0,-0.0739306,248,T1-nozzle-space,strip-233,interference
+offline,2.0,0.75,21.0,-8.745268,82,T1-nozzle-space,F13-bar-1,interference
+online,0.25,0.0,0.0,0.7,25,T1-nozzle-space,strip-24,within model
+online,0.25,0.0,21.0,0.7,25,T1-nozzle-space,strip-24,within model
+online,0.25,0.2,0.0,0.5,25,T1-nozzle-space,strip-24,within model
+online,0.25,0.2,21.0,0.5,25,T1-nozzle-space,strip-24,within model
+online,0.25,0.5,0.0,0.2,25,T1-nozzle-space,strip-24,below target
+online,0.25,0.5,21.0,0.2,25,T1-nozzle-space,strip-24,below target
+online,0.25,0.75,0.0,-0.05,25,T1-nozzle-space,strip-24,interference
+online,0.25,0.75,21.0,-0.05,25,T1-nozzle-space,strip-24,interference
+online,1.0,0.0,0.0,0.6994718,248,T1-nozzle-space,strip-234,within model
+online,1.0,0.0,21.0,0.6994718,248,T1-nozzle-space,strip-234,within model
+online,1.0,0.2,0.0,0.4994718,248,T1-nozzle-space,strip-234,below target
+online,1.0,0.2,21.0,0.4994718,248,T1-nozzle-space,strip-234,below target
+online,1.0,0.5,0.0,0.1994718,248,T1-nozzle-space,strip-234,below target
+online,1.0,0.5,21.0,0.1994718,248,T1-nozzle-space,strip-234,below target
+online,1.0,0.75,0.0,-0.0505282,248,T1-nozzle-space,strip-234,interference
+online,1.0,0.75,21.0,-0.0505282,248,T1-nozzle-space,strip-234,interference
+online,2.0,0.0,0.0,0.6759123,249,T1-nozzle-space,strip-234,within model
+online,2.0,0.0,21.0,-7.995268,82,T1-nozzle-space,F13-bar-1,interference
+online,2.0,0.2,0.0,0.4759123,249,T1-nozzle-space,strip-234,below target
+online,2.0,0.2,21.0,-8.195268,82,T1-nozzle-space,F13-bar-1,interference
+online,2.0,0.5,0.0,0.1759123,249,T1-nozzle-space,strip-234,below target
+online,2.0,0.5,21.0,-8.495268,82,T1-nozzle-space,F13-bar-1,interference
+online,2.0,0.75,0.0,-0.0740877,249,T1-nozzle-space,strip-234,interference
+online,2.0,0.75,21.0,-8.745268,82,T1-nozzle-space,F13-bar-1,interference

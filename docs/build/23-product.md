@@ -18,7 +18,7 @@ python -m tools.desk
 
 The full check replays synthetic tracking, access and clearance calculations, electrical and controller checks, and regenerates the dashboard using saved evidence. The following are separate checks with additional inputs.
 
-- The [dependency table](../results/product/dependencies.csv) records the metadata and local notice paths for 72 Python pins. Regenerate with `python -m tools.product_materials --licenses --out build/materials`. Review missing declarations, external toolchains, PyTorch, datasets and [third-party terms](../../LICENSES.md) separately.
+- The [dependency table](../results/product/dependencies.csv) records the metadata and local notice paths for 73 Python pins. Regenerate with `python -m tools.product_materials --licenses --out build/materials`. Review missing declarations, external toolchains, PyTorch, datasets and [third-party terms](../../LICENSES.md) separately.
 - [Firmware build](../../tools/firmware_review.sh) uses the [encoder environment](22-encoder.md). With the Pico SDK path and Arm toolchain configured, run `bash tools/firmware_review.sh > build/repeated.csv`. The two clean builds on the same host used SDK 1.1.2 and Arm GNU 10.3.1. All six [binary pairs](../results/product/firmware.csv) were byte-identical. No device images are distributed.
 - From a clean Git checkout, `python -m tools.review_bundle /tmp/OpenWeld-source.zip` creates a source export. Use an unused filename. From its extracted openweld directory run `sha256sum -c TRACKED.sha256`. Keep private quotes, vendor CAD, access policies and site databases outside source exports.
 

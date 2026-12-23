@@ -54,6 +54,7 @@ runtype,0.5.3,MIT,runtype-0.5.3.dist-info/LICENSE,REVIEW
 schemdraw,0.23,MIT,schemdraw-0.23.dist-info/licenses/LICENSE.txt,REVIEW
 scikit-learn,1.10.0,BSD-3-Clause,scikit_learn-1.10.0.dist-info/licenses/COPYING | sklearn/externals/array_api_compat/LICENSE | sklearn/externals/array_api_extra/LICENSE,REVIEW
 scipy,1.18.1,See distribution metadata,scipy-1.18.1.dist-info/LICENSE.txt | scipy/_lib/_uarray/LICENSE | scipy/fft/_duccfft/LICENSE.md | scipy/integrate/LICENSE_DOP | scipy/spatial/qhull_src/COPYING_QHULL.txt,REVIEW
+shapely,2.1.2,BSD 3-Clause,shapely-2.1.2.dist-info/licenses/LICENSE.txt | shapely-2.1.2.dist-info/licenses/LICENSE_GEOS,REVIEW
 threadpoolctl,3.8.0,BSD-3-Clause,threadpoolctl-3.8.0.dist-info/licenses/LICENSE,REVIEW
 tinycss2,1.5.1,License :: OSI Approved :: BSD License,tinycss2-1.5.1.dist-info/licenses/LICENSE,REVIEW
 trame,4.0.0,Apache License 2.0,trame-4.0.0.dist-info/licenses/LICENSE,REVIEW

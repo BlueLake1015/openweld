@@ -1,0 +1,3 @@
+case,leg,x,y,z,nozzle_overlap_mm3,nozzle_distance_mm
+before,244,225.988512,290.263796,99.443506,18.362378,0.0
+after,244,225.988512,290.263796,100.7,0.0,0.7

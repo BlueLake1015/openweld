@@ -1,0 +1,9 @@
+{
+  "machine_release": false,
+  "simulation_only": true,
+  "solids": 1444,
+  "donor_candidates": 298,
+  "mesh_separated": 234,
+  "unresolved": 64,
+  "boolean_samples": 192
+}

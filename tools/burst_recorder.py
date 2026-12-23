@@ -14,14 +14,21 @@ from tools.moving_scan import OUT as SOURCE
 from tools.pilot_cabinet import write
 
 
-def points(name):
-    records = read_pass(SOURCE / (name + ".jsonl.gz")).finish()["observations"]
+def points(name, source=SOURCE):
+    receiver = read_pass(source / (name + ".jsonl.gz"))
+    records = receiver.finish()["observations"]
     start = np.array(records[0]["poses"][0])
     rows = []
     for r in records:
         for j, p in enumerate(r["poses"]):
             pos = np.rint((np.array(p) - start) * [1000, 1000, -1000, 1000]).astype(int)
-            rows.append([(r["first_id"] + j) % 32, *pos, 200 + round(1e5 * r["capture_s"]) + 200 * j])
+            rows.append(
+                [
+                    (r["first_id"] + j) % 32,
+                    *pos,
+                    200 + round(1e5 * r["capture_s"]) + 100 * receiver.period_ms * j,
+                ]
+            )
     return rows
 
 

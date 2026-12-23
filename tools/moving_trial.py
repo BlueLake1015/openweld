@@ -88,6 +88,7 @@ def run(
     planner=None,
     network=None,
     acquisition_test=False,
+    period_ms=2,
 ):
     if (
         case not in CASES
@@ -100,14 +101,14 @@ def run(
     ):
         raise ValueError("unexpected simulation")
     if reference is None:
-        reference, _ = scan(seed)
+        reference, _ = scan(seed, period_ms=period_ms)
     baseline = reference.finish()["observations"]
     segments = reference.finish()["segments"]
     edges = [p[0] for s in segments for p in (s[0], s[-1])]
     if edges != [147, 185, 193, 233]:
         raise ValueError("unexpected reference boundaries")
     rng = np.random.default_rng(seed + 10000)
-    follower = MovingReview(header(True), reference)
+    follower = MovingReview(header(True, period_ms), reference)
     records = follower.review.records
     _, xs, _ = drive()
     triggers = crossings(xs).tolist()
@@ -163,8 +164,8 @@ def run(
             x = min(237.0, float(xs[tick]))
             poses.append((x, l, r, z))
             i = len(records)
-            if not rejection and i < 95 and tick == triggers[i] + 9:
-                pending = capture(i, triggers[i], poses, rng, True)
+            if not rejection and i < 95 and tick == triggers[i] + 4 * period_ms + 1:
+                pending = capture(i, triggers[i], poses, rng, True, period_ms)
                 if network is not None:
                     network(pending)
                 if i == 74 and not (case == "late" and network is not None):

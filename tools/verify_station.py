@@ -125,7 +125,37 @@ def verify(full=False):
         run("product_materials", ["takeoff.csv", "placements.csv"], product)
         run("access_review", ["doors.csv", "service.csv", "vibration.csv"], product)
         run("product_page", ["dashboard.html"], product)
+        intake = OUT.parent / "intake"
+        run(
+            "batch23",
+            [
+                "intake.json",
+                "phases.csv",
+                "motion.csv",
+                "plc.json",
+                "blank/request.json",
+                "blank/independent.csv",
+                "blank/quotes.csv",
+                "blank/states.csv",
+                "blank/lead.csv",
+            ],
+            intake,
+        )
         if full:
+            run(
+                "field_trial",
+                [
+                    "matrix.csv",
+                    "field.json",
+                    "controller.csv",
+                    "drift.csv",
+                    "scan.jsonl.gz",
+                    "follow.jsonl.gz",
+                    "scan.owlat3f",
+                    "follow.owlat3f",
+                ],
+                intake,
+            )
             run(
                 "residual_trial",
                 ["residual.csv", "contrast.csv", "trapezoid.csv", "endurance.csv", "bow.csv"],
@@ -178,6 +208,7 @@ def verify(full=False):
                 "tests/test_vendor.py",
                 "tests/test_edge.py",
                 "tests/test_product.py",
+                "tests/test_batch23.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

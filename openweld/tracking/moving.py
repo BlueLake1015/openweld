@@ -13,14 +13,17 @@ from .registration import AXES, bracket
 from .shadow import natural
 
 SCHEMA = "openweld.moving.v1"
+FULL_FIELD = "openweld.moving.250hz.v1"
+PERIODS = {SCHEMA: 2, FULL_FIELD: 4}
 
 
 class MovingReview:
     """A complete scan or follow stream. Every frame carries its own encoder pair."""
 
     def __init__(self, header, reference=None):
-        if header["schema"] != SCHEMA or header["simulation_only"] is not True:
+        if header["schema"] not in PERIODS or header["simulation_only"] is not True:
             raise ValueError("expected simulation log")
+        self.period_ms = PERIODS[header["schema"]]
         survey = header["survey"]
         self.run_id = survey["run_id"]
         self.serial = survey["serial"]
@@ -33,7 +36,8 @@ class MovingReview:
         if reference is not None:
             reference.finish()
             if (
-                reference.run_id == self.run_id
+                reference.period_ms != self.period_ms
+                or reference.run_id == self.run_id
                 or self.serial != reference.serial
                 or self.axes != reference.axes
             ):
@@ -64,7 +68,7 @@ class MovingReview:
                 or frame["clock"] != self.clock
                 or frame["run_id"] != self.run_id
                 or frame["valid"] is not True
-                or t != first + j * 2_000_000
+                or t != first + j * self.period_ms * 1_000_000
             ):
                 raise ValueError("exposure identity or cadence")
             before, after = frame["before"], frame["after"]
@@ -75,7 +79,7 @@ class MovingReview:
             if (
                 not 285 <= min(y1, y2) <= max(y1, y2) <= 295
                 or not 98 <= z <= 105
-                or (positions and not 0.001 <= x - positions[-1][0] <= 0.0111)
+                or (positions and not 0.001 <= x - positions[-1][0] <= 0.005 * self.period_ms + 0.0011)
                 or (positions and np.max(np.abs(np.subtract(pose, positions[-1]))) > 0.0521)
             ):
                 raise ValueError("implausible exposure motion")

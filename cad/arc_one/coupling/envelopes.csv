@@ -1,0 +1,4 @@
+study,OD_mm,length_mm,body_g,gap_torch_mm,gap_flange_mm,solids,release
+PAP_reference,115,90,1000,0,0,21,HOLD
+CONV_flange,110,60,1200,30,0,21,HOLD
+CONV_torch,110,60,1200,0,30,21,HOLD

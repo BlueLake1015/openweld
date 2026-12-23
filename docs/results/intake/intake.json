@@ -1,0 +1,143 @@
+{
+  "machine_release": false,
+  "purchase_authorized": false,
+  "independent_review_verified": false,
+  "phases": {
+    "142": {
+      "missing": [
+        "scanner_variant",
+        "scanner_step_file",
+        "scanner_drawing_file",
+        "evaluated_rows",
+        "profile_points",
+        "repeat_ms"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD"
+    },
+    "143": {
+      "missing": [
+        "sdk_version",
+        "sdk_manifest_file",
+        "sdk_link_log_file",
+        "scanner_firmware",
+        "profile_mode",
+        "timebase_evidence_file"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD"
+    },
+    "144": {
+      "missing": [
+        "torch_order_id",
+        "torch_step_file",
+        "coupling_order_id",
+        "coupling_step_file",
+        "mount_drawing_file",
+        "tool_datum_file",
+        "service_envelopes_file"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD"
+    },
+    "145": {
+      "missing": [
+        "module_order_id",
+        "module_firmware",
+        "gsdml_file",
+        "access_point",
+        "image_and_word_order",
+        "known_states_file",
+        "module_id",
+        "io_block_id",
+        "input_bytes",
+        "output_bytes",
+        "byte_order"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD"
+    },
+    "146": {
+      "missing": [
+        "controller_export_file",
+        "cpu_order_id",
+        "cpu_firmware",
+        "tia_version",
+        "project_archive_file"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD"
+    },
+    "147": {
+      "missing": [
+        "controller_revision",
+        "motor_and_drive_order_ids",
+        "encoder_codes",
+        "lead_survey_file",
+        "drive_interface_file",
+        "scale_and_alarm_review_file"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD"
+    },
+    "148": {
+      "missing": [
+        "jurisdiction",
+        "service_and_frequency",
+        "facility_single_line_file",
+        "fault_level_and_protection_file",
+        "earthing_and_bonding_file",
+        "environment_and_emc_file",
+        "ventilation_and_containment_file"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD"
+    },
+    "149": {
+      "missing": [
+        "configuration_revision",
+        "mechanical_disposition_file",
+        "electrical_disposition_file",
+        "safety_assessment_file",
+        "independent_test_plan_file",
+        "outstanding_actions_file"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD",
+      "unsigned_or_incomplete": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V17"
+      ]
+    },
+    "150": {
+      "missing": [
+        "quotation_evidence_file",
+        "stock_reconciliation_file"
+      ],
+      "evidence": "incomplete",
+      "release": "HOLD",
+      "missing_quotes": 89,
+      "expired_quotes": 0
+    }
+  },
+  "attachment_sha256": {
+    "request.json": "2bd996241d393f996232f3139eb75215b447d73650d172926fb101c2ed9aec12",
+    "independent.csv": "723ab30e0519e5d88e54373d876e35937b0d48e6caf4fda0bdffc8cb51660697",
+    "quotes.csv": "c18349b03a96ccb299ce886e5d7265158922347c555a87707c15d0ce8981891c"
+  }
+}

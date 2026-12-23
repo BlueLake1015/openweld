@@ -150,11 +150,12 @@ def attachment(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def intake(folder):
+def intake(folder, *, record=None):
     """Hash local records without copying their content into public results."""
     template = ROOT / "docs/results/vendor/request.json"
     required = json.loads(template.read_text())
-    record = json.loads((folder / "request.json").read_text())
+    if record is None:
+        record = json.loads((folder / "request.json").read_text())
     if not isinstance(record, dict) or set(record) != set(required):
         raise ValueError("incorrect record sections")
     report = {"machine_release": False, "purchase_authorized": False, "reviewed": False, "sections": {}}

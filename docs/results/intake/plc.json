@@ -1,0 +1,31 @@
+{
+  "machine_release": false,
+  "original": "6ES7214-1AG40-0XB0",
+  "review_only": "6ES7214-1AH50-0XB0",
+  "reserved_WHD_mm": [
+    270.0,
+    185.0,
+    190.0
+  ],
+  "cpu_WHD_mm": [
+    80,
+    125,
+    100
+  ],
+  "cooling_allowance_WHD_mm": [
+    50,
+    50,
+    25
+  ],
+  "remaining_WHD_mm": [
+    140.0,
+    10.0,
+    65.0
+  ],
+  "extensions_and_wiring_verified": false,
+  "legacy_known_24V_W": 48.48,
+  "g2_cpu_only_W": 3.48,
+  "g2_with_accessories_W": 24.0,
+  "scenario_known_24V_W": 36.48,
+  "project_verified": false
+}

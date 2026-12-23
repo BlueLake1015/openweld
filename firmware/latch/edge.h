@@ -3,6 +3,15 @@
 #pragma once
 #include "../recorder/capture.h"
 
+// Choose a single cadence at compile time. No fallback or automatic rate detection.
+#ifdef OW_FULL_FIELD
+#define EDGE_FORMAT "OWLAT3F"
+enum { EDGE_REPEAT=20000 };
+#else
+#define EDGE_FORMAT "OWLAT3"
+enum { EDGE_REPEAT=10000 };
+#endif
+
 enum { EDGE_HZ=5000000, EDGE_FRAMES=475, EDGE_WINDOW=512, EDGE_VALID=1024,
        EDGE_SHOT=256, EDGE_RING_BITS=15, EDGE_WORDS=(1u<<EDGE_RING_BITS)/4 };
 enum edge_state {
@@ -103,7 +112,7 @@ static inline enum edge_state transition(edge_log *s, uint32_t input, uint32_t t
         unsigned tag=edge_gray(bits>>11);
         if (t-s->tag_time<2 || (i && tag!=((s->rows[i-1].tag+1)&31))) return E_CODE;
         if (i%5) {
-            if (since<9950 || since>10050) return E_CADENCE;
+            if (since<EDGE_REPEAT-50 || since>EDGE_REPEAT+50) return E_CADENCE;
         } else if (i) {
             uint32_t spacing=tick-s->rows[i-5].tick;
             if (spacing<995000 || spacing>3005000) return E_CADENCE;
@@ -130,11 +139,11 @@ static inline uint32_t edge_crc(uint32_t crc, uint32_t value) {
 
 static inline void edge_output(const edge_log *s) {
     if (s->state!=E_DONE || s->frames!=EDGE_FRAMES) {
-        printf("OWLAT3,FAULT,%u,%lu\n",(unsigned)s->state,(unsigned long)s->last);
+        printf(EDGE_FORMAT ",FAULT,%u,%lu\n",(unsigned)s->state,(unsigned long)s->last);
         return;
     }
     uint32_t crc=UINT32_MAX;
-    printf("OWLAT3,%u,%u\n",EDGE_HZ,EDGE_FRAMES);
+    printf(EDGE_FORMAT ",%u,%u\n",EDGE_HZ,EDGE_FRAMES);
     for (unsigned i=0;i<EDGE_FRAMES;i++) {
         const edge_row *r=&s->rows[i];
         crc=edge_crc(edge_crc(edge_crc(crc,i),r->tick),r->tag);

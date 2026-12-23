@@ -27,3 +27,10 @@ target_link_libraries(ow_edge_capture pico_stdlib hardware_pio hardware_dma hard
 pico_enable_stdio_usb(ow_edge_capture 1)
 pico_enable_stdio_uart(ow_edge_capture 0)
 pico_add_extra_outputs(ow_edge_capture)
+
+add_executable(ow_full_field EXCLUDE_FROM_ALL edge.c)
+target_compile_definitions(ow_full_field PRIVATE OW_FULL_FIELD)
+target_link_libraries(ow_full_field pico_stdlib hardware_pio hardware_dma hardware_clocks)
+pico_enable_stdio_usb(ow_full_field 1)
+pico_enable_stdio_uart(ow_full_field 0)
+pico_add_extra_outputs(ow_full_field)

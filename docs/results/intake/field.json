@@ -1,0 +1,172 @@
+{
+  "simulation_only": true,
+  "machine_release": false,
+  "vendor_mode_verified": false,
+  "repeat_ms": 4,
+  "fixture": {
+    "machine_release": false,
+    "simulation_only": true,
+    "case": "normal",
+    "job": 427,
+    "seed": 41,
+    "big_endian": false,
+    "fault": 0,
+    "rejection": "",
+    "phases": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        18640,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        18740,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        18900,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        31380,
+        40,
+        0,
+        1,
+        0,
+        1234,
+        456
+      ],
+      [
+        31510,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        31880,
+        55,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        33130,
+        10,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        33230,
+        20,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        33390,
+        30,
+        0,
+        1,
+        1,
+        1234,
+        456
+      ],
+      [
+        46040,
+        40,
+        0,
+        1,
+        0,
+        1234,
+        456
+      ],
+      [
+        46170,
+        50,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "frames": 95,
+    "section_sizes": [
+      39,
+      41
+    ],
+    "elapsed_ms": 47345,
+    "peak_follow_mm": 0.002914,
+    "peak_target_mm": [
+      0.00386,
+      0.001953
+    ],
+    "peak_station_mm": [
+      0.004339,
+      0.002326
+    ],
+    "max_burst_span_mm": 0.075
+  },
+  "recorder": {
+    "scan": {
+      "machine_release": false,
+      "simulation_only": true,
+      "pairs": 475,
+      "peak_quantization_mm": [
+        0.0005,
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "ticks": 140632850,
+      "changes": 95471,
+      "model_peak_pending_words": 2
+    },
+    "follow": {
+      "machine_release": false,
+      "simulation_only": true,
+      "pairs": 475,
+      "peak_quantization_mm": [
+        0.0005,
+        0.0005,
+        0.0005,
+        0.0005
+      ],
+      "ticks": 140632850,
+      "changes": 95471,
+      "model_peak_pending_words": 2
+    }
+  }
+}

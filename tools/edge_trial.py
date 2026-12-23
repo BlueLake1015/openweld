@@ -18,12 +18,23 @@ OUT = ROOT / "docs/results/encoder"
 FIRMWARE = ROOT / "firmware/latch"
 
 
-def build(exe):
+def build(exe, *, full_field=False):
     source_hash = hashlib.sha256((FIRMWARE / "changes.pio").read_bytes()).hexdigest()
     if f"// SHA256 {source_hash}\n" not in (FIRMWARE / "changes_program.h").read_text():
         raise ValueError("stale PIO program")
     subprocess.run(
-        ["cc", "-Wall", "-Wextra", "-Werror", "-O2", "-std=c11", FIRMWARE / "edge_trial.c", "-o", exe],
+        [
+            "cc",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-O2",
+            "-std=c11",
+            *(["-DOW_FULL_FIELD"] if full_field else []),
+            FIRMWARE / "edge_trial.c",
+            "-o",
+            exe,
+        ],
         check=True,
     )
 
@@ -160,10 +171,13 @@ if __name__ == "__main__":
     p.add_argument(
         "--log", type=Path, help="check one recorded OWLAT3 file instead of generating fixtures"
     )
+    p.add_argument("--full-field", action="store_true", help="require an OWLAT3F 4 ms log")
     opt = p.parse_args()
+    if opt.full_field and not opt.log:
+        p.error("--full-field requires --log. Generate the 250 Hz study with tools.field_trial.")
     if opt.log:
         with opt.log.open() as f:
-            data = parse(f)
+            data = parse(f, period_ms=4 if opt.full_field else 2)
         print(
             json.dumps(
                 {

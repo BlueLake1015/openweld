@@ -16,7 +16,7 @@ from tools.variable_trial import simulate
 OUT = ROOT / "docs/results/validation"
 
 
-def coupled(case="normal", seed=41, big=False, job=427, reference=None, *, perturb=None):
+def coupled(case="normal", seed=41, big=False, job=427, reference=None, *, perturb=None, period_ms=2):
     rng = np.random.default_rng(seed + 301)
     peak = 0.0
     delays = []
@@ -57,6 +57,7 @@ def coupled(case="normal", seed=41, big=False, job=427, reference=None, *, pertu
             planner=planner,
             network=network,
             acquisition_test=perturb is not None,
+            period_ms=period_ms,
         )
         motion.stdin.close()
         if motion.wait(timeout=3) != 0:

@@ -48,14 +48,17 @@ def numbers(line, count):
     return tuple(map(int, fields))
 
 
-def parse(stream):
+def parse(stream, *, period_ms=2):
+    if type(period_ms) != int or period_ms not in (2, 4):
+        raise ValueError("unsupported repeat cadence")
+    label = "OWLAT3" if period_ms == 2 else "OWLAT3F"
     header = next(stream, "").strip()
-    if header.startswith("OWLAT3,FAULT,"):
+    if header.startswith(label + ",FAULT,"):
         code, tick = numbers(header.split(",", 2)[2], 2)
         reason = FAULTS[code] if 0 <= code < len(FAULTS) else "unknown"
         raise ValueError(f"capture rejected ({reason} at sampler tick {tick})")
-    if header != f"OWLAT3,{RATE},{COUNT}":
-        raise ValueError("expected OWLAT3 header")
+    if header != f"{label},{RATE},{COUNT}":
+        raise ValueError(f"expected {label} header")
     crc = 0
     rows = []
     for i in range(COUNT):
@@ -66,7 +69,7 @@ def parse(stream):
         dt = t - previous[0]
         if i and tag != (previous[1] + 1) % 32:
             raise ValueError("tag sequence")
-        if i % 5 and not 9950 <= dt <= 10050:
+        if i % 5 and abs(dt - period_ms * 5000) > 50:
             raise ValueError("burst cadence")
         if i and not i % 5 and not 995000 <= t - rows[i - 5][0] <= 3005000:
             raise ValueError("station cadence")
@@ -93,13 +96,14 @@ def parse(stream):
 
 def compare_fixture(stream, path):
     """Fixed synthetic gate 2 ms before the moving fixture. Never infer a physical datum."""
-    data = parse(stream)
-    records = read_pass(path).finish()["observations"]
+    source = read_pass(path)
+    data = parse(stream, period_ms=source.period_ms)
+    records = source.finish()["observations"]
     start = np.array(records[0]["poses"][0])
     errors = []
     for i, (time, tag, *counts) in enumerate(data.rows):
         row, j = records[i // 5], i % 5
-        expected = round((0.002 + row["capture_s"] + 0.002 * j) * RATE)
+        expected = round((0.002 + row["capture_s"] + source.period_ms * 0.001 * j) * RATE)
         if time != expected or tag != (row["first_id"] + j) % 32:
             raise ValueError(f"unmatched fixture exposure {i}")
         position = start + np.multiply(counts, [0.001, 0.001, -0.001, 0.001])

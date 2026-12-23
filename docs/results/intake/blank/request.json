@@ -1,0 +1,78 @@
+{
+  "65_geometry": {
+    "scanner_variant": null,
+    "torch_order_id": null,
+    "torch_step_file": null,
+    "coupling_order_id": null,
+    "coupling_step_file": null,
+    "mount_drawing_file": null,
+    "tool_datum_file": null,
+    "service_envelopes_file": null
+  },
+  "66_scanner": {
+    "sdk_version": null,
+    "sdk_manifest_file": null,
+    "sdk_link_log_file": null,
+    "scanner_firmware": null,
+    "profile_mode": null,
+    "timebase_evidence_file": null
+  },
+  "67_fieldbus": {
+    "module_order_id": null,
+    "module_firmware": null,
+    "gsdml_file": null,
+    "access_point": null,
+    "image_and_word_order": null,
+    "controller_export_file": null,
+    "known_states_file": null
+  },
+  "68_motion": {
+    "controller_revision": null,
+    "motor_and_drive_order_ids": null,
+    "encoder_codes": null,
+    "lead_survey_file": null,
+    "drive_interface_file": null,
+    "scale_and_alarm_review_file": null
+  },
+  "69_facility": {
+    "jurisdiction": null,
+    "service_and_frequency": null,
+    "facility_single_line_file": null,
+    "fault_level_and_protection_file": null,
+    "earthing_and_bonding_file": null,
+    "environment_and_emc_file": null,
+    "ventilation_and_containment_file": null
+  },
+  "70_independent_review": {
+    "configuration_revision": null,
+    "mechanical_disposition_file": null,
+    "electrical_disposition_file": null,
+    "safety_assessment_file": null,
+    "independent_test_plan_file": null,
+    "outstanding_actions_file": null
+  },
+  "142_optics": {
+    "scanner_step_file": null,
+    "scanner_drawing_file": null,
+    "evaluated_rows": null,
+    "profile_points": null,
+    "repeat_ms": null
+  },
+  "145_mapping": {
+    "module_id": null,
+    "io_block_id": null,
+    "input_bytes": null,
+    "output_bytes": null,
+    "byte_order": null
+  },
+  "146_controller": {
+    "cpu_order_id": null,
+    "cpu_firmware": null,
+    "tia_version": null,
+    "project_archive_file": null
+  },
+  "150_procurement": {
+    "quotation_evidence_file": null,
+    "stock_reconciliation_file": null
+  }
+}

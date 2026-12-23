@@ -1,0 +1,12 @@
+{
+  "machine_release": false,
+  "driver_verified": false,
+  "packages": {
+    "aravis-0.8": "0.8.30",
+    "glib-2.0": "2.80.0",
+    "llt": null,
+    "mescan": null
+  },
+  "aravis": "linked",
+  "conversion": "dependencies missing"
+}

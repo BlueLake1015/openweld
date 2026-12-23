@@ -1,0 +1,10 @@
+phase,topic,references,result,required_evidence,empty_fields,release
+142,Scanner geometry,S1,LLT3000-25/BL family and two timing studies,Exact scanner order code and drawing with mounting and optical datums. Include cable exits and measured profile mode.,6,HOLD
+143,Scanner SDK,S1,Aravis and GLib link only,Provide licensed Linux SDK manifest and local conversion build log. Confirm firmware and exposure clock with sample records.,6,HOLD
+144,Torch interfaces,T1 CB1 T31,Conventional versus PAP envelope comparison,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,7,HOLD
+145,Fronius PROFINET,IF1,Offline DAP and image comparison,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,11,HOLD
+146,Siemens PLC,PLC1,Original CPU and G2 cabinet comparison,Confirm CPU order firmware and TIA version. Provide native project and a single CPU XML export. Reconcile analog channels and address map.,5,HOLD
+147,Motion,CNC1 D1-D4 M1-4 ENC1-4,Sixteen demand scenarios keyed to lead,Confirm controller and drive revisions plus loaded waveforms and motor torque at speed. Supply lead survey and encoder cable alarm and scale review.,6,HOLD
+148,Facility,Site,Seven private intake fields,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,7,HOLD
+149,Independent review,V01–V17,Unsigned review register,Provide revision-specific mechanical electrical and safety dispositions. Identify reviewers and references for every validation record.,6,HOLD
+150,Procurement,89 equipment lines,Catalog references kept separate,Obtain dated supplier quotes by scope. Resolve donor stock lengths screw leads and legacy parts. Review exceptions before comparing totals.,2,HOLD

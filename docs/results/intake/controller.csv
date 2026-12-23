@@ -1,0 +1,21 @@
+case,big_endian,bursts,fault,reason,peak_delay_ms,peak_planner_mm,peak_y_mm,peak_z_mm
+normal,0,95,0,,95.5,0.001277,0.00425,0.002319
+normal,1,95,0,,95.5,0.001277,0.00425,0.002319
+jitter,0,95,0,,98.5,0.001277,0.00425,0.002319
+jitter,1,95,0,,98.5,0.001277,0.00425,0.002319
+late,0,74,3,no complete burst by deadline,132.0,0.00125,,
+late,1,74,3,no complete burst by deadline,132.0,0.00125,,
+missing,0,74,3,incomplete or misplaced burst,95.5,0.00125,,
+missing,1,74,3,incomplete or misplaced burst,95.5,0.00125,,
+skew,0,74,3,dual-Y skew,95.5,0.00125,,
+skew,1,74,3,dual-Y skew,95.5,0.00125,,
+counter,0,74,3,exposure identity or cadence,95.5,0.00125,,
+counter,1,74,3,exposure identity or cadence,95.5,0.00125,,
+tack,0,74,3,raised obstruction / possible tack,95.5,0.00125,,
+tack,1,74,3,raised obstruction / possible tack,95.5,0.00125,,
+blind,0,74,3,insufficient returns,95.5,0.00125,,
+blind,1,74,3,insufficient returns,95.5,0.00125,,
+gap-link,0,95,1,,95.5,0.001277,,
+gap-link,1,95,1,,95.5,0.001277,,
+heartbeat,0,69,1,,95.5,0.00125,,
+heartbeat,1,95,1,,95.5,0.001277,,

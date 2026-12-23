@@ -318,7 +318,7 @@ static void asynchronous(void) {
                     high=false;
                     if(++frame==EDGE_FRAMES) {action+=7; stage=3;}
                     else {
-                        shot+=((frame%5)?10000:1210000)+drift;
+                        shot+=((frame%5)?EDGE_REPEAT:1250000-4*EDGE_REPEAT)+drift;
                         action=shot-20;
                         stage=0;
                     }

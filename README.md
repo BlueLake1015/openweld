@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batch 23** · [Supplier review](docs/build/24-suppliers.md) · [Four review sheets](docs/results/intake/review.pdf) · [Phase checklist](docs/results/intake/phases.csv) · [Coupling comparisons](cad/arc_one/coupling/)
+
+The full-height scanner study now has a separate 250 Hz simulation. The historical 500 Hz repeat exceeds the 1,088-row matrix limit. All nine supplier and site phases remain on hold.
+
 **Arc One · Batches 16–22** · [Engineering guide](docs/build/23-product.md) · [70-phase register](docs/results/product/phases.csv) · [Downloadable dashboard](docs/results/product/dashboard.html) · [M92 assembly](docs/results/product/assembly.csv) · [PCB checks](docs/results/product/boards.csv) · [Purchasing schedule](docs/results/product/takeoff.csv)
 
 Simulation and engineering review only. The new glare and stripe experiments improve pixel benchmarks. Near scratches still fool the optical detector, and free-running encoder edges can invalidate a capture. All commissioning holds remain open.

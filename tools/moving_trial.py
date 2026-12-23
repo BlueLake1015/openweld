@@ -90,6 +90,7 @@ def run(
     acquisition_test=False,
     period_ms=2,
     station_report=False,
+    metrology=None,
 ):
     if (
         case not in CASES
@@ -109,7 +110,7 @@ def run(
     if edges != [147, 185, 193, 233]:
         raise ValueError("unexpected reference boundaries")
     rng = np.random.default_rng(seed + 10000)
-    follower = MovingReview(header(True, period_ms), reference)
+    follower = MovingReview(header(True, period_ms, metrology), reference)
     records = follower.review.records
     _, xs, _ = drive()
     triggers = crossings(xs).tolist()
@@ -166,7 +167,7 @@ def run(
             poses.append((x, l, r, z))
             i = len(records)
             if not rejection and i < 95 and tick == triggers[i] + 4 * period_ms + 1:
-                pending = capture(i, triggers[i], poses, rng, True, period_ms)
+                pending = capture(i, triggers[i], poses, rng, True, period_ms, metrology)
                 if network is not None:
                     network(pending)
                 if i == 74 and not (case == "late" and network is not None):
@@ -249,7 +250,9 @@ def run(
         "peak_follow_mm": round(peak, 6),
     }
     if not fault:
-        follower.finish()
+        review = follower.finish()
+        if "datum" in review:
+            report["datum"] = review["datum"]
         errors = []
         for rec in records:
             if rec["target"] is not None:

@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Independent position checks** · [Interactive results](docs/results/datum/review.html) · [Method and limits](docs/build/26-datum.md) · [Offset comparisons](docs/results/datum/correction.csv) · [24 passes](docs/results/datum/repeated.csv) · [Fault trials](docs/results/datum/faults.csv)
+
+A separate simulated position measurement reduces shared encoder offset errors in both scan and follow. When that measurement shares the same bias, the error still escapes. Physical validation remains open.
+
 **Arc One · Batch 24 rehearsal** · [Interactive results](docs/results/commissioning/review.html) · [Guide](docs/build/25-rehearsal.md) · [Physical checklist](docs/results/commissioning/phases.csv) · [Private templates](docs/results/commissioning/blank/)
 
 The virtual follower missed a shared Y encoder bias. Independent reference comparison exposes the resulting path error. Physical commissioning and all 34 factory and site checks remain unexecuted.

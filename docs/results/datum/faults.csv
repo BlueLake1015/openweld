@@ -1,0 +1,21 @@
+fault,big_endian,accepted_bursts,elapsed_ms,preceding_phase,plc_fault,rejection
+early-offset,0,0,90,0,3,Y1 position witness disagreement
+early-offset,1,0,90,0,3,Y1 position witness disagreement
+ramp,0,21,6260,0,3,Y2 position witness disagreement
+ramp,1,21,6260,0,3,Y2 position witness disagreement
+shared-y,0,74,22770,30,3,Y1 position witness disagreement
+shared-y,1,74,22770,30,3,Y1 position witness disagreement
+z,0,74,22770,30,3,Z position witness disagreement
+z,1,74,22770,30,3,Z position witness disagreement
+lost,0,74,22770,30,3,missing or unmatched position witness
+lost,1,74,22770,30,3,missing or unmatched position witness
+late,0,74,22770,30,3,missing or unmatched position witness
+late,1,74,22770,30,3,missing or unmatched position witness
+wrong-run,0,74,22770,30,3,missing or unmatched position witness
+wrong-run,1,74,22770,30,3,missing or unmatched position witness
+wrong-id,0,74,22770,30,3,missing or unmatched position witness
+wrong-id,1,74,22770,30,3,missing or unmatched position witness
+stale,0,74,22770,30,3,missing or unmatched position witness
+stale,1,74,22770,30,3,missing or unmatched position witness
+skew,0,74,22770,30,3,dual-Y skew
+skew,1,74,22770,30,3,dual-Y skew

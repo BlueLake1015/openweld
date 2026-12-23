@@ -156,6 +156,18 @@ def verify(full=False):
             commissioning,
         )
         if full:
+            run(
+                "datum_trial",
+                [
+                    "correction.csv",
+                    "faults.csv",
+                    "repeated.csv",
+                    "scan.jsonl.gz",
+                    "follow.jsonl.gz",
+                    "review.html",
+                ],
+                OUT.parent / "datum",
+            )
             run("trace_trial", ["timing.csv", "ambiguous.owtrace", "done.owtrace"], commissioning)
             run(
                 "bias_trial",
@@ -249,6 +261,7 @@ def verify(full=False):
                 "tests/test_product.py",
                 "tests/test_batch23.py",
                 "tests/test_batch24.py",
+                "tests/test_datum.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

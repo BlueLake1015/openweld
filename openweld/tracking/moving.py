@@ -7,6 +7,7 @@ import json
 import numpy as np
 
 from .adaptive import Burst, Review
+from .datum import Datum, in_volume
 from .metric import GRID
 from .recorder import fit_axis
 from .registration import AXES, bracket
@@ -14,7 +15,8 @@ from .shadow import natural
 
 SCHEMA = "openweld.moving.v1"
 FULL_FIELD = "openweld.moving.250hz.v1"
-PERIODS = {SCHEMA: 2, FULL_FIELD: 4}
+WITNESSED = "openweld.moving.250hz.witnessed.v1"
+PERIODS = {SCHEMA: 2, FULL_FIELD: 4, WITNESSED: 4}
 
 
 class MovingReview:
@@ -33,6 +35,13 @@ class MovingReview:
         self.axes = [fit_axis(**survey["gauges"][a]) for a in AXES]
         if any(abs(abs(a.mm_per_count) - 0.001) > 0.000005 for a in self.axes):
             raise ValueError("unsupported resolution")
+        if ("datum" in header) != (header["schema"] == WITNESSED):
+            raise ValueError("datum schema mismatch")
+        self.datum = (
+            Datum(header["datum"], survey, self.axes, follow=reference is not None)
+            if "datum" in header
+            else None
+        )
         if reference is not None:
             reference.finish()
             if (
@@ -40,6 +49,14 @@ class MovingReview:
                 or reference.run_id == self.run_id
                 or self.serial != reference.serial
                 or self.axes != reference.axes
+                or bool(self.datum) != bool(reference.datum)
+                or (
+                    self.datum
+                    and (
+                        reference.datum.identity["role"] != "scan"
+                        or self.datum.pair != reference.datum.pair
+                    )
+                )
             ):
                 raise ValueError("incompatible reference")
         self.review = Review(reference.review if reference else None)
@@ -60,6 +77,7 @@ class MovingReview:
         if not 0 <= ready - first <= 100_000_000:
             raise ValueError("burst latency")
         positions, profiles = [], []
+        previous = None
         for j, frame in enumerate(frames):
             t = natural(frame["capture_ns"])
             if (
@@ -77,12 +95,16 @@ class MovingReview:
             self.counter += 1
             x, y1, y2, z = pose
             if (
-                not 285 <= min(y1, y2) <= max(y1, y2) <= 295
-                or not 98 <= z <= 105
-                or (positions and not 0.001 <= x - positions[-1][0] <= 0.005 * self.period_ms + 0.0011)
-                or (positions and np.max(np.abs(np.subtract(pose, positions[-1]))) > 0.0521)
+                not in_volume(y1, y2, z)
+                or (previous and not 0.001 <= x - previous[0] <= 0.005 * self.period_ms + 0.0011)
+                or (previous and np.max(np.abs(np.subtract(pose, previous))) > 0.0521)
             ):
                 raise ValueError("implausible exposure motion")
+            previous = pose
+            if self.datum:
+                pose = self.datum.correct(pose, frame, ready)
+            elif "witness" in frame:
+                raise ValueError("unexpected position witness")
             positions.append(pose)
             raw = frame["height_um"]
             if raw is not None and (
@@ -103,7 +125,10 @@ class MovingReview:
     def finish(self):
         if self.failed:
             raise ValueError("rejected stream")
-        return self.review.finish()
+        result = self.review.finish()
+        if self.datum:
+            result["datum"] = self.datum.report()
+        return result
 
 
 def read_pass(path, reference=None):

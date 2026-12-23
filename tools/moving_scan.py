@@ -9,7 +9,13 @@ from pathlib import Path
 import numpy as np
 
 from openweld.tracking.metric import GRID
-from openweld.tracking.moving import FULL_FIELD, SCHEMA, MovingReview, read_pass
+from openweld.tracking.moving import (
+    FULL_FIELD,
+    SCHEMA,
+    WITNESSED,
+    MovingReview,
+    read_pass,
+)
 from openweld.tracking.registration import AXES
 from tools.digital_trial import OUT as DIGITAL
 from tools.digital_trial import drive, truth
@@ -17,13 +23,18 @@ from tools.digital_trial import drive, truth
 OUT = DIGITAL.parent / "moving"
 
 
-def header(follow, period_ms=2):
+def header(follow, period_ms=2, metrology=None):
     if type(period_ms) != int or period_ms not in (2, 4):
         raise ValueError("unsupported repeat cadence")
     survey = json.loads((DIGITAL.parent / "bench/survey.json").read_text())
     survey.pop("gate_ns")
     survey.update(clock="model-ms", run_id="follow" if follow else "scan")
     survey["gauges"]["X"]["origin_mm"] = 160
+    if metrology is not None:
+        if period_ms != 4:
+            raise ValueError("witness model requires 250 Hz")
+        survey["run_id"] = metrology.datum["run_id"]
+        return {"schema": WITNESSED, "simulation_only": True, "survey": survey, "datum": metrology.datum}
     return {
         "schema": SCHEMA if period_ms == 2 else FULL_FIELD,
         "simulation_only": True,
@@ -51,9 +62,11 @@ def crossings(x):
     return np.maximum(0, np.searchsorted(x, 83 + np.arange(95)) - 1)
 
 
-def capture(i, start, poses, rng, follow, period_ms=2):
+def capture(i, start, poses, rng, follow, period_ms=2, metrology=None):
     """Interpolate a moving virtual head halfway between successive encoder ticks."""
     run = "follow" if follow else "scan"
+    if metrology is not None:
+        run = metrology.datum["run_id"]
     frames = []
     for j in range(5):
         k = start + period_ms * j
@@ -80,6 +93,8 @@ def capture(i, start, poses, rng, follow, period_ms=2):
                 "height_um": None if j == 0 and i % 3 == 0 else raw.tolist(),
             }
         )
+        if metrology is not None:
+            frames[-1]["witness"] = metrology.observe(100 + 5 * i + j, k * 1000000 + 500000, (l, r, z))
     return {
         "station": i,
         "ready_ns": (start + int(rng.integers(4 * period_ms + 4, 97))) * 1000000,
@@ -87,25 +102,27 @@ def capture(i, start, poses, rng, follow, period_ms=2):
     }
 
 
-def scan(seed=41, *, period_ms=2):
+def scan(seed=41, *, period_ms=2, metrology=None, observation_model=None):
     rng = np.random.default_rng(seed)
     t, x, _ = drive()
     y = 290 + 0.22 * np.sin(t * 0.8)
     poses = np.column_stack((x, y, y, 100 + 0.12 * np.cos(t * 0.6)))
-    receiver = MovingReview(header(False, period_ms))
+    receiver = MovingReview(header(False, period_ms, metrology))
     rows = []
     for i, k in enumerate(crossings(x)):
-        row = capture(i, int(k), poses, rng, False, period_ms)
+        row = capture(i, int(k), poses, rng, False, period_ms, metrology)
+        if observation_model is not None:
+            observation_model(row)
         receiver.push(row)
         rows.append(row)
     receiver.finish()
     return receiver, rows
 
 
-def save(path, rows, follow, *, period_ms=2):
+def save(path, rows, follow, *, period_ms=2, metrology=None):
     data = "".join(
         json.dumps(r, separators=(",", ":"), allow_nan=False) + "\n"
-        for r in [header(follow, period_ms), *rows]
+        for r in [header(follow, period_ms, metrology), *rows]
     )
     path.write_bytes(gzip.compress(data.encode(), mtime=0))
 

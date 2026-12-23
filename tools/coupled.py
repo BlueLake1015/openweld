@@ -27,6 +27,7 @@ def coupled(
     period_ms=2,
     station_report=False,
     observation_model=None,
+    metrology=None,
 ):
     rng = np.random.default_rng(seed + 301)
     peak = 0.0
@@ -72,6 +73,7 @@ def coupled(
             acquisition_test=perturb is not None,
             period_ms=period_ms,
             station_report=station_report,
+            metrology=metrology,
         )
         motion.stdin.close()
         if motion.wait(timeout=3) != 0:

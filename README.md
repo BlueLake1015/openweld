@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batch 26** · [Timing dashboard](docs/results/synchronization/review.html) · [Method and limits](docs/build/27-synchronization.md) · [Clock comparison](docs/results/synchronization/clock.csv) · [Stress trials](docs/results/synchronization/stress.csv)
+
+The simulated scheduler completed all 200 earlier timing cases and 93 of 96 jitter and mixed-speed cases. Three unstable histories stopped scheduling. The recorder guard is unchanged. Physical synchronization and optical profile pairing remain open.
+
 **Arc One · Independent position checks** · [Interactive results](docs/results/datum/review.html) · [Method and limits](docs/build/26-datum.md) · [Offset comparisons](docs/results/datum/correction.csv) · [24 passes](docs/results/datum/repeated.csv) · [Fault trials](docs/results/datum/faults.csv)
 
 A separate simulated position measurement reduces shared encoder offset errors in both scan and follow. When that measurement shares the same bias, the error still escapes. Physical validation remains open.

@@ -341,6 +341,93 @@ static void asynchronous(bool diagnostics) {
     }
 }
 
+// Host-only stimulus for the 250 Hz scheduling experiment. The source supplies
+// absolute shot ticks, never encoder counts. Generate each actual edge here.
+#ifdef OW_FULL_FIELD
+typedef struct {
+    unsigned first, period, change, second, noise, count;
+} stream;
+
+static unsigned edge_at(const stream *s, unsigned axis) {
+    unsigned n=s->count;
+    uint64_t t=s->first+(uint64_t)n*s->period;
+    if (n>s->change)
+        t=s->first+(uint64_t)s->change*s->period+(uint64_t)(n-s->change)*s->second;
+    if (s->noise) t=t+(n*7+axis+n/11)%3-1;
+    return t>40u*EDGE_HZ ? 40u*EDGE_HZ : (unsigned)t;
+}
+
+// Simulate a serial consumer. Service completes one pair at a time, with
+// optional initial unavailability. Ring overflow still uses the real check.
+static void service_until(bench *v, unsigned t, unsigned cost, unsigned *available) {
+    while (v->log.state<E_DONE && pending(&v->log,v->produced,v->consumed)) {
+        unsigned k=v->consumed&(EDGE_WORDS-1);
+        unsigned arrival=v->ram[k+1];
+        unsigned finish=(*available>arrival?*available:arrival)+cost;
+        if (finish>t) break;
+        *available=finish;
+        trace_push(&v->history,v->ram[k],arrival);
+        edge_event(&v->log,v->ram[k],arrival);
+        v->consumed+=2;
+    }
+}
+
+static int scheduled(void) {
+    stream axes[4]={0};
+    unsigned next[4], shot[EDGE_FRAMES], total, cost, available;
+    if (scanf("%u%u%u",&total,&cost,&available)!=3 || total<1 || total>EDGE_FRAMES ||
+        cost>10000 || available>40u*EDGE_HZ) return 2;
+    for (unsigned j=0;j<4;j++) {
+        stream *s=axes+j;
+        if (scanf("%u%u%u%u%u",&s->first,&s->period,&s->change,&s->second,&s->noise)!=5 ||
+            s->first<20 || s->period<7 || s->second<7 || s->noise>1) return 2;
+        next[j]=edge_at(s,j);
+    }
+    for (unsigned i=0;i<total;i++)
+        if (scanf("%u",shot+i)!=1 || shot[i]>=40u*EDGE_HZ-257 ||
+            shot[i]<(i?shot[i-1]+271:31)) return 2;
+    char extra;
+    if (scanf(" %c",&extra)==1) return 2;
+
+    bench v={0};
+    int32_t pos[4]={0};
+    sample(&v,0,EDGE_VALID,false);
+    service_until(&v,10,cost,&available);
+    sample(&v,10,signals(0,pos),false);
+    unsigned frame=0, tag=0, stage=0, action=shot[0]-20;
+    bool high=false;
+    while (v.log.state<E_DONE) {
+        unsigned t=action;
+        for (int j=0;j<4;j++) if(next[j]<t) t=next[j];
+        service_until(&v,t,cost,&available);
+        if (v.log.state>=E_DONE) break;
+        for (int j=0;j<4;j++) if(next[j]==t) {
+            pos[j]+=j%2?-1:1;
+            axes[j].count++;
+            next[j]=edge_at(&axes[j],j);
+        }
+        bool close=false;
+        if (t==action) {
+            if (stage==0) {tag=frame; action=shot[frame]; stage=1;}
+            else if (stage==1) {high=true; action+=250; stage=2;}
+            else if (stage==2) {
+                high=false;
+                if (++frame==total) {action+=7; stage=3;}
+                else {action=shot[frame]-20; stage=0;}
+            } else close=true;
+        }
+        unsigned word=signals(tag,pos)|(high?EDGE_SHOT:0);
+        sample(&v,t,close?word&~EDGE_WINDOW:word,false);
+        if (close) {
+            service_until(&v,UINT32_MAX,cost,&available);
+            break;
+        }
+    }
+    edge_output(&v.log);
+    return 0;
+}
+#endif
+
 static void transport(void) {
     edge_log s={0};
     assert(!pending(&s,1,0) && s.state==E_BOOT); // incomplete DMA pair
@@ -359,6 +446,9 @@ static void transport(void) {
 
 int main(int argc, char **argv) {
     if (argc!=2) return 2;
+#ifdef OW_FULL_FIELD
+    if (!strcmp(argv[1],"scheduled")) return scheduled();
+#endif
     if (!strcmp(argv[1],"sweep")) sweep();
     else if (!strcmp(argv[1],"asynchronous")) asynchronous(false);
     else if (!strcmp(argv[1],"diagnostics")) asynchronous(true);

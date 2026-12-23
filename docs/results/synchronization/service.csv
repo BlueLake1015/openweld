@@ -1,0 +1,9 @@
+service_ticks,cycles,initial_pause_ticks,recorder,peak_words,last_consumed_tick
+0,0,0,done,2,
+25,625,0,done,6,
+49,1225,0,done,10,
+50,1250,0,done,2852,
+51,1275,0,overrun,,9894200
+60,1500,0,overrun,,1019450
+25,625,200000,done,8026,
+25,625,210000,overrun,,0

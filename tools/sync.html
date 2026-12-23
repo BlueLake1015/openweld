@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld · Exposure timing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#102c38;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:32px auto}h1{font-size:clamp(30px,5vw,46px);margin:0;letter-spacing:-.04em}
+h2{font-size:21px;margin:0 0 12px}section{border:1px solid #d4dfe3;background:white;padding:clamp(14px,3vw,26px);border-radius:16px;margin:15px 0}
+small{font-weight:700;color:#116963;letter-spacing:.08em}p{margin:8px 0;color:#365660}
+label{display:block;font-weight:600}select{font:inherit;background:white;color:inherit;border:1px solid #879da3;padding:6px;border-radius:6px;max-width:100%}
+input{width:100%;accent-color:#14766f}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px;border-bottom:1px solid #e1eaec}th:first-child,td:first-child{text-align:left;padding-left:0}
+.good{color:#076b61;font-weight:700}.hold{color:#a24519;font-weight:700}
+svg{display:block;width:100%;max-height:215px}#detail,#result{padding:10px 12px;background:#edf5f5;border-radius:8px;margin-top:12px}
+@media(max-width:540px){table{font-size:13px}th,td{padding:6px 3px}main{margin:14px auto}}
+</style>
+<main>
+<small>OPENWELD &nbsp; / &nbsp; BATCH 26 &nbsp; / &nbsp; SIMULATION</small>
+<h1>Exposure timing</h1>
+<p>Each pass pairs 475 scanner exposures with four simulated encoders. One tick is 0.2 µs. No hardware was connected.</p>
+<section><h2>Completed passes</h2>
+<table><thead><tr><th>Experiment</th><th>Original</th><th>Scheduled</th></tr></thead><tbody id="matrix"></tbody></table>
+<p>Completion requires both the scheduler and the passive recorder to accept the pass. The last group uses fresh mixed-speed cases.</p>
+</section>
+<section><h2>How drift accumulates</h2>
+<p>With two extra ticks per exposure, the original source drifts away from the reference. The scheduler uses the previous measured delay to adjust the next request.</p>
+<svg id="plot" viewBox="0 0 540 140" role="img" aria-label="Original drift and scheduled error across 475 exposures"></svg>
+<label for="shot">Exposure <span id="number"></span> of 475</label>
+<input id="shot" type="range" min="0" max="474" value="474">
+<div id="detail" aria-live="polite"></div>
+<p>The orange line shows the projected free-running timing even after rejection. Teal shows actual simulated errors. The recorder still rejects any encoder edge at or within one tick of the exposure.</p>
+</section>
+<section><h2>Clock drift between bursts</h2>
+<p>A clock-rate difference accumulates even while the scanner waits. Compare correction from the last exposure with a simulated simultaneous reading of both clocks before every request.</p>
+<label for="ppm">Source clock offset in parts per million</label>
+<select id="ppm"></select>
+<table><thead><tr><th>Feedback</th><th>Requests</th><th>Peak error</th><th>Result</th></tr></thead><tbody id="clock"></tbody></table>
+<p>Peak error covers issued exposures only. An early stop can leave hundreds of exposures untested. The paired readings assume both counters are available on time.</p>
+</section>
+<section><h2>Rejected passes</h2>
+<label for="fault">Stress test</label>
+<select id="fault"></select>
+<div id="result" aria-live="polite"></div>
+<p>Requests are simulated source events. The passive recorder can stop before the source. A valid recorder file alone cannot clear a scheduler hold.</p></section>
+<section><h2>Recorder service budget</h2>
+<table><thead><tr><th>Cycles / event</th><th>Pause (ms)</th><th>Peak words</th><th>Result</th></tr></thead><tbody id="service"></tbody></table>
+<p>Four staggered 25 kHz axes with exposure and tag events. An unread backlog of 8,192 words invalidates the run. These are modeled costs. Board timing and scanner response remain unmeasured.</p></section>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+const groups=['Fixed phase','Drifting phase','Timing jitter','Mixed speeds','Held out'];
+groups.forEach((name,i)=>{
+ const rows=i<2?data.comparison.filter(r=>+r.drift_ticks===2*i):data.stress.filter(r=>r.case===['jitter','mixed speeds','held out'][i-2]);
+ const ok=rows.filter(r=>r.scheduled==='done'||r.accepted==='1').length;
+ el('matrix').insertAdjacentHTML('beforeend',`<tr><td>${name}</td><td>${rows.filter(r=>r.original==='done').length} / ${rows.length}</td><td class="${ok===rows.length?'good':'hold'}">${ok} / ${rows.length}</td></tr>`);
+});
+function draw(){
+ const i=+el('shot').value,s=data.example[i],x=n=>14+n*512/474,y=t=>117-t*.098;
+ el('number').textContent=i+1;
+ el('plot').innerHTML=`<path d="M14 117H526" stroke="#adbec1"/><path d="M14 117L526 ${y(948)}" stroke="#b35120" stroke-width="3"/><polyline points="${data.example.map((r,j)=>x(j)+','+y(r.actual-r.nominal)).join(' ')}" fill="none" stroke="#087268" stroke-width="3"/><path d="M${x(i)} 12V130" stroke="#163541" stroke-dasharray="4 4"/><circle cx="${x(i)}" cy="${y(2*i)}" r="5" fill="#b35120"/><circle cx="${x(i)}" cy="${y(s.actual-s.nominal)}" r="5" fill="#087268"/><text x="14" y="30" fill="#a24519">Free run +189.6 µs at end</text>`;
+ el('detail').textContent=`Free run +${(i*.4).toFixed(1)} µs · Scheduled ${((s.actual-s.nominal)*.2).toFixed(1)} µs · Nearest edge ${s.gap} ticks away`;
+}
+for(const ppm of new Set(data.clock.map(r=>r.source_ppm)))el('ppm').add(new Option(ppm+' ppm',ppm));
+function clock(){
+ el('clock').innerHTML=data.clock.filter(r=>r.source_ppm===el('ppm').value).map(r=>
+ `<tr><td>${r.feedback}</td><td>${r.requests}</td><td>${(r.peak_error_ticks/5).toFixed(1)} µs</td><td class="${r.accepted==='1'?'good':'hold'}">${r.accepted==='1'?'done':'rejected'}</td></tr>`).join('');
+}
+el('ppm').onchange=clock;el('ppm').value='100';clock();
+const faults=data.stress.filter(r=>r.accepted==='0');
+faults.forEach((r,i)=>el('fault').add(new Option(r.case+' · '+r.variant,i)));
+function show(){
+ const r=faults[+el('fault').value];
+ el('result').textContent=`Rejected · Planner ${r.planner} · Recorder ${r.recorder} · ${r.requests} requests`;
+}
+for(const r of data.service)el('service').insertAdjacentHTML('beforeend',`<tr><td>${r.cycles}</td><td>${r.initial_pause_ticks/5000}</td><td>${r.peak_words||'—'}</td><td class="${r.recorder==='done'?'good':'hold'}">${r.recorder}</td></tr>`);
+el('shot').oninput=draw;el('fault').onchange=show;draw();show();
+</script></html>

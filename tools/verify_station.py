@@ -168,6 +168,19 @@ def verify(full=False):
                 ],
                 OUT.parent / "datum",
             )
+            run(
+                "sync_trial",
+                [
+                    "comparison.csv",
+                    "example.csv",
+                    "example.owlat3f",
+                    "stress.csv",
+                    "clock.csv",
+                    "service.csv",
+                    "review.html",
+                ],
+                OUT.parent / "synchronization",
+            )
             run("trace_trial", ["timing.csv", "ambiguous.owtrace", "done.owtrace"], commissioning)
             run(
                 "bias_trial",
@@ -262,6 +275,7 @@ def verify(full=False):
                 "tests/test_batch23.py",
                 "tests/test_batch24.py",
                 "tests/test_datum.py",
+                "tests/test_synchronization.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

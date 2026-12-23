@@ -1,0 +1,15 @@
+case,offset_um,survey_bias_um,count,optical,single,five,wrong_over_50um
+visible,0,0,240,240,221,240,0
+faint,0,0,240,237,219,237,0
+broad,0,0,240,0,0,0,0
+two lines,90,0,240,0,0,0,0
+blended,30,0,240,78,71,77,0
+shared bias,90,90,240,240,224,240,240
+scratch,0,0,240,240,221,240,0
+scratch,20,0,240,240,207,238,0
+scratch,40,0,240,240,137,157,0
+scratch,50,0,240,240,101,59,26
+scratch,60,0,240,240,65,13,13
+scratch,75,0,240,240,27,1,1
+scratch,90,0,240,240,11,0,0
+scratch,120,0,240,240,1,0,0

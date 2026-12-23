@@ -1,0 +1,121 @@
+seed,event,first,last,prior,tracked_during,next_tracked,observations_until_next,tracked_total
+2700,clean,74,79,tracked,6,80,1,74
+2700,interrupt,74,79,tracked,0,83,4,65
+2700,scratch,74,79,tracked,0,83,4,65
+2700,close scratch,74,79,tracked,0,83,4,65
+2700,small scratch,74,79,tracked,6,84,5,70
+2701,clean,18,23,tracked,6,24,1,74
+2701,interrupt,18,23,tracked,0,27,4,65
+2701,scratch,18,23,tracked,0,27,4,65
+2701,close scratch,18,23,tracked,0,27,4,65
+2701,small scratch,18,23,tracked,6,24,1,74
+2702,clean,71,76,tracked,6,77,1,74
+2702,interrupt,71,76,tracked,0,80,4,65
+2702,scratch,71,76,tracked,0,80,4,65
+2702,close scratch,71,76,tracked,0,80,4,65
+2702,small scratch,71,76,tracked,6,77,1,74
+2703,clean,28,33,tracked,6,34,1,74
+2703,interrupt,28,33,tracked,0,37,4,65
+2703,scratch,28,33,tracked,0,37,4,65
+2703,close scratch,28,33,tracked,0,37,4,65
+2703,small scratch,28,33,tracked,6,34,1,74
+2704,clean,75,80,tracked,6,81,1,74
+2704,interrupt,75,80,tracked,0,84,4,65
+2704,scratch,75,80,tracked,0,84,4,65
+2704,close scratch,75,80,tracked,0,84,4,65
+2704,small scratch,75,80,tracked,6,81,1,74
+2705,clean,28,33,tracked,6,34,1,74
+2705,interrupt,28,33,tracked,0,37,4,65
+2705,scratch,28,33,tracked,0,37,4,65
+2705,close scratch,28,33,tracked,0,37,4,65
+2705,small scratch,28,33,tracked,6,34,1,74
+2706,clean,77,82,tracked,6,83,1,74
+2706,interrupt,77,82,tracked,0,86,4,65
+2706,scratch,77,82,tracked,0,86,4,65
+2706,close scratch,77,82,tracked,0,86,4,65
+2706,small scratch,77,82,tracked,6,83,1,74
+2707,clean,18,23,tracked,6,24,1,74
+2707,interrupt,18,23,tracked,0,27,4,65
+2707,scratch,18,23,tracked,0,27,4,65
+2707,close scratch,18,23,tracked,0,28,5,64
+2707,small scratch,18,23,tracked,6,32,9,66
+2708,clean,71,76,tracked,6,77,1,74
+2708,interrupt,71,76,tracked,0,80,4,65
+2708,scratch,71,76,tracked,0,80,4,65
+2708,close scratch,71,76,tracked,0,80,4,65
+2708,small scratch,71,76,tracked,6,77,1,74
+2709,clean,26,31,tracked,6,32,1,74
+2709,interrupt,26,31,tracked,0,35,4,65
+2709,scratch,26,31,tracked,0,35,4,65
+2709,close scratch,26,31,tracked,0,35,4,65
+2709,small scratch,26,31,tracked,6,32,1,74
+2710,clean,75,80,tracked,6,81,1,74
+2710,interrupt,75,80,tracked,0,84,4,65
+2710,scratch,75,80,tracked,0,84,4,65
+2710,close scratch,75,80,tracked,0,84,4,65
+2710,small scratch,75,80,tracked,6,81,1,74
+2711,clean,22,27,tracked,6,28,1,74
+2711,interrupt,22,27,tracked,0,31,4,65
+2711,scratch,22,27,tracked,0,31,4,65
+2711,close scratch,22,27,tracked,0,32,5,64
+2711,small scratch,22,27,tracked,6,28,1,74
+2712,clean,73,78,tracked,6,79,1,74
+2712,interrupt,73,78,tracked,0,82,4,65
+2712,scratch,73,78,tracked,0,82,4,65
+2712,close scratch,73,78,tracked,0,82,4,65
+2712,small scratch,73,78,tracked,6,79,1,74
+2713,clean,15,20,tracked,6,21,1,74
+2713,interrupt,15,20,tracked,0,,,46
+2713,scratch,15,20,tracked,0,,,46
+2713,close scratch,15,20,tracked,0,,,46
+2713,small scratch,15,20,tracked,6,21,1,74
+2714,clean,66,71,tracked,6,72,1,74
+2714,interrupt,66,71,tracked,0,75,4,65
+2714,scratch,66,71,tracked,0,75,4,65
+2714,close scratch,66,71,tracked,0,76,5,64
+2714,small scratch,66,71,tracked,6,72,1,74
+2715,clean,29,34,tracked,6,35,1,74
+2715,interrupt,29,34,tracked,0,38,4,65
+2715,scratch,29,34,tracked,0,38,4,65
+2715,close scratch,29,34,tracked,0,38,4,65
+2715,small scratch,29,34,tracked,6,35,1,74
+2716,clean,71,76,tracked,6,77,1,74
+2716,interrupt,71,76,tracked,0,80,4,65
+2716,scratch,71,76,tracked,0,80,4,65
+2716,close scratch,71,76,tracked,0,80,4,65
+2716,small scratch,71,76,tracked,6,77,1,74
+2717,clean,20,25,tracked,6,26,1,74
+2717,interrupt,20,25,tracked,0,29,4,65
+2717,scratch,20,25,tracked,0,29,4,65
+2717,close scratch,20,25,tracked,0,30,5,64
+2717,small scratch,20,25,tracked,6,32,7,68
+2718,clean,65,70,tracked,6,71,1,74
+2718,interrupt,65,70,tracked,0,74,4,65
+2718,scratch,65,70,tracked,0,74,4,65
+2718,close scratch,65,70,tracked,1,,,49
+2718,small scratch,65,70,tracked,6,71,1,74
+2719,clean,19,24,tracked,6,25,1,74
+2719,interrupt,19,24,tracked,0,28,4,65
+2719,scratch,19,24,tracked,0,28,4,65
+2719,close scratch,19,24,tracked,0,29,5,64
+2719,small scratch,19,24,tracked,6,29,5,70
+2720,clean,70,75,tracked,6,76,1,74
+2720,interrupt,70,75,tracked,0,79,4,65
+2720,scratch,70,75,tracked,0,79,4,65
+2720,close scratch,70,75,tracked,0,79,4,65
+2720,small scratch,70,75,tracked,6,76,1,74
+2721,clean,20,25,tracked,6,26,1,74
+2721,interrupt,20,25,tracked,0,29,4,65
+2721,scratch,20,25,tracked,0,29,4,65
+2721,close scratch,20,25,tracked,0,30,5,64
+2721,small scratch,20,25,tracked,6,26,1,74
+2722,clean,66,71,tracked,6,72,1,74
+2722,interrupt,66,71,tracked,0,75,4,65
+2722,scratch,66,71,tracked,0,75,4,65
+2722,close scratch,66,71,tracked,0,76,5,64
+2722,small scratch,66,71,tracked,6,72,1,74
+2723,clean,16,21,tracked,6,22,1,74
+2723,interrupt,16,21,tracked,0,25,4,65
+2723,scratch,16,21,tracked,0,25,4,65
+2723,close scratch,16,21,tracked,0,26,5,64
+2723,small scratch,16,21,tracked,6,22,1,74

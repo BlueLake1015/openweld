@@ -23,29 +23,35 @@ from tools.pilot_cabinet import ROOT, write
 OUT = ROOT / "docs/results/product"
 
 
-def visibility():
+def contrast_samples(case, noise):
+    """Keep the original single-survey draws identical for paired comparisons."""
     x = np.linspace(-6, 6, 2048)
+    rng = np.random.default_rng(591)
+    for _ in range(80):
+        y = rng.uniform(-2, 2)
+        v = 0.65 + 0.015 * x + rng.normal(0, noise, (5, len(x)))
+        dip = np.exp(-0.5 * ((x - y) / 0.015) ** 2)
+        if case in ("dark", "faint", "double"):
+            v -= (0.07 if case == "faint" else 0.23) * dip
+        if case == "flash":
+            v[:2] -= 0.3 * dip
+        if case in ("scratch", "near-scratch", "double"):
+            distance = 0.09 if case == "near-scratch" else 0.6
+            v -= 0.23 * np.exp(-0.5 * ((x - y - distance) / 0.015) ** 2)
+        yield y, np.clip(v, 0, 1), y + rng.normal(0, 0.025)
+
+
+def visibility():
     for case, noise in product(
         ("blank", "faint", "dark", "double", "flash", "scratch", "near-scratch"), (0.006, 0.02, 0.035)
     ):
-        rng = np.random.default_rng(591)
         errors = []
         gated = []
-        for _ in range(80):
-            y = rng.uniform(-2, 2)
-            v = 0.65 + 0.015 * x + rng.normal(0, noise, (5, len(x)))
-            dip = np.exp(-0.5 * ((x - y) / 0.015) ** 2)
-            if case in ("dark", "faint", "double"):
-                v -= (0.07 if case == "faint" else 0.23) * dip
-            if case == "flash":
-                v[:2] -= 0.3 * dip
-            if case in ("scratch", "near-scratch", "double"):
-                distance = 0.09 if case == "near-scratch" else 0.6
-                v -= 0.23 * np.exp(-0.5 * ((x - y - distance) / 0.015) ** 2)
-            root = contrast_line(np.clip(v, 0, 1))
+        for y, frames, prior in contrast_samples(case, noise):
+            root = contrast_line(frames)
             if root is not None:
                 errors.append(abs(root - y))
-            if registered_line(root, y + rng.normal(0, 0.025)) is not None:
+            if registered_line(root, prior) is not None:
                 gated.append(abs(root - y))
         yield [
             case,

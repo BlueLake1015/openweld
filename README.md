@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batch 27** · [Zero-gap dashboard](docs/results/zero_gap/review.html) · [Method and limits](docs/build/28-zero-gap.md) · [Line comparison](docs/results/zero_gap/comparison.csv) · [Recovery trials](docs/results/zero_gap/held_out.csv)
+
+In simulation, the optical reviewer rejected all 240 scratches at a 90 µm offset with five independent survey readings. Smaller offsets and shared survey errors still fooled it. Reacquisition starts a new review section and leaves the virtual controller fault latched.
+
 **Arc One · Batch 26** · [Timing dashboard](docs/results/synchronization/review.html) · [Method and limits](docs/build/27-synchronization.md) · [Clock comparison](docs/results/synchronization/clock.csv) · [Stress trials](docs/results/synchronization/stress.csv)
 
 The simulated scheduler completed all 200 earlier timing cases and 93 of 96 jitter and mixed-speed cases. Three unstable histories stopped scheduling. The recorder guard is unchanged. Physical synchronization and optical profile pairing remain open.

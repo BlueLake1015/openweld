@@ -1,0 +1,17 @@
+event,big_endian,station_74,loss_cycle,recovered_cycle,retry_cycles,final_phase,fault,ready,start
+clean,0,tracked,,,0,50,0,0,0
+clean,1,tracked,,,0,50,0,0,0
+blank,0,contrast,2276,2399,100,90,3,0,0
+blank,1,contrast,2276,2399,100,90,3,0,0
+scratch,0,displacement,2276,2399,100,90,3,0,0
+scratch,1,displacement,2276,2399,100,90,3,0,0
+double,0,contrast,2276,2399,100,90,3,0,0
+double,1,contrast,2276,2399,100,90,3,0,0
+tack,0,surface,2276,2399,100,90,3,0,0
+tack,1,surface,2276,2399,100,90,3,0,0
+interrupt,0,interrupted,2272,2399,100,90,3,0,0
+interrupt,1,interrupted,2272,2399,100,90,3,0,0
+close scratch,0,innovation,2276,2399,100,90,3,0,0
+close scratch,1,innovation,2276,2399,100,90,3,0,0
+small scratch,0,tracked,2311,2427,100,90,3,0,0
+small scratch,1,tracked,2311,2427,100,90,3,0,0

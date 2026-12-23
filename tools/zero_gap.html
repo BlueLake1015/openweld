@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld · Zero-gap tracking</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#102c38;font:16px/1.5 system-ui,sans-serif}
+main{width:min(980px,94%);margin:32px auto}h1{font-size:clamp(30px,5vw,46px);margin:0;letter-spacing:-.04em}
+h2{font-size:21px;margin:0 0 12px}section{border:1px solid #d4dfe3;background:white;padding:clamp(14px,3vw,26px);border-radius:16px;margin:15px 0}
+small{font-weight:700;color:#116963;letter-spacing:.08em}p{margin:8px 0;color:#365660}
+label{display:block;font-weight:600}select{font:inherit;background:white;color:inherit;border:1px solid #879da3;padding:6px;border-radius:6px;max-width:100%}
+input{width:100%;accent-color:#14766f}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px;border-bottom:1px solid #e1eaec}th:first-child,td:first-child{text-align:left;padding-left:0}
+.good{color:#076b61;font-weight:700}.hold{color:#a24519;font-weight:700}
+svg{display:block;width:100%;max-height:215px}#detail,#result{padding:10px 12px;background:#edf5f5;border-radius:8px;margin-top:12px}
+@media(max-width:540px){table{font-size:13px}th,td{padding:6px 3px}main{margin:14px auto}}
+#strip{display:grid;grid-template-columns:repeat(95,1fr);height:48px;margin:18px 0 5px}
+#strip span{min-width:0;border-right:1px solid #fff}
+#strip .cursor{outline:2px solid #142b39;z-index:1}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.key span:before{content:"";display:inline-block;width:10px;height:10px;background:var(--color);margin-right:5px}
+#status{border-left:4px solid #077d71;background:#eff8f6;padding:12px}
+#stress{display:flex;align-items:center;gap:8px;margin:18px 0}
+#bar{height:20px;flex:1;background:#e6edef}#bar div{height:100%;background:#bc4927}
+</style>
+<main>
+<small>OPENWELD &nbsp; / &nbsp; BATCH 27 &nbsp; / &nbsp; SIMULATION</small>
+<h1>Zero-gap seam tracking</h1>
+<p>Explore which optical lines the reviewer accepts and where it stops reporting positions. This study has no hardware connection or machine restart controls.</p>
+<section><h2>Seam loss and recovery</h2>
+<label for="case">Tracking scenario</label>
+<select id="case"></select>
+<div id="strip" role="img" aria-label="Tracking state across 95 stations"></div>
+<div class="key"><span style="--color:#11776d">Tracked</span><span style="--color:#e2a632">Confirming</span><span style="--color:#bc4927">Rejected or lost</span><span style="--color:#cfdee3">Planned gap</span></div>
+<p id="status"></p>
+<label for="station">Inspect station <span id="index"></span> of 0–94</label>
+<input id="station" type="range" min="0" max="94" value="20">
+<div id="detail" aria-live="polite"></div>
+<p>Seed 41 uses two seam sections and 15 planned empty stations. After each loss the first three coherent observations are withheld. The fourth can start a new review section. No earlier position is filled in.</p>
+</section>
+<section><h2>Line identification</h2>
+<p>Accepted lines out of 240 trials per row. A high count helps for genuine seams. Every accepted scratch is a mistake.</p>
+<table><thead><tr><th>Line</th><th>Earlier</th><th>One reading</th><th>Five readings</th></tr></thead><tbody id="matrix"></tbody></table>
+<p>The new check narrows the allowed distance from the survey to 45 µm. Five readings assume independent errors at each station. A shared bias can defeat this check.</p>
+<label for="offset">Scratch offset in a separate stress test</label>
+<select id="offset"></select>
+<div id="stress"><div id="bar"><div id="fill"></div></div><b id="rate"></b></div>
+<p id="bias" class="hold"></p>
+</section>
+<section><h2>New positions and noise</h2>
+<p>Each event lasts six stations in 24 passes. The middle column counts positions reported during the event. The last column counts passes with at least one tracked point after it in the same planned section.</p>
+<table><thead><tr><th>Event</th><th>During</th><th>After</th></tr></thead><tbody id="held"></tbody></table>
+<p class="hold">An 8 µm scratch can look like the seam. Reacquisition alone cannot establish feature identity.</p>
+</section>
+<section><h2>Virtual controller</h2>
+<label for="fault">Single event at station 74</label>
+<select id="fault"></select>
+<div id="result" aria-live="polite"></div>
+<p>Each cycle lasts 10 ms. The virtual process checks both word orders. A latched fault stays in effect even if optical review later finds a new section.</p>
+</section>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+const labels={'clean':'Clean seam','scratch':'90 µm scratch','close scratch':'20 µm scratch','small scratch':'8 µm scratch','interrupt':'Interruption','blank':'Invisible seam','competing':'Competing lines','double':'Competing lines','tack':'Raised obstruction','interruption':'Three missing acquisitions','relapse':'Loss during confirmation','early loss':'Loss near the start','short tail':'Loss near the end','lost scan':'Rejected offline survey'};
+const rows=(list,key)=>list.filter(r=>r.case===key);
+const sum=(list,field)=>list.reduce((v,r)=>v+Number(r[field]),0);
+function choices(id,keys,start){
+ for(const k of new Set(keys))el(id).add(new Option(labels[k]||k+' µm',k));
+ el(id).value=start;
+}
+choices('case',data.tracking.map(r=>r.case),'scratch');
+function inspect(){
+ const i=+el('station').value,list=rows(data.tracking,el('case').value),r=list[i];
+ el('index').textContent=i;
+ el('strip').innerHTML=list.map((s,k)=>{
+ const c={tracked:'#11776d',confirming:'#e2a632',gap:'#cfdee3'}[s.follow]||'#bc4927';
+ return `<span style="background:${c}" class="${i===k?'cursor':''}" title="${k} · ${s.follow}"></span>`;
+ }).join('');
+ const reported=list.filter(s=>s.section);
+ el('status').textContent=`${reported.length} of 80 seam stations tracked · ${new Set(reported.map(s=>s.section)).size} review sections · ${reported.filter(s=>s.event).length} positions reported during injected events`;
+ el('detail').textContent=`X ${143+i} mm · Scan ${r.scan} · Follow ${r.follow}`+(r.section?` · Section ${r.section} · YZ error ${(+r.error_mm*1000).toFixed(2)} µm`:' · No position');
+}
+el('case').onchange=()=>{
+ const list=rows(data.tracking,el('case').value);
+ const s=list.find(r=>r.event||r.scan==='survey');
+ el('station').value=s?s.station:20;inspect();
+};
+el('station').oninput=inspect;inspect();
+for(const [key,name] of [['dark','Strong seam'],['faint','Faint seam'],['near-scratch','90 µm scratch'],['double','Two lines'],['flash','Brief flash'],['blank','Blank']]){
+ const list=rows(data.comparison,key);
+ el('matrix').insertAdjacentHTML('beforeend',`<tr><td>${name}</td><td>${sum(list,'old_single')}</td><td>${sum(list,'single')}</td><td>${sum(list,'five')}</td></tr>`);
+}
+const offsets=rows(data.stress,'scratch');
+choices('offset',offsets.map(r=>r.offset_um),'20');
+function compare(){
+ const r=offsets.find(r=>r.offset_um===el('offset').value);
+ el('fill').style.width=100*r.five/r.count+'%';
+ el('rate').textContent=`${r.five} / ${r.count} accepted`;
+}
+el('offset').onchange=compare;compare();
+el('bias').textContent=`When the survey shared the 90 µm bias, ${rows(data.stress,'shared bias')[0].five} of 240 scratches passed.`;
+for(const k of new Set(data.held_out.map(r=>r.event))){
+ const list=data.held_out.filter(r=>r.event===k);
+ el('held').insertAdjacentHTML('beforeend',`<tr><td>${labels[k]}</td><td>${sum(list,'tracked_during')} / 144</td><td>${list.filter(r=>r.next_tracked).length} / 24</td></tr>`);
+}
+choices('fault',data.controller.map(r=>r.event),'interrupt');
+function fault(){
+ const r=data.controller.find(r=>r.event===el('fault').value);
+ el('result').textContent=`Station 74 was ${r.station_74}. `+(r.fault==='0'?'The simulation completed without a fault.':`Fault ${r.fault} latched at cycle ${r.loss_cycle}. Optical review recovered at cycle ${r.recovered_cycle}. The controller refused ${r.retry_cycles} further requests.`);
+}
+el('fault').onchange=fault;fault();
+</script></html>

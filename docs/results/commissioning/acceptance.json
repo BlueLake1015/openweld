@@ -1,0 +1,116 @@
+{
+  "machine_release": false,
+  "review_only": true,
+  "witnesses_authenticated": false,
+  "register_sha256": "3e0329a464fd7f409eea9b1a945eb17a65c2479b67d99a3baabb7b58fdb3530d",
+  "missing": 34,
+  "issues": [],
+  "records": {
+    "FAT": {
+      "V01": {
+        "status": "missing"
+      },
+      "V02": {
+        "status": "missing"
+      },
+      "V03": {
+        "status": "missing"
+      },
+      "V04": {
+        "status": "missing"
+      },
+      "V05": {
+        "status": "missing"
+      },
+      "V06": {
+        "status": "missing"
+      },
+      "V07": {
+        "status": "missing"
+      },
+      "V08": {
+        "status": "missing"
+      },
+      "V09": {
+        "status": "missing"
+      },
+      "V10": {
+        "status": "missing"
+      },
+      "V11": {
+        "status": "missing"
+      },
+      "V12": {
+        "status": "missing"
+      },
+      "V13": {
+        "status": "missing"
+      },
+      "V14": {
+        "status": "missing"
+      },
+      "V15": {
+        "status": "missing"
+      },
+      "V16": {
+        "status": "missing"
+      },
+      "V17": {
+        "status": "missing"
+      }
+    },
+    "SAT": {
+      "V01": {
+        "status": "missing"
+      },
+      "V02": {
+        "status": "missing"
+      },
+      "V03": {
+        "status": "missing"
+      },
+      "V04": {
+        "status": "missing"
+      },
+      "V05": {
+        "status": "missing"
+      },
+      "V06": {
+        "status": "missing"
+      },
+      "V07": {
+        "status": "missing"
+      },
+      "V08": {
+        "status": "missing"
+      },
+      "V09": {
+        "status": "missing"
+      },
+      "V10": {
+        "status": "missing"
+      },
+      "V11": {
+        "status": "missing"
+      },
+      "V12": {
+        "status": "missing"
+      },
+      "V13": {
+        "status": "missing"
+      },
+      "V14": {
+        "status": "missing"
+      },
+      "V15": {
+        "status": "missing"
+      },
+      "V16": {
+        "status": "missing"
+      },
+      "V17": {
+        "status": "missing"
+      }
+    }
+  }
+}

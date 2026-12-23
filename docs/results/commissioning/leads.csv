@@ -1,0 +1,17 @@
+X,Y1,Y2,Z,result
+4,4,4,4,consistent synthetic readings
+4,4,4,8,consistent synthetic readings
+4,4,8,4,missing or unmatched tandem leads
+4,4,8,8,missing or unmatched tandem leads
+4,8,4,4,missing or unmatched tandem leads
+4,8,4,8,missing or unmatched tandem leads
+4,8,8,4,consistent synthetic readings
+4,8,8,8,consistent synthetic readings
+8,4,4,4,consistent synthetic readings
+8,4,4,8,consistent synthetic readings
+8,4,8,4,missing or unmatched tandem leads
+8,4,8,8,missing or unmatched tandem leads
+8,8,4,4,missing or unmatched tandem leads
+8,8,4,8,missing or unmatched tandem leads
+8,8,8,4,consistent synthetic readings
+8,8,8,8,consistent synthetic readings

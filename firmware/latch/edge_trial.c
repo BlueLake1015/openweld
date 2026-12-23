@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Host simulator for the exact assembled program, with an ideal FIFO and DMA.
 // The timing model excludes electrical behavior, asynchronous input skew and CPU jitter.
-#include "edge.h"
+#include "trace.h"
 #include "changes_program.h"
 #include <assert.h>
 #include <stdlib.h>
@@ -11,6 +11,7 @@ typedef struct {
     uint32_t reg[8], pc, cycles, samples, consumed, produced;
     uint32_t ram[EDGE_WORDS];
     edge_log log;
+    edge_trace history;
 } bench;
 
 static void drain(bench *v) {
@@ -19,6 +20,7 @@ static void drain(bench *v) {
         uint32_t value=v->ram[k], stamp=v->ram[k+1];
         assert(pending(&v->log,v->produced,v->consumed));
         v->consumed+=2;
+        trace_push(&v->history,value,stamp);
         edge_event(&v->log,value,stamp);
     }
 }
@@ -288,8 +290,8 @@ static void staggered(void) {
 // Free-running ideal quadrature with no reserved quiet period at exposures.
 // Run each initial phase through the actual PIO simulator until a fault or all
 // 475 frames. A two-tick change in strobe cadence walks relative phase.
-static void asynchronous(void) {
-    puts("axis_period_ticks,shot_drift_ticks,initial_phase,frames,result");
+static void asynchronous(bool diagnostics) {
+    if (!diagnostics) puts("axis_period_ticks,shot_drift_ticks,initial_phase,frames,result");
     const unsigned periods[]={1000,200};
     for (unsigned rate=0;rate<2;rate++)
     for (unsigned drift=0;drift<=2;drift+=2)
@@ -330,6 +332,10 @@ static void asynchronous(void) {
                 for(int j=0;j<4;j++) assert(v.log.rows[frame].count[j]==pos[j]);
         }
         assert(v.log.state==E_AMBIGUOUS || v.log.state==E_DONE);
+        if (diagnostics) {
+            trace_output(&v.history,&v.log);
+            continue;
+        }
         printf("%u,%u,%u,%u,%s\n",period,drift,phase*period/50,v.log.frames,
                v.log.state==E_DONE?"complete":"ambiguous");
     }
@@ -354,7 +360,18 @@ static void transport(void) {
 int main(int argc, char **argv) {
     if (argc!=2) return 2;
     if (!strcmp(argv[1],"sweep")) sweep();
-    else if (!strcmp(argv[1],"asynchronous")) asynchronous();
+    else if (!strcmp(argv[1],"asynchronous")) asynchronous(false);
+    else if (!strcmp(argv[1],"diagnostics")) asynchronous(true);
+    else if (!strcmp(argv[1],"trace")) {
+        bench v={0};
+        unsigned t,b;
+        while (scanf("%u%u",&t,&b)==2) {
+            if (t<v.samples || (!v.samples && t) || t>=40u*EDGE_HZ || b>UINT16_MAX) return 2;
+            sample(&v,t,b,true);
+            if (v.log.state>=E_DONE) break;
+        }
+        trace_output(&v.history,&v.log);
+    }
     else if (!strcmp(argv[1],"compare")) comparison();
     else if (!strcmp(argv[1],"transport")) transport();
     else if (!strcmp(argv[1],"staggered")) staggered();

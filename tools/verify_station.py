@@ -141,7 +141,46 @@ def verify(full=False):
             ],
             intake,
         )
+        commissioning = OUT.parent / "commissioning"
+        run("commission_page", ["review.html"], commissioning)
+        run(
+            "commission_pack",
+            [
+                "phases.csv",
+                "acceptance.json",
+                "blank/acceptance.csv",
+                "blank/reference.csv",
+                "blank/observed.csv",
+                "blank/continuity.csv",
+            ],
+            commissioning,
+        )
         if full:
+            run("trace_trial", ["timing.csv", "ambiguous.owtrace", "done.owtrace"], commissioning)
+            run(
+                "bias_trial",
+                [
+                    "bias.csv",
+                    "profiles.csv",
+                    "offline-observed.csv",
+                    "offline-reference.csv",
+                    "online-observed.csv",
+                    "online-reference.csv",
+                ],
+                commissioning,
+            )
+            run(
+                "rehearse",
+                [
+                    "clearance.csv",
+                    "leads.csv",
+                    "switches.csv",
+                    "stops.csv",
+                    "continuity.csv",
+                    "repeated.csv",
+                ],
+                commissioning,
+            )
             run(
                 "field_trial",
                 [
@@ -209,6 +248,7 @@ def verify(full=False):
                 "tests/test_edge.py",
                 "tests/test_product.py",
                 "tests/test_batch23.py",
+                "tests/test_batch24.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

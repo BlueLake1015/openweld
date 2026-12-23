@@ -10,6 +10,10 @@
 
 static volatile uint32_t ring[EDGE_WORDS] __attribute__((aligned(1u<<EDGE_RING_BITS)));
 static edge_log log_data;
+#ifdef OW_TRACE
+#include "trace.h"
+static edge_trace history;
+#endif
 
 static void acquire(void) {
     PIO io=pio0;
@@ -55,6 +59,9 @@ static void acquire(void) {
         if (!pending(&log_data,UINT32_MAX-hw->transfer_count,used)) continue;
         used+=2;
         enum edge_state before=log_data.state;
+#ifdef OW_TRACE
+        trace_push(&history,input,t);
+#endif
         edge_event(&log_data,input,t);
         if (before==E_READY && log_data.state==E_RUN) deadline=time_us_64()+41000000u;
     }
@@ -68,7 +75,14 @@ int main(void) {
     acquire();
     stdio_init_all();
     while (true) {
-        if (getchar()=='R') {
+        int request=getchar();
+#ifdef OW_TRACE
+        if (request=='D') {
+            trace_output(&history,&log_data);
+            fflush(stdout);
+        }
+#endif
+        if (request=='R') {
             edge_output(&log_data);
             fflush(stdout);
         }

@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batch 24 rehearsal** · [Interactive results](docs/results/commissioning/review.html) · [Guide](docs/build/25-rehearsal.md) · [Physical checklist](docs/results/commissioning/phases.csv) · [Private templates](docs/results/commissioning/blank/)
+
+The virtual follower missed a shared Y encoder bias. Independent reference comparison exposes the resulting path error. Physical commissioning and all 34 factory and site checks remain unexecuted.
+
 **Arc One · Batch 23** · [Supplier review](docs/build/24-suppliers.md) · [Four review sheets](docs/results/intake/review.pdf) · [Phase checklist](docs/results/intake/phases.csv) · [Coupling comparisons](cad/arc_one/coupling/)
 
 The full-height scanner study now has a separate 250 Hz simulation. The historical 500 Hz repeat exceeds the 1,088-row matrix limit. All nine supplier and site phases remain on hold.

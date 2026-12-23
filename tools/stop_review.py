@@ -10,7 +10,12 @@ FIELDS = ("demand", "reset", "start", "moving", "energized", "laser", "z_held")
 LIMITS = {"max_gap_ms", "max_stop_ms", "max_displacement_mm", "settled_ms"}
 
 
-def review(rows, limits):
+def review(rows, limits, *, witness_ms=None):
+    """If supplied, compare an independent demand time on the same recorded clock."""
+    if witness_ms is not None and (
+        type(witness_ms) not in (int, float) or not math.isfinite(witness_ms) or witness_ms < 0
+    ):
+        raise ValueError("invalid independent demand time")
     if set(limits) != LIMITS or any(
         type(v) not in (int, float) or not math.isfinite(v) or v <= 0 for v in limits.values()
     ):
@@ -48,6 +53,8 @@ def review(rows, limits):
                 if prev_inactive:
                     raise ValueError("expected an active pre-event sample")
                 # Use the preceding sample for a conservative sampled interval.
+                if witness_ms is not None and not last < witness_ms <= t:
+                    raise ValueError("independent demand time outside sample bracket")
                 demand_at = last
                 anchor = before
             else:
@@ -94,9 +101,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("trace", type=Path)
     p.add_argument("criteria", type=Path)
+    p.add_argument("--witness-ms", type=float, help="independent demand timestamp on the trace clock")
     a = p.parse_args()
     try:
         with a.trace.open() as f:
-            print(json.dumps(review(csv.DictReader(f), json.loads(a.criteria.read_text())), indent=2))
+            print(
+                json.dumps(
+                    review(
+                        csv.DictReader(f), json.loads(a.criteria.read_text()), witness_ms=a.witness_ms
+                    ),
+                    indent=2,
+                )
+            )
     except (OSError, ValueError, TypeError, KeyError) as exc:
         p.error(str(exc))

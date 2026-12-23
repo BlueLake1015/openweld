@@ -1,0 +1,9 @@
+mode,final_rise_mm,buildup,legs,worst_leg,part,gap_mm,result
+offline,0.5,low,253,201,T1-nozzle-space,0.919438,positive modeled gap
+offline,0.5,high,253,201,T1-nozzle-space,-0.580562,interference
+offline,2,low,253,33,T1-nozzle-space,1.419438,positive modeled gap
+offline,2,high,253,33,T1-nozzle-space,0.919438,positive modeled gap
+online,0.5,low,253,244,T1-nozzle-space,0.943506,positive modeled gap
+online,0.5,high,253,244,T1-nozzle-space,-0.556494,interference
+online,2,low,253,76,T1-nozzle-space,1.443506,positive modeled gap
+online,2,high,253,76,T1-nozzle-space,0.943506,positive modeled gap

@@ -16,7 +16,18 @@ from tools.variable_trial import simulate
 OUT = ROOT / "docs/results/validation"
 
 
-def coupled(case="normal", seed=41, big=False, job=427, reference=None, *, perturb=None, period_ms=2):
+def coupled(
+    case="normal",
+    seed=41,
+    big=False,
+    job=427,
+    reference=None,
+    *,
+    perturb=None,
+    period_ms=2,
+    station_report=False,
+    observation_model=None,
+):
     rng = np.random.default_rng(seed + 301)
     peak = 0.0
     delays = []
@@ -44,6 +55,8 @@ def coupled(case="normal", seed=41, big=False, job=427, reference=None, *, pertu
                 row["ready_ns"] += int(rng.integers(0, 5)) * 1000000
             elif case == "late" and row["station"] == 74:
                 row["ready_ns"] = t + 132000000
+            if observation_model is not None:
+                observation_model(row)
             if perturb is not None:
                 perturb(row)
             delays.append((row["ready_ns"] - t) / 1e6)
@@ -58,6 +71,7 @@ def coupled(case="normal", seed=41, big=False, job=427, reference=None, *, pertu
             network=network,
             acquisition_test=perturb is not None,
             period_ms=period_ms,
+            station_report=station_report,
         )
         motion.stdin.close()
         if motion.wait(timeout=3) != 0:

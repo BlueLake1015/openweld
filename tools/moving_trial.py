@@ -89,6 +89,7 @@ def run(
     network=None,
     acquisition_test=False,
     period_ms=2,
+    station_report=False,
 ):
     if (
         case not in CASES
@@ -260,6 +261,11 @@ def run(
             [np.interp(checkpoints, p[:, 0], v) for v in ((p[:, 1] + p[:, 2]) / 2, p[:, 3])]
         )
         err = actual - np.array([truth(x - 143, True) for x in checkpoints])
+        if station_report:
+            report["stations"] = [
+                [int(x - 143), *np.round(yz, 7).tolist()]
+                for x, yz in zip(checkpoints, actual, strict=True)
+            ]
         report.update(
             peak_target_mm=np.abs(errors).max(axis=0).round(6).tolist(),
             peak_station_mm=abs(err).max(axis=0).round(6).tolist(),

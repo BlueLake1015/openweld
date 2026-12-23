@@ -1,0 +1,13 @@
+phase,topic,validation,rehearsal,physical_evidence,physical_status
+151,Mechanical assembly,V06 V17,Clearance and added assembly inventory,"As-built geometry, load, fasteners, fixture, cooling and cable routes",UNEXECUTED
+152,PCB inspection,V01 V02 V14 V16,Review drill files and seven designs,"First articles, board revisions, inspection and isolated bench results",UNEXECUTED
+153,Cabinet assembly,V02 V10 V14,Detached harness fault injection,Approved electrical design and cabinet test records,UNEXECUTED
+154,Firmware deployment,V01 V02 V16,Instrumented recorder cross-build,"Board identity, image digest and measured execution timing",UNEXECUTED
+155,Axis commissioning,V07 V13 V15,Lead combinations and simulated switch identity,"Independent travel, switch pairing, polarity, squaring and stopping",UNEXECUTED
+156,Calibration and timing,V04 V05 V16 V17,Analytical strobe and common-bias trials,"Independent fiducials, hardware timing, exposure identity and loss counts",UNEXECUTED
+157,Independent protection,V08 V09 V15,Stop trace parser negative controls,Qualified independent assessment and signed function checks,UNEXECUTED
+158,Dry motion,V06 V07 V15,250 Hz route and clearance sweeps,"Actual travel, handling, clearance, stopping and restart records",UNEXECUTED
+159,Offline seam survey,V04 V06 V11 V17,Compare 95-station reference and scan surveys,Traceable fixture and independent seam survey with uncertainties,UNEXECUTED
+160,Online tracking,V03 V05 V07 V11 V15 V16,Virtual follower against independent model coordinates,"Measured trajectory, latency and dropout by joint. Arc-on evidence remains separate",UNEXECUTED
+161,Endurance and EMC,V07 V09 V10 V15,Repeated timing and disturbance scenarios,"Thermal, duty cycle, interference and long-duration records",UNEXECUTED
+162,Factory and site acceptance,V01 V02 V03 V04 V05 V06 V07 V08 V09 V10 V11 V12 V13 V14 V15 V16 V17,Review record identity and attachment integrity,Independent factory and site witnesses. V12 remains outside the dry scope,UNEXECUTED

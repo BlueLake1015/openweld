@@ -1,0 +1,14 @@
+row,field,replacement,trace_alone,with_reference
+,baseline,,consistent,fixture only
+1,demand,0,consistent,independent demand time outside sample bracket
+1,time_ms,11,rejected,invalid log clock
+2,z_held,0,rejected,"early, repeated or stuck reset"
+2,x_mm,100.3,rejected,sampled displacement exceeded
+3,moving,1,rejected,"re-energization, movement or restraint loss after indicated stop"
+4,z_held,0,rejected,"re-energization, movement or restraint loss after indicated stop"
+5,energized,1,rejected,"re-energization, movement or restraint loss after indicated stop"
+6,laser,1,rejected,"re-energization, movement or restraint loss after indicated stop"
+6,reset,1,rejected,"early, repeated or stuck reset"
+7,start,1,rejected,start or reset during observation
+8,x_mm,100.16,rejected,"re-energization, movement or restraint loss after indicated stop"
+8,truncate,,rejected,incomplete post-reset interval

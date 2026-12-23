@@ -34,3 +34,11 @@ target_link_libraries(ow_full_field pico_stdlib hardware_pio hardware_dma hardwa
 pico_enable_stdio_usb(ow_full_field 1)
 pico_enable_stdio_uart(ow_full_field 0)
 pico_add_extra_outputs(ow_full_field)
+
+# Optional instrumented 250 Hz target, with additional processing cost per event.
+add_executable(ow_trace EXCLUDE_FROM_ALL edge.c)
+target_compile_definitions(ow_trace PRIVATE OW_FULL_FIELD OW_TRACE)
+target_link_libraries(ow_trace pico_stdlib hardware_pio hardware_dma hardware_clocks)
+pico_enable_stdio_usb(ow_trace 1)
+pico_enable_stdio_uart(ow_trace 0)
+pico_add_extra_outputs(ow_trace)

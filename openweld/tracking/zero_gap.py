@@ -19,7 +19,7 @@ KERNEL = (DIP.mean() - DIP) / np.sum((DIP - DIP.mean()) ** 2)
 LIMIT = 0.045
 
 
-def optical_line(frames):
+def optical_line(frames, *, refine=False):
     """Estimate a persistent narrow line in a 12 mm crop. Its identity is still unknown."""
     raw = np.asarray(frames, dtype=float)
     if raw.shape != (5, 2048) or not np.isfinite(raw).all() or raw.min() < 0 or raw.max() > 1:
@@ -38,6 +38,11 @@ def optical_line(frames):
     # Centroid over the peak only, followed by a local check for blended or broad dips.
     weights = np.maximum(0, center[k - 4 : k + 5])
     delta = float(np.average(np.arange(-4, 5), weights=weights))
+    if refine:
+        curvature = 2 * peak - center[k - 1] - center[k + 1]
+        if curvature <= 0:
+            return None
+        delta = float((center[k + 1] - center[k - 1]) / (2 * curvature))
     patch = raw[:, k : k + len(OFFSET)].mean(axis=0)
     shape = np.exp(-0.5 * ((OFFSET - delta) * PITCH / 0.015) ** 2)
     corrected = patch + peak * shape
@@ -60,14 +65,14 @@ def surveyed_line(candidate, readings):
     return candidate if abs(candidate - center) <= LIMIT else None
 
 
-def surface(burst):
+def surface(burst, *, refine=False):
     """Fit five flat, co-registered height returns before interpreting optical contrast."""
     if burst.offsets_yz is not None:
         raise ValueError("expected pre-registered inputs")
     profiles = np.asarray(burst.profiles, dtype=float)
     if profiles.shape != (5, len(GRID)) or not np.isfinite(profiles).all():
         raise ValueError("invalid height burst")
-    root = optical_line(burst.intensities)
+    root = optical_line(burst.intensities, refine=refine)
     slopes = (profiles @ GRID) / (GRID @ GRID)
     intercepts = profiles.mean(axis=1)
     if (
@@ -100,11 +105,18 @@ class Observation:
 class ZeroGapReview:
     """One offline survey or causal follow replay. No motion or resume commands."""
 
-    def __init__(self, *, survey=None, scan=None):
+    def __init__(self, *, survey=None, scan=None, strict=False):
+        if type(strict) != bool:
+            raise ValueError("invalid optical mode")
+        self.strict = strict
         if (survey is None) == (scan is None):
             raise ValueError("expected survey or completed scan")
         if scan is not None:
-            if not isinstance(scan, ZeroGapReview) or scan.reference is not None:
+            if (
+                not isinstance(scan, ZeroGapReview)
+                or scan.reference is not None
+                or strict != scan.strict
+            ):
                 raise ValueError("expected offline scan")
             self.reference = scan.finish()
         else:
@@ -119,6 +131,7 @@ class ZeroGapReview:
         self.failed = False
         self._window = []
         self._sections = 0
+        self._suspect = None
         self._confirmed = []
 
     def _begin(self, index, stamp):
@@ -134,6 +147,8 @@ class ZeroGapReview:
             raise ValueError("station time")
 
     def _record(self, stamp, state, point=None, section=None):
+        if state != "innovation":
+            self._suspect = None
         if state == "gap":
             self._confirmed = []
         if state not in ("confirming", "tracked"):
@@ -159,7 +174,7 @@ class ZeroGapReview:
         ):
             raise ValueError("registration or timing")
         self._ready = burst.ready_s
-        point, reason = surface(burst)
+        point, reason = surface(burst, refine=self.strict)
         if reason in ("surface", "envelope"):
             return self._record(t, reason)
         if self.reference is None:
@@ -197,6 +212,15 @@ class ZeroGapReview:
                 np.median([y + trend * (min(i, last_i + 10) - k) for k, y, _ in self._confirmed])
             )
             allowance = min(0.020, 0.012 + 0.001 * (i - last_i - 1))
+            if self.strict:
+                # A step from an established track can switch to a persistent
+                # scratch. Repeated observations of that same line cannot
+                # confirm a new section. Wait for another change or a real loss.
+                step = i == last_i + 1 and abs(dy - prediction) > 0.005
+                repeated = self._suspect is not None and abs(dy - self._suspect) <= 0.005
+                if step or repeated:
+                    self._suspect = dy
+                    return self._record(t, "innovation")
             if abs(dy - prediction) > allowance or hypot(dy - last_y, dz - last_z) > 0.045:
                 return self._record(t, "innovation")
         if self._window and abs(dy - self._window[-1][3]) > 0.012:

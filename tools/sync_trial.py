@@ -17,6 +17,7 @@ from openweld.tracking.synchronization import (
     Scheduler,
     TimingHold,
     anchor,
+    recent_period,
 )
 from tools.edge_trial import build, trial
 from tools.pilot_cabinet import ROOT, read, write
@@ -74,7 +75,7 @@ class Shot:
     gap: int
 
 
-def schedule(axes, delays, *, feedback=True, ppm=0, paired=False):
+def schedule(axes, delays, *, feedback=True, ppm=0, paired=False, resample=False):
     planner = Scheduler()
     shots = []
     for i in range(COUNT):
@@ -82,12 +83,24 @@ def schedule(axes, delays, *, feedback=True, ppm=0, paired=False):
         if feedback:
             try:
                 histories = [axis.history(t - LEAD, j) for j, axis in enumerate(axes)]
+                lead = LEAD
+                if resample:
+                    # One later decision BEFORE issuing any request. A timing
+                    # fault after plan() remains terminal.
+                    try:
+                        for h in histories:
+                            recent_period(h, t - LEAD)
+                    except TimingHold as error:
+                        if str(error) != "unstable":
+                            raise
+                        lead = 600
+                        histories = [axis.history(t - lead, j) for j, axis in enumerate(axes)]
                 pair = None
                 if paired:
-                    now = t - LEAD
+                    now = t - lead
                     source = (now * (1000000 + ppm) + 500000) // 1000000
                     pair = (now, source)
-                plan = planner.plan(histories, clock_pair=pair)
+                plan = planner.plan(histories, clock_pair=pair, lead=lead)
             except TimingHold as error:
                 return shots, str(error)
             phase, delay, request, gap = plan.phase, plan.delay, plan.request, plan.predicted_gap

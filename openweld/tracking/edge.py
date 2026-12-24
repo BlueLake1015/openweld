@@ -8,8 +8,6 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .moving import read_pass
-
 RATE = 5_000_000
 COUNT = 475
 FAULTS = (
@@ -96,6 +94,8 @@ def parse(stream, *, period_ms=2):
 
 def compare_fixture(stream, path):
     """Fixed synthetic gate 2 ms before the moving fixture. Never infer a physical datum."""
+    from .moving import read_pass
+
     source = read_pass(path)
     data = parse(stream, period_ms=source.period_ms)
     records = source.finish()["observations"]

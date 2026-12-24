@@ -50,27 +50,34 @@ def recent_period(times, cutoff):
     return period
 
 
-def choose(index, histories, delay, previous_error, clock_pair=None):
+def choose(index, histories, delay, previous_error, clock_pair=None, *, lead=LEAD):
     target = anchor(index)
-    earliest = target - LEAD + 250
+    if lead not in (LEAD, 600):
+        raise TimingHold("lead")
+    earliest = target - lead + 250
     if clock_pair is not None:
         # Simultaneous (sampler, source) counter values at the decision.
         if (
             not isinstance(clock_pair, tuple)
             or len(clock_pair) != 2
             or any(type(t) != int or not 0 <= t < 40 * RATE for t in clock_pair)
-            or clock_pair[0] != target - LEAD
+            or clock_pair[0] != target - lead
         ):
             raise TimingHold("clock pair")
         delay = clock_pair[0] - clock_pair[1]
         earliest = clock_pair[1] + 250
     if len(histories) != 4:
         raise TimingHold("history")
-    models = [(recent_period(times, target - LEAD), times[-1]) for times in histories]
+    models = [(recent_period(times, target - lead), times[-1]) for times in histories]
 
     def distance(t):
         return min(abs((t - last + p // 2) % p - p // 2) for p, last in models)
 
+    return select(index, target, delay, previous_error, earliest, distance, closing=index == COUNT - 1)
+
+
+def select(index, target, delay, previous_error, earliest, distance, *, closing=False):
+    """Choose one bounded phase from the supplied transition forecast."""
     # Order candidates by displacement, preferring earlier on a tie.
     for magnitude in range(SHIFT + 1):
         for phase in (-magnitude, magnitude) if magnitude else (0,):
@@ -79,7 +86,7 @@ def choose(index, histories, delay, previous_error, clock_pair=None):
             if index % 5 and abs(phase - previous_error) > SHIFT:
                 continue
             gap = distance(target + phase)
-            if index == COUNT - 1 and distance(target + phase + CLOSE) < CLEARANCE:
+            if closing and distance(target + phase + CLOSE) < CLEARANCE:
                 continue
             if gap >= CLEARANCE:
                 item = Decision(index, target, phase, delay, gap)
@@ -100,7 +107,7 @@ class Scheduler:
         self.failed = False
         self.paired = None
 
-    def plan(self, histories, *, clock_pair=None):
+    def plan(self, histories, *, clock_pair=None, lead=LEAD):
         if self.failed or self.pending is not None or self.index >= COUNT:
             self.failed = True
             raise TimingHold("sequence")
@@ -109,7 +116,9 @@ class Scheduler:
             self.paired = clock_pair is not None
         elif self.paired != (clock_pair is not None):
             raise TimingHold("clock pair")
-        self.pending = choose(self.index, histories, self.delay, self.previous_error, clock_pair)
+        self.pending = choose(
+            self.index, histories, self.delay, self.previous_error, clock_pair, lead=lead
+        )
         self.failed = False
         return self.pending
 

@@ -1,0 +1,105 @@
+case,seed,previous,accepted,requests,planner,recorder
+jitter,0,1,1,475,complete,done
+jitter,1,1,1,475,complete,done
+jitter,2,1,1,475,complete,done
+jitter,3,1,1,475,complete,done
+jitter,4,1,1,475,complete,done
+jitter,5,1,1,475,complete,done
+jitter,6,1,1,475,complete,done
+jitter,7,1,1,475,complete,done
+jitter,8,1,1,475,complete,done
+jitter,9,1,1,475,complete,done
+jitter,10,1,1,475,complete,done
+jitter,11,1,1,475,complete,done
+jitter,12,1,1,475,complete,done
+jitter,13,1,1,475,complete,done
+jitter,14,1,1,475,complete,done
+jitter,15,1,1,475,complete,done
+mixed speeds,16,1,1,475,complete,done
+mixed speeds,17,1,1,475,complete,done
+mixed speeds,18,1,1,475,complete,done
+mixed speeds,19,1,1,475,complete,done
+mixed speeds,20,1,1,475,complete,done
+mixed speeds,21,0,1,475,complete,done
+mixed speeds,22,0,1,475,complete,done
+mixed speeds,23,1,1,475,complete,done
+mixed speeds,24,1,1,475,complete,done
+mixed speeds,25,1,1,475,complete,done
+mixed speeds,26,1,1,475,complete,done
+mixed speeds,27,1,1,475,complete,done
+mixed speeds,28,1,1,475,complete,done
+mixed speeds,29,1,1,475,complete,done
+mixed speeds,30,1,1,475,complete,done
+mixed speeds,31,1,1,475,complete,done
+mixed speeds,32,1,1,475,complete,done
+mixed speeds,33,1,1,475,complete,done
+mixed speeds,34,1,1,475,complete,done
+mixed speeds,35,1,1,475,complete,done
+mixed speeds,36,1,1,475,complete,done
+mixed speeds,37,1,1,475,complete,done
+mixed speeds,38,1,1,475,complete,done
+mixed speeds,39,1,1,475,complete,done
+mixed speeds,40,1,1,475,complete,done
+mixed speeds,41,1,1,475,complete,done
+mixed speeds,42,1,1,475,complete,done
+mixed speeds,43,1,1,475,complete,done
+mixed speeds,44,1,1,475,complete,done
+mixed speeds,45,1,1,475,complete,done
+mixed speeds,46,1,1,475,complete,done
+mixed speeds,47,1,1,475,complete,done
+mixed speeds,48,1,1,475,complete,done
+mixed speeds,49,1,1,475,complete,done
+mixed speeds,50,1,1,475,complete,done
+mixed speeds,51,1,1,475,complete,done
+mixed speeds,52,1,1,475,complete,done
+mixed speeds,53,1,1,475,complete,done
+mixed speeds,54,1,1,475,complete,done
+mixed speeds,55,1,1,475,complete,done
+mixed speeds,56,1,1,475,complete,done
+mixed speeds,57,1,1,475,complete,done
+mixed speeds,58,1,1,475,complete,done
+mixed speeds,59,1,1,475,complete,done
+mixed speeds,60,1,1,475,complete,done
+mixed speeds,61,1,1,475,complete,done
+mixed speeds,62,1,1,475,complete,done
+mixed speeds,63,1,1,475,complete,done
+held out,64,1,1,475,complete,done
+held out,65,1,1,475,complete,done
+held out,66,1,1,475,complete,done
+held out,67,1,1,475,complete,done
+held out,68,1,1,475,complete,done
+held out,69,1,1,475,complete,done
+held out,70,1,1,475,complete,done
+held out,71,1,1,475,complete,done
+held out,72,1,1,475,complete,done
+held out,73,1,1,475,complete,done
+held out,74,1,1,475,complete,done
+held out,75,1,1,475,complete,done
+held out,76,1,1,475,complete,done
+held out,77,0,1,475,complete,done
+held out,78,1,1,475,complete,done
+held out,79,1,1,475,complete,done
+held out,80,1,1,475,complete,done
+held out,81,1,1,475,complete,done
+held out,82,1,1,475,complete,done
+held out,83,1,1,475,complete,done
+held out,84,1,1,475,complete,done
+held out,85,1,1,475,complete,done
+held out,86,1,1,475,complete,done
+held out,87,1,1,475,complete,done
+held out,88,1,1,475,complete,done
+held out,89,1,1,475,complete,done
+held out,90,1,1,475,complete,done
+held out,91,1,1,475,complete,done
+held out,92,1,1,475,complete,done
+held out,93,1,1,475,complete,done
+held out,94,1,1,475,complete,done
+held out,95,1,1,475,complete,done
+late speed step,-1,0,0,475,complete,ambiguous
+late speed step,0,0,0,475,complete,ambiguous
+late speed step,1,0,0,475,complete,ambiguous
+dense,0,0,0,0,no slot,withheld
+insufficient history,0,0,0,0,history,withheld
+clock jump,0,0,0,20,clock,count
+last clock jump,0,0,0,475,clock,done
+lead exhausted,0,0,0,439,lead,count

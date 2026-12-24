@@ -1,0 +1,817 @@
+set,seed,station,event,strict,prior,during,first_after,total
+previous,2700,74,clean,0,tracked,6,80,74
+previous,2700,74,clean,1,tracked,6,80,74
+previous,2700,74,small scratch,0,tracked,6,84,70
+previous,2700,74,small scratch,1,tracked,0,83,65
+previous,2700,74,close scratch,0,tracked,0,83,65
+previous,2700,74,close scratch,1,tracked,0,83,65
+previous,2701,18,clean,0,tracked,6,24,74
+previous,2701,18,clean,1,tracked,6,24,74
+previous,2701,18,small scratch,0,tracked,6,24,74
+previous,2701,18,small scratch,1,tracked,0,27,65
+previous,2701,18,close scratch,0,tracked,0,27,65
+previous,2701,18,close scratch,1,tracked,0,27,65
+previous,2702,71,clean,0,tracked,6,77,74
+previous,2702,71,clean,1,tracked,6,77,74
+previous,2702,71,small scratch,0,tracked,6,77,74
+previous,2702,71,small scratch,1,tracked,0,80,65
+previous,2702,71,close scratch,0,tracked,0,80,65
+previous,2702,71,close scratch,1,tracked,0,80,65
+previous,2703,28,clean,0,tracked,6,34,74
+previous,2703,28,clean,1,tracked,6,34,74
+previous,2703,28,small scratch,0,tracked,6,34,74
+previous,2703,28,small scratch,1,tracked,0,37,65
+previous,2703,28,close scratch,0,tracked,0,37,65
+previous,2703,28,close scratch,1,tracked,0,37,65
+previous,2704,75,clean,0,tracked,6,81,74
+previous,2704,75,clean,1,tracked,6,81,74
+previous,2704,75,small scratch,0,tracked,6,81,74
+previous,2704,75,small scratch,1,tracked,0,84,65
+previous,2704,75,close scratch,0,tracked,0,84,65
+previous,2704,75,close scratch,1,tracked,0,84,65
+previous,2705,28,clean,0,tracked,6,34,74
+previous,2705,28,clean,1,tracked,6,34,74
+previous,2705,28,small scratch,0,tracked,6,34,74
+previous,2705,28,small scratch,1,tracked,0,37,65
+previous,2705,28,close scratch,0,tracked,0,37,65
+previous,2705,28,close scratch,1,tracked,0,37,65
+previous,2706,77,clean,0,tracked,6,83,74
+previous,2706,77,clean,1,tracked,6,83,74
+previous,2706,77,small scratch,0,tracked,6,83,74
+previous,2706,77,small scratch,1,tracked,0,86,65
+previous,2706,77,close scratch,0,tracked,0,86,65
+previous,2706,77,close scratch,1,tracked,0,86,65
+previous,2707,18,clean,0,tracked,6,24,74
+previous,2707,18,clean,1,tracked,6,24,74
+previous,2707,18,small scratch,0,tracked,6,32,66
+previous,2707,18,small scratch,1,tracked,0,27,65
+previous,2707,18,close scratch,0,tracked,0,28,64
+previous,2707,18,close scratch,1,tracked,0,27,65
+previous,2708,71,clean,0,tracked,6,77,74
+previous,2708,71,clean,1,tracked,6,77,74
+previous,2708,71,small scratch,0,tracked,6,77,74
+previous,2708,71,small scratch,1,tracked,0,80,65
+previous,2708,71,close scratch,0,tracked,0,80,65
+previous,2708,71,close scratch,1,tracked,0,80,65
+previous,2709,26,clean,0,tracked,6,32,74
+previous,2709,26,clean,1,tracked,6,32,74
+previous,2709,26,small scratch,0,tracked,6,32,74
+previous,2709,26,small scratch,1,tracked,0,35,65
+previous,2709,26,close scratch,0,tracked,0,35,65
+previous,2709,26,close scratch,1,tracked,0,35,65
+previous,2710,75,clean,0,tracked,6,81,74
+previous,2710,75,clean,1,tracked,6,81,74
+previous,2710,75,small scratch,0,tracked,6,81,74
+previous,2710,75,small scratch,1,tracked,0,84,65
+previous,2710,75,close scratch,0,tracked,0,84,65
+previous,2710,75,close scratch,1,tracked,0,84,65
+previous,2711,22,clean,0,tracked,6,28,74
+previous,2711,22,clean,1,tracked,6,28,74
+previous,2711,22,small scratch,0,tracked,6,28,74
+previous,2711,22,small scratch,1,tracked,0,31,65
+previous,2711,22,close scratch,0,tracked,0,32,64
+previous,2711,22,close scratch,1,tracked,0,31,65
+previous,2712,73,clean,0,tracked,6,79,74
+previous,2712,73,clean,1,tracked,6,79,74
+previous,2712,73,small scratch,0,tracked,6,79,74
+previous,2712,73,small scratch,1,tracked,0,82,65
+previous,2712,73,close scratch,0,tracked,0,82,65
+previous,2712,73,close scratch,1,tracked,0,82,65
+previous,2713,15,clean,0,tracked,6,21,74
+previous,2713,15,clean,1,tracked,6,21,74
+previous,2713,15,small scratch,0,tracked,6,21,74
+previous,2713,15,small scratch,1,tracked,0,,46
+previous,2713,15,close scratch,0,tracked,0,,46
+previous,2713,15,close scratch,1,tracked,0,,46
+previous,2714,66,clean,0,tracked,6,72,74
+previous,2714,66,clean,1,tracked,6,72,74
+previous,2714,66,small scratch,0,tracked,6,72,74
+previous,2714,66,small scratch,1,tracked,0,75,65
+previous,2714,66,close scratch,0,tracked,0,76,64
+previous,2714,66,close scratch,1,tracked,0,75,65
+previous,2715,29,clean,0,tracked,6,35,74
+previous,2715,29,clean,1,tracked,6,35,74
+previous,2715,29,small scratch,0,tracked,6,35,74
+previous,2715,29,small scratch,1,tracked,0,38,65
+previous,2715,29,close scratch,0,tracked,0,38,65
+previous,2715,29,close scratch,1,tracked,0,38,65
+previous,2716,71,clean,0,tracked,6,77,74
+previous,2716,71,clean,1,tracked,6,77,74
+previous,2716,71,small scratch,0,tracked,6,77,74
+previous,2716,71,small scratch,1,tracked,0,80,65
+previous,2716,71,close scratch,0,tracked,0,80,65
+previous,2716,71,close scratch,1,tracked,0,80,65
+previous,2717,20,clean,0,tracked,6,26,74
+previous,2717,20,clean,1,tracked,6,26,74
+previous,2717,20,small scratch,0,tracked,6,32,68
+previous,2717,20,small scratch,1,tracked,0,29,65
+previous,2717,20,close scratch,0,tracked,0,30,64
+previous,2717,20,close scratch,1,tracked,0,29,65
+previous,2718,65,clean,0,tracked,6,71,74
+previous,2718,65,clean,1,tracked,6,71,74
+previous,2718,65,small scratch,0,tracked,6,71,74
+previous,2718,65,small scratch,1,tracked,0,74,65
+previous,2718,65,close scratch,0,tracked,1,,49
+previous,2718,65,close scratch,1,tracked,0,74,65
+previous,2719,19,clean,0,tracked,6,25,74
+previous,2719,19,clean,1,tracked,6,25,74
+previous,2719,19,small scratch,0,tracked,6,29,70
+previous,2719,19,small scratch,1,tracked,0,28,65
+previous,2719,19,close scratch,0,tracked,0,29,64
+previous,2719,19,close scratch,1,tracked,0,28,65
+previous,2720,70,clean,0,tracked,6,76,74
+previous,2720,70,clean,1,tracked,6,76,74
+previous,2720,70,small scratch,0,tracked,6,76,74
+previous,2720,70,small scratch,1,tracked,0,79,65
+previous,2720,70,close scratch,0,tracked,0,79,65
+previous,2720,70,close scratch,1,tracked,0,79,65
+previous,2721,20,clean,0,tracked,6,26,74
+previous,2721,20,clean,1,tracked,6,26,74
+previous,2721,20,small scratch,0,tracked,6,26,74
+previous,2721,20,small scratch,1,tracked,0,29,65
+previous,2721,20,close scratch,0,tracked,0,30,64
+previous,2721,20,close scratch,1,tracked,0,29,65
+previous,2722,66,clean,0,tracked,6,72,74
+previous,2722,66,clean,1,tracked,6,72,74
+previous,2722,66,small scratch,0,tracked,6,72,74
+previous,2722,66,small scratch,1,tracked,0,75,65
+previous,2722,66,close scratch,0,tracked,0,76,64
+previous,2722,66,close scratch,1,tracked,0,75,65
+previous,2723,16,clean,0,tracked,6,22,74
+previous,2723,16,clean,1,tracked,6,22,74
+previous,2723,16,small scratch,0,tracked,6,22,74
+previous,2723,16,small scratch,1,tracked,0,25,65
+previous,2723,16,close scratch,0,tracked,0,26,64
+previous,2723,16,close scratch,1,tracked,0,25,65
+new,9060,67,clean,0,tracked,6,73,74
+new,9060,67,clean,1,tracked,6,73,74
+new,9060,67,small scratch,0,tracked,6,73,74
+new,9060,67,small scratch,1,tracked,0,76,65
+new,9060,67,close scratch,0,tracked,0,77,64
+new,9060,67,close scratch,1,tracked,0,76,65
+new,9060,67,glare,0,tracked,2,76,67
+new,9060,67,glare,1,tracked,2,76,67
+new,9060,67,reflection,0,tracked,0,76,65
+new,9060,67,reflection,1,tracked,0,76,65
+new,9060,67,haze,0,tracked,6,73,74
+new,9060,67,haze,1,tracked,6,73,74
+new,9060,67,blank,0,tracked,0,76,65
+new,9060,67,blank,1,tracked,0,76,65
+new,9061,17,clean,0,tracked,6,23,74
+new,9061,17,clean,1,tracked,6,23,74
+new,9061,17,small scratch,0,tracked,6,23,74
+new,9061,17,small scratch,1,tracked,0,26,65
+new,9061,17,close scratch,0,tracked,0,27,64
+new,9061,17,close scratch,1,tracked,0,26,65
+new,9061,17,glare,0,tracked,0,24,67
+new,9061,17,glare,1,tracked,0,24,67
+new,9061,17,reflection,0,tracked,0,26,65
+new,9061,17,reflection,1,tracked,0,26,65
+new,9061,17,haze,0,tracked,6,23,74
+new,9061,17,haze,1,tracked,6,23,74
+new,9061,17,blank,0,tracked,0,26,65
+new,9061,17,blank,1,tracked,0,26,65
+new,9062,66,clean,0,tracked,6,72,74
+new,9062,66,clean,1,tracked,6,72,74
+new,9062,66,small scratch,0,tracked,6,72,74
+new,9062,66,small scratch,1,tracked,0,75,65
+new,9062,66,close scratch,0,tracked,0,76,64
+new,9062,66,close scratch,1,tracked,0,75,65
+new,9062,66,glare,0,tracked,1,75,66
+new,9062,66,glare,1,tracked,1,75,66
+new,9062,66,reflection,0,tracked,0,75,65
+new,9062,66,reflection,1,tracked,0,75,65
+new,9062,66,haze,0,tracked,6,72,74
+new,9062,66,haze,1,tracked,6,72,74
+new,9062,66,blank,0,tracked,0,75,65
+new,9062,66,blank,1,tracked,0,75,65
+new,9063,27,clean,0,tracked,6,33,74
+new,9063,27,clean,1,tracked,6,33,74
+new,9063,27,small scratch,0,tracked,6,33,74
+new,9063,27,small scratch,1,tracked,0,36,65
+new,9063,27,close scratch,0,tracked,0,36,65
+new,9063,27,close scratch,1,tracked,0,36,65
+new,9063,27,glare,0,tracked,0,36,65
+new,9063,27,glare,1,tracked,0,36,65
+new,9063,27,reflection,0,tracked,0,36,65
+new,9063,27,reflection,1,tracked,0,36,65
+new,9063,27,haze,0,tracked,6,33,74
+new,9063,27,haze,1,tracked,6,33,74
+new,9063,27,blank,0,tracked,0,36,65
+new,9063,27,blank,1,tracked,0,36,65
+new,9064,71,clean,0,tracked,6,77,74
+new,9064,71,clean,1,tracked,6,77,74
+new,9064,71,small scratch,0,tracked,6,77,74
+new,9064,71,small scratch,1,tracked,0,80,65
+new,9064,71,close scratch,0,tracked,0,80,65
+new,9064,71,close scratch,1,tracked,0,80,65
+new,9064,71,glare,0,tracked,0,80,65
+new,9064,71,glare,1,tracked,0,80,65
+new,9064,71,reflection,0,tracked,0,80,65
+new,9064,71,reflection,1,tracked,0,80,65
+new,9064,71,haze,0,tracked,6,77,74
+new,9064,71,haze,1,tracked,6,77,74
+new,9064,71,blank,0,tracked,0,80,65
+new,9064,71,blank,1,tracked,0,80,65
+new,9065,20,clean,0,tracked,6,26,74
+new,9065,20,clean,1,tracked,6,26,74
+new,9065,20,small scratch,0,tracked,6,26,74
+new,9065,20,small scratch,1,tracked,0,29,65
+new,9065,20,close scratch,0,tracked,0,30,64
+new,9065,20,close scratch,1,tracked,0,29,65
+new,9065,20,glare,0,tracked,0,29,65
+new,9065,20,glare,1,tracked,0,29,65
+new,9065,20,reflection,0,tracked,0,29,65
+new,9065,20,reflection,1,tracked,0,29,65
+new,9065,20,haze,0,tracked,6,26,74
+new,9065,20,haze,1,tracked,6,26,74
+new,9065,20,blank,0,tracked,0,29,65
+new,9065,20,blank,1,tracked,0,29,65
+new,9066,67,clean,0,tracked,6,73,74
+new,9066,67,clean,1,tracked,6,73,74
+new,9066,67,small scratch,0,tracked,6,73,74
+new,9066,67,small scratch,1,tracked,0,76,65
+new,9066,67,close scratch,0,tracked,0,77,64
+new,9066,67,close scratch,1,tracked,0,76,65
+new,9066,67,glare,0,tracked,1,76,66
+new,9066,67,glare,1,tracked,1,76,66
+new,9066,67,reflection,0,tracked,0,76,65
+new,9066,67,reflection,1,tracked,0,76,65
+new,9066,67,haze,0,tracked,6,73,74
+new,9066,67,haze,1,tracked,6,73,74
+new,9066,67,blank,0,tracked,0,76,65
+new,9066,67,blank,1,tracked,0,76,65
+new,9067,20,clean,0,tracked,6,26,74
+new,9067,20,clean,1,tracked,6,26,74
+new,9067,20,small scratch,0,tracked,6,26,74
+new,9067,20,small scratch,1,tracked,0,29,65
+new,9067,20,close scratch,0,tracked,0,30,64
+new,9067,20,close scratch,1,tracked,0,29,65
+new,9067,20,glare,0,tracked,0,29,65
+new,9067,20,glare,1,tracked,0,29,65
+new,9067,20,reflection,0,tracked,0,29,65
+new,9067,20,reflection,1,tracked,0,29,65
+new,9067,20,haze,0,tracked,6,26,74
+new,9067,20,haze,1,tracked,6,26,74
+new,9067,20,blank,0,tracked,0,29,65
+new,9067,20,blank,1,tracked,0,29,65
+new,9068,76,clean,0,tracked,6,82,74
+new,9068,76,clean,1,tracked,6,82,74
+new,9068,76,small scratch,0,tracked,6,82,74
+new,9068,76,small scratch,1,tracked,0,85,65
+new,9068,76,close scratch,0,tracked,0,85,65
+new,9068,76,close scratch,1,tracked,0,85,65
+new,9068,76,glare,0,tracked,0,85,65
+new,9068,76,glare,1,tracked,0,85,65
+new,9068,76,reflection,0,tracked,0,85,65
+new,9068,76,reflection,1,tracked,0,85,65
+new,9068,76,haze,0,tracked,6,82,74
+new,9068,76,haze,1,tracked,6,82,74
+new,9068,76,blank,0,tracked,0,85,65
+new,9068,76,blank,1,tracked,0,85,65
+new,9069,16,clean,0,tracked,6,22,74
+new,9069,16,clean,1,tracked,6,22,74
+new,9069,16,small scratch,0,tracked,6,22,74
+new,9069,16,small scratch,1,tracked,0,25,65
+new,9069,16,close scratch,0,tracked,0,26,64
+new,9069,16,close scratch,1,tracked,0,25,65
+new,9069,16,glare,0,tracked,0,23,67
+new,9069,16,glare,1,tracked,0,23,67
+new,9069,16,reflection,0,tracked,0,25,65
+new,9069,16,reflection,1,tracked,0,25,65
+new,9069,16,haze,0,tracked,6,22,74
+new,9069,16,haze,1,tracked,6,22,74
+new,9069,16,blank,0,tracked,0,25,65
+new,9069,16,blank,1,tracked,0,25,65
+new,9070,74,clean,0,tracked,6,80,74
+new,9070,74,clean,1,tracked,6,80,74
+new,9070,74,small scratch,0,tracked,6,80,74
+new,9070,74,small scratch,1,tracked,0,83,65
+new,9070,74,close scratch,0,tracked,0,83,65
+new,9070,74,close scratch,1,tracked,0,83,65
+new,9070,74,glare,0,tracked,0,83,65
+new,9070,74,glare,1,tracked,0,83,65
+new,9070,74,reflection,0,tracked,0,83,65
+new,9070,74,reflection,1,tracked,0,83,65
+new,9070,74,haze,0,tracked,6,80,74
+new,9070,74,haze,1,tracked,6,80,74
+new,9070,74,blank,0,tracked,0,83,65
+new,9070,74,blank,1,tracked,0,83,65
+new,9071,20,clean,0,tracked,6,26,74
+new,9071,20,clean,1,tracked,6,26,74
+new,9071,20,small scratch,0,tracked,6,30,70
+new,9071,20,small scratch,1,tracked,0,29,65
+new,9071,20,close scratch,0,tracked,0,30,64
+new,9071,20,close scratch,1,tracked,0,29,65
+new,9071,20,glare,0,tracked,0,28,66
+new,9071,20,glare,1,tracked,0,28,66
+new,9071,20,reflection,0,tracked,0,29,65
+new,9071,20,reflection,1,tracked,0,29,65
+new,9071,20,haze,0,tracked,6,26,74
+new,9071,20,haze,1,tracked,6,26,74
+new,9071,20,blank,0,tracked,0,29,65
+new,9071,20,blank,1,tracked,0,29,65
+new,9072,66,clean,0,tracked,6,72,74
+new,9072,66,clean,1,tracked,6,72,74
+new,9072,66,small scratch,0,tracked,6,72,74
+new,9072,66,small scratch,1,tracked,0,75,65
+new,9072,66,close scratch,0,tracked,0,76,64
+new,9072,66,close scratch,1,tracked,0,75,65
+new,9072,66,glare,0,tracked,0,75,65
+new,9072,66,glare,1,tracked,0,75,65
+new,9072,66,reflection,0,tracked,0,75,65
+new,9072,66,reflection,1,tracked,0,75,65
+new,9072,66,haze,0,tracked,6,72,74
+new,9072,66,haze,1,tracked,6,72,74
+new,9072,66,blank,0,tracked,0,75,65
+new,9072,66,blank,1,tracked,0,75,65
+new,9073,15,clean,0,tracked,6,21,74
+new,9073,15,clean,1,tracked,6,21,74
+new,9073,15,small scratch,0,tracked,6,21,74
+new,9073,15,small scratch,1,tracked,0,24,65
+new,9073,15,close scratch,0,tracked,0,,46
+new,9073,15,close scratch,1,tracked,0,24,65
+new,9073,15,glare,0,tracked,0,24,65
+new,9073,15,glare,1,tracked,0,24,65
+new,9073,15,reflection,0,tracked,0,24,65
+new,9073,15,reflection,1,tracked,0,24,65
+new,9073,15,haze,0,tracked,6,21,74
+new,9073,15,haze,1,tracked,6,21,74
+new,9073,15,blank,0,tracked,0,24,65
+new,9073,15,blank,1,tracked,0,24,65
+new,9074,72,clean,0,tracked,6,78,74
+new,9074,72,clean,1,tracked,6,78,74
+new,9074,72,small scratch,0,tracked,6,78,74
+new,9074,72,small scratch,1,tracked,0,81,65
+new,9074,72,close scratch,0,tracked,0,81,65
+new,9074,72,close scratch,1,tracked,0,81,65
+new,9074,72,glare,0,tracked,0,81,65
+new,9074,72,glare,1,tracked,0,81,65
+new,9074,72,reflection,0,tracked,0,81,65
+new,9074,72,reflection,1,tracked,0,81,65
+new,9074,72,haze,0,tracked,6,78,74
+new,9074,72,haze,1,tracked,6,78,74
+new,9074,72,blank,0,tracked,0,81,65
+new,9074,72,blank,1,tracked,0,81,65
+new,9075,21,clean,0,tracked,6,27,74
+new,9075,21,clean,1,tracked,6,27,74
+new,9075,21,small scratch,0,tracked,6,27,74
+new,9075,21,small scratch,1,tracked,0,30,65
+new,9075,21,close scratch,0,tracked,0,30,65
+new,9075,21,close scratch,1,tracked,0,30,65
+new,9075,21,glare,0,tracked,4,30,69
+new,9075,21,glare,1,tracked,4,30,69
+new,9075,21,reflection,0,tracked,0,30,65
+new,9075,21,reflection,1,tracked,0,30,65
+new,9075,21,haze,0,tracked,6,27,74
+new,9075,21,haze,1,tracked,6,27,74
+new,9075,21,blank,0,tracked,0,30,65
+new,9075,21,blank,1,tracked,0,30,65
+new,9076,74,clean,0,tracked,6,80,74
+new,9076,74,clean,1,tracked,6,80,74
+new,9076,74,small scratch,0,tracked,6,80,74
+new,9076,74,small scratch,1,tracked,0,83,65
+new,9076,74,close scratch,0,tracked,0,83,65
+new,9076,74,close scratch,1,tracked,0,83,65
+new,9076,74,glare,0,tracked,0,83,65
+new,9076,74,glare,1,tracked,0,83,65
+new,9076,74,reflection,0,tracked,0,83,65
+new,9076,74,reflection,1,tracked,0,83,65
+new,9076,74,haze,0,tracked,6,80,74
+new,9076,74,haze,1,tracked,6,80,74
+new,9076,74,blank,0,tracked,0,83,65
+new,9076,74,blank,1,tracked,0,83,65
+new,9077,22,clean,0,tracked,6,28,74
+new,9077,22,clean,1,tracked,6,28,74
+new,9077,22,small scratch,0,tracked,6,28,74
+new,9077,22,small scratch,1,tracked,0,31,65
+new,9077,22,close scratch,0,tracked,0,32,64
+new,9077,22,close scratch,1,tracked,0,31,65
+new,9077,22,glare,0,tracked,0,31,65
+new,9077,22,glare,1,tracked,0,31,65
+new,9077,22,reflection,0,tracked,0,31,65
+new,9077,22,reflection,1,tracked,0,31,65
+new,9077,22,haze,0,tracked,6,28,74
+new,9077,22,haze,1,tracked,6,28,74
+new,9077,22,blank,0,tracked,0,31,65
+new,9077,22,blank,1,tracked,0,31,65
+new,9078,66,clean,0,tracked,6,72,74
+new,9078,66,clean,1,tracked,6,72,74
+new,9078,66,small scratch,0,tracked,6,72,74
+new,9078,66,small scratch,1,tracked,0,75,65
+new,9078,66,close scratch,0,tracked,0,76,64
+new,9078,66,close scratch,1,tracked,0,75,65
+new,9078,66,glare,0,tracked,0,75,65
+new,9078,66,glare,1,tracked,0,75,65
+new,9078,66,reflection,0,tracked,0,75,65
+new,9078,66,reflection,1,tracked,0,75,65
+new,9078,66,haze,0,tracked,6,72,74
+new,9078,66,haze,1,tracked,6,72,74
+new,9078,66,blank,0,tracked,0,75,65
+new,9078,66,blank,1,tracked,0,75,65
+new,9079,20,clean,0,tracked,6,26,74
+new,9079,20,clean,1,tracked,6,26,74
+new,9079,20,small scratch,0,tracked,6,26,74
+new,9079,20,small scratch,1,tracked,0,29,65
+new,9079,20,close scratch,0,tracked,0,30,64
+new,9079,20,close scratch,1,tracked,0,29,65
+new,9079,20,glare,0,tracked,0,29,65
+new,9079,20,glare,1,tracked,0,29,65
+new,9079,20,reflection,0,tracked,0,29,65
+new,9079,20,reflection,1,tracked,0,29,65
+new,9079,20,haze,0,tracked,6,26,74
+new,9079,20,haze,1,tracked,6,26,74
+new,9079,20,blank,0,tracked,0,29,65
+new,9079,20,blank,1,tracked,0,29,65
+new,9080,73,clean,0,tracked,6,79,70
+new,9080,73,clean,1,tracked,6,79,70
+new,9080,73,small scratch,0,tracked,6,79,70
+new,9080,73,small scratch,1,tracked,0,82,61
+new,9080,73,close scratch,0,tracked,0,82,61
+new,9080,73,close scratch,1,tracked,0,82,61
+new,9080,73,glare,0,tracked,0,82,61
+new,9080,73,glare,1,tracked,0,82,61
+new,9080,73,reflection,0,tracked,0,82,61
+new,9080,73,reflection,1,tracked,0,82,61
+new,9080,73,haze,0,tracked,6,79,70
+new,9080,73,haze,1,tracked,6,79,70
+new,9080,73,blank,0,tracked,0,82,61
+new,9080,73,blank,1,tracked,0,82,61
+new,9081,21,clean,0,tracked,6,27,74
+new,9081,21,clean,1,tracked,6,27,74
+new,9081,21,small scratch,0,tracked,6,31,70
+new,9081,21,small scratch,1,tracked,0,30,65
+new,9081,21,close scratch,0,tracked,0,31,64
+new,9081,21,close scratch,1,tracked,0,30,65
+new,9081,21,glare,0,tracked,1,30,66
+new,9081,21,glare,1,tracked,1,30,66
+new,9081,21,reflection,0,tracked,0,30,65
+new,9081,21,reflection,1,tracked,0,30,65
+new,9081,21,haze,0,tracked,6,27,74
+new,9081,21,haze,1,tracked,6,27,74
+new,9081,21,blank,0,tracked,0,30,65
+new,9081,21,blank,1,tracked,0,30,65
+new,9082,66,clean,0,tracked,6,72,74
+new,9082,66,clean,1,tracked,6,72,74
+new,9082,66,small scratch,0,tracked,6,72,74
+new,9082,66,small scratch,1,tracked,6,,55
+new,9082,66,close scratch,0,tracked,0,76,64
+new,9082,66,close scratch,1,tracked,0,75,65
+new,9082,66,glare,0,tracked,0,75,65
+new,9082,66,glare,1,tracked,0,75,65
+new,9082,66,reflection,0,tracked,0,75,65
+new,9082,66,reflection,1,tracked,0,75,65
+new,9082,66,haze,0,tracked,6,72,74
+new,9082,66,haze,1,tracked,6,72,74
+new,9082,66,blank,0,tracked,0,75,65
+new,9082,66,blank,1,tracked,0,75,65
+new,9083,24,clean,0,tracked,6,30,74
+new,9083,24,clean,1,tracked,6,30,74
+new,9083,24,small scratch,0,tracked,6,30,74
+new,9083,24,small scratch,1,tracked,0,33,65
+new,9083,24,close scratch,0,tracked,0,33,65
+new,9083,24,close scratch,1,tracked,0,33,65
+new,9083,24,glare,0,tracked,1,33,66
+new,9083,24,glare,1,tracked,1,33,66
+new,9083,24,reflection,0,tracked,0,33,65
+new,9083,24,reflection,1,tracked,0,33,65
+new,9083,24,haze,0,tracked,6,30,74
+new,9083,24,haze,1,tracked,6,30,74
+new,9083,24,blank,0,tracked,0,33,65
+new,9083,24,blank,1,tracked,0,33,65
+held out,12000,63,clean,0,tracked,6,69,74
+held out,12000,63,clean,1,tracked,6,69,74
+held out,12000,63,small scratch,0,tracked,6,69,74
+held out,12000,63,small scratch,1,tracked,0,72,65
+held out,12000,63,close scratch,0,tracked,0,73,64
+held out,12000,63,close scratch,1,tracked,0,72,65
+held out,12000,63,glare,0,tracked,3,71,69
+held out,12000,63,glare,1,tracked,3,71,69
+held out,12000,63,reflection,0,tracked,0,72,65
+held out,12000,63,reflection,1,tracked,0,72,65
+held out,12000,63,haze,0,tracked,6,69,74
+held out,12000,63,haze,1,tracked,6,69,74
+held out,12000,63,blank,0,tracked,0,72,65
+held out,12000,63,blank,1,tracked,0,72,65
+held out,12001,23,clean,0,tracked,6,29,74
+held out,12001,23,clean,1,tracked,6,29,74
+held out,12001,23,small scratch,0,tracked,6,29,74
+held out,12001,23,small scratch,1,tracked,0,32,65
+held out,12001,23,close scratch,0,tracked,0,32,65
+held out,12001,23,close scratch,1,tracked,0,32,65
+held out,12001,23,glare,0,tracked,2,32,67
+held out,12001,23,glare,1,tracked,2,32,67
+held out,12001,23,reflection,0,tracked,0,32,65
+held out,12001,23,reflection,1,tracked,0,32,65
+held out,12001,23,haze,0,tracked,6,29,74
+held out,12001,23,haze,1,tracked,6,29,74
+held out,12001,23,blank,0,tracked,0,32,65
+held out,12001,23,blank,1,tracked,0,32,65
+held out,12002,76,clean,0,tracked,6,82,74
+held out,12002,76,clean,1,tracked,6,82,74
+held out,12002,76,small scratch,0,tracked,6,,65
+held out,12002,76,small scratch,1,tracked,0,85,65
+held out,12002,76,close scratch,0,tracked,0,86,64
+held out,12002,76,close scratch,1,tracked,0,85,65
+held out,12002,76,glare,0,tracked,0,85,65
+held out,12002,76,glare,1,tracked,0,85,65
+held out,12002,76,reflection,0,tracked,0,85,65
+held out,12002,76,reflection,1,tracked,0,85,65
+held out,12002,76,haze,0,tracked,6,82,74
+held out,12002,76,haze,1,tracked,6,82,74
+held out,12002,76,blank,0,tracked,0,85,65
+held out,12002,76,blank,1,tracked,0,85,65
+held out,12003,29,clean,0,tracked,6,35,74
+held out,12003,29,clean,1,tracked,6,35,74
+held out,12003,29,small scratch,0,tracked,6,35,74
+held out,12003,29,small scratch,1,tracked,0,38,65
+held out,12003,29,close scratch,0,tracked,0,38,65
+held out,12003,29,close scratch,1,tracked,0,38,65
+held out,12003,29,glare,0,tracked,0,38,65
+held out,12003,29,glare,1,tracked,0,38,65
+held out,12003,29,reflection,0,tracked,0,38,65
+held out,12003,29,reflection,1,tracked,0,38,65
+held out,12003,29,haze,0,tracked,6,35,74
+held out,12003,29,haze,1,tracked,6,35,74
+held out,12003,29,blank,0,tracked,0,38,65
+held out,12003,29,blank,1,tracked,0,38,65
+held out,12004,64,clean,0,tracked,6,70,74
+held out,12004,64,clean,1,tracked,6,70,74
+held out,12004,64,small scratch,0,tracked,6,70,74
+held out,12004,64,small scratch,1,tracked,0,73,65
+held out,12004,64,close scratch,0,tracked,0,74,64
+held out,12004,64,close scratch,1,tracked,0,73,65
+held out,12004,64,glare,0,tracked,1,73,66
+held out,12004,64,glare,1,tracked,1,73,66
+held out,12004,64,reflection,0,tracked,0,73,65
+held out,12004,64,reflection,1,tracked,0,73,65
+held out,12004,64,haze,0,tracked,6,70,74
+held out,12004,64,haze,1,tracked,6,70,74
+held out,12004,64,blank,0,tracked,0,73,65
+held out,12004,64,blank,1,tracked,0,73,65
+held out,12005,21,clean,0,tracked,6,27,74
+held out,12005,21,clean,1,tracked,6,27,74
+held out,12005,21,small scratch,0,tracked,6,27,74
+held out,12005,21,small scratch,1,tracked,0,30,65
+held out,12005,21,close scratch,0,tracked,0,31,64
+held out,12005,21,close scratch,1,tracked,0,30,65
+held out,12005,21,glare,0,tracked,1,30,66
+held out,12005,21,glare,1,tracked,1,30,66
+held out,12005,21,reflection,0,tracked,0,30,65
+held out,12005,21,reflection,1,tracked,0,30,65
+held out,12005,21,haze,0,tracked,6,27,74
+held out,12005,21,haze,1,tracked,6,27,74
+held out,12005,21,blank,0,tracked,0,30,65
+held out,12005,21,blank,1,tracked,0,30,65
+held out,12006,66,clean,0,tracked,6,72,74
+held out,12006,66,clean,1,tracked,6,72,74
+held out,12006,66,small scratch,0,tracked,6,72,74
+held out,12006,66,small scratch,1,tracked,0,75,65
+held out,12006,66,close scratch,0,tracked,0,75,65
+held out,12006,66,close scratch,1,tracked,0,75,65
+held out,12006,66,glare,0,tracked,1,75,66
+held out,12006,66,glare,1,tracked,1,75,66
+held out,12006,66,reflection,0,tracked,0,75,65
+held out,12006,66,reflection,1,tracked,0,75,65
+held out,12006,66,haze,0,tracked,6,72,74
+held out,12006,66,haze,1,tracked,6,72,74
+held out,12006,66,blank,0,tracked,0,75,65
+held out,12006,66,blank,1,tracked,0,75,65
+held out,12007,18,clean,0,tracked,6,24,74
+held out,12007,18,clean,1,tracked,6,24,74
+held out,12007,18,small scratch,0,tracked,6,24,74
+held out,12007,18,small scratch,1,tracked,0,27,65
+held out,12007,18,close scratch,0,tracked,0,27,65
+held out,12007,18,close scratch,1,tracked,0,27,65
+held out,12007,18,glare,0,tracked,0,25,67
+held out,12007,18,glare,1,tracked,0,25,67
+held out,12007,18,reflection,0,tracked,0,27,65
+held out,12007,18,reflection,1,tracked,0,27,65
+held out,12007,18,haze,0,tracked,6,24,74
+held out,12007,18,haze,1,tracked,6,24,74
+held out,12007,18,blank,0,tracked,0,27,65
+held out,12007,18,blank,1,tracked,0,27,65
+held out,12008,65,clean,0,tracked,6,71,74
+held out,12008,65,clean,1,tracked,6,71,74
+held out,12008,65,small scratch,0,tracked,6,71,74
+held out,12008,65,small scratch,1,tracked,0,74,65
+held out,12008,65,close scratch,0,tracked,0,75,64
+held out,12008,65,close scratch,1,tracked,0,74,65
+held out,12008,65,glare,0,tracked,4,74,69
+held out,12008,65,glare,1,tracked,4,74,69
+held out,12008,65,reflection,0,tracked,0,74,65
+held out,12008,65,reflection,1,tracked,0,74,65
+held out,12008,65,haze,0,tracked,6,71,74
+held out,12008,65,haze,1,tracked,6,71,74
+held out,12008,65,blank,0,tracked,0,74,65
+held out,12008,65,blank,1,tracked,0,74,65
+held out,12009,21,clean,0,tracked,6,27,74
+held out,12009,21,clean,1,tracked,6,27,74
+held out,12009,21,small scratch,0,tracked,6,27,74
+held out,12009,21,small scratch,1,tracked,0,30,65
+held out,12009,21,close scratch,0,tracked,0,31,64
+held out,12009,21,close scratch,1,tracked,0,30,65
+held out,12009,21,glare,0,tracked,2,30,67
+held out,12009,21,glare,1,tracked,2,30,67
+held out,12009,21,reflection,0,tracked,0,30,65
+held out,12009,21,reflection,1,tracked,0,30,65
+held out,12009,21,haze,0,tracked,6,27,74
+held out,12009,21,haze,1,tracked,6,27,74
+held out,12009,21,blank,0,tracked,0,30,65
+held out,12009,21,blank,1,tracked,0,30,65
+held out,12010,76,clean,0,tracked,6,82,74
+held out,12010,76,clean,1,tracked,6,82,74
+held out,12010,76,small scratch,0,tracked,6,,65
+held out,12010,76,small scratch,1,tracked,0,85,65
+held out,12010,76,close scratch,0,tracked,0,85,65
+held out,12010,76,close scratch,1,tracked,0,85,65
+held out,12010,76,glare,0,tracked,0,85,65
+held out,12010,76,glare,1,tracked,0,85,65
+held out,12010,76,reflection,0,tracked,0,85,65
+held out,12010,76,reflection,1,tracked,0,85,65
+held out,12010,76,haze,0,tracked,6,82,74
+held out,12010,76,haze,1,tracked,6,82,74
+held out,12010,76,blank,0,tracked,0,85,65
+held out,12010,76,blank,1,tracked,0,85,65
+held out,12011,27,clean,0,tracked,6,33,74
+held out,12011,27,clean,1,tracked,6,33,74
+held out,12011,27,small scratch,0,tracked,2,33,70
+held out,12011,27,small scratch,1,tracked,0,36,65
+held out,12011,27,close scratch,0,tracked,0,36,65
+held out,12011,27,close scratch,1,tracked,0,36,65
+held out,12011,27,glare,0,tracked,0,36,65
+held out,12011,27,glare,1,tracked,0,36,65
+held out,12011,27,reflection,0,tracked,0,36,65
+held out,12011,27,reflection,1,tracked,0,36,65
+held out,12011,27,haze,0,tracked,6,33,74
+held out,12011,27,haze,1,tracked,6,33,74
+held out,12011,27,blank,0,tracked,0,36,65
+held out,12011,27,blank,1,tracked,0,36,65
+held out,12012,72,clean,0,tracked,6,78,74
+held out,12012,72,clean,1,tracked,6,78,74
+held out,12012,72,small scratch,0,tracked,6,78,74
+held out,12012,72,small scratch,1,tracked,0,81,65
+held out,12012,72,close scratch,0,tracked,0,81,65
+held out,12012,72,close scratch,1,tracked,0,81,65
+held out,12012,72,glare,0,tracked,0,81,65
+held out,12012,72,glare,1,tracked,0,81,65
+held out,12012,72,reflection,0,tracked,0,81,65
+held out,12012,72,reflection,1,tracked,0,81,65
+held out,12012,72,haze,0,tracked,6,78,74
+held out,12012,72,haze,1,tracked,6,78,74
+held out,12012,72,blank,0,tracked,0,81,65
+held out,12012,72,blank,1,tracked,0,81,65
+held out,12013,23,clean,0,tracked,6,29,74
+held out,12013,23,clean,1,tracked,6,29,74
+held out,12013,23,small scratch,0,tracked,6,29,74
+held out,12013,23,small scratch,1,tracked,0,32,65
+held out,12013,23,close scratch,0,tracked,0,32,65
+held out,12013,23,close scratch,1,tracked,0,32,65
+held out,12013,23,glare,0,tracked,2,32,67
+held out,12013,23,glare,1,tracked,2,32,67
+held out,12013,23,reflection,0,tracked,0,32,65
+held out,12013,23,reflection,1,tracked,0,32,65
+held out,12013,23,haze,0,tracked,6,29,74
+held out,12013,23,haze,1,tracked,6,29,74
+held out,12013,23,blank,0,tracked,0,32,65
+held out,12013,23,blank,1,tracked,0,32,65
+held out,12014,73,clean,0,tracked,6,79,74
+held out,12014,73,clean,1,tracked,6,79,74
+held out,12014,73,small scratch,0,tracked,6,79,74
+held out,12014,73,small scratch,1,tracked,0,82,65
+held out,12014,73,close scratch,0,tracked,0,82,65
+held out,12014,73,close scratch,1,tracked,0,82,65
+held out,12014,73,glare,0,tracked,0,82,65
+held out,12014,73,glare,1,tracked,0,82,65
+held out,12014,73,reflection,0,tracked,0,82,65
+held out,12014,73,reflection,1,tracked,0,82,65
+held out,12014,73,haze,0,tracked,6,79,74
+held out,12014,73,haze,1,tracked,6,79,74
+held out,12014,73,blank,0,tracked,0,82,65
+held out,12014,73,blank,1,tracked,0,82,65
+held out,12015,22,clean,0,tracked,6,28,74
+held out,12015,22,clean,1,tracked,6,28,74
+held out,12015,22,small scratch,0,tracked,6,28,74
+held out,12015,22,small scratch,1,tracked,0,31,65
+held out,12015,22,close scratch,0,tracked,0,31,65
+held out,12015,22,close scratch,1,tracked,0,31,65
+held out,12015,22,glare,0,tracked,0,31,65
+held out,12015,22,glare,1,tracked,0,31,65
+held out,12015,22,reflection,0,tracked,0,31,65
+held out,12015,22,reflection,1,tracked,0,31,65
+held out,12015,22,haze,0,tracked,6,28,74
+held out,12015,22,haze,1,tracked,6,28,74
+held out,12015,22,blank,0,tracked,0,31,65
+held out,12015,22,blank,1,tracked,0,31,65
+held out,12016,70,clean,0,tracked,6,76,74
+held out,12016,70,clean,1,tracked,6,76,74
+held out,12016,70,small scratch,0,tracked,6,76,74
+held out,12016,70,small scratch,1,tracked,0,79,65
+held out,12016,70,close scratch,0,tracked,0,79,65
+held out,12016,70,close scratch,1,tracked,0,79,65
+held out,12016,70,glare,0,tracked,0,79,65
+held out,12016,70,glare,1,tracked,0,79,65
+held out,12016,70,reflection,0,tracked,0,79,65
+held out,12016,70,reflection,1,tracked,0,79,65
+held out,12016,70,haze,0,tracked,6,76,74
+held out,12016,70,haze,1,tracked,6,76,74
+held out,12016,70,blank,0,tracked,0,79,65
+held out,12016,70,blank,1,tracked,0,79,65
+held out,12017,26,clean,0,tracked,6,32,74
+held out,12017,26,clean,1,tracked,6,32,74
+held out,12017,26,small scratch,0,tracked,6,32,74
+held out,12017,26,small scratch,1,tracked,0,35,65
+held out,12017,26,close scratch,0,tracked,0,35,65
+held out,12017,26,close scratch,1,tracked,0,35,65
+held out,12017,26,glare,0,tracked,0,35,65
+held out,12017,26,glare,1,tracked,0,35,65
+held out,12017,26,reflection,0,tracked,0,35,65
+held out,12017,26,reflection,1,tracked,0,35,65
+held out,12017,26,haze,0,tracked,6,32,74
+held out,12017,26,haze,1,tracked,6,32,74
+held out,12017,26,blank,0,tracked,0,35,65
+held out,12017,26,blank,1,tracked,0,35,65
+held out,12018,70,clean,0,tracked,6,76,74
+held out,12018,70,clean,1,tracked,6,76,74
+held out,12018,70,small scratch,0,tracked,6,76,74
+held out,12018,70,small scratch,1,tracked,0,79,65
+held out,12018,70,close scratch,0,tracked,0,79,65
+held out,12018,70,close scratch,1,tracked,0,79,65
+held out,12018,70,glare,0,tracked,0,79,65
+held out,12018,70,glare,1,tracked,0,79,65
+held out,12018,70,reflection,0,tracked,0,79,65
+held out,12018,70,reflection,1,tracked,0,79,65
+held out,12018,70,haze,0,tracked,6,76,74
+held out,12018,70,haze,1,tracked,6,76,74
+held out,12018,70,blank,0,tracked,0,79,65
+held out,12018,70,blank,1,tracked,0,79,65
+held out,12019,16,clean,0,tracked,6,22,74
+held out,12019,16,clean,1,tracked,6,22,74
+held out,12019,16,small scratch,0,tracked,6,22,74
+held out,12019,16,small scratch,1,tracked,0,25,65
+held out,12019,16,close scratch,0,tracked,0,25,65
+held out,12019,16,close scratch,1,tracked,0,25,65
+held out,12019,16,glare,0,tracked,0,25,65
+held out,12019,16,glare,1,tracked,0,25,65
+held out,12019,16,reflection,0,tracked,0,25,65
+held out,12019,16,reflection,1,tracked,0,25,65
+held out,12019,16,haze,0,tracked,6,22,74
+held out,12019,16,haze,1,tracked,6,22,74
+held out,12019,16,blank,0,tracked,0,25,65
+held out,12019,16,blank,1,tracked,0,25,65
+held out,12020,72,clean,0,tracked,6,78,74
+held out,12020,72,clean,1,tracked,6,78,74
+held out,12020,72,small scratch,0,tracked,6,78,74
+held out,12020,72,small scratch,1,tracked,0,81,65
+held out,12020,72,close scratch,0,tracked,0,81,65
+held out,12020,72,close scratch,1,tracked,0,81,65
+held out,12020,72,glare,0,tracked,0,81,65
+held out,12020,72,glare,1,tracked,0,81,65
+held out,12020,72,reflection,0,tracked,0,81,65
+held out,12020,72,reflection,1,tracked,0,81,65
+held out,12020,72,haze,0,tracked,6,78,74
+held out,12020,72,haze,1,tracked,6,78,74
+held out,12020,72,blank,0,tracked,0,81,65
+held out,12020,72,blank,1,tracked,0,81,65
+held out,12021,20,clean,0,tracked,6,26,74
+held out,12021,20,clean,1,tracked,6,26,74
+held out,12021,20,small scratch,0,tracked,6,32,68
+held out,12021,20,small scratch,1,tracked,0,29,65
+held out,12021,20,close scratch,0,tracked,0,29,65
+held out,12021,20,close scratch,1,tracked,0,29,65
+held out,12021,20,glare,0,tracked,0,29,65
+held out,12021,20,glare,1,tracked,0,29,65
+held out,12021,20,reflection,0,tracked,0,29,65
+held out,12021,20,reflection,1,tracked,0,29,65
+held out,12021,20,haze,0,tracked,6,26,74
+held out,12021,20,haze,1,tracked,6,26,74
+held out,12021,20,blank,0,tracked,0,29,65
+held out,12021,20,blank,1,tracked,0,29,65
+held out,12022,64,clean,0,tracked,6,70,74
+held out,12022,64,clean,1,tracked,6,70,74
+held out,12022,64,small scratch,0,tracked,6,70,74
+held out,12022,64,small scratch,1,tracked,0,,47
+held out,12022,64,close scratch,0,tracked,0,73,65
+held out,12022,64,close scratch,1,tracked,0,73,65
+held out,12022,64,glare,0,tracked,3,71,70
+held out,12022,64,glare,1,tracked,3,71,70
+held out,12022,64,reflection,0,tracked,0,73,65
+held out,12022,64,reflection,1,tracked,0,73,65
+held out,12022,64,haze,0,tracked,6,70,74
+held out,12022,64,haze,1,tracked,6,70,74
+held out,12022,64,blank,0,tracked,0,73,65
+held out,12022,64,blank,1,tracked,0,73,65
+held out,12023,15,clean,0,tracked,6,21,74
+held out,12023,15,clean,1,tracked,6,21,74
+held out,12023,15,small scratch,0,tracked,6,21,74
+held out,12023,15,small scratch,1,tracked,0,24,65
+held out,12023,15,close scratch,0,tracked,0,24,65
+held out,12023,15,close scratch,1,tracked,0,24,65
+held out,12023,15,glare,0,tracked,0,24,65
+held out,12023,15,glare,1,tracked,0,24,65
+held out,12023,15,reflection,0,tracked,0,24,65
+held out,12023,15,reflection,1,tracked,0,24,65
+held out,12023,15,haze,0,tracked,6,21,74
+held out,12023,15,haze,1,tracked,6,21,74
+held out,12023,15,blank,0,tracked,0,24,65
+held out,12023,15,blank,1,tracked,0,24,65

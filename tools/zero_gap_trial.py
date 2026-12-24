@@ -106,7 +106,7 @@ def survey(seed):
     ]
 
 
-def bursts(seed, follow, events):
+def bursts(seed, follow, events, *, direction=1):
     rng = np.random.default_rng(seed + 10000 * int(follow))
     time, x, _ = drive()
     for i, k in enumerate(np.searchsorted(x, 83 + np.arange(95))):
@@ -118,7 +118,7 @@ def bursts(seed, follow, events):
         height = z - pz + rng.normal(0, 0.003, (5, len(GRID)))
         if visible(i) and event != "blank":
             shift = {"scratch": 0.09, "close scratch": 0.02, "small scratch": 0.008}.get(event, 0)
-            light -= 0.23 * dip(y - py + shift)
+            light -= 0.23 * dip(y - py + direction * shift)
             if event == "double":
                 light -= 0.22 * dip(y - py - 0.10)
             if event == "tack":

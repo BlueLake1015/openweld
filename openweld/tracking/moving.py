@@ -9,6 +9,8 @@ import numpy as np
 from .adaptive import Burst, Review
 from .datum import Datum, in_volume
 from .metric import GRID
+from .paired import SCHEMA as PAIRED
+from .paired import Pairing
 from .recorder import fit_axis
 from .registration import AXES, bracket
 from .shadow import natural
@@ -16,7 +18,7 @@ from .shadow import natural
 SCHEMA = "openweld.moving.v1"
 FULL_FIELD = "openweld.moving.250hz.v1"
 WITNESSED = "openweld.moving.250hz.witnessed.v1"
-PERIODS = {SCHEMA: 2, FULL_FIELD: 4, WITNESSED: 4}
+PERIODS = {SCHEMA: 2, FULL_FIELD: 4, WITNESSED: 4, PAIRED: 4}
 
 
 class MovingReview:
@@ -35,17 +37,19 @@ class MovingReview:
         self.axes = [fit_axis(**survey["gauges"][a]) for a in AXES]
         if any(abs(abs(a.mm_per_count) - 0.001) > 0.000005 for a in self.axes):
             raise ValueError("unsupported resolution")
-        if ("datum" in header) != (header["schema"] == WITNESSED):
+        if ("datum" in header) != (header["schema"] in (WITNESSED, PAIRED)):
             raise ValueError("datum schema mismatch")
         self.datum = (
             Datum(header["datum"], survey, self.axes, follow=reference is not None)
             if "datum" in header
             else None
         )
+        self.pairing = Pairing(header) if header["schema"] == PAIRED else None
         if reference is not None:
             reference.finish()
             if (
-                reference.period_ms != self.period_ms
+                bool(self.pairing) != bool(reference.pairing)
+                or reference.period_ms != self.period_ms
                 or reference.run_id == self.run_id
                 or self.serial != reference.serial
                 or self.axes != reference.axes
@@ -59,7 +63,13 @@ class MovingReview:
                 )
             ):
                 raise ValueError("incompatible reference")
-        self.review = Review(reference.review if reference else None)
+        joint = header.get("joint")
+        if self.pairing:
+            if joint not in ("groove", "lap", "fillet", "corner"):
+                raise ValueError("invalid paired joint")
+        elif "joint" in header:
+            raise ValueError("unexpected joint field")
+        self.review = Review(reference.review if reference else None, kind=joint or "groove")
         self.counter = natural(survey["first_exposure_id"])
         self.sequence = None
         self.failed = False
@@ -73,6 +83,12 @@ class MovingReview:
         frames = row["frames"]
         if natural(row["station"]) != i or not isinstance(frames, list) or len(frames) != 5:
             raise ValueError("incomplete or misplaced burst")
+        receipts = row.get("receipts")
+        if self.pairing:
+            if not isinstance(receipts, list) or len(receipts) != 5:
+                raise ValueError("missing exposure receipts")
+        elif "receipts" in row:
+            raise ValueError("unexpected exposure receipts")
         first = natural(frames[0]["capture_ns"])
         if not 0 <= ready - first <= 100_000_000:
             raise ValueError("burst latency")
@@ -86,7 +102,7 @@ class MovingReview:
                 or frame["clock"] != self.clock
                 or frame["run_id"] != self.run_id
                 or frame["valid"] is not True
-                or t != first + j * self.period_ms * 1_000_000
+                or (not self.pairing and t != first + j * self.period_ms * 1_000_000)
             ):
                 raise ValueError("exposure identity or cadence")
             before, after = frame["before"], frame["after"]
@@ -113,6 +129,8 @@ class MovingReview:
                 or any(type(v) != int or abs(v) > 32767 for v in raw)
             ):
                 raise ValueError("invalid height payload")
+            if self.pairing:
+                self.pairing.verify(frame, receipts[j])
             profiles.append(None if raw is None else np.asarray(raw) * 0.001)
         x, y1, y2, z = positions[0]
         y = (y1 + y2) / 2
@@ -128,6 +146,8 @@ class MovingReview:
         result = self.review.finish()
         if self.datum:
             result["datum"] = self.datum.report()
+        if self.pairing:
+            result["timing"] = self.pairing.report()
         return result
 
 

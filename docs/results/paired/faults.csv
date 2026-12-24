@@ -1,0 +1,19 @@
+case,big_endian,bursts,rejection,fault
+wrong profile,0,74,optical receipt mismatch,3
+wrong profile,1,74,optical receipt mismatch,3
+lost receipt,0,74,missing exposure receipts,3
+lost receipt,1,74,missing exposure receipts,3
+encoder,0,74,encoder latch mismatch,3
+encoder,1,74,encoder latch mismatch,3
+tag wrap,0,74,optical receipt mismatch,3
+tag wrap,1,74,optical receipt mismatch,3
+time,0,74,optical receipt mismatch,3
+time,1,74,optical receipt mismatch,3
+stale pair,0,74,clock correlation,3
+stale pair,1,74,clock correlation,3
+wrong run,0,74,optical receipt mismatch,3
+wrong run,1,74,optical receipt mismatch,3
+request,0,74,trigger residual,3
+request,1,74,trigger residual,3
+glare,0,74,insufficient returns,3
+glare,1,74,insufficient returns,3

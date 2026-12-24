@@ -428,6 +428,70 @@ static int scheduled(void) {
 }
 #endif
 
+// One row per 1 ms motion interval. Source times are independent of signed
+// endpoint counts. Every half-count crossing produces a quadrature transition.
+#ifdef OW_FULL_FIELD
+static unsigned crossing(unsigned n, unsigned count) {
+    if (n>=count) return 5000;
+    return ((2*n+1)*2500+count-1)/count;
+}
+
+static int trajectory(void) {
+    bench v={0};
+    int32_t pos[4]={0};
+    const unsigned origin=20;
+    unsigned ms,tag=0;
+    if (scanf("%u",&ms)!=1 || !ms || ms>=40000) return 2;
+    sample(&v,0,EDGE_VALID,true);
+    sample(&v,origin,signals(tag,pos),true);
+    for (unsigned k=0;k<ms;k++) {
+        unsigned shot,id,base=origin+k*5000;
+        int goal[4],direction[4];
+        unsigned count[4],used[4]={0};
+        if (scanf("%u%u%d%d%d%d",&shot,&id,goal,goal+1,goal+2,goal+3)!=6 ||
+            (shot && (shot<2400 || shot>2600)) || id>=32 || (!shot && id)) return 2;
+        for (unsigned j=0;j<4;j++) {
+            if (goal[j]<-200000 || goal[j]>200000) return 2;
+            direction[j]=goal[j]<pos[j]?-1:1;
+            count[j]=abs(goal[j]-pos[j]);
+            if (count[j]>27) return 2;
+        }
+        if (shot) {
+            tag=id;
+            sample(&v,base+1,signals(tag,pos),true);
+        }
+        unsigned action=shot?shot:5000;
+        bool high=false;
+        for (;;) {
+            unsigned next=action;
+            for (unsigned j=0;j<4;j++) {
+                unsigned t=crossing(used[j],count[j]);
+                if (t<next) next=t;
+            }
+            if (next==5000) break;
+            for (unsigned j=0;j<4;j++) if (crossing(used[j],count[j])==next) {
+                pos[j]+=direction[j];
+                used[j]++;
+            }
+            if (next==action) {
+                high=!high;
+                action=high?shot+250:5000;
+            }
+            sample(&v,base+next,signals(tag,pos)|(high?EDGE_SHOT:0),true);
+            if (v.log.state>E_DONE) {
+                edge_output(&v.log);
+                return 0;
+            }
+        }
+    }
+    char extra;
+    if (scanf(" %c",&extra)==1) return 2;
+    sample(&v,origin+ms*5000,signals(tag,pos)&~EDGE_WINDOW,true);
+    edge_output(&v.log);
+    return 0;
+}
+#endif
+
 static void transport(void) {
     edge_log s={0};
     assert(!pending(&s,1,0) && s.state==E_BOOT); // incomplete DMA pair
@@ -447,6 +511,7 @@ static void transport(void) {
 int main(int argc, char **argv) {
     if (argc!=2) return 2;
 #ifdef OW_FULL_FIELD
+    if (!strcmp(argv[1],"trajectory")) return trajectory();
     if (!strcmp(argv[1],"scheduled")) return scheduled();
 #endif
     if (!strcmp(argv[1],"sweep")) sweep();

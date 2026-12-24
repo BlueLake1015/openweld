@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batch 29** · [Paired tracking dashboard](docs/results/paired/review.html) · [Method and limits](docs/build/30-paired.md) · [Motion errors](docs/results/paired/motion.csv) · [Joint comparison](docs/results/paired/joints.csv)
+
+All 950 simulated optical exposures matched the passive recorder replay. Four joint shapes completed the tracking study. Accelerating workpiece drift and false optical features remain unresolved. The orientation preview has no rotary motion output.
+
 **Arc One · Batch 28** · [Clearance dashboard](docs/results/clearance/review.html) · [Method and limits](docs/build/29-clearance.md) · [Route comparisons](docs/results/clearance/cases.csv) · [M92 geometry checks](cad/arc_one/m92/)
 
 The simulated multipass planner removed the original high-buildup interference in both replays. The revised nominal gap is 0.700 mm. Changes to clamp placement or actual buildup can still cause interference. Sixty-four donor pairs and physical validation remain open.

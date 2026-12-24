@@ -1,0 +1,15 @@
+{
+  "simulation_only": true,
+  "machine_release": false,
+  "scan": {
+    "pairs": 475,
+    "min_gap_ticks": 9,
+    "peak_repeat_error_ticks": 15
+  },
+  "follow": {
+    "pairs": 475,
+    "min_gap_ticks": 9,
+    "peak_repeat_error_ticks": 15
+  },
+  "reviewed_stations": 80
+}

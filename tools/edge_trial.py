@@ -18,7 +18,7 @@ OUT = ROOT / "docs/results/encoder"
 FIRMWARE = ROOT / "firmware/latch"
 
 
-def build(exe, *, full_field=False):
+def build(exe, *, full_field=False, watch=False):
     source_hash = hashlib.sha256((FIRMWARE / "changes.pio").read_bytes()).hexdigest()
     if f"// SHA256 {source_hash}\n" not in (FIRMWARE / "changes_program.h").read_text():
         raise ValueError("stale PIO program")
@@ -31,6 +31,7 @@ def build(exe, *, full_field=False):
             "-O2",
             "-std=c11",
             *(["-DOW_FULL_FIELD"] if full_field else []),
+            *(["-DOW_WATCH"] if watch else []),
             FIRMWARE / "edge_trial.c",
             "-o",
             exe,

@@ -1,0 +1,12 @@
+checked,study_part,source_status,alternative_for_review,remaining_check,reference,release
+2026-12-24,ISO1430DWR,active,ISO1430DW,Confirm packaging and revision and bench isolation constraints,https://www.ti.com/product/ISO1430/part-details/ISO1430DWR,HOLD
+2026-12-24,THVD1450DR,active,THVD1450D,Confirm packaging and direction startup bias,https://www.ti.com/product/THVD1450/part-details/THVD1450DR,HOLD
+2026-12-24,TLV1701AIDBVR,active,TLV1701AIDBVT,Check quantity and DBV pin mapping,https://www.ti.com/lit/ds/symlink/tlv1701.pdf,HOLD
+2026-12-24,AO3401A,full production,,Verify SOT23 pinout and load conditions,https://www.aosmd.com/products/mosfets/p-channel-mosfets-8v-60v/ao3401a,HOLD
+2026-12-24,CL21B104KBCNNNC,mass production,CL21B104KBCNNND,Recheck reel type and effective capacitance,https://product.samsungsem.com/mlcc/CL21B104KBCNNN.do,HOLD
+2026-12-24,RC0805FR-0733RL,specification only,ERJ6ENF33R0V,Review power and pulse stress,https://yageogroup.com/component-documentation/download/specsheet/RC0805FR-0733RL,HOLD
+2026-12-24,ERJ6ENF33R0V,catalog only,,Recheck approved source and dimensions,https://industrial.panasonic.com/tw/products/pt/general-purpose-chip-resistors/models/ERJ6ENF33R0V,HOLD
+2026-12-24,TSW-102-07-G-S,family reference,,Confirm each pin count and final bore tolerance and mating connector,https://www.samtec.com/products/tsw-102-07-g-s,HOLD
+2026-12-24,SSQ-120-03-S-S,catalog only,,Verify long tail clearance and Pico header stack,https://www.samtec.com/products/ssq-120-03-s-s,HOLD
+2026-12-24,UNO-2484G-7531AE,end of life,UNO-2484G-7531BE,Check NIC timing and storage and adapter 96PSA-A150W24T2-4,https://advdownload.advantech.com/productfile/PIS/UNO-2484G/file/UNO-2484G-V1_DS%28072425%2920250724202620.pdf#page=3,HOLD
+2026-12-24,6ES7214-1AG40-0XB0,phase-out study,6ES7214-1AH50-0XB0,Review analog options and TIA migration,https://sieportal.siemens.com/en-se/products-services/detail/6ES72141AG400XB0,HOLD

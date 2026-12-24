@@ -1,0 +1,4 @@
+cpu,analog_option,channels,spare_width_mm,spare_height_mm,spare_depth_mm,added_5V_bus_mA,added_24V_mA,added_24V_W,module_loss_W,release
+6ES7214-1AH50-0XB0,none,0,140.0,10.0,65.0,0,0,0.0,0,HOLD
+6ES7214-1AH50-0XB0,6ES7231-4HD50-0XB0,4,140.0,10.0,65.0,28,30,0.72,1.4,HOLD
+6ES7214-1AH50-0XB0,6ES7231-4HF50-0XB0,8,110.0,10.0,65.0,75,45,1.08,2.5,HOLD

@@ -1,0 +1,13 @@
+* OpenWeld OW-RX4 + OW-LAT passive instrument study only
+* SPDX-License-Identifier: CERN-OHL-S-2.0
+* Ideal 3.3 V driver and assumed lumped capacitive load.
+* Compare 70% rise and 30% fall delay against a 200 ns sampler period.
+.param rlat=1000 cload=100p
+Vtest source 0 PULSE(0 3.3 1u 0.1n 0.1n 4u 8u)
+Rrx source cable 33
+Rlat cable input {rlat}
+Cload input 0 {cload}
+.tran 0.5n 9u
+.measure tran rising trig v(source) val=1.65 rise=1 targ v(input) val=2.31 rise=1
+.measure tran falling trig v(source) val=1.65 fall=1 targ v(input) val=0.99 fall=1
+.end

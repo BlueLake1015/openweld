@@ -10,6 +10,24 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from tools.pilot_cabinet import ROOT
 
 
+def verify(destination, rev, files):
+    """Check exact membership, revision, archive content and the manifest against this checkout."""
+    with ZipFile(destination) as z:
+        names = ["openweld/" + f for f in sorted(files)]
+        if z.namelist() != [*names, "openweld/REVISION.txt", "openweld/TRACKED.sha256"]:
+            raise ValueError("unexpected source inventory")
+        if z.read("openweld/REVISION.txt").decode() != rev + "\n":
+            raise ValueError("revision mismatch")
+        expected = []
+        for path in sorted(files):
+            data = z.read("openweld/" + path)
+            if data != (ROOT / path).read_bytes():
+                raise ValueError("source changed during export")
+            expected.append(f"{hashlib.sha256(data).hexdigest()}  {path}\n")
+        if z.read("openweld/TRACKED.sha256").decode() != "".join(expected):
+            raise ValueError("source manifest mismatch")
+
+
 def build(destination):
     tracks = (
         subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().rstrip("\0").split("\0")
@@ -27,6 +45,7 @@ def build(destination):
             z.writestr("openweld/" + name, data)
         z.writestr("openweld/REVISION.txt", rev + "\n")
         z.writestr("openweld/TRACKED.sha256", "".join(sums))
+    verify(destination, rev, files)
     return rev, len(files)
 
 

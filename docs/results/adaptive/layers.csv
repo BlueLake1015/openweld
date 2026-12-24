@@ -1,0 +1,21 @@
+mode,shape,method,max_prediction_error_mm,checked_gap_mm,result
+offline,level,fixed,0.0,0.7,model only
+offline,level,survey,0.04298,0.6865005,model only
+offline,growing,fixed,0.53978,0.1602247,shortfall
+offline,growing,survey,0.17993,0.6295853,model only
+offline,falling,fixed,0.44981,0.7,model only
+offline,falling,survey,0.14994,0.6864538,model only
+offline,unexpected,fixed,1.38942,-0.6894216,shortfall
+offline,unexpected,survey,0.92071,-0.198207,shortfall
+offline,spike,fixed,0.53978,0.1602247,shortfall
+offline,spike,survey,,,isolated crown
+online,level,fixed,0.0,0.7,model only
+online,level,survey,0.04298,0.6865005,model only
+online,growing,fixed,0.53978,0.1602247,shortfall
+online,growing,survey,0.17993,0.6295853,model only
+online,falling,fixed,0.44981,0.7,model only
+online,falling,survey,0.14994,0.6864538,model only
+online,unexpected,fixed,1.38942,-0.6894216,shortfall
+online,unexpected,survey,0.92071,-0.198207,shortfall
+online,spike,fixed,0.53978,0.1602247,shortfall
+online,spike,survey,,,isolated crown

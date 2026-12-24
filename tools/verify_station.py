@@ -297,6 +297,27 @@ def verify(full=False):
             ):
                 raise ValueError("endurance regression")
             checks.append("endurance.json")
+            run(
+                "production",
+                [
+                    "post.csv",
+                    "thermal.csv",
+                    "fasteners.csv",
+                    "components.csv",
+                    "materials.csv",
+                    "watch.csv",
+                    "signal.csv",
+                ],
+                OUT.parent / "production",
+            )
+            run("adaptive_trial", ["motion.csv", "rotary.csv", "layers.csv"], OUT.parent / "adaptive")
+            run("robust_trial", ["exposures.csv", "gain.csv"], OUT.parent / "adaptive")
+            run(
+                "sourcing",
+                ["requests.csv", "drives.csv", "replacement.csv", "status.json", "curve.csv"],
+                OUT.parent / "sourcing",
+            )
+            run("production_page", ["review.html"], OUT.parent / "production")
             execute(sys.executable, "-m", "pytest")
         else:
             execute(
@@ -323,6 +344,9 @@ def verify(full=False):
                 "tests/test_zero_gap.py",
                 "tests/test_clearance.py",
                 "tests/test_paired.py",
+                "tests/test_production.py",
+                "tests/test_adaptive.py",
+                "tests/test_sourcing.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

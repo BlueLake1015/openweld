@@ -1,0 +1,111 @@
+scope,id,study_part,quantity,historical_each_EUR,historical_extended_EUR,release
+cell,GAN1,6e87e99,1,,,HOLD
+cell,IPC1,UNO-2484G-7531AE,1,,,HOLD
+cell,CNC1,7I95T,1,318.49,318.49,HOLD
+cell,D1-D4,EM542S,4,46.00,184.00,HOLD
+bench,BUF1-4,OW-PD2 A,4,,,HOLD
+cell,ENC1-4,QUANTiC digital resolution X termination D,4,,,HOLD
+cell,LS1-4,D2VW-01L2-2M-AQ,4,,,HOLD
+cell,PS1,iWave 300i DC automated,1,,,HOLD
+cell,IF1,RI FB PRO/i + RI MOD/i CC ProfiNet,1,,,HOLD
+cell,PLC1,6ES7214-1AG40-0XB0,1,399.35,399.35,HOLD
+cell,T1,TTB 450i W R straight study,1,,,HOLD
+cell,CB1,CrashBox/i TIG/PAP,1,,,HOLD
+cell,GAS1,Unspecified,1,,,HOLD
+cell,S1,LLT3000-25/BL,1,,,HOLD
+cell,SYNC1,Exposure ID source,1,,,HOLD
+cell,SR1,772100,1,1260.50,1260.50,HOLD
+cell,SAFE1,Unspecified,1,,,HOLD
+cell,ZB1,Unspecified,1,,,HOLD
+cell,EX1,Unspecified,1,,,HOLD
+cell,CAB1,CAB2 layout in CAB1 shell,1,,,HOLD
+cell,AUX1,NDR-120-24,1,21.09,21.09,HOLD
+cell,AUX2,HDR-30-5,1,13.40,13.40,HOLD
+cell,DRVPS,Unspecified,1,,,HOLD
+cell,ELEC1,Unspecified,1,,,HOLD
+mechanical,S03,S03,1,,,HOLD
+mechanical,S04,S04,1,,,HOLD
+mechanical,S05,S05,1,,,HOLD
+mechanical,S06,Unspecified,1,,,HOLD
+bench,G01,OW-G01,1,,,HOLD
+bench,FX1,FX-riser,1,,,HOLD
+bench,FB1-FB2,a90f2dd,2,,,HOLD
+bench,OW-RX4,Rev A,2,,,HOLD
+bench,OW-SUP,Rev A,1,,,HOLD
+bench,OW-ISO,Rev A,1,,,HOLD
+bench,MC1-MC2,SC0917,2,4.03,8.06,HOLD
+bench,FIX1,Unspecified,1,,,HOLD
+cell,SC-X,RTLC40 and FASTRACK,1,,,HOLD
+cell,SC-Y,RTLC40 and FASTRACK,2,,,HOLD
+cell,SC-Z,RTLC40 and FASTRACK,1,,,HOLD
+mechanical,E10,E10,4,,,HOLD
+cell,XT1-4,OW-FB4 boundary,4,,,HOLD
+cell,XT5,OW-FB4 boundary,1,,,HOLD
+mechanical,F10,F10 base only,1,,,HOLD
+mechanical,F11,F11,2,,,HOLD
+mechanical,F12,F12B modified deck,1,,,HOLD
+mechanical,F13,F13,2,,,HOLD
+mechanical,F14,F14,2,,,HOLD
+mechanical,F15,M8 x 80,4,,,HOLD
+mechanical,F16,M6 x 20,4,,,HOLD
+bench,CP1,AISI 304,2,,,HOLD
+alternative drive,M1-4,23HS22-2804S,4,,,HOLD
+alternative drive,M01,M01,12,,,HOLD
+alternative drive,M02,M5 candidate,12,,,HOLD
+bench,AUX3,4.85 V regulated test source,1,,,HOLD
+bench,OW-LAT,Rev A,1,,,HOLD
+bench,LAT-IO,Conditioner,1,,,HOLD
+bench,OW-EA4,Rev A,1,,,HOLD
+bench,OW-SIM,Rev A,1,,,HOLD
+bench,MC3,SC0917,1,4.03,4.03,HOLD
+bench,B20,B20,1,,,HOLD
+bench,B21,6 OD x 10,8,,,HOLD
+bench,B22,2.54 mm pitch,5,,,HOLD
+mechanical,S07,S07,1,,,HOLD
+cell,IPCPS,96PSA-A150W24T2,1,,,HOLD
+mechanical,T30,T30,1,,,HOLD
+mechanical,T31,T31,1,,,HOLD
+mechanical,T32,T32,1,,,HOLD
+mechanical,T33,T33,4,,,HOLD
+mechanical,T34,T34,4,,,HOLD
+mechanical,T35,T35,4,,,HOLD
+mechanical,T36,T36,4,,,HOLD
+mechanical,T37,T37,4,,,HOLD
+mechanical,T38,T38,1,,,HOLD
+mechanical,F17,F17C,2,,,HOLD
+mechanical,F18,stop fastener set,4,,,HOLD
+mechanical,G11,right cover,1,,,HOLD
+mechanical,G12,front leaf,2,,,HOLD
+mechanical,G13,leaf backing plate,8,,,HOLD
+mechanical,G14,G14 access kit,1,,,HOLD
+mechanical,C10,X carrier,1,,,HOLD
+mechanical,C11,carrier plates,2,,,HOLD
+mechanical,C12,C12 service kit,1,,,HOLD
+cell,XD,command positions,16,,,HOLD
+cell,XE,feedback positions,16,,,HOLD
+cell,XR,330 mm rail space,1,,,HOLD
+bench,OW-B22,Rev A detached inspection card,2,,,HOLD
+mechanical,C13,End pad,4,,,HOLD
+cell,XP,CAB3 branch boundaries,9,,,HOLD
+mechanical,G15,Jamb attachment set,1,,,HOLD
+bench detail only,,AO3401A,8,,,HOLD
+bench detail only,,CL21B104KBCNNNC,35,,,HOLD
+bench detail only,,ERJ-6ENF1002V,3,,,HOLD
+bench detail only,,ERJ-6ENF1502V,3,,,HOLD
+bench detail only,,ISO1430DWR,8,,,HOLD
+bench detail only,,RC0805FR-07100RL,4,,,HOLD
+bench detail only,,RC0805FR-071K8L,4,,,HOLD
+bench detail only,,RC0805FR-071KL,40,,,HOLD
+bench detail only,,RC0805FR-0733RL,8,,,HOLD
+bench detail only,,RC0805FR-0747KL,8,,,HOLD
+bench detail only,,RC0805FR-074K7L,12,,,HOLD
+bench detail only,,RC0805FR-07680RL,8,,,HOLD
+bench detail only,,SSQ-120-03-S-S,6,,,HOLD
+bench detail only,,THVD1450DR,8,,,HOLD
+bench detail only,,TLV1701AIDBVR,4,,,HOLD
+bench detail only,,TSW-102-07-G-S,37,,,HOLD
+bench detail only,,TSW-103-07-G-S,28,,,HOLD
+bench detail only,,TSW-104-07-G-S,1,,,HOLD
+bench detail only,,TSW-105-07-G-S,19,,,HOLD
+bench detail only,,TSW-106-07-G-S,1,,,HOLD
+bench detail only,,TSW-107-07-G-S,1,,,HOLD

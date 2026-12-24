@@ -1,0 +1,385 @@
+seed,change_at,jitter_ticks,shots,last_tick,planner,recorder,peak_words,minimum_ticks,result
+0,288,9,289,71320009,clock,count,0,7,withheld
+1,69,-2,475,117589976,complete,done,2,7,review
+2,354,0,475,117589998,complete,done,2,7,review
+3,18,1,475,117590000,complete,done,2,7,review
+4,467,0,475,117590001,complete,done,2,7,review
+5,255,2,475,117590001,complete,done,2,7,review
+6,353,2,475,117590016,complete,done,2,7,review
+7,78,1,475,117589989,complete,done,2,7,review
+8,434,-2,475,117590006,complete,done,2,7,review
+9,435,-1,475,117590005,complete,done,2,7,review
+10,43,-2,475,117590008,complete,done,2,6,close edge
+11,369,-2,475,117589993,complete,done,2,7,review
+12,41,9,42,10030009,clock,count,0,10,withheld
+13,363,0,475,117589999,complete,done,2,7,review
+14,465,0,475,117590001,complete,done,2,7,review
+15,438,2,475,117590000,complete,done,2,7,review
+16,141,2,475,117589979,complete,done,2,7,review
+17,336,2,475,117590001,complete,done,2,7,review
+18,95,1,475,117590005,complete,done,2,8,review
+19,297,0,475,117589983,complete,done,2,7,review
+20,471,2,475,117589998,complete,done,2,7,review
+21,430,1,475,117590002,complete,done,2,7,review
+22,19,1,475,117589988,complete,done,2,7,review
+23,56,-2,475,117590001,complete,done,2,7,review
+24,21,9,22,5030009,clock,count,0,8,withheld
+25,61,-2,475,117590002,complete,done,2,7,review
+26,335,0,475,117590031,complete,done,2,8,review
+27,170,1,475,117589996,complete,done,2,7,review
+28,422,2,475,117589999,complete,done,2,7,review
+29,376,0,475,117590000,complete,done,2,7,review
+30,99,-2,475,117590002,complete,done,2,7,review
+31,33,1,475,117590002,complete,done,2,7,review
+32,184,1,475,117590013,complete,done,2,7,review
+33,266,-1,475,117589999,complete,done,2,8,review
+34,415,1,475,117589991,complete,done,2,7,review
+35,137,-2,475,117590000,complete,done,2,6,close edge
+36,433,9,434,107570009,clock,count,0,7,withheld
+37,32,-1,475,117589999,complete,done,2,7,review
+38,393,2,475,117589999,complete,done,2,6,close edge
+39,145,1,475,117590000,complete,done,2,5,close edge
+40,348,-1,475,117589999,complete,done,2,7,review
+41,323,-1,475,117590002,complete,done,2,2,close edge
+42,122,-1,475,117590001,complete,done,2,6,close edge
+43,189,2,475,117590001,complete,done,2,7,review
+44,293,2,475,117590000,complete,done,2,7,review
+45,366,-1,475,117589998,complete,done,2,6,close edge
+46,238,0,475,117589991,complete,done,2,7,review
+47,160,1,475,117590000,complete,done,2,8,review
+48,198,9,199,48820009,clock,count,0,7,withheld
+49,199,0,475,117590001,complete,done,2,7,review
+50,407,0,475,117590014,complete,done,2,7,review
+51,245,-1,475,117590001,complete,done,2,7,review
+52,299,-1,475,117590010,complete,ambiguous,0,1,withheld
+53,116,-1,475,117590002,complete,done,2,7,review
+54,150,2,475,117589998,complete,done,2,7,review
+55,193,0,475,117590001,complete,done,2,7,review
+56,165,1,475,117590000,complete,done,2,7,review
+57,167,1,475,117589996,complete,done,2,7,review
+58,463,-2,475,117590005,complete,done,2,7,review
+59,213,0,475,117590002,complete,done,2,7,review
+60,401,9,402,100030009,clock,count,0,7,withheld
+61,327,1,475,117590003,complete,done,2,6,close edge
+62,398,-2,475,117589998,complete,done,2,7,review
+63,437,2,475,117590008,complete,done,2,6,close edge
+64,193,-2,475,117589997,complete,done,2,7,review
+65,428,1,475,117589993,complete,done,2,7,review
+66,240,1,475,117589983,complete,done,2,7,review
+67,65,-1,475,117590000,complete,done,2,7,review
+68,178,1,475,117590001,complete,done,2,7,review
+69,132,-1,475,117589989,complete,done,2,7,review
+70,301,-2,475,117590001,complete,done,2,7,review
+71,392,1,475,117589984,complete,done,2,7,review
+72,419,9,420,103840009,clock,count,0,7,withheld
+73,343,1,475,117589998,complete,done,2,7,review
+74,99,-2,475,117590000,complete,done,2,8,review
+75,358,0,475,117590006,complete,done,2,6,close edge
+76,336,-2,475,117590000,complete,done,2,7,review
+77,100,0,475,117589998,complete,done,2,7,review
+78,20,1,475,117590002,complete,done,2,7,review
+79,26,-1,475,117589999,complete,done,2,7,review
+80,217,-1,475,117590004,complete,done,2,7,review
+81,410,1,475,117589999,complete,done,2,8,review
+82,428,0,475,117590000,complete,done,2,7,review
+83,468,1,475,117589999,complete,done,2,7,review
+84,140,9,141,35010009,clock,count,0,8,withheld
+85,433,0,475,117590023,complete,done,2,6,close edge
+86,135,-1,475,117590001,complete,done,2,7,review
+87,128,-1,475,117589999,complete,done,2,7,review
+88,37,1,475,117590000,complete,done,2,7,review
+89,138,0,475,117590001,complete,done,2,7,review
+90,64,0,475,117590000,complete,done,2,6,close edge
+91,284,0,475,117590001,complete,done,2,7,review
+92,168,2,475,117589992,complete,done,2,7,review
+93,350,-2,475,117589996,complete,done,2,7,review
+94,47,-1,475,117589988,complete,done,2,7,review
+95,364,0,475,117589993,complete,done,2,8,review
+96,403,9,404,100070009,clock,count,0,8,withheld
+97,177,2,475,117590000,complete,done,2,7,review
+98,45,2,475,117589994,complete,done,2,6,close edge
+99,440,-1,475,117589991,complete,done,2,7,review
+100,406,2,475,117589998,complete,done,2,7,review
+101,73,-2,475,117589999,complete,done,2,7,review
+102,164,2,475,117590008,complete,done,2,7,review
+103,55,-2,475,117590001,complete,done,2,7,review
+104,412,1,475,117590001,complete,done,2,7,review
+105,225,0,475,117589998,complete,done,2,7,review
+106,386,2,475,117589989,complete,done,2,7,review
+107,189,-1,475,117590010,complete,done,2,8,review
+108,115,9,116,28760009,clock,count,0,7,withheld
+109,409,2,475,117590001,complete,done,2,7,review
+110,323,-1,475,117590022,complete,done,2,7,review
+111,452,1,475,117590001,complete,done,2,7,review
+112,340,-1,475,117589994,complete,done,2,5,close edge
+113,252,-2,475,117590010,complete,done,2,7,review
+114,94,2,475,117590002,complete,done,2,7,review
+115,91,-2,475,117590001,complete,done,2,7,review
+116,341,2,475,117589987,complete,done,2,7,review
+117,84,-1,475,117589998,complete,done,2,7,review
+118,379,-1,475,117590014,complete,done,2,7,review
+119,418,-2,475,117590001,complete,done,2,7,review
+120,439,9,440,108840004,clock,ambiguous,0,1,withheld
+121,84,-1,475,117589990,complete,done,2,7,review
+122,379,-2,475,117590001,complete,done,2,8,review
+123,150,1,475,117589988,complete,done,2,7,review
+124,319,-2,475,117589977,complete,done,2,7,review
+125,136,-1,475,117590001,complete,done,2,7,review
+126,38,1,475,117590013,complete,done,2,6,close edge
+127,385,1,475,117590000,complete,done,2,7,review
+128,401,2,475,117590008,complete,done,2,7,review
+129,292,0,475,117590001,complete,done,2,7,review
+130,471,-1,475,117589983,complete,done,2,7,review
+131,395,2,475,117590005,complete,done,2,7,review
+132,335,9,336,83760009,clock,count,0,7,withheld
+133,307,0,475,117589994,complete,done,2,7,review
+134,391,2,475,117589999,complete,done,2,7,review
+135,12,0,475,117590001,complete,done,2,6,close edge
+136,110,-1,475,117589998,complete,done,2,7,review
+137,421,0,475,117589996,complete,done,2,7,review
+138,220,-1,475,117590002,complete,done,2,7,review
+139,319,0,475,117590002,complete,done,2,7,review
+140,374,-1,475,117590002,complete,done,2,7,review
+141,159,0,475,117590000,complete,done,2,7,review
+142,283,-2,475,117590006,complete,done,2,6,close edge
+143,259,2,475,117590014,complete,done,2,7,review
+144,320,9,321,80010009,clock,count,0,6,withheld
+145,73,0,475,117589999,complete,done,2,8,review
+146,110,2,475,117590002,complete,done,2,7,review
+147,58,-2,475,117590000,complete,done,2,7,review
+148,184,0,475,117590005,complete,done,2,7,review
+149,439,-2,475,117589998,complete,done,2,7,review
+150,289,-2,475,117590006,complete,done,2,7,review
+151,183,-2,475,117589993,complete,done,2,7,review
+152,378,1,475,117590003,complete,done,2,7,review
+153,255,2,475,117589998,complete,done,2,7,review
+154,86,1,475,117589998,complete,done,2,7,review
+155,162,1,475,117590009,complete,done,2,6,close edge
+156,27,9,28,6300029,clock,count,0,6,withheld
+157,38,-1,475,117589990,complete,done,2,7,review
+158,327,0,475,117590013,complete,done,2,7,review
+159,426,1,475,117589992,complete,done,2,7,review
+160,459,0,475,117589998,complete,done,2,7,review
+161,448,2,475,117590002,complete,done,2,8,review
+162,299,1,475,117590001,complete,done,2,7,review
+163,165,2,475,117590002,complete,done,2,7,review
+164,32,0,475,117589993,complete,done,2,7,review
+165,214,-1,475,117590001,complete,done,2,7,review
+166,318,0,475,117590007,complete,done,2,7,review
+167,363,-1,475,117589999,complete,done,2,7,review
+168,436,9,437,108780009,clock,count,0,6,withheld
+169,249,-2,475,117589998,complete,done,2,7,review
+170,294,-1,475,117589998,complete,done,2,7,review
+171,459,1,475,117589995,complete,done,2,7,review
+172,155,-2,475,117590002,complete,done,2,7,review
+173,97,2,475,117589998,complete,done,2,7,review
+174,456,1,475,117589999,complete,done,2,7,review
+175,240,0,475,117589983,complete,done,2,7,review
+176,424,2,475,117590002,complete,done,2,7,review
+177,239,1,475,117589999,complete,done,2,7,review
+178,343,0,475,117589989,complete,done,2,7,review
+179,157,-2,475,117590012,complete,done,2,7,review
+180,464,9,465,115090009,clock,count,0,7,withheld
+181,331,1,475,117590007,complete,done,2,7,review
+182,91,1,475,117590005,complete,done,2,7,review
+183,251,1,475,117589998,complete,done,2,7,review
+184,360,2,475,117590004,complete,done,2,7,review
+185,322,1,475,117590019,complete,done,2,7,review
+186,18,1,475,117590001,complete,done,2,7,review
+187,406,-2,475,117589998,complete,done,2,7,review
+188,243,2,475,117589999,complete,done,2,7,review
+189,107,-1,475,117590010,complete,done,2,7,review
+190,465,1,475,117589969,complete,done,2,7,review
+191,432,1,475,117589998,complete,done,2,7,review
+192,155,9,156,38760011,clock,count,0,7,withheld
+193,392,1,475,117590002,complete,done,2,7,review
+194,131,-1,475,117590007,complete,done,2,7,review
+195,127,1,475,117589998,complete,done,2,7,review
+196,379,-1,475,117590008,complete,done,2,7,review
+197,394,2,475,117589999,complete,done,2,7,review
+198,412,-1,475,117589991,complete,done,2,7,review
+199,212,-2,475,117589999,complete,done,2,8,review
+200,401,0,475,117590001,complete,done,2,6,close edge
+201,20,2,475,117590001,complete,done,2,7,review
+202,25,-2,475,117590002,complete,done,2,7,review
+203,153,-1,475,117589998,complete,done,2,7,review
+204,79,9,80,18840009,clock,count,0,7,withheld
+205,140,2,475,117589986,complete,done,2,7,review
+206,23,-2,475,117590007,complete,done,2,7,review
+207,353,-2,475,117590015,complete,done,2,8,review
+208,377,0,475,117589990,complete,done,2,8,review
+209,457,-1,475,117590000,complete,done,2,7,review
+210,30,1,475,117590000,complete,done,2,7,review
+211,19,0,475,117589991,complete,done,2,7,review
+212,456,-2,475,117590000,complete,done,2,7,review
+213,120,1,475,117590004,complete,done,2,8,review
+214,33,1,475,117590002,complete,done,2,6,close edge
+215,354,1,475,117589999,complete,ambiguous,0,0,withheld
+216,155,9,156,38760016,clock,count,0,7,withheld
+217,142,-2,475,117590002,complete,done,2,7,review
+218,325,0,475,117590000,complete,done,2,7,review
+219,47,-2,475,117590001,complete,done,2,7,review
+220,88,-1,475,117590000,complete,done,2,7,review
+221,356,2,475,117589995,complete,done,2,7,review
+222,284,1,475,117590000,complete,done,2,7,review
+223,57,-1,475,117590001,complete,done,2,7,review
+224,51,-1,475,117589999,complete,done,2,7,review
+225,378,-1,475,117590003,complete,done,2,7,review
+226,25,-2,475,117590002,complete,done,2,7,review
+227,142,-1,475,117590002,complete,done,2,7,review
+228,285,9,286,71260009,clock,count,0,7,withheld
+229,422,-1,475,117590010,complete,done,2,7,review
+230,176,1,475,117589997,complete,done,2,7,review
+231,433,-2,475,117589998,complete,done,2,7,review
+232,229,0,475,117590001,complete,done,2,7,review
+233,168,-2,475,117590000,complete,done,2,7,review
+234,290,1,475,117589986,complete,done,2,7,review
+235,357,-1,475,117590002,complete,done,2,7,review
+236,138,-2,475,117590008,complete,done,2,7,review
+237,437,-1,475,117590006,complete,done,2,7,review
+238,125,-2,475,117589999,complete,done,2,7,review
+239,263,0,475,117590002,complete,done,2,7,review
+240,14,9,15,2590008,clock,count,0,11,withheld
+241,285,-1,475,117589998,complete,done,2,4,close edge
+242,266,1,475,117589996,complete,done,2,7,review
+243,190,-2,475,117589999,complete,done,2,6,close edge
+244,127,0,475,117590007,complete,done,2,7,review
+245,307,1,475,117590000,complete,done,2,6,close edge
+246,221,-1,475,117590008,complete,done,2,3,close edge
+247,387,-1,475,117589998,complete,done,2,6,close edge
+248,158,-2,475,117589998,complete,done,2,6,close edge
+249,231,-2,475,117590001,complete,done,2,8,review
+250,350,1,475,117590002,complete,done,2,7,review
+251,205,-1,475,117590000,complete,done,2,7,review
+252,178,9,179,43820009,clock,count,0,7,withheld
+253,240,0,475,117589998,complete,done,2,7,review
+254,329,2,475,117590012,complete,done,2,7,review
+255,471,1,475,117590000,complete,done,2,6,close edge
+256,390,1,475,117589998,complete,done,2,7,review
+257,409,-2,475,117589998,complete,done,2,7,review
+258,137,2,475,117590002,complete,done,2,7,review
+259,308,0,475,117589996,complete,done,2,7,review
+260,260,2,475,117590000,complete,done,2,7,review
+261,325,-1,475,117589999,complete,done,2,7,review
+262,47,0,475,117589985,complete,done,2,7,review
+263,402,2,475,117589999,complete,done,2,7,review
+264,250,9,251,62510009,clock,count,0,7,withheld
+265,458,2,475,117590000,complete,done,2,7,review
+266,251,0,475,117589991,complete,done,2,5,close edge
+267,124,-2,475,117590000,complete,done,2,7,review
+268,74,1,475,117589975,complete,done,2,6,close edge
+269,157,1,475,117590001,complete,done,2,7,review
+270,355,-2,475,117590001,complete,done,2,7,review
+271,445,1,475,117589998,complete,done,2,7,review
+272,266,1,475,117589998,complete,done,2,7,review
+273,426,2,475,117590001,complete,done,2,7,review
+274,425,-2,475,117590009,complete,done,2,6,close edge
+275,385,-2,475,117590000,complete,done,2,7,review
+276,73,9,74,17570009,clock,count,0,9,withheld
+277,133,0,475,117590000,complete,done,2,8,review
+278,123,-2,475,117589999,complete,done,2,6,close edge
+279,238,0,475,117590001,complete,done,2,7,review
+280,173,-1,475,117590000,complete,done,2,8,review
+281,96,0,475,117590004,complete,done,2,7,review
+282,335,2,475,117590002,complete,done,2,7,review
+283,306,2,475,117589999,complete,done,2,7,review
+284,396,-2,475,117590005,complete,done,2,7,review
+285,114,2,475,117589988,complete,done,2,7,review
+286,415,2,475,117589998,complete,done,2,7,review
+287,136,1,475,117589995,complete,done,2,7,review
+288,427,9,428,106300009,clock,count,0,8,withheld
+289,166,-2,475,117590001,complete,done,2,7,review
+290,452,0,475,117590024,complete,done,2,5,close edge
+291,192,-1,475,117590000,complete,done,2,7,review
+292,215,-1,475,117590002,complete,done,2,7,review
+293,372,1,475,117589994,complete,done,2,7,review
+294,145,-1,475,117590001,complete,done,2,7,review
+295,169,0,475,117589980,complete,done,2,6,close edge
+296,456,-1,475,117590001,complete,done,2,7,review
+297,110,-2,475,117590000,complete,done,2,6,close edge
+298,94,1,475,117589999,complete,done,2,5,close edge
+299,190,-1,475,117590008,complete,done,2,7,review
+300,301,9,302,75030009,clock,count,0,7,withheld
+301,427,-2,475,117590002,complete,done,2,7,review
+302,15,0,475,117589994,complete,done,2,7,review
+303,96,2,475,117590015,complete,done,2,7,review
+304,380,0,475,117590000,complete,done,2,7,review
+305,68,-2,475,117590002,complete,done,2,7,review
+306,47,1,475,117590004,complete,done,2,7,review
+307,272,-1,475,117590003,complete,done,2,7,review
+308,355,0,475,117590002,complete,done,2,7,review
+309,286,2,475,117589998,complete,done,2,7,review
+310,123,0,475,117589990,complete,done,2,7,review
+311,53,-1,475,117589989,complete,done,2,8,review
+312,241,9,242,60030015,clock,count,0,7,withheld
+313,128,-1,475,117589998,complete,done,2,7,review
+314,466,1,475,117590008,complete,done,2,7,review
+315,14,-1,475,117590011,complete,done,2,7,review
+316,58,0,475,117589998,complete,done,2,7,review
+317,34,1,475,117589994,complete,done,2,7,review
+318,83,2,475,117590001,complete,done,2,7,review
+319,125,-2,475,117590003,complete,done,2,7,review
+320,57,-2,475,117590001,complete,done,2,6,close edge
+321,84,-2,475,117589999,complete,done,2,7,review
+322,333,0,475,117589992,complete,done,2,7,review
+323,308,0,475,117590008,complete,done,2,7,review
+324,366,9,367,91280009,clock,count,0,6,withheld
+325,172,-2,475,117589999,complete,done,2,7,review
+326,111,-2,475,117589993,complete,done,2,7,review
+327,324,1,475,117589999,complete,done,2,7,review
+328,222,0,475,117590002,complete,done,2,7,review
+329,253,0,475,117590001,complete,done,2,6,close edge
+330,452,1,475,117590008,complete,done,2,7,review
+331,28,-1,475,117589998,complete,done,2,7,review
+332,471,-1,475,117590000,complete,done,2,7,review
+333,151,2,475,117590000,complete,done,2,7,review
+334,144,-1,475,117589992,complete,done,2,7,review
+335,227,-1,475,117590010,complete,done,2,7,review
+336,31,9,32,7530009,clock,count,0,9,withheld
+337,18,-2,475,117590002,complete,done,2,5,close edge
+338,18,-2,475,117589998,complete,done,2,7,review
+339,114,-1,475,117590001,complete,done,2,7,review
+340,311,-2,475,117590002,complete,done,2,7,review
+341,223,-1,475,117590010,complete,done,2,6,close edge
+342,383,1,475,117590008,complete,done,2,7,review
+343,62,2,475,117590002,complete,done,2,7,review
+344,296,0,475,117590011,complete,done,2,7,review
+345,32,-1,475,117590008,complete,done,2,7,review
+346,166,-1,475,117589995,complete,done,2,7,review
+347,163,-2,475,117589997,complete,done,2,7,review
+348,176,9,177,43780009,clock,count,0,7,withheld
+349,416,-2,475,117590001,complete,done,2,7,review
+350,362,-1,475,117590011,complete,done,2,7,review
+351,419,1,475,117590001,complete,done,2,7,review
+352,102,1,475,117590003,complete,done,2,7,review
+353,368,-2,475,117590005,complete,done,2,7,review
+354,340,-2,475,117590000,complete,done,2,7,review
+355,301,2,475,117589998,complete,done,2,7,review
+356,273,0,475,117589981,complete,done,2,7,review
+357,33,2,475,117589987,complete,done,2,7,review
+358,273,1,475,117590002,complete,done,2,7,review
+359,43,1,475,117589998,complete,done,2,6,close edge
+360,235,9,236,58760009,clock,count,0,7,withheld
+361,280,-2,475,117589997,complete,done,2,7,review
+362,213,2,475,117589998,complete,done,2,7,review
+363,171,-1,475,117589992,complete,done,2,7,review
+364,44,0,475,117590001,complete,done,2,7,review
+365,439,0,475,117589994,complete,done,2,7,review
+366,306,-1,475,117589997,complete,done,2,7,review
+367,13,0,475,117590004,complete,done,2,7,review
+368,15,1,475,117590001,complete,done,2,8,review
+369,184,-1,475,117589983,complete,done,2,7,review
+370,101,-1,475,117590000,complete,done,2,8,review
+371,319,-1,475,117589999,complete,done,2,7,review
+372,207,9,208,51300004,clock,count,0,7,withheld
+373,134,0,475,117589998,complete,done,2,7,review
+374,437,-1,475,117589998,complete,done,2,7,review
+375,402,2,475,117590002,complete,done,2,8,review
+376,308,2,475,117590009,complete,done,2,7,review
+377,429,-2,475,117590000,complete,done,2,7,review
+378,309,-2,475,117589998,complete,done,2,7,review
+379,303,2,475,117589995,complete,done,2,7,review
+380,363,2,475,117589999,complete,done,2,7,review
+381,379,-2,475,117590000,complete,done,2,8,review
+382,205,-2,475,117589999,complete,done,2,7,review
+383,375,2,475,117590012,complete,done,2,7,review

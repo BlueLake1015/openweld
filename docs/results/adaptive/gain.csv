@@ -1,0 +1,337 @@
+seed,start,event,method,during,recovery_delay,tracked
+32100,17,clean,single,6,0,74
+32100,17,clean,dual,6,0,74
+32100,17,glare,single,0,3,65
+32100,17,glare,dual,6,0,74
+32100,17,small scratch,single,0,3,65
+32100,17,small scratch,dual,0,3,65
+32100,17,scratch in glare,single,0,3,65
+32100,17,scratch in glare,dual,0,3,65
+32100,17,reflection,single,0,3,65
+32100,17,reflection,dual,0,3,65
+32100,17,blank,single,0,3,65
+32100,17,blank,dual,0,3,65
+32100,17,both clipped,single,0,3,65
+32100,17,both clipped,dual,0,3,65
+32101,68,clean,single,6,0,74
+32101,68,clean,dual,6,0,74
+32101,68,glare,single,0,3,65
+32101,68,glare,dual,6,0,74
+32101,68,small scratch,single,0,3,65
+32101,68,small scratch,dual,0,3,65
+32101,68,scratch in glare,single,0,3,65
+32101,68,scratch in glare,dual,0,3,65
+32101,68,reflection,single,0,3,65
+32101,68,reflection,dual,0,3,65
+32101,68,blank,single,0,3,65
+32101,68,blank,dual,0,3,65
+32101,68,both clipped,single,0,3,65
+32101,68,both clipped,dual,0,3,65
+32102,17,clean,single,6,0,70
+32102,17,clean,dual,6,0,70
+32102,17,glare,single,0,3,61
+32102,17,glare,dual,6,0,70
+32102,17,small scratch,single,0,3,61
+32102,17,small scratch,dual,0,3,61
+32102,17,scratch in glare,single,0,3,61
+32102,17,scratch in glare,dual,0,3,61
+32102,17,reflection,single,0,3,61
+32102,17,reflection,dual,0,3,61
+32102,17,blank,single,0,3,61
+32102,17,blank,dual,0,3,61
+32102,17,both clipped,single,0,3,61
+32102,17,both clipped,dual,0,3,61
+32103,75,clean,single,6,0,74
+32103,75,clean,dual,6,0,74
+32103,75,glare,single,0,3,65
+32103,75,glare,dual,6,0,74
+32103,75,small scratch,single,0,3,65
+32103,75,small scratch,dual,0,3,65
+32103,75,scratch in glare,single,0,3,65
+32103,75,scratch in glare,dual,0,3,65
+32103,75,reflection,single,0,3,65
+32103,75,reflection,dual,0,3,65
+32103,75,blank,single,0,3,65
+32103,75,blank,dual,0,3,65
+32103,75,both clipped,single,0,3,65
+32103,75,both clipped,dual,0,3,65
+32104,23,clean,single,6,0,74
+32104,23,clean,dual,6,0,74
+32104,23,glare,single,2,3,67
+32104,23,glare,dual,6,0,74
+32104,23,small scratch,single,0,3,65
+32104,23,small scratch,dual,0,3,65
+32104,23,scratch in glare,single,0,3,65
+32104,23,scratch in glare,dual,0,3,65
+32104,23,reflection,single,0,3,65
+32104,23,reflection,dual,0,3,65
+32104,23,blank,single,0,3,65
+32104,23,blank,dual,0,3,65
+32104,23,both clipped,single,0,3,65
+32104,23,both clipped,dual,0,3,65
+32105,66,clean,single,6,0,74
+32105,66,clean,dual,6,0,74
+32105,66,glare,single,1,3,66
+32105,66,glare,dual,6,0,74
+32105,66,small scratch,single,0,3,65
+32105,66,small scratch,dual,0,3,65
+32105,66,scratch in glare,single,0,3,65
+32105,66,scratch in glare,dual,0,3,65
+32105,66,reflection,single,0,3,65
+32105,66,reflection,dual,0,3,65
+32105,66,blank,single,0,3,65
+32105,66,blank,dual,0,3,65
+32105,66,both clipped,single,0,3,65
+32105,66,both clipped,dual,0,3,65
+32106,22,clean,single,6,0,74
+32106,22,clean,dual,6,0,74
+32106,22,glare,single,1,3,66
+32106,22,glare,dual,6,0,74
+32106,22,small scratch,single,0,3,65
+32106,22,small scratch,dual,0,3,65
+32106,22,scratch in glare,single,0,3,65
+32106,22,scratch in glare,dual,0,3,65
+32106,22,reflection,single,0,3,65
+32106,22,reflection,dual,0,3,65
+32106,22,blank,single,0,3,65
+32106,22,blank,dual,0,3,65
+32106,22,both clipped,single,0,3,65
+32106,22,both clipped,dual,0,3,65
+32107,65,clean,single,6,0,74
+32107,65,clean,dual,6,0,74
+32107,65,glare,single,0,3,65
+32107,65,glare,dual,6,0,74
+32107,65,small scratch,single,0,3,65
+32107,65,small scratch,dual,0,3,65
+32107,65,scratch in glare,single,0,3,65
+32107,65,scratch in glare,dual,0,3,65
+32107,65,reflection,single,0,3,65
+32107,65,reflection,dual,0,3,65
+32107,65,blank,single,0,3,65
+32107,65,blank,dual,0,3,65
+32107,65,both clipped,single,0,3,65
+32107,65,both clipped,dual,0,3,65
+32108,18,clean,single,6,0,74
+32108,18,clean,dual,6,0,74
+32108,18,glare,single,2,0,70
+32108,18,glare,dual,6,0,74
+32108,18,small scratch,single,0,3,65
+32108,18,small scratch,dual,0,3,65
+32108,18,scratch in glare,single,0,2,66
+32108,18,scratch in glare,dual,0,3,65
+32108,18,reflection,single,0,3,65
+32108,18,reflection,dual,0,3,65
+32108,18,blank,single,0,3,65
+32108,18,blank,dual,0,3,65
+32108,18,both clipped,single,0,3,65
+32108,18,both clipped,dual,0,3,65
+32109,73,clean,single,6,0,74
+32109,73,clean,dual,6,0,74
+32109,73,glare,single,0,3,65
+32109,73,glare,dual,6,0,74
+32109,73,small scratch,single,0,3,65
+32109,73,small scratch,dual,0,3,65
+32109,73,scratch in glare,single,0,3,65
+32109,73,scratch in glare,dual,0,3,65
+32109,73,reflection,single,0,3,65
+32109,73,reflection,dual,0,3,65
+32109,73,blank,single,0,3,65
+32109,73,blank,dual,0,3,65
+32109,73,both clipped,single,0,3,65
+32109,73,both clipped,dual,0,3,65
+32110,20,clean,single,6,0,74
+32110,20,clean,dual,6,0,74
+32110,20,glare,single,1,0,69
+32110,20,glare,dual,6,0,74
+32110,20,small scratch,single,0,3,65
+32110,20,small scratch,dual,0,3,65
+32110,20,scratch in glare,single,0,3,65
+32110,20,scratch in glare,dual,0,3,65
+32110,20,reflection,single,0,3,65
+32110,20,reflection,dual,0,3,65
+32110,20,blank,single,0,3,65
+32110,20,blank,dual,0,3,65
+32110,20,both clipped,single,0,3,65
+32110,20,both clipped,dual,0,3,65
+32111,70,clean,single,6,0,74
+32111,70,clean,dual,6,0,74
+32111,70,glare,single,0,3,65
+32111,70,glare,dual,6,0,74
+32111,70,small scratch,single,0,3,65
+32111,70,small scratch,dual,0,3,65
+32111,70,scratch in glare,single,0,3,65
+32111,70,scratch in glare,dual,0,3,65
+32111,70,reflection,single,0,3,65
+32111,70,reflection,dual,0,3,65
+32111,70,blank,single,0,3,65
+32111,70,blank,dual,0,3,65
+32111,70,both clipped,single,0,3,65
+32111,70,both clipped,dual,0,3,65
+32112,24,clean,single,6,0,74
+32112,24,clean,dual,6,0,74
+32112,24,glare,single,1,3,66
+32112,24,glare,dual,6,0,74
+32112,24,small scratch,single,0,3,65
+32112,24,small scratch,dual,0,3,65
+32112,24,scratch in glare,single,0,3,65
+32112,24,scratch in glare,dual,0,3,65
+32112,24,reflection,single,0,3,65
+32112,24,reflection,dual,0,3,65
+32112,24,blank,single,0,3,65
+32112,24,blank,dual,0,3,65
+32112,24,both clipped,single,0,3,65
+32112,24,both clipped,dual,0,3,65
+32113,65,clean,single,3,1,70
+32113,65,clean,dual,3,1,70
+32113,65,glare,single,3,3,68
+32113,65,glare,dual,3,1,70
+32113,65,small scratch,single,0,1,67
+32113,65,small scratch,dual,0,1,67
+32113,65,scratch in glare,single,0,3,65
+32113,65,scratch in glare,dual,0,1,67
+32113,65,reflection,single,0,3,65
+32113,65,reflection,dual,0,3,65
+32113,65,blank,single,0,3,65
+32113,65,blank,dual,0,3,65
+32113,65,both clipped,single,0,3,65
+32113,65,both clipped,dual,0,3,65
+32114,22,clean,single,6,0,74
+32114,22,clean,dual,6,0,74
+32114,22,glare,single,0,3,65
+32114,22,glare,dual,6,0,74
+32114,22,small scratch,single,0,3,65
+32114,22,small scratch,dual,0,3,65
+32114,22,scratch in glare,single,0,3,65
+32114,22,scratch in glare,dual,0,3,65
+32114,22,reflection,single,0,3,65
+32114,22,reflection,dual,0,3,65
+32114,22,blank,single,0,3,65
+32114,22,blank,dual,0,3,65
+32114,22,both clipped,single,0,3,65
+32114,22,both clipped,dual,0,3,65
+32115,74,clean,single,6,0,74
+32115,74,clean,dual,6,0,74
+32115,74,glare,single,0,3,65
+32115,74,glare,dual,6,0,74
+32115,74,small scratch,single,0,3,65
+32115,74,small scratch,dual,0,3,65
+32115,74,scratch in glare,single,0,3,65
+32115,74,scratch in glare,dual,0,3,65
+32115,74,reflection,single,0,3,65
+32115,74,reflection,dual,0,3,65
+32115,74,blank,single,0,3,65
+32115,74,blank,dual,0,3,65
+32115,74,both clipped,single,0,3,65
+32115,74,both clipped,dual,0,3,65
+32116,20,clean,single,6,0,74
+32116,20,clean,dual,6,0,74
+32116,20,glare,single,0,3,65
+32116,20,glare,dual,6,0,74
+32116,20,small scratch,single,0,3,65
+32116,20,small scratch,dual,0,3,65
+32116,20,scratch in glare,single,0,3,65
+32116,20,scratch in glare,dual,0,3,65
+32116,20,reflection,single,0,3,65
+32116,20,reflection,dual,0,3,65
+32116,20,blank,single,0,3,65
+32116,20,blank,dual,0,3,65
+32116,20,both clipped,single,0,3,65
+32116,20,both clipped,dual,0,3,65
+32117,71,clean,single,6,0,74
+32117,71,clean,dual,6,0,74
+32117,71,glare,single,0,3,65
+32117,71,glare,dual,6,0,74
+32117,71,small scratch,single,0,3,65
+32117,71,small scratch,dual,0,3,65
+32117,71,scratch in glare,single,0,3,65
+32117,71,scratch in glare,dual,0,3,65
+32117,71,reflection,single,0,3,65
+32117,71,reflection,dual,0,3,65
+32117,71,blank,single,0,3,65
+32117,71,blank,dual,0,3,65
+32117,71,both clipped,single,0,3,65
+32117,71,both clipped,dual,0,3,65
+32118,24,clean,single,6,0,74
+32118,24,clean,dual,6,0,74
+32118,24,glare,single,1,3,66
+32118,24,glare,dual,6,0,74
+32118,24,small scratch,single,0,3,65
+32118,24,small scratch,dual,0,3,65
+32118,24,scratch in glare,single,0,3,65
+32118,24,scratch in glare,dual,0,3,65
+32118,24,reflection,single,0,3,65
+32118,24,reflection,dual,0,3,65
+32118,24,blank,single,0,3,65
+32118,24,blank,dual,0,3,65
+32118,24,both clipped,single,0,3,65
+32118,24,both clipped,dual,0,3,65
+32119,71,clean,single,6,0,74
+32119,71,clean,dual,6,0,74
+32119,71,glare,single,0,3,65
+32119,71,glare,dual,6,0,74
+32119,71,small scratch,single,0,3,65
+32119,71,small scratch,dual,0,3,65
+32119,71,scratch in glare,single,0,3,65
+32119,71,scratch in glare,dual,0,3,65
+32119,71,reflection,single,0,3,65
+32119,71,reflection,dual,0,3,65
+32119,71,blank,single,0,3,65
+32119,71,blank,dual,0,3,65
+32119,71,both clipped,single,0,3,65
+32119,71,both clipped,dual,0,3,65
+32120,21,clean,single,6,0,74
+32120,21,clean,dual,6,0,74
+32120,21,glare,single,1,3,66
+32120,21,glare,dual,6,0,74
+32120,21,small scratch,single,0,3,65
+32120,21,small scratch,dual,0,3,65
+32120,21,scratch in glare,single,0,3,65
+32120,21,scratch in glare,dual,0,3,65
+32120,21,reflection,single,0,3,65
+32120,21,reflection,dual,0,3,65
+32120,21,blank,single,0,3,65
+32120,21,blank,dual,0,3,65
+32120,21,both clipped,single,0,3,65
+32120,21,both clipped,dual,0,3,65
+32121,72,clean,single,6,0,74
+32121,72,clean,dual,6,0,74
+32121,72,glare,single,0,3,65
+32121,72,glare,dual,6,0,74
+32121,72,small scratch,single,0,3,65
+32121,72,small scratch,dual,0,3,65
+32121,72,scratch in glare,single,0,3,65
+32121,72,scratch in glare,dual,0,3,65
+32121,72,reflection,single,0,3,65
+32121,72,reflection,dual,0,3,65
+32121,72,blank,single,0,3,65
+32121,72,blank,dual,0,3,65
+32121,72,both clipped,single,0,3,65
+32121,72,both clipped,dual,0,3,65
+32122,27,clean,single,6,0,74
+32122,27,clean,dual,6,0,74
+32122,27,glare,single,0,3,65
+32122,27,glare,dual,6,0,74
+32122,27,small scratch,single,0,3,65
+32122,27,small scratch,dual,0,3,65
+32122,27,scratch in glare,single,0,3,65
+32122,27,scratch in glare,dual,0,3,65
+32122,27,reflection,single,0,3,65
+32122,27,reflection,dual,0,3,65
+32122,27,blank,single,0,3,65
+32122,27,blank,dual,0,3,65
+32122,27,both clipped,single,0,3,65
+32122,27,both clipped,dual,0,3,65
+32123,74,clean,single,6,0,74
+32123,74,clean,dual,6,0,74
+32123,74,glare,single,0,3,65
+32123,74,glare,dual,6,0,74
+32123,74,small scratch,single,0,3,65
+32123,74,small scratch,dual,0,3,65
+32123,74,scratch in glare,single,0,3,65
+32123,74,scratch in glare,dual,0,3,65
+32123,74,reflection,single,0,3,65
+32123,74,reflection,dual,0,3,65
+32123,74,blank,single,0,3,65
+32123,74,blank,dual,0,3,65
+32123,74,both clipped,single,0,3,65
+32123,74,both clipped,dual,0,3,65

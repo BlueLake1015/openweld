@@ -1,0 +1,10 @@
+set,qty,study,bore_mm,grip_mm,grip_plus_minus_mm,radial_error_mm,residual_mm,result,release
+T35,4,M5,5.5,30,0.2,0.05,0.175,positive model margin,HOLD
+T35,4,M5,5.5,30,0.2,0.15,0.075,positive model margin,HOLD
+T35,4,M5,5.5,30,0.2,0.25,-0.025,interference possible,HOLD
+T36,4,M6,6.6,22,0.2,0.05,0.225,positive model margin,HOLD
+T36,4,M6,6.6,22,0.2,0.15,0.125,positive model margin,HOLD
+T36,4,M6,6.6,22,0.2,0.25,0.025,positive model margin,HOLD
+T37,4,M6,6.6,126,0.3,0.05,0.225,positive model margin,HOLD
+T37,4,M6,6.6,126,0.3,0.15,0.125,positive model margin,HOLD
+T37,4,M6,6.6,126,0.3,0.25,0.025,positive model margin,HOLD

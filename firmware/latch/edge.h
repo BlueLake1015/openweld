@@ -14,6 +14,14 @@ enum { EDGE_REPEAT=10000 };
 
 enum { EDGE_HZ=5000000, EDGE_FRAMES=475, EDGE_WINDOW=512, EDGE_VALID=1024,
        EDGE_SHOT=256, EDGE_RING_BITS=15, EDGE_WORDS=(1u<<EDGE_RING_BITS)/4 };
+// Conservative veto on the optional monitoring build. The historical
+// replay formats and their original threshold are unchanged.
+#ifdef OW_WATCH
+enum { EDGE_MIN_GAP=7 };
+#else
+enum { EDGE_MIN_GAP=2 };
+#endif
+
 enum edge_state {
     E_BOOT, E_READY, E_RUN, E_DONE, E_SYNC, E_TIME, E_INPUT, E_PHASE,
     E_RATE, E_AMBIGUOUS, E_CODE, E_WIDTH, E_COUNT, E_CADENCE, E_STALL, E_DMA, E_OVERRUN
@@ -94,13 +102,13 @@ static inline enum edge_state transition(edge_log *s, uint32_t input, uint32_t t
         if ((diff>>(2*j))&3) {
             int d=step_ab(prev>>(2*j),bits>>(2*j));
             if (d==2) return E_PHASE;
-            if (rise || (s->frames && since<=1) || !(bits&EDGE_WINDOW)) return E_AMBIGUOUS;
+            if (rise || (s->frames && since<EDGE_MIN_GAP) || !(bits&EDGE_WINDOW)) return E_AMBIGUOUS;
             if (t-s->changed[j]<5) return E_RATE;
             s->changed[j]=t;
             s->count[j]+=d;
         }
         // Reject steps adjacent to the sampled rising edge on either side.
-        if (rise && t-s->changed[j]<=1) return E_AMBIGUOUS;
+        if (rise && t-s->changed[j]<EDGE_MIN_GAP) return E_AMBIGUOUS;
     }
     if (!(bits&EDGE_WINDOW)) {
         if ((bits|prev)&EDGE_SHOT) return E_WIDTH;

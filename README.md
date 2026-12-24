@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batches 30–32** · [Engineering dashboard](docs/results/production/review.html) · [Head inspection drawings](docs/results/production/inspection.pdf) · [Assembly, diagnostics and recovery](docs/build/31-production.md) · [Adaptive tracking](docs/build/32-adaptive.md) · [Supplier checks](docs/build/33-sourcing.md)
+
+Engineering hold. The 64 nominal CAD contacts have zero modeled clearance. New simulations cover accelerating drift, glare, unpredictable encoder changes and multipass surveys. The supplier register has 56 missing inputs. Physical commissioning and welding remain unexecuted.
+
 **Arc One · Batch 29** · [Paired tracking dashboard](docs/results/paired/review.html) · [Method and limits](docs/build/30-paired.md) · [Motion errors](docs/results/paired/motion.csv) · [Joint comparison](docs/results/paired/joints.csv)
 
 All 950 simulated optical exposures matched the passive recorder replay. Four joint shapes completed the tracking study. Accelerating workpiece drift and false optical features remain unresolved. The orientation preview has no rotary motion output.

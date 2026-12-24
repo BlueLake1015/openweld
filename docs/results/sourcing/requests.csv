@@ -1,0 +1,57 @@
+phase,requested_from,refs,field,kind,evidence,release
+142,Scanner manufacturer,S1,scanner_variant,text,Exact scanner order code and drawing with mounting and optical datums. Include cable exits and measured profile mode.,HOLD
+142,Scanner manufacturer,S1,scanner_step_file,attachment,Exact scanner order code and drawing with mounting and optical datums. Include cable exits and measured profile mode.,HOLD
+142,Scanner manufacturer,S1,scanner_drawing_file,attachment,Exact scanner order code and drawing with mounting and optical datums. Include cable exits and measured profile mode.,HOLD
+142,Scanner manufacturer,S1,evaluated_rows,text,Exact scanner order code and drawing with mounting and optical datums. Include cable exits and measured profile mode.,HOLD
+142,Scanner manufacturer,S1,profile_points,text,Exact scanner order code and drawing with mounting and optical datums. Include cable exits and measured profile mode.,HOLD
+142,Scanner manufacturer,S1,repeat_ms,text,Exact scanner order code and drawing with mounting and optical datums. Include cable exits and measured profile mode.,HOLD
+143,SDK integrator,S1,sdk_version,text,Provide licensed Linux SDK manifest and local conversion build log. Confirm firmware and exposure clock with sample records.,HOLD
+143,SDK integrator,S1,sdk_manifest_file,attachment,Provide licensed Linux SDK manifest and local conversion build log. Confirm firmware and exposure clock with sample records.,HOLD
+143,SDK integrator,S1,sdk_link_log_file,attachment,Provide licensed Linux SDK manifest and local conversion build log. Confirm firmware and exposure clock with sample records.,HOLD
+143,SDK integrator,S1,scanner_firmware,text,Provide licensed Linux SDK manifest and local conversion build log. Confirm firmware and exposure clock with sample records.,HOLD
+143,SDK integrator,S1,profile_mode,text,Provide licensed Linux SDK manifest and local conversion build log. Confirm firmware and exposure clock with sample records.,HOLD
+143,SDK integrator,S1,timebase_evidence_file,attachment,Provide licensed Linux SDK manifest and local conversion build log. Confirm firmware and exposure clock with sample records.,HOLD
+144,Torch manufacturer,T1 CB1 T31,torch_order_id,text,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,HOLD
+144,Torch manufacturer,T1 CB1 T31,torch_step_file,attachment,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,HOLD
+144,Torch manufacturer,T1 CB1 T31,coupling_order_id,text,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,HOLD
+144,Torch manufacturer,T1 CB1 T31,coupling_step_file,attachment,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,HOLD
+144,Torch manufacturer,T1 CB1 T31,mount_drawing_file,attachment,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,HOLD
+144,Torch manufacturer,T1 CB1 T31,tool_datum_file,attachment,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,HOLD
+144,Torch manufacturer,T1 CB1 T31,service_envelopes_file,attachment,Confirm straight torch body and compatible holder flange crash unit and hosepack. Provide STEP assembly and TCP with tolerances.,HOLD
+145,Fieldbus integrator,IF1,module_order_id,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,module_firmware,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,gsdml_file,attachment,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,access_point,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,image_and_word_order,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,known_states_file,attachment,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,module_id,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,io_block_id,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,input_bytes,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,output_bytes,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+145,Fieldbus integrator,IF1,byte_order,text,Supply matching copper GSDML with exact module and firmware identifiers. Include selected slot and subslot report and independent raw reference states.,HOLD
+146,PLC integrator,PLC1,controller_export_file,attachment,Confirm CPU order firmware and TIA version. Provide native project and a single CPU XML export. Reconcile analog channels and address map.,HOLD
+146,PLC integrator,PLC1,cpu_order_id,text,Confirm CPU order firmware and TIA version. Provide native project and a single CPU XML export. Reconcile analog channels and address map.,HOLD
+146,PLC integrator,PLC1,cpu_firmware,text,Confirm CPU order firmware and TIA version. Provide native project and a single CPU XML export. Reconcile analog channels and address map.,HOLD
+146,PLC integrator,PLC1,tia_version,text,Confirm CPU order firmware and TIA version. Provide native project and a single CPU XML export. Reconcile analog channels and address map.,HOLD
+146,PLC integrator,PLC1,project_archive_file,attachment,Confirm CPU order firmware and TIA version. Provide native project and a single CPU XML export. Reconcile analog channels and address map.,HOLD
+147,Motion supplier,CNC1 D1-D4 M1-4 ENC1-4,controller_revision,text,Confirm controller and drive revisions plus loaded waveforms and motor torque at speed. Supply lead survey and encoder cable alarm and scale review.,HOLD
+147,Motion supplier,CNC1 D1-D4 M1-4 ENC1-4,motor_and_drive_order_ids,text,Confirm controller and drive revisions plus loaded waveforms and motor torque at speed. Supply lead survey and encoder cable alarm and scale review.,HOLD
+147,Motion supplier,CNC1 D1-D4 M1-4 ENC1-4,encoder_codes,text,Confirm controller and drive revisions plus loaded waveforms and motor torque at speed. Supply lead survey and encoder cable alarm and scale review.,HOLD
+147,Motion supplier,CNC1 D1-D4 M1-4 ENC1-4,lead_survey_file,attachment,Confirm controller and drive revisions plus loaded waveforms and motor torque at speed. Supply lead survey and encoder cable alarm and scale review.,HOLD
+147,Motion supplier,CNC1 D1-D4 M1-4 ENC1-4,drive_interface_file,attachment,Confirm controller and drive revisions plus loaded waveforms and motor torque at speed. Supply lead survey and encoder cable alarm and scale review.,HOLD
+147,Motion supplier,CNC1 D1-D4 M1-4 ENC1-4,scale_and_alarm_review_file,attachment,Confirm controller and drive revisions plus loaded waveforms and motor torque at speed. Supply lead survey and encoder cable alarm and scale review.,HOLD
+148,Site owner,Site,jurisdiction,text,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,HOLD
+148,Site owner,Site,service_and_frequency,text,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,HOLD
+148,Site owner,Site,facility_single_line_file,attachment,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,HOLD
+148,Site owner,Site,fault_level_and_protection_file,attachment,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,HOLD
+148,Site owner,Site,earthing_and_bonding_file,attachment,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,HOLD
+148,Site owner,Site,environment_and_emc_file,attachment,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,HOLD
+148,Site owner,Site,ventilation_and_containment_file,attachment,Record jurisdiction service frequency single line fault level protective devices bonding environment ventilation and containment.,HOLD
+149,Independent reviewer,V01–V17,configuration_revision,text,Provide revision-specific mechanical electrical and safety dispositions. Identify reviewers and references for every validation record.,HOLD
+149,Independent reviewer,V01–V17,mechanical_disposition_file,attachment,Provide revision-specific mechanical electrical and safety dispositions. Identify reviewers and references for every validation record.,HOLD
+149,Independent reviewer,V01–V17,electrical_disposition_file,attachment,Provide revision-specific mechanical electrical and safety dispositions. Identify reviewers and references for every validation record.,HOLD
+149,Independent reviewer,V01–V17,safety_assessment_file,attachment,Provide revision-specific mechanical electrical and safety dispositions. Identify reviewers and references for every validation record.,HOLD
+149,Independent reviewer,V01–V17,independent_test_plan_file,attachment,Provide revision-specific mechanical electrical and safety dispositions. Identify reviewers and references for every validation record.,HOLD
+149,Independent reviewer,V01–V17,outstanding_actions_file,attachment,Provide revision-specific mechanical electrical and safety dispositions. Identify reviewers and references for every validation record.,HOLD
+150,Procurement,89 equipment lines,quotation_evidence_file,attachment,Obtain dated supplier quotes by scope. Resolve donor stock lengths screw leads and legacy parts. Review exceptions before comparing totals.,HOLD
+150,Procurement,89 equipment lines,stock_reconciliation_file,attachment,Obtain dated supplier quotes by scope. Resolve donor stock lengths screw leads and legacy parts. Review exceptions before comparing totals.,HOLD

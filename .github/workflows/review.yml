@@ -18,3 +18,7 @@ jobs:
           sudo apt-get install -y python3.12-venv python3-tk automake bison flex build-essential libcairo2 libgl1 libxrender1 libxext6
       - run: bash tools/install_review.sh
       - run: build/review-env/bin/python -m tools.verify_station --full
+      - name: Check desk installation and verify a local source export
+        run: |
+          build/review-env/bin/python -m tools.desk_check
+          build/review-env/bin/python -m tools.review_bundle "$RUNNER_TEMP/OpenWeld-source.zip"

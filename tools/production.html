@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld • Engineering review</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f2;color:#122f40;margin:0;font:16px/1.48 system-ui,sans-serif}
+main,header>div{max-width:1180px;margin:auto;padding:28px 4%}header{background:#113042;color:white}
+header p{color:#bbd7da;margin:6px 0}h1{font-size:clamp(28px,4vw,40px);margin:16px 0 4px;line-height:1.13}
+small{font-size:12px;letter-spacing:1.8px;font-weight:700;color:#94e4db}strong{float:right;color:#ffd2af}
+main{padding-top:20px}section{background:white;border-radius:12px;border:1px solid #d5e0e0;margin-bottom:16px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}h2{font-size:21px;margin:0 0 12px}
+p{margin:8px 0;color:#415a66}label{font-size:14px;display:inline-block;margin:4px 8px 10px 0}
+select,input{font:inherit;border:1px solid #b7cacc;border-radius:6px;background:white;color:#163945;max-width:100%;padding:7px}
+select:focus,input:focus{outline:2px solid teal}b{color:#006d65}output{display:block;color:#07695e;font-weight:650;font-size:19px}
+.bar{margin:4px 0 9px;background:#edf3f4;border-radius:4px;overflow:hidden}.bar div{height:9px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:14px}.kpi b{font-size:26px;display:block}
+em{display:block;color:#944222;font-style:normal;font-weight:600;margin-top:8px}
+.wrap{overflow:auto;max-height:300px}table{width:100%;font-size:14px;border-spacing:0;text-align:left;white-space:nowrap}
+th,td{padding:7px 10px;border-bottom:1px solid #dde7e8}th{position:sticky;top:0;background:#163748;color:white}
+tr:nth-child(even){background:#f4f7f8}#detail{overflow-wrap:anywhere}#src label{width:100%}
+@media(max-width:740px){.grid{display:block}.kpi{grid-template-columns:1fr 1fr}section{padding:15px}strong{float:none;display:block}input{width:100%}}
+</style>
+<header><div><small>OPENWELD &nbsp; / &nbsp; ARC ONE &nbsp; + &nbsp; 30–32</small><strong>Engineering hold</strong>
+<h1>What still limits the pilot?</h1><p>Offline review of model results and supplier dependencies. No machine connection or fabrication approval.</p></div></header>
+<main>
+<section class="kpi" id="stats"></section>
+<div class="grid">
+<section><h2>Workpiece drift</h2>
+<label>Replay seed <select id="seed"></select></label><label>Motion <select id="mode"></select></label>
+<div id="motion"></div><p>Radial YZ RMS over 80 stations. The new forecast needs independent displacement readings during the pass.</p></section>
+<section><h2>Zero-gap optical events</h2>
+<label>Disturbance <select id="event"></select></label>
+<div id="light"></div><p>Reported locations in 24 simulated six-station events. Any location on a scratch or blank is unwanted.</p></section>
+<section><h2>Cabinet load study</h2>
+<label>Controller <select id="cpu"></select></label><label>Ambient °C <select id="ambient"></select></label>
+<label>Extra load <select id="extra"></select></label><label>Capacity <select id="derate"></select></label><label>Heat loss W/K <select id="cool"></select></label>
+<output id="temp"></output><div id="power"></div><p>Eight simulated cycles. Unconfirmed loads and controller options remain open.</p></section>
+<section><h2>Donor assembly contacts</h2><label>Rail or screw / slider <select id="pair"></select></label>
+<output id="gap"></output><div id="offset"></div><p>Values show common volume in mm³ after a 20 µm shift along each transverse CAD axis.</p></section>
+</div>
+<section id="src"><h2>Outstanding evidence</h2><label>Review area <select id="phase"></select></label><output id="owner"></output><p id="detail"></p><div id="fields"></div></section>
+<section><h2>Inspect the records</h2>
+<label>Table <select id="table"></select></label><label>Filter rows <input id="query" type="search" placeholder="Part, event or value"></label>
+<p id="count"></p><div class="wrap"><table id="sheet"></table></div></section>
+</main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+function menu(id,values,selected){let s=el(id);for(let value of new Set(values))s.add(new Option(value,value));if(selected!=null)s.value=selected;s.onchange=draw}
+function bars(values,max,unit){return values.map(([label,n],i)=>label+' &nbsp; <b>'+n+' '+unit+'</b><div class="bar"><div style="width:'+Math.min(100,n*100/max)+'%;background:'+(i?'#08877b':'#527594')+'"></div></div>').join('')}
+const val=id=>el(id).value;
+const groups=data.requests.filter((r,i,a)=>!i||a[i-1].phase!==r.phase)
+menu('seed',data.motion.map(r=>r.seed));menu('mode',data.motion.map(r=>r.case),'accelerating');
+menu('event',data.gain.map(r=>r.event),'glare');menu('pair',data.prisms.map(r=>r.rail_or_screw+' / '+r.slider));
+menu('phase',groups.map(r=>r.phase+' · '+r.requested_from));menu('table',Object.keys(data),'components');
+for(let [id,key] of Object.entries({cpu:'model',ambient:'ambient_C',extra:'extra_load',derate:'derating',cool:'W_per_K'}))menu(id,data.thermal.map(r=>r[key]));
+el('query').oninput=table;
+el('stats').innerHTML=[[data.exposures.length,'simulated passes'],[data.exposures.filter(r=>r.result!='review').length,'passes held back'],[data.prisms.length,'zero-gap CAD pairs'],[data.requests.length,'missing input fields']].map(([n,k])=>'<div><b>'+n+'</b>'+k+'</div>').join('');
+function table(){
+ let list=data[val('table')], selected=list.filter(r=>Object.values(r).join(' ').toLowerCase().includes(val('query').trim().toLowerCase()));
+ el('count').textContent=selected.length+' of '+list.length+' records';
+ let t=el('sheet');t.replaceChildren();
+ for(let [i,row] of [Object.keys(list[0]),...selected.map(Object.values)].entries()){
+ let tr=t.insertRow();for(let x of row){let cell=document.createElement(i?'td':'th');cell.textContent=x||'—';tr.appendChild(cell)}}
+}
+function draw(){
+ let row=data.motion.find(r=>r.seed==val('seed')&&r.case==val('mode'));
+ let readings=[['Adaptive',(+row.adaptive_rms_mm*1000).toFixed(2)]];
+ if(row.linear_rms_mm)readings.unshift(['Linear',(+row.linear_rms_mm*1000).toFixed(2)]);
+ el('motion').innerHTML=bars(readings,40,'µm')+(row.linear_rms_mm?'':'No linear comparison recorded.');
+ el('light').innerHTML=bars(['single','dual'].map(k=>[k==='single'?'Single gain':'Dual gain',data.gain.filter(r=>r.method==k&&r.event==val('event')).reduce((n,r)=>n+Number(r.during),0)]),144,'/ 144');
+ let t=data.thermal.find(r=>r.model==val('cpu')&&r.ambient_C==val('ambient')&&r.extra_load==val('extra')&&r.derating==val('derate')&&r.W_per_K==val('cool'));
+ el('temp').textContent='Peak '+Number(t.peak_C).toFixed(1)+' °C';
+ let margins=[t.margin_24_W,t.margin_5_W,t.margin_IPC_W].map(Number)
+ el('power').innerHTML='24 V, 5 V and IPC margins in W<br>'+margins.join(' &nbsp; / &nbsp; ')+(Math.min(...margins)<0?'<em>Modeled capacity exceeded</em>':'');
+ let p=data.prisms[el('pair').selectedIndex], [u,v]={X:'YZ',Y:'XY',Z:'XZ'}[p.axis];
+ el('gap').textContent='Nominal gap '+p.gap_mm+' mm · '+p.axis+' travel';
+ el('offset').innerHTML=bars([[u+' −',p.u_minus_mm3],[u+' +',p.u_plus_mm3],[v+' −',p.v_minus_mm3],[v+' +',p.v_plus_mm3]],7.2,'');
+ let g=groups[el('phase').selectedIndex];el('owner').textContent=g.refs+' · HOLD';el('detail').textContent=g.evidence;
+ el('fields').textContent=data.requests.filter(r=>r.phase==g.phase).map(r=>r.field.replaceAll('_',' ')).join('  ·  ');
+ table();
+}
+draw();
+</script></html>

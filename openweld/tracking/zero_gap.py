@@ -115,6 +115,7 @@ class ZeroGapReview:
             if (
                 not isinstance(scan, ZeroGapReview)
                 or scan.reference is not None
+                or isinstance(self, DualGainReview) != isinstance(scan, DualGainReview)
                 or strict != scan.strict
             ):
                 raise ValueError("expected offline scan")
@@ -163,7 +164,7 @@ class ZeroGapReview:
         self._begin(index, stamp)
         return self._record(stamp, "interrupted")
 
-    def push(self, burst):
+    def _register(self, burst):
         i, t = burst.index, burst.capture_s
         self._begin(i, t)
         if (
@@ -174,6 +175,10 @@ class ZeroGapReview:
         ):
             raise ValueError("registration or timing")
         self._ready = burst.ready_s
+
+    def push(self, burst):
+        self._register(burst)
+        i, t = burst.index, burst.capture_s
         point, reason = surface(burst, refine=self.strict)
         if reason in ("surface", "envelope"):
             return self._record(t, reason)
@@ -240,3 +245,40 @@ class ZeroGapReview:
         if self.failed or len(self._records) != 95:
             raise ValueError("incomplete stream")
         return tuple(self._records)
+
+
+class DualGainReview(ZeroGapReview):
+    """Simulated synchronized lower-gain channel. Never synthesize missing samples."""
+
+    def __init__(self, *, survey=None, scan=None):
+        super().__init__(survey=survey, scan=scan, strict=True)
+
+    def push(self, burst):
+        self.failed = True
+        raise ValueError("two channels required")
+
+    def paired(self, burst, low):
+        from dataclasses import replace
+
+        try:
+            raw = np.asarray(burst.intensities, float)
+            low = np.asarray(low, float)
+            for a in (raw, low):
+                if a.shape != (5, 2048) or not np.isfinite(a).all() or a.min() < 0 or a.max() > 1:
+                    raise ValueError("invalid dual gain")
+            usable = (raw > 0.02) & (raw < 0.98)
+            if np.mean(usable) < 0.4 or np.max(abs(raw[usable] - 2 * low[usable])) > 0.04:
+                raise ValueError("gain disagreement")
+            if np.any((raw >= 0.98) & (low < 0.47)) or np.any((raw <= 0.02) & (low > 0.03)):
+                raise ValueError("inconsistent clipping")
+            # Use a single exposure range across the entire line to avoid
+            # creating false contrast at a gain boundary.
+            if not np.all(usable):
+                if np.any(low >= 0.98):
+                    self._register(burst)
+                    return self._record(burst.capture_s, "clipped")
+                burst = replace(burst, intensities=tuple(low))
+            return super().push(burst)
+        except (ValueError, TypeError):
+            self.failed = True
+            raise

@@ -194,6 +194,16 @@ class Window:
             lambda: webbrowser.open((OUT.parent / "product/dashboard.html").as_uri()),
             "left",
         )
+        self.button(row, "Inspect recorder trace", self.trace_review, "left")
+        self.button(
+            row,
+            "Engineering holds",
+            lambda: webbrowser.open((OUT.parent / "production/review.html").as_uri()),
+            "left",
+        )
+        self.scope = tk.Canvas(reports, height=252, bg="#102d40", highlightthickness=0)
+        self.scope.bind("<Configure>", lambda _: self.draw_scope())
+        self.trace = None
         self.summary_text = tk.Text(
             reports, wrap="word", font=("DejaVu Sans Mono", 11), state="disabled"
         )
@@ -205,11 +215,88 @@ class Window:
             "Select a job to inspect it.\n\nIn the temporary demo, save a draft as designer. Switch to reviewer and review it. Then switch to operator and run a simulation.\n\nAll job numbers and faults are virtual. Export the history before closing a temporary demo."
         )
 
+    def draw_scope(self):
+        c = self.scope
+        c.delete("all")
+        if not self.trace:
+            return
+        tail = self.trace["tail"]
+        x0, x1 = 92, max(210, c.winfo_width() - 26)
+        a, b = tail[0][0], tail[-1][0]
+
+        def x(t):
+            return x0 + (x1 - x0) * (t - a) / max(b - a, 1)
+
+        c.create_text(
+            16,
+            18,
+            anchor="w",
+            fill="white",
+            font=("DejaVu Sans", 11, "bold"),
+            text=f"{self.trace['state'].upper()}    /    {self.trace['captured_frames']} frames    /    last {len(tail)} changes",
+        )
+        c.create_text(
+            x1,
+            18,
+            anchor="e",
+            fill="#b1d3d5",
+            text=f"5 MHz    ·    ticks {a} to {b}    ·    {(b - a) / 5:.1f} µs",
+        )
+        for bit, name in enumerate(
+            ("X A", "X B", "Y1 A", "Y1 B", "Y2 A", "Y2 B", "Z A", "Z B", "Strobe", "Window", "Valid")
+        ):
+            y = 48 + 19 * bit
+            color = "#ebb45e" if bit == 8 else "#72e0d1"
+            c.create_text(16, y - 5, text=name, anchor="w", fill="white")
+            c.create_line(x0, y, x1, y, fill="#315363")
+            previous, last = a, y
+            for j, (tick, word) in enumerate(tail):
+                level = y - 10 * ((word >> bit) & 1)
+                if j:
+                    c.create_line(x(previous), last, x(tick), last, x(tick), level, fill=color, width=2)
+                previous, last = tick, level
+            c.create_oval(x1 - 2, level - 2, x1 + 2, level + 2, fill=color, outline=color)
+        for t in {v["strobe_tick"] for v in self.trace["adjacent_edges"]}:
+            c.create_line(x(t), 32, x(t), 245, fill="#ff916f", dash=(4, 3), width=2)
+
     def show_report(self, data):
+        self.trace = None
+        self.scope.pack_forget()
         self.summary_text.configure(state="normal")
         self.summary_text.delete("1.0", "end")
         self.summary_text.insert("end", json.dumps(data, indent=2, ensure_ascii=False))
         self.summary_text.configure(state="disabled")
+
+    def trace_review(self):
+        from openweld.tracking.trace import parse
+
+        path = filedialog.askopenfilename(filetypes=[("OWTRACE1 recorder", "*.owtrace")])
+        if not path:
+            return
+        self.show_report({"status": "No verified trace"})
+        with Path(path).open() as stream:
+            record = parse(stream)
+        advice = {
+            "ambiguous": "Compare strobe and encoder timestamps in the adjacent edge list.",
+            "cadence": "Check missing or delayed bursts and the gate timeout.",
+            "width": "Check for a stuck strobe and compare pulse width.",
+            "overrun": "Inspect DMA service and event backlog.",
+            "done": "Compare the full capture log with the optical receipt IDs.",
+        }
+        self.show_report(
+            {
+                "file": Path(path).name,
+                "state": record["state"],
+                "review": advice.get(record["state"], "Retain the complete failed capture for review."),
+                "adjacent_edges": record["adjacent_edges"],
+                **record,
+            }
+        )
+        if record["tail"]:
+            self.trace = record
+            self.scope.pack(before=self.summary_text, fill="x", pady=(10, 0))
+            self.draw_scope()
+        self.status.set("Read-only recorder review · No restart or motion")
 
     def summary(self):
         from tools.desk_report import report

@@ -42,3 +42,11 @@ target_link_libraries(ow_trace pico_stdlib hardware_pio hardware_dma hardware_cl
 pico_enable_stdio_usb(ow_trace 1)
 pico_enable_stdio_uart(ow_trace 0)
 pico_add_extra_outputs(ow_trace)
+
+# Passive trace plus host-service liveness veto, for the 250 Hz fixture only.
+add_executable(ow_watch EXCLUDE_FROM_ALL edge.c)
+target_compile_definitions(ow_watch PRIVATE OW_FULL_FIELD OW_TRACE OW_WATCH)
+target_link_libraries(ow_watch pico_stdlib hardware_pio hardware_dma hardware_clocks)
+pico_enable_stdio_usb(ow_watch 1)
+pico_enable_stdio_uart(ow_watch 0)
+pico_add_extra_outputs(ow_watch)

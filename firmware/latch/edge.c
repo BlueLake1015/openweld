@@ -7,6 +7,9 @@
 #include "hardware/pio.h"
 #include "changes_program.h"
 #include "edge.h"
+#ifdef OW_WATCH
+#include "watch.h"
+#endif
 
 static volatile uint32_t ring[EDGE_WORDS] __attribute__((aligned(1u<<EDGE_RING_BITS)));
 static edge_log log_data;
@@ -47,9 +50,15 @@ static void acquire(void) {
     uint64_t deadline=time_us_64()+60000000u;
     pio_sm_set_enabled(io,sm,true);
     uint32_t used=0;
+#ifdef OW_WATCH
+    edge_watch watch={0};
+#endif
     while (log_data.state<E_DONE) {
         if (!healthy(&log_data,io->fdebug&stall,hw->ctrl_trig&DMA_CH0_CTRL_TRIG_AHB_ERROR_BITS,
                      time_us_64()>=deadline)) break;
+#ifdef OW_WATCH
+        if (!watch_progress(&watch,&log_data,time_us_64())) break;
+#endif
         if (!pending(&log_data,UINT32_MAX-hw->transfer_count,used)) continue;
         __dmb();
         unsigned index=used&(EDGE_WORDS-1);

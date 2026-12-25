@@ -347,6 +347,7 @@ def verify(full=False):
                 ["clearance.csv", "fit.csv", "delay.csv", "cooling.csv"],
                 OUT.parent / "reservations",
             )
+            run("evidence_trial", ["texture.csv", "replay.csv", "bounds.csv"], OUT.parent / "evidence")
             execute(sys.executable, "-m", "pytest")
         else:
             execute(
@@ -378,6 +379,7 @@ def verify(full=False):
                 "tests/test_sourcing.py",
                 "tests/test_integrated.py",
                 "tests/test_reservations.py",
+                "tests/test_evidence.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

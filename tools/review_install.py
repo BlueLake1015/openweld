@@ -11,6 +11,7 @@ from pathlib import Path
 RESULTS = Path(__file__).resolve().parents[1] / "docs/results"
 PAGES = {
     "index.html": "twin/review.html",
+    "evidence.html": "evidence/review.html",
     "engineering.html": "production/review.html",
     "tracking.html": "paired/review.html",
     "clearance.html": "clearance/review.html",

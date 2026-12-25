@@ -1,0 +1,15 @@
+mode,case,result,strips,lift_mm,envelope_gap_mm,audit_gap_mm,release
+offline,ordinary,fits model,234,1.780562,0.5,0.6,HOLD
+offline,local,fits model,234,2.307044,0.5,0.5,HOLD
+offline,near limit,tracking lift,0,,,,HOLD
+offline,uniform,tracking lift,0,,,,HOLD
+offline,understated,invalid evidence,0,,,,HOLD
+offline,shared error,fits model,234,1.780562,0.5,-0.3,HOLD
+offline,missing,invalid evidence,0,,,,HOLD
+online,ordinary,fits model,234,1.756494,0.5,0.6,HOLD
+online,local,fits model,234,2.304458,0.5,0.5,HOLD
+online,near limit,fits model,234,2.434434,0.5,0.5,HOLD
+online,uniform,tracking lift,0,,,,HOLD
+online,understated,invalid evidence,0,,,,HOLD
+online,shared error,fits model,234,1.756494,0.5,-0.3,HOLD
+online,missing,invalid evidence,0,,,,HOLD

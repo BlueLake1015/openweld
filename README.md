@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Recorded joint review** · [Results dashboard](docs/results/evidence/review.html) · [Image review, streaming and clearance guide](docs/build/39-evidence.md) · [Photograph benchmark](docs/results/evidence/junction.csv)
+
+A local reviewer now checks reference marks against image detections. The streaming observer compares the seam with motion in two surrounding regions. A shared error can still pass both checks. Simulation and recorded data only.
+
 **Arc One · Failure review** · [Virtual cell](docs/results/twin/review.html) · [Limits and unresolved failures](docs/build/38-limits.md) · [R150 CAD](cad/arc_one/r150/) · [Supplier forms](docs/results/sourcing/)
 
 The new simulation checks clearance before deposition and plans five exposures together. Large or unbounded height excursions block the proposed route. A persistent false line still passes the optical check. R150 fits the sampled travel but lacks a drive and retention. All hardware and welding work remains on hold.

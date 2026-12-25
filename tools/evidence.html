@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWeld • Joint evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153746;background:#edf3f4;font:15px/1.5 system-ui,sans-serif}
+header{background:#102e40;color:white}header>div,main{max-width:1120px;padding:24px 4%;margin:auto}
+h1{font-size:clamp(23px,4vw,36px);margin:7px 0}h2{font-size:20px;margin:0 0 8px}p{margin:7px 0}
+small{color:#8de4d9;font-weight:750;letter-spacing:1.6px}header b{float:right;color:#ffd9ac}
+section{padding:18px;border-radius:12px;border:1px solid #d5e0e0;margin-bottom:16px;background:white;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+nav,.stats{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:15px 0}label{font-weight:620}
+.stats>div{flex:1;min-width:110px}.stats b{font-size:23px;display:block;color:#07695e;font-variant-numeric:tabular-nums}
+select{font:inherit;background:white;color:#163445;border:1px solid #99b4bd;padding:7px;border-radius:6px;max-width:100%}
+output{display:block;color:#903919;font-weight:640}table{border-collapse:collapse;white-space:nowrap;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:6px;border-bottom:1px solid #d5e0e0;text-align:left}th{position:sticky;top:0;background:#14364b;color:white}
+.scroll{overflow:auto;max-height:236px}.warn{color:#973c16;background:#fff2e5}
+.bar{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:6px 0}
+.bar span{height:100%}.ok{background:#148375}.mid{background:#eeb659}.bad{background:#b34821}.miss{background:#a7bac2}
+#key{display:flex;gap:10px;flex-wrap:wrap}#key i{display:inline-block;width:12px;height:12px;margin-right:4px}
+@media(max-width:750px){.grid{display:block}header b{float:none;display:block}section{padding:13px}}
+</style>
+<header><div><small>OPENWELD &nbsp; / &nbsp; ARC ONE</small><b>Observation only · Engineering hold</b>
+<h1>Joint evidence</h1>Recorded photographs, synthetic displacement and virtual clearance. No machine connection.</div></header>
+<main><section><h2>How often did the detector find the joint?</h2>
+<p>Each photograph has two annotated stripe segments. The comparison point is halfway between their inner ends. The second view is a translated copy of the same photograph.</p>
+<nav><label>Dataset label <select id="group"><option>All</option></select></label>
+<label>Review <select id="field"><option value="midpoint_error_px">Reference center</option><option value="follow_error_px">Follow center</option><option value="delta_error_px">Displacement</option></select></label></nav>
+<div class="stats" id="photos"></div><div class="bar" id="bars"></div>
+<div id="key"><span><i class="ok"></i>≤10 px</span><span><i class="mid"></i>10–20 px</span><span><i class="bad"></i>&gt;20 px</span><span><i class="miss"></i>Missing</span></div>
+<output id="warning"></output><p>Largest errors first. All distances are in pixels. A small displacement error can coexist with a large center error.</p>
+<div class="scroll"><table><thead><tr><th>Photo</th><th>Feature</th><th>Reference</th><th>Follow</th><th>Displacement</th><th>Applied shift</th></tr></thead><tbody id="errors"></tbody></table></div>
+<p>SeamTracking · Zhaoqi Chu et al. · exp_ori/test · CC BY 4.0 · Scores only</p></section>
+<div class="grid"><section><h2>Zero-gap texture check</h2>
+<label>Simulated case <select id="texture"></select></label>
+<div class="stats" id="gate"></div><output id="line"></output>
+<p>Both outer bands must support the measured shift. Only original tracked positions can be retained. Missing or unstable texture withholds points.</p></section>
+<section><h2>Local material buildup</h2>
+<nav><label>Path <select id="mode"><option>online</option><option>offline</option></select></label>
+<label>Case <select id="case"></select></label></nav>
+<div class="stats" id="gap"></div><output id="decision"></output>
+<p>The local and near-limit cases put the extra 0.9 mm at different positions on layer three. The separate audit uses hidden synthetic heights.</p></section></div>
+</main><script>
+const data=__DATA__, $=id=>document.getElementById(id);
+function choices(id,items){for(const item of new Set(items))$(id).add(new Option(item,item))}
+choices('group',data.junction.map(r=>r.label).sort());
+choices('texture',data.texture.map(r=>r.case));choices('case',data.bounds.map(r=>r.case));
+$('texture').value='persistent scratch';$('case').value='shared error';
+function stats(id,pairs){
+ $(id).replaceChildren();
+ for(const [k,v] of pairs){const box=document.createElement('div'),b=document.createElement('b');b.textContent=v;box.append(k,b);$(id).append(box)}
+}
+function draw(){
+ const key=$('field').value,all=data.junction.filter(r=>$('group').value==='All'||r.label===$('group').value);
+ const rows=all.filter(r=>r[key]!=='').sort((a,b)=>+b[key]-a[key]);
+ const count=fn=>rows.filter(r=>fn(+r[key])).length;
+ const hits=count(x=>x<=10),bad=count(x=>x>20),lost=all.length-rows.length;
+ stats('photos',[['Total',all.length],['Within 2 px',count(x=>x<=2)],['Within 10 px',hits],['Above 20 px',bad],['Missing',lost]]);
+ $('bars').replaceChildren();
+ for(const [name,n] of [['ok',hits],['mid',rows.length-hits-bad],['bad',bad],['miss',lost]]){
+  let part=document.createElement('span');part.className=name;part.style.width=(100*n/all.length)+'%';part.title=String(n);$('bars').append(part);
+ }
+ $('warning').textContent=all.filter(r=>r.delta_error_px!==''&&+r.delta_error_px<=2&&+r.follow_error_px>20).length+' pairs tracked the shift within 2 px but missed the follow center by more than 20 px.';
+ $('errors').replaceChildren();
+ for(const r of [...rows,...all.filter(r=>!r[key])]){
+  const tr=$('errors').insertRow();if(+r[key]>20)tr.className='warn';
+  for(const s of [r.image,r.feature,r.midpoint_error_px,r.follow_error_px,r.delta_error_px,r.dx+', '+r.dy])tr.insertCell().textContent=s||'—';
+ }
+ const ts=data.texture.filter(r=>r.case===$('texture').value);
+ const sum=k=>ts.reduce((n,r)=>n+Number(r[k]),0);
+ stats('gate',[['Tracked',sum('original')],['Original errors',sum('wrong')],['Retained',sum('retained')],['Retained errors',sum('wrong_retained')]]);
+ $('line').textContent=sum('wrong_retained')?'False feature accepted':sum('retained')?'No errors in retained points':'All points withheld';
+ const m=data.bounds.find(r=>r.mode===$('mode').value&&r.case===$('case').value);
+ stats('gap',[['Strips',m.strips],['Planned gap',m.envelope_gap_mm?m.envelope_gap_mm+' mm':'—'],['Audited gap',m.audit_gap_mm?m.audit_gap_mm+' mm':'—']]);
+ $('decision').textContent=m.audit_gap_mm&&+m.audit_gap_mm<0.5?'Clearance failure despite a valid plan':m.result;
+}
+for(const el of document.querySelectorAll('select'))el.onchange=draw;
+draw();
+</script></html>

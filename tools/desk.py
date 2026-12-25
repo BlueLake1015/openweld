@@ -195,6 +195,14 @@ class Window:
             "left",
         )
         self.button(row, "Inspect recorder trace", self.trace_review, "left")
+        row = ttk.Frame(reports)
+        row.pack(fill="x")
+        self.button(
+            row,
+            "Joint evidence",
+            lambda: webbrowser.open((OUT.parent / "evidence/review.html").as_uri()),
+            "left",
+        )
         self.button(
             row,
             "Engineering holds",

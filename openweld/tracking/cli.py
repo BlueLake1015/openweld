@@ -19,6 +19,25 @@ SCHEMA = "openweld.arc_one.dry_plan.v1"
 def add_tracking(sub):
     root = sub.add_parser("track", help="Arc One tracking and read-only scanner observation")
     commands = root.add_subparsers(dest="action", required=True)
+    for name in ("mark-joints", "junction"):
+        cmd = commands.add_parser(
+            name,
+            help="mark reference images locally"
+            if name == "mark-joints"
+            else "compare recorded joint images in pixels",
+        )
+        cmd.add_argument("--input", type=Path, required=True, help="uint8 NPY reference stack")
+        cmd.add_argument("--out", type=Path, required=True)
+        if name == "junction":
+            cmd.add_argument("--follow", type=Path)
+            cmd.add_argument("--marks", type=Path)
+        cmd.set_defaults(fn=run)
+    texture = commands.add_parser(
+        "texture", help="screen registered zero-gap follow bursts against reference texture"
+    )
+    for key in ("input", "survey", "follow", "out"):
+        texture.add_argument("--" + key, type=Path, required=True)
+    texture.set_defaults(fn=run)
     latch = commands.add_parser(
         "audit-latch", help="compare OWLAT1 counts to a recorded ROS follow pass"
     )
@@ -157,6 +176,35 @@ def measurements(a, setup, expected=None):
 
 def run(a):
     try:
+        if a.action == "texture":
+            from .texture import review_stream
+
+            stream = nullcontext(sys.stdin) if str(a.follow) == "-" else a.follow.open("rt")
+            with a.input.open("rt") as source, stream as follow:
+                rows = []
+                for record in review_stream(source, follow, json.loads(a.survey.read_text())):
+                    rows.append(record)
+                    print(json.dumps(record, allow_nan=False), flush=True)
+            write(
+                a.out,
+                {"schema": "openweld.texture.review.v1", "machine_release": False, "observations": rows},
+            )
+            return 0
+        if a.action == "mark-joints":
+            from .junction import reviewer
+
+            page = reviewer(a.input)
+            with a.out.open("x", encoding="utf-8") as f:
+                f.write(page)
+            print("Local review with embedded reference frames. No machine output.")
+            return 0
+        if a.action == "junction":
+            from .junction import recorded
+
+            report_data = recorded(a.input, a.follow, a.marks)
+            write(a.out, report_data)
+            print(json.dumps({"frames": len(report_data["records"]), "machine_release": False}))
+            return 0
         if a.action == "audit-latch":
             from .latch import compare
             from .shadow import read_baseline

@@ -314,7 +314,14 @@ def verify(full=False):
             run("robust_trial", ["exposures.csv", "gain.csv"], OUT.parent / "adaptive")
             run(
                 "sourcing",
-                ["requests.csv", "drives.csv", "replacement.csv", "status.json", "curve.csv"],
+                [
+                    "requests.csv",
+                    "drives.csv",
+                    "replacement.csv",
+                    "status.json",
+                    "curve.csv",
+                    "rails.csv",
+                ],
                 OUT.parent / "sourcing",
             )
             run("production_page", ["review.html"], OUT.parent / "production")
@@ -334,6 +341,12 @@ def verify(full=False):
                 OUT.parent / "electronics",
             )
             run("twin_trial", ["cases.csv", "trace.csv", "review.html"], OUT.parent / "twin")
+            run("reservation_trial", ["burst.csv", "sections.csv"], OUT.parent / "reservations")
+            run(
+                "envelope_trial",
+                ["clearance.csv", "fit.csv", "delay.csv", "cooling.csv"],
+                OUT.parent / "reservations",
+            )
             execute(sys.executable, "-m", "pytest")
         else:
             execute(
@@ -364,6 +377,7 @@ def verify(full=False):
                 "tests/test_adaptive.py",
                 "tests/test_sourcing.py",
                 "tests/test_integrated.py",
+                "tests/test_reservations.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

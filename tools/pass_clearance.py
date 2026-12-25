@@ -126,15 +126,16 @@ def floors(points, parts, columns, completed):
         high = np.maximum(a[:2], b[:2]) + parts[:, 1, :2]
         overlap = ((high[:, None, :] >= area[:, :2]) & (low[:, None, :] <= area[:, 2:4])).all(axis=2)
         need = area[:, 4] - parts[:, None, 0, 2] + TARGET
-        levels.append(float(np.where(overlap, need, -np.inf).max()))
+        levels.append(float(np.where(overlap, need, -np.inf).max(initial=-np.inf)))
     return np.array(levels)
 
 
-def adapt(route, tops, fixture, *, xy=0.25, z=0.2):
+def adapt(route, tops, fixture, *, xy=0.25, z=0.2, during=False):
     points = validate(route)
     _, parts = head()
     _, columns, complete = obstacles(route, tops, fixture, xy, z)
-    floor = floors(points, parts, columns, complete)
+    # Optionally reserve the entire new strip from the start of its forming leg.
+    floor = floors(points, parts, columns, complete - int(during))
     need = np.maximum(np.r_[-np.inf, floor], np.r_[floor, -np.inf])
     lift = np.maximum(0, need - points[:, 2])
     transfer = np.array([r[0] in ("home", "transfer", "return", "retract") for r in route])
@@ -159,7 +160,7 @@ def adapt(route, tops, fixture, *, xy=0.25, z=0.2):
     return adjusted
 
 
-def inspect_route(route, tops, fixture, *, xy=0.0, z=0.0):
+def inspect_route(route, tops, fixture, *, xy=0.0, z=0.0, during=False):
     """Independent parametric XY overlap, including vertical legs and the gate at home."""
     pts = np.array([p[3:] for p in route], float)
     if np.any(pts < LOW) or np.any(pts > HIGH) or not np.isfinite(pts).all():
@@ -172,7 +173,7 @@ def inspect_route(route, tops, fixture, *, xy=0.0, z=0.0):
     }
     records = []
     for leg, (a, b) in enumerate(pairwise(pts), 1):
-        m = np.flatnonzero(complete < leg)
+        m = np.flatnonzero(complete <= leg if during else complete < leg)
         for group, indices in groups.items():
             hit = clearance(a, b, parts[indices], columns[m])
             if hit is None:
@@ -196,9 +197,9 @@ def inspect_route(route, tops, fixture, *, xy=0.0, z=0.0):
     return records
 
 
-def propose(route, tops, fixture, *, xy=0.25, z=0.2):
-    result = adapt(route, tops, fixture, xy=xy, z=z)
-    review = inspect_route(result, tops, fixture, xy=xy, z=z)
+def propose(route, tops, fixture, *, xy=0.25, z=0.2, during=False):
+    result = adapt(route, tops, fixture, xy=xy, z=z, during=during)
+    review = inspect_route(result, tops, fixture, xy=xy, z=z, during=during)
     if min(r["gap"] for r in review) < TARGET:
         raise Blocked("independent clearance")
     return result, review

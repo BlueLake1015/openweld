@@ -31,11 +31,35 @@ tr.active{background:#e2f5ef}tr.danger{color:#99330e}th{position:sticky;top:0;ba
 <svg id="chart" viewBox="0 0 535 212" role="img" aria-label="Modeled cabinet temperature and 50 degree study limit"></svg>
 <label for="time" id="stamp"></label><input id="time" type="range" min="0" max="119" value="119">
 <output id="alarm"></output><p>Each sample represents 30 seconds. A latched alarm blocks the subsequent three-layer replay.</p></section>
-<section><h2>Multipass outcome</h2><div id="result"></div><p id="reason"></p>
+<section><h2>Original multipass outcome</h2><div id="result"></div><p id="reason"></p>
 <label for="entry">Review note</label><input id="entry" maxlength="160" placeholder="Record the finding for this scenario">
 <button id="ack">Acknowledge for review</button><p id="notice">Notes stay in this tab until exported. Acknowledgment preserves the alarm.</p>
 <div id="entries"></div></section>
 </div>
+<section>
+<h2>Clearance before deposition</h2>
+<p>Separate fixed-head study for the selected acquisition mode. Assume up to 1.18 mm per layer and reserve the full extra height from the start of each strip. A bounded pass cannot rule out larger unreported changes.</p>
+<div class="controls"><label>Extra height across all layers <select id="extra"></select></label><output id="decision"></output></div>
+<div class="stats" id="space"></div>
+<p id="limit"></p></section>
+<div class="grid">
+<section><h2>Exposure timing and seam identity</h2><p id="timing"></p>
+<label>Feature <select id="feature"></select></label>
+<div class="stats" id="optical"></div><output id="ambiguity"></output>
+<p>Review waits for the entire section and discards it on a break. A continuous false line still needs independent identification.</p></section>
+<section><h2>Input loading and cooling</h2>
+<div class="controls">
+<label>Driver (Ω) <select id="driver"><option>33</option><option>66</option><option>100</option></select></label>
+<label>Local (pF) <select id="local"><option>10</option><option selected>20</option><option>50</option></select></label>
+<label>Cooling paths <select id="paths"><option>2</option><option selected>1</option><option>0</option></select></label></div>
+<p id="circuit"></p><p id="thermal"></p>
+<p>The two-capacitor model omits line reflections and driver limits. The two cooling paths are hypothetical.</p>
+</section></div>
+<section><h2>R150 rotary alternative</h2>
+<label id="poseLabel" for="pose"></label><input id="pose" type="range" min="0" max="79" value="0">
+<div class="stats" id="margins"></div><p id="fit"></p>
+<p>Local assembly at discrete stations only. The model omits bearings, retention, drive and services. The tracking replays use a fixed head.</p>
+</section>
 <section><h2>Gantry load path</h2>
 <div class="controls"><label>Frame <select id="structure"><option value="1-3.0">Braced · 3 mm</option><option value="0-3.0">Open · 3 mm</option><option value="1-1.5">Braced · 1.5 mm</option><option value="0-1.5">Open · 1.5 mm</option></select></label>
 <label>Rotation <input id="yaw" type="range" min="-180" max="180" value="34"></label>
@@ -59,7 +83,36 @@ function table(id,rows){
  const t=el(id);t.replaceChildren();
  for(const [style,...cells] of rows){let row=t.insertRow();row.className=style;for(const value of cells)row.insertCell().textContent=value}
 }
+for(const r of data.clearance.filter(r=>r.mode==='online'))el('extra').add(new Option(r.extra_mm?r.extra_mm+' mm':'Unknown',r.extra_mm));
+for(const f of new Set(data.sections.map(r=>r.case)))el('feature').add(new Option(f,f));
+el('feature').value='persistent scratch';
+function choice(){
+ const r=data.clearance.find(r=>r.mode===el('mode').value&&r.extra_mm===el('extra').value);
+ const o=data.sections.filter(r=>r.case===el('feature').value);
+ const d=data.delay.filter(r=>r.driver_ohm===el('driver').value&&r.local_pF===el('local').value);
+ const c=data.cooling.filter(r=>r.active_paths===el('paths').value);
+ const pose=data.travel[+el('pose').value];
+ return {clearance:r,feature:el('feature').value,driver_ohm:d[0].driver_ohm,local_pF:d[0].local_pF,active_paths:c[0].active_paths,pose,sections:o,delay:d,cooling:c};
+}
+function alternatives(){
+ const {clearance:r,sections:o,delay:d,cooling:c,pose:p}=choice();
+ const stat=(id,rows)=>el(id).innerHTML=rows.map(([k,n])=>'<div>'+k+'<strong>'+n+'</strong></div>').join('');
+ const sum=k=>o.reduce((n,x)=>n+Number(x[k]),0);
+ el('decision').textContent=r.result==='fits'?'Fits this model only':'Withhold job · '+r.result;
+ stat('space',[['Mode',r.mode],['Maximum extra',r.capacity_mm+' mm'],['Peak lift',r.lift_mm?r.lift_mm+' mm':'—'],['Strips',r.strips+' / 234'],['Envelope gap',r.envelope_gap_mm?r.envelope_gap_mm+' mm':'—']]);
+ el('limit').textContent='Leg '+r.limiting_leg+' limits the route at 2.5 mm added lift. Both 0.9 mm challenges require more travel than this model allows.';
+ el('timing').textContent=data.burst.filter(r=>+r.C_verified).length+' of '+data.burst.length+' schedules verified by the compiled recorder. '+data.burst.filter(r=>r.result==='clock').length+' clock faults stopped.';
+ stat('optical',[['Original errors',sum('wrong')],['Retained points',sum('retained')],['Remaining errors',sum('wrong_retained')]]);
+ el('ambiguity').textContent=sum('wrong_retained')?'False feature accepted':sum('retained')?'No errors in this sample':'All affected sections withheld';
+ el('circuit').textContent=d.filter(r=>+r.spare_ns<0).length+' / '+d.length+' input cases miss 200 ns. Smallest margin '+Math.min(...d.map(r=>+r.spare_ns))+' ns. Ideal initial source current '+d[0].peak_mA+' mA.';
+ el('thermal').textContent=c.filter(r=>r.trip_s).length+' / '+c.length+' cases trip in one hour. Highest steady temperature '+Math.max(...c.map(r=>+r.steady_C))+' °C.';
+ el('poseLabel').textContent='Section '+p.section+' · Station '+p.station+' · Roll '+p.roll_deg+'° · Pitch '+p.pitch_deg+'°';
+ stat('margins',[...['x','y','z'].map(k=>[k.toUpperCase()+' travel left',p['spare_'+k]+' mm']),['Closest moving pair',p.gap_mm+' mm']]);
+ el('fit').textContent='Closest pair at this station includes '+p.first+' and '+p.second+'. Bore changes leave positive modeled margin in '+data.fit.filter(r=>+r.spare_mm>0).length+' / '+data.fit.length+' tolerance cases.';
+}
+for(const id of ['extra','feature','driver','local','paths','pose'])el(id).oninput=alternatives;
 function draw(){
+ alternatives();
  const r=current(),history=historyFor(),i=+el('time').value,v=history[i];
  el('stats').innerHTML=[['Cabinet',(+v.temperature_C).toFixed(1)+' °C'],['Rail margin',v.rail_W+' W'],['Signal margin',v.spare_ns+' ns'],['Edge gap',v.ticks+' ticks'],['Lateral allowance used',v.lateral_mm+' mm']].map(([k,n])=>'<div>'+k+'<strong>'+n+'</strong></div>').join('');
  const x=j=>39+481*j/119,y=t=>186-(t-40)*2.5;
@@ -95,6 +148,6 @@ for(const id of ['mode','scenario'])el(id).onchange=()=>{el('entry').value='';dr
 el('time').oninput=draw;
 el('first').onclick=()=>{el('time').value=historyFor().findIndex(r=>r.alarm);draw()};
 el('ack').onclick=()=>{const r=current(),note=el('entry').value.trim();if(!note){el('entry').focus();return}notes.push({...r,note});el('entry').value='';draw()};
-el('save').onclick=()=>{let a=document.createElement('a');a.download='OpenWeld-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({machine_release:false,simulation_only:true,selected:current(),notes},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+el('save').onclick=()=>{let a=document.createElement('a');a.download='OpenWeld-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({machine_release:false,simulation_only:true,selected:current(),alternatives:choice(),notes},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 draw();
 </script></html>

@@ -1,0 +1,193 @@
+seed,case,start,result,spare_s,original,wrong,retained,wrong_retained,release
+33000,clean,4,continuous,6.801,36,0,36,0,HOLD
+33000,clean,50,continuous,6.441,38,0,38,0,HOLD
+33000,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33000,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33000,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33000,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33000,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33000,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33000,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33000,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33000,interruption,4,startup,6.801,35,0,0,0,HOLD
+33000,interruption,50,startup,6.441,37,0,0,0,HOLD
+33001,clean,4,continuous,6.801,36,0,36,0,HOLD
+33001,clean,50,continuous,6.441,38,0,38,0,HOLD
+33001,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33001,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33001,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33001,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33001,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33001,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33001,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33001,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33001,interruption,4,startup,6.801,35,0,0,0,HOLD
+33001,interruption,50,startup,6.441,37,0,0,0,HOLD
+33002,clean,4,continuous,6.801,36,0,36,0,HOLD
+33002,clean,50,continuous,6.441,38,0,38,0,HOLD
+33002,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33002,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33002,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33002,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33002,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33002,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33002,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33002,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33002,interruption,4,startup,6.801,35,0,0,0,HOLD
+33002,interruption,50,startup,6.441,37,0,0,0,HOLD
+33003,clean,4,continuous,6.801,36,0,36,0,HOLD
+33003,clean,50,continuous,6.441,38,0,38,0,HOLD
+33003,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33003,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33003,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33003,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33003,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33003,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33003,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33003,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33003,interruption,4,startup,6.801,35,0,0,0,HOLD
+33003,interruption,50,startup,6.441,37,0,0,0,HOLD
+33004,clean,4,continuous,6.801,36,0,36,0,HOLD
+33004,clean,50,continuous,6.441,38,0,38,0,HOLD
+33004,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33004,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33004,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33004,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33004,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33004,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33004,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33004,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33004,interruption,4,startup,6.801,35,0,0,0,HOLD
+33004,interruption,50,startup,6.441,37,0,0,0,HOLD
+33005,clean,4,continuous,6.801,36,0,36,0,HOLD
+33005,clean,50,continuous,6.441,38,0,38,0,HOLD
+33005,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33005,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33005,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33005,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33005,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33005,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33005,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33005,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33005,interruption,4,startup,6.801,35,0,0,0,HOLD
+33005,interruption,50,startup,6.441,37,0,0,0,HOLD
+33006,clean,4,continuous,6.801,36,0,36,0,HOLD
+33006,clean,50,continuous,6.441,38,0,38,0,HOLD
+33006,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33006,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33006,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33006,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33006,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33006,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33006,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33006,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33006,interruption,4,startup,6.801,35,0,0,0,HOLD
+33006,interruption,50,startup,6.441,37,0,0,0,HOLD
+33007,clean,4,continuous,6.801,36,0,36,0,HOLD
+33007,clean,50,continuous,6.441,38,0,38,0,HOLD
+33007,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33007,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33007,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33007,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33007,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33007,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33007,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33007,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33007,interruption,4,startup,6.801,35,0,0,0,HOLD
+33007,interruption,50,startup,6.441,37,0,0,0,HOLD
+33008,clean,4,continuous,6.801,36,0,36,0,HOLD
+33008,clean,50,continuous,6.441,38,0,38,0,HOLD
+33008,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33008,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33008,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33008,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33008,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33008,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33008,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33008,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33008,interruption,4,startup,6.801,35,0,0,0,HOLD
+33008,interruption,50,startup,6.441,37,0,0,0,HOLD
+33009,clean,4,continuous,6.801,36,0,36,0,HOLD
+33009,clean,50,continuous,6.441,38,0,38,0,HOLD
+33009,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33009,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33009,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33009,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33009,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33009,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33009,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33009,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33009,interruption,4,startup,6.801,35,0,0,0,HOLD
+33009,interruption,50,startup,6.441,37,0,0,0,HOLD
+33010,clean,4,continuous,6.801,36,0,36,0,HOLD
+33010,clean,50,continuous,6.441,38,0,38,0,HOLD
+33010,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33010,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33010,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33010,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33010,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33010,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33010,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33010,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33010,interruption,4,startup,6.801,35,0,0,0,HOLD
+33010,interruption,50,startup,6.441,37,0,0,0,HOLD
+33011,clean,4,continuous,6.801,36,0,36,0,HOLD
+33011,clean,50,continuous,6.441,38,0,38,0,HOLD
+33011,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33011,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33011,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33011,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33011,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33011,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33011,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33011,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33011,interruption,4,startup,6.801,35,0,0,0,HOLD
+33011,interruption,50,startup,6.441,37,0,0,0,HOLD
+33012,clean,4,continuous,6.801,36,0,36,0,HOLD
+33012,clean,50,continuous,6.441,38,0,38,0,HOLD
+33012,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33012,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33012,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33012,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33012,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33012,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33012,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33012,late scratch,50,discontinuity,6.441,15,0,0,0,HOLD
+33012,interruption,4,startup,6.801,35,0,0,0,HOLD
+33012,interruption,50,startup,6.441,37,0,0,0,HOLD
+33013,clean,4,continuous,6.801,36,0,36,0,HOLD
+33013,clean,50,continuous,6.441,38,0,38,0,HOLD
+33013,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33013,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33013,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33013,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33013,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33013,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33013,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33013,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33013,interruption,4,startup,6.801,35,0,0,0,HOLD
+33013,interruption,50,startup,6.441,37,0,0,0,HOLD
+33014,clean,4,continuous,6.801,36,0,36,0,HOLD
+33014,clean,50,continuous,6.441,38,0,38,0,HOLD
+33014,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33014,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33014,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33014,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33014,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33014,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33014,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33014,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33014,interruption,4,startup,6.801,35,0,0,0,HOLD
+33014,interruption,50,startup,6.441,37,0,0,0,HOLD
+33015,clean,4,continuous,6.801,36,0,36,0,HOLD
+33015,clean,50,continuous,6.441,38,0,38,0,HOLD
+33015,early scratch,4,discontinuity,6.801,9,9,0,0,HOLD
+33015,early scratch,50,discontinuity,6.441,9,9,0,0,HOLD
+33015,short scratch,4,discontinuity,6.801,3,3,0,0,HOLD
+33015,short scratch,50,discontinuity,6.441,3,3,0,0,HOLD
+33015,persistent scratch,4,continuous,6.801,36,36,36,36,HOLD
+33015,persistent scratch,50,continuous,6.441,38,38,38,38,HOLD
+33015,late scratch,4,discontinuity,6.801,25,0,0,0,HOLD
+33015,late scratch,50,discontinuity,6.441,27,0,0,0,HOLD
+33015,interruption,4,startup,6.801,35,0,0,0,HOLD
+33015,interruption,50,startup,6.441,37,0,0,0,HOLD

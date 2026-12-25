@@ -195,6 +195,10 @@ def generate(out):
     )
     data = {name: read(out / (name + ".csv")) for name in ("cases", "trace")}
     data["motion"] = inputs["motion"]
+    # Show new alternatives alongside the earlier replay. They never alter its alarms.
+    for name in ("clearance", "sections", "burst", "cooling", "delay", "fit"):
+        data[name] = read(OUT.parent / "reservations" / (name + ".csv"))
+    data["travel"] = read(OUT.parents[2] / "cad/arc_one/r150/travel.csv")
     # Regenerate the four reference assemblies so each visual trace uses the
     # actual finite element displacements for that specific section and brace.
     from tools.frame_trial import CENTER, analyze

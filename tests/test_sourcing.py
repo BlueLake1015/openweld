@@ -61,3 +61,48 @@ def test_bad_curve(tmp_path, index, value):
     p[index] = value
     with pytest.raises(ValueError):
         curve(tmp_path, [p])
+
+
+def test_private_rails(tmp_path):
+    import json
+
+    from tools.sourcing import RAILS, forms, rail_template
+
+    base = tmp_path / "blank"
+    forms(base)
+    assert (base / "rails.csv").read_bytes() == (OUT / "rails.csv").read_bytes()
+    path = base / "request.json"
+    data = json.loads(path.read_text())
+    data["150_procurement"]["stock_reconciliation_file"] = "rails.csv"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError):
+        screen(base, date.today())
+    (base / "survey.txt").write_text("synthetic only")
+    values = [row[:4] + [row[3], "0.1", "survey.txt"] for row in rail_template()]
+    values[1][4] = "1100.1"
+    values[2][4] = "1140"
+    values[3][4:6] = ["1150", "50"]
+    write(base / "rails.csv", RAILS.split(), values)
+    report = screen(base, date.today())
+    assert len(report["stock_intervals"]) == len(report["open_stock_conflicts"]) == 10
+    assert [r["consistent_with"] for r in report["stock_intervals"][:4]] == [
+        ["geometry_mm"],
+        ["name_mm"],
+        [],
+        ["name_mm", "geometry_mm"],
+    ]
+    assert not report["machine_release"] and not report["purchase_authorized"]
+    for index, value in [
+        (0, "0000"),
+        (3, "1234"),
+        (4, "nan"),
+        (5, "inf"),
+        (5, "0"),
+        (6, "rails.csv"),
+        (6, "../bad"),
+    ]:
+        bad = values[0].copy()
+        bad[index] = value
+        write(base / "rails.csv", RAILS.split(), [bad, *values[1:]])
+        with pytest.raises(ValueError):
+            screen(base, date.today())

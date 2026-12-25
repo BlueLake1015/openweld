@@ -5,13 +5,15 @@ import argparse
 import json
 import math
 from datetime import date
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from tools.production import CAD, export, read
 from tools.production import OUT as PRODUCTION
 from tools.release64 import quotes
 from tools.release_review import COLUMNS, estimate
-from tools.supplier_review import assess, local, rows, unique
+from tools.supplier_review import assess, initialize, local, rows, unique
+from tools.vendor_inputs import attachment
 
 INTAKE = PRODUCTION.parent / "intake"
 OUT = PRODUCTION.parent / "sourcing"
@@ -84,8 +86,6 @@ def screen_curve(folder, leads=None):
         rpm, torque = float(r["rpm"]), float(r["torque_Nm"])
         if not math.isfinite(rpm + torque) or rpm <= 0 or torque < 0 or rpm in points:
             raise ValueError("invalid or duplicate curve point")
-        from tools.vendor_inputs import attachment
-
         points[rpm] = (torque, attachment(local(folder, r["reference_file"])))
     for axis, lead, rpm, pulse, demand, _ in drive_rows():
         if leads and leads[axis] != lead:
@@ -121,9 +121,77 @@ def geometry(path):
     }
 
 
+RAILS = "id axis name_mm geometry_mm measured_mm uncertainty_mm reference_file"
+
+
+def rail_template():
+    """Compare the two digital inventories before requesting physical measurements."""
+    source = read(CAD / "source-solids.csv")
+    model = read(CAD.parent / "m92/solids.csv")
+    for r in read(CAD / "stock.csv"):
+        if r["status"] != "CONFLICT":
+            continue
+        key = r["id"]
+        axis = None
+        for parts, field in [(source, "id"), (model, "ref")]:
+            matches = [p for p in parts if p[field] == key]
+            if len(matches) != 1:
+                raise ValueError("rail identity")
+            part = matches[0]
+            spans = {k: round(float(part[k + "max"]) - float(part[k + "min"]), 4) for k in "xyz"}
+            direction = max(spans, key=spans.get)
+            if (axis and axis != direction) or sorted(spans.values()) != [
+                40,
+                40,
+                float(r["geometry_mm"]),
+            ]:
+                raise ValueError("inconsistent stock geometry")
+            axis = direction
+        yield [key, axis, r["name_mm"], r["geometry_mm"], "", "", ""]
+
+
+def rail_measurements(folder, path):
+    expected = list(rail_template())
+    supplied = rows(path, RAILS.split())
+    if len(expected) != len(supplied):
+        raise ValueError("incomplete stock reconciliation")
+    for ref, record in zip(expected, supplied, strict=True):
+        if list(record.values())[:4] != ref[:4]:
+            raise ValueError("rail identity or dimensions")
+        try:
+            length, uncertainty = (Decimal(record[k]) for k in ("measured_mm", "uncertainty_mm"))
+        except InvalidOperation as error:
+            raise ValueError("invalid rail dimensions") from error
+        if not (length.is_finite() and uncertainty.is_finite() and 0 < uncertainty < length < 10000):
+            raise ValueError("invalid rail interval")
+        link = local(folder, record["reference_file"])
+        if link == path:
+            raise ValueError("self-reference")
+        matches = [
+            name
+            for name in ("name_mm", "geometry_mm")
+            if abs(Decimal(record[name]) - length) <= uncertainty
+        ]
+        yield {
+            "id": record["id"],
+            "consistent_with": matches,
+            "source_sha256": attachment(link),
+            "release": "HOLD",
+        }
+
+
+def forms(folder):
+    initialize(folder)
+    export(folder, "curve", " ".join(CURVE), [])
+    export(folder, "rails", RAILS, rail_template())
+
+
 def screen(folder, as_of):
     review = assess(folder, as_of)
     request = json.loads(local(folder, "request.json").read_text(), object_pairs_hook=unique)
+    stock = request["150_procurement"]["stock_reconciliation_file"]
+    if stock and Path(stock).name == "rails.csv":
+        review["stock_intervals"] = list(rail_measurements(folder, local(folder, stock)))
     review["geometry"] = {
         key: geometry(local(folder, value))
         for group in request.values()
@@ -159,6 +227,7 @@ def requests(status):
 
 def generate(out):
     out.mkdir(exist_ok=True, parents=True)
+    export(out, "rails", RAILS, rail_template())
     status = screen(INTAKE / "blank", date(2026, 12, 24))
     (out / "status.json").write_text(json.dumps(status, indent=2) + "\n")
     export(out, "requests", "phase requested_from refs field kind evidence release", requests(status))
@@ -177,9 +246,12 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--out", type=Path, default=OUT)
     mode.add_argument("--folder", type=Path)
+    mode.add_argument("--init", type=Path)
     p.add_argument("--as-of", type=date.fromisoformat, default=date.today())
     args = p.parse_args()
-    if args.folder:
+    if args.init:
+        forms(args.init)
+    elif args.folder:
         print(json.dumps(screen(args.folder, args.as_of), indent=2))
     else:
         generate(args.out)

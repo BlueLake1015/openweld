@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Failure review** · [Virtual cell](docs/results/twin/review.html) · [Limits and unresolved failures](docs/build/38-limits.md) · [R150 CAD](cad/arc_one/r150/) · [Supplier forms](docs/results/sourcing/)
+
+The new simulation checks clearance before deposition and plans five exposures together. Large or unbounded height excursions block the proposed route. A persistent false line still passes the optical check. R150 fits the sampled travel but lacks a drive and retention. All hardware and welding work remains on hold.
+
 **Arc One · Batches 35–38** · [Virtual cell](docs/results/twin/review.html) · [Tracking](docs/build/34-control.md) · [Frame and rotary CAD](docs/build/35-mechanics.md) · [Electronics](docs/build/36-electronics.md) · [Installation](docs/build/37-twin.md)
 
 The virtual cell compares tracking, structural displacement, recorder timing and cabinet heat. Abrupt growth and biased measurements still cause simulated interference. The alternate input carrier and rotary mechanism are unbuilt studies. Supplier review, physical commissioning and welding remain open.

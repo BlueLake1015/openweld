@@ -1,0 +1,21 @@
+mode,extra_mm,reserve_mm,capacity_mm,limiting_leg,result,strips,lift_mm,envelope_gap_mm,challenge_gap_mm,donor_pairs,release
+offline,,0.06,0.819438,201,missing bound,0,,,,,HOLD
+offline,0,0.06,0.819438,201,fits,234,1.680562,0.5,0.5001498,276,HOLD
+offline,0.5,0.06,0.819438,201,fits,234,2.180562,0.5,0.5002247,276,HOLD
+offline,0.75,0.06,0.819438,201,fits,234,2.430562,0.5,0.5002247,276,HOLD
+offline,0.8,0.06,0.819438,201,fits,234,2.480562,0.5,0.5002247,276,HOLD
+offline,0.825,0.06,0.819438,201,tracking lift,0,,,,,HOLD
+offline,0.85,0.06,0.819438,201,tracking lift,0,,,,,HOLD
+offline,0.9,0.06,0.819438,201,tracking lift,0,,,,,HOLD
+offline,1.0,0.06,0.819438,201,tracking lift,0,,,,,HOLD
+offline,1.8,0.06,0.819438,201,tracking lift,0,,,,,HOLD
+online,,0.06,0.843506,244,missing bound,0,,,,,HOLD
+online,0,0.06,0.843506,244,fits,234,1.656494,0.5,0.5001498,276,HOLD
+online,0.5,0.06,0.843506,244,fits,234,2.156494,0.5,0.5002247,276,HOLD
+online,0.75,0.06,0.843506,244,fits,234,2.406494,0.5,0.5002247,276,HOLD
+online,0.8,0.06,0.843506,244,fits,234,2.456494,0.5,0.5002247,276,HOLD
+online,0.825,0.06,0.843506,244,fits,234,2.481494,0.5,0.5002247,276,HOLD
+online,0.85,0.06,0.843506,244,tracking lift,0,,,,,HOLD
+online,0.9,0.06,0.843506,244,tracking lift,0,,,,,HOLD
+online,1.0,0.06,0.843506,244,tracking lift,0,,,,,HOLD
+online,1.8,0.06,0.843506,244,tracking lift,0,,,,,HOLD

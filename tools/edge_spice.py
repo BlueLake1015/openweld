@@ -10,11 +10,16 @@ from tempfile import TemporaryDirectory
 from tools.production import CELL, OUT, export, signal
 
 
-def trial():
+def trial(*, alternate=False):
     template = (CELL / "OW-LAT/edge-study.cir").read_text()
+    sweep = signal()
+    if alternate:
+        from tools.electronics_trial import response
+
+        sweep = response()
     with TemporaryDirectory() as d:
         path = Path(d) / "experiment.cir"
-        for r, c, skew, delay, *_ in signal():
+        for r, c, skew, delay, *_ in sweep:
             if skew:
                 continue
             path.write_text(
@@ -37,6 +42,13 @@ def trial():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out", type=Path, default=OUT)
-    out = p.parse_args().out
+    p.add_argument("--alternate", action="store_true")
+    args = p.parse_args()
+    out = args.out
     out.mkdir(exist_ok=True, parents=True)
-    export(out, "spice", "series_ohm load_pF step_ns rising_ns falling_ns release", trial())
+    export(
+        out,
+        "spice330" if args.alternate else "spice",
+        "series_ohm load_pF step_ns rising_ns falling_ns release",
+        trial(alternate=args.alternate),
+    )

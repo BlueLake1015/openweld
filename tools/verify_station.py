@@ -318,6 +318,22 @@ def verify(full=False):
                 OUT.parent / "sourcing",
             )
             run("production_page", ["review.html"], OUT.parent / "production")
+            run(
+                "control_trial",
+                ["motion.csv", "clearance.csv", "optical.csv", "timing.csv"],
+                OUT.parent / "control",
+            )
+            run(
+                "frame_trial",
+                ["modes.csv", "members.csv", "tolerances.csv", "rotation.csv"],
+                OUT.parent / "mechanics",
+            )
+            run(
+                "electronics_trial",
+                ["budget.csv", "response.csv", "assembly.csv"],
+                OUT.parent / "electronics",
+            )
+            run("twin_trial", ["cases.csv", "trace.csv", "review.html"], OUT.parent / "twin")
             execute(sys.executable, "-m", "pytest")
         else:
             execute(
@@ -347,6 +363,7 @@ def verify(full=False):
                 "tests/test_production.py",
                 "tests/test_adaptive.py",
                 "tests/test_sourcing.py",
+                "tests/test_integrated.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

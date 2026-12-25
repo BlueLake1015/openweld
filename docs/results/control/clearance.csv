@@ -1,0 +1,15 @@
+mode,case,result,last_leg,confirmed,prefix_gap_mm,unguarded_gap_mm
+offline,growing,complete,253,234,0.629585,0.6295853
+offline,unexpected,clearance,182,167,0.538638,-0.198207
+offline,step,clearance,196,181,-0.202768,-0.2513866
+offline,missing,identity,195,180,0.629585,0.6295853
+offline,late,timing,195,180,0.629585,0.6295853
+offline,reordered,identity,195,180,0.629585,0.6295853
+offline,shared bias,complete,253,234,-0.198207,-0.198207
+online,growing,complete,253,234,0.629585,0.6295853
+online,unexpected,clearance,182,167,0.538638,-0.198207
+online,step,clearance,196,181,-0.202768,-0.2513866
+online,missing,identity,195,180,0.629585,0.6295853
+online,late,timing,195,180,0.629585,0.6295853
+online,reordered,identity,195,180,0.629585,0.6295853
+online,shared bias,complete,253,234,-0.198207,-0.198207

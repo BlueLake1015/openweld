@@ -1,0 +1,21 @@
+mode,case,strips,trip_s,result,checked_gap_mm,violation,release
+offline,nominal,234,,complete,0.552298,0,HOLD
+offline,unbounded rise,156,,height budget,0.569662,0,HOLD
+offline,missing survey,156,,survey missing,0.569662,0,HOLD
+offline,overload,0,30,rail capacity,,0,HOLD
+offline,cooling loss,0,1620,temperature,,0,HOLD
+offline,flexure,0,30,deflection,,0,HOLD
+offline,slow signal,0,30,signal delay,,0,HOLD
+offline,clock fault,0,30,exposure timing,,0,HOLD
+offline,unexpected rise,182,,rise exceeded,-0.275549,1,HOLD
+offline,common bias,234,,complete,-0.347702,1,HOLD
+online,nominal,234,,complete,0.552298,0,HOLD
+online,unbounded rise,156,,height budget,0.569662,0,HOLD
+online,missing survey,156,,survey missing,0.569662,0,HOLD
+online,overload,0,30,rail capacity,,0,HOLD
+online,cooling loss,0,1620,temperature,,0,HOLD
+online,flexure,0,30,deflection,,0,HOLD
+online,slow signal,0,30,signal delay,,0,HOLD
+online,clock fault,0,30,exposure timing,,0,HOLD
+online,unexpected rise,182,,rise exceeded,-0.275549,1,HOLD
+online,common bias,234,,complete,-0.347702,1,HOLD

@@ -1,12 +1,18 @@
 """Generate the USB-powered input-only Pico latch carrier for a conditioned fixture."""
 
 # SPDX-License-Identifier: Apache-2.0
-from .boards import Board
+from .boards import ROOT, Board
 
 
-def build(source=False):
+def build(source=False, *, fast=False):
+    if fast and source:
+        raise ValueError("input carrier only")
+    folder = ROOT.parent / "variants" if fast else ROOT
+    folder.mkdir(exist_ok=True)
+    label = "OW-LAT330" if fast else "OW-LAT"
+
     b = Board(
-        "OW-SIM" if source else "OW-LAT",
+        "OW-SIM" if source else label,
         88,
         68,
         [
@@ -25,7 +31,7 @@ def build(source=False):
         ]
         if source
         else [
-            (20, 18, "OW-LAT A    /    Pico H exposure recorder    /    Passive fixture"),
+            (20, 18, f"{label} A    /    Pico H exposure recorder    /    Passive fixture"),
             (
                 20,
                 25,
@@ -42,7 +48,12 @@ def build(source=False):
                 "3.3 V logic only. Shared logic ground. No direct field, encoder or scanner connection.",
             ),
         ],
+        directory=folder,
     )
+    if fast:
+        for name, pads in b.shapes.items():
+            if name.startswith("H") and name[1:].isdigit():
+                b.shapes[name] = [(x, y, 1.9, 1.9, 1.1) for x, y, *_ in pads]
     b.holes()
     b.domain(81, 167, "GND", "GND")
     labels = [
@@ -109,20 +120,20 @@ def build(source=False):
             ref = f"R{index + 1}"
             b.add(
                 ref,
-                "1k",
+                "330R" if fast else "1k",
                 "RC",
-                145 if right else 103,
+                (151 if right else 98) if fast else (145 if right else 103),
                 yy + 2.54 * j,
-                18 + (index % 5) * 20,
-                47 + 7 * (index // 5),
+                32 + (index % 4) * 20 if fast else 18 + (index % 5) * 20,
+                39 + 7 * (index // 4) if fast else 47 + 7 * (index // 5),
                 pair,
-                (4, 0),
+                (-4 if fast and right else 4, 0),
             )
             b.connect(f"{head}.{j + 1}", ref + (".2" if right else ".1"))
             b.connect(ref + (".1" if right else ".2"), f"J{2 if right else 1}.{start + j}")
     b.silk(124, 44, "USB")
     b.silk(107, 44, "PIN 1")
-    b.silk(145, 53, "OW-SIM A" if source else "OW-LAT A", 1.3)
+    b.silk(145, 53, "OW-SIM A" if source else label + " A", 1.3)
     b.silk(145, 57, "TEST OUTPUT" if source else "INPUTS ONLY")
     b.silk(
         124,

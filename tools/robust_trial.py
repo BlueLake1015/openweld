@@ -66,7 +66,7 @@ def optical():
                 ]
 
 
-def repeated(exe, watch):
+def changes():
     # A speed change inside the last 600 ticks can be invisible to the estimator.
     for seed in range(384):
         rng = random.Random(310000 + seed)
@@ -81,7 +81,12 @@ def repeated(exe, watch):
         delays = [rng.randrange(-2, 3) for _ in range(COUNT)]
         if seed % 12 == 0:
             delays[i] = 9
-        shots, planner = schedule(axes, delays, ppm=rng.randrange(-100, 101), paired=True, resample=True)
+        yield seed, i, axes, delays, rng.randrange(-100, 101)
+
+
+def repeated(exe, watch):
+    for seed, i, axes, delays, ppm in changes():
+        shots, planner = schedule(axes, delays, ppm=ppm, paired=True, resample=True)
         status, peak, _ = capture(exe, axes, shots)
         minimum = min(s.gap for s in shots)
         # Re-evaluate the measured exposure gap over the complete pass before

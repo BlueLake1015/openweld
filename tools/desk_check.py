@@ -20,6 +20,7 @@ def check(policy=None):
         "build/process/peer",
         "docs/results/product/dashboard.html",
         "docs/results/production/review.html",
+        "docs/results/twin/review.html",
         "docs/results/station/fiducials.json",
     ):
         with (ROOT / name).open("rb") as f:

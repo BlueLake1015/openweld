@@ -201,6 +201,12 @@ class Window:
             lambda: webbrowser.open((OUT.parent / "production/review.html").as_uri()),
             "left",
         )
+        self.button(
+            row,
+            "Virtual cell",
+            lambda: webbrowser.open((OUT.parent / "twin/review.html").as_uri()),
+            "left",
+        )
         self.scope = tk.Canvas(reports, height=252, bg="#102d40", highlightthickness=0)
         self.scope.bind("<Configure>", lambda _: self.draw_scope())
         self.trace = None

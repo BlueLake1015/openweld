@@ -1,5 +1,9 @@
 # OpenWeld
 
+**Arc One · Batches 35–38** · [Virtual cell](docs/results/twin/review.html) · [Tracking](docs/build/34-control.md) · [Frame and rotary CAD](docs/build/35-mechanics.md) · [Electronics](docs/build/36-electronics.md) · [Installation](docs/build/37-twin.md)
+
+The virtual cell compares tracking, structural displacement, recorder timing and cabinet heat. Abrupt growth and biased measurements still cause simulated interference. The alternate input carrier and rotary mechanism are unbuilt studies. Supplier review, physical commissioning and welding remain open.
+
 **Arc One · Batches 30–32** · [Engineering dashboard](docs/results/production/review.html) · [Head inspection drawings](docs/results/production/inspection.pdf) · [Assembly, diagnostics and recovery](docs/build/31-production.md) · [Adaptive tracking](docs/build/32-adaptive.md) · [Supplier checks](docs/build/33-sourcing.md)
 
 Engineering hold. The 64 nominal CAD contacts have zero modeled clearance. New simulations cover accelerating drift, glare, unpredictable encoder changes and multipass surveys. The supplier register has 56 missing inputs. Physical commissioning and welding remain unexecuted.

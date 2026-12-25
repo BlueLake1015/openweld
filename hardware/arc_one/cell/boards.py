@@ -27,9 +27,9 @@ def point(x, y):
 
 
 class Board:
-    def __init__(self, name, w, h, titles):
+    def __init__(self, name, w, h, titles, *, directory=ROOT):
         self.name = name
-        self.root = ROOT / name
+        self.root = directory / name
         self.root.mkdir(exist_ok=True)
         self.w, self.h = w, h
         self.titles = titles

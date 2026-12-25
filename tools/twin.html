@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld • Virtual cell</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f4;color:#153746;font:15px/1.5 system-ui,sans-serif}
+header{background:#112e40;color:white}header>div,main{max-width:1180px;padding:24px 4%;margin:auto}
+h1{font-size:clamp(23px,4vw,36px);margin:7px 0 0}h2{font-size:19px;margin:0 0 12px}
+small{font-size:12px;letter-spacing:1.6px;font-weight:700;color:#80e1d6}
+header b{float:right;color:#ffd9ac}section{border:1px solid #d5e0e0;border-radius:12px;background:white;padding:18px;margin-bottom:16px;min-width:0}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}p{margin:7px 0}
+.controls,.stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+label{font-weight:600}select,input,button{padding:9px;font:inherit;border:1px solid #aebfc6;border-radius:6px;color:#153746;background:white;max-width:100%}
+button{color:white;background:#096d65;border-color:#096d65;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+strong{font-size:22px;display:block;color:#07695e}.stats>div{flex:1;min-width:100px}
+output{display:block;color:#93421c;font-weight:650;font-size:17px}
+input[type=range]{width:100%;accent-color:#07756b}svg{width:100%;display:block}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:7px;border-bottom:1px solid #e1eaec}
+tr.active{background:#e2f5ef}tr.danger{color:#99330e}th{position:sticky;top:0;background:#14364b;color:white}
+.scroll{overflow:auto;max-height:300px}#entry{width:100%;margin:12px 0}#entries{overflow-wrap:anywhere;max-height:130px;overflow:auto}
+@media(max-width:740px){.grid{display:block}header b{float:none;display:block}section{padding:13px}.controls{gap:9px}}
+</style>
+<header><div><small>OPENWELD &nbsp; / &nbsp; M92 &nbsp; + &nbsp; VIRTUAL CELL</small><b>Simulation only · Engineering hold</b>
+<h1>Cell diagnostics</h1>No machine connection. All times and measurements are simulated.</div></header>
+<main>
+<section class="controls"><label>Acquisition <select id="mode"><option>online</option><option>offline</option></select></label>
+<label>Scenario <select id="scenario"></select></label>
+<button id="first">First alarm</button><button id="save">Export review</button></section>
+<section class="stats" id="stats"></section>
+<div class="grid">
+<section><h2>Cabinet temperature over one hour</h2>
+<svg id="chart" viewBox="0 0 535 212" role="img" aria-label="Modeled cabinet temperature and 50 degree study limit"></svg>
+<label for="time" id="stamp"></label><input id="time" type="range" min="0" max="119" value="119">
+<output id="alarm"></output><p>Each sample represents 30 seconds. A latched alarm blocks the subsequent three-layer replay.</p></section>
+<section><h2>Multipass outcome</h2><div id="result"></div><p id="reason"></p>
+<label for="entry">Review note</label><input id="entry" maxlength="160" placeholder="Record the finding for this scenario">
+<button id="ack">Acknowledge for review</button><p id="notice">Notes stay in this tab until exported. Acknowledgment preserves the alarm.</p>
+<div id="entries"></div></section>
+</div>
+<section><h2>Gantry load path</h2>
+<div class="controls"><label>Frame <select id="structure"><option value="1-3.0">Braced · 3 mm</option><option value="0-3.0">Open · 3 mm</option><option value="1-1.5">Braced · 1.5 mm</option><option value="0-1.5">Open · 1.5 mm</option></select></label>
+<label>Rotation <input id="yaw" type="range" min="-180" max="180" value="34"></label>
+<label>Displacement <select id="scale"><option>100</option><option>50</option><option>1</option></select> ×</label></div>
+<svg id="frame" viewBox="0 0 760 395" role="img" aria-label="Frame before and after modeled load"></svg>
+<div id="frameStats" class="stats"></div>
+<p>Reference pose with 7.444 kg at the tool. Dashed lines show unloaded geometry. Orange marks members above 60% of peak axial plus bending stress in this view. The shape includes gravity and the acceleration load. Controls change this comparison only.</p>
+</section>
+<section><h2>Scenario register</h2><div class="scroll"><table><thead><tr><th>Case</th><th>Simulation result</th><th>Strips</th><th>Gap (mm)</th><th>Independent check</th></tr></thead><tbody id="cases"></tbody></table></div>
+<p>Gap is the minimum over the reviewed path, including the underside of the tip at deposition. The independent check uses hidden simulated heights. A completed pass can still have interference.</p></section>
+<section><h2>Deformation forecast</h2><div class="scroll"><table><thead><tr><th>Seed</th><th>Motion</th><th>Linear RMS (µm)</th><th>Adaptive RMS (µm)</th><th>Selected RMS (µm)</th></tr></thead><tbody id="motion"></tbody></table></div></section>
+</main><script>
+const data=__DATA__, el=id=>document.getElementById(id), notes=[];
+const why={'nominal':'Review requires an independent bound on the next height increment.','unbounded rise':'The declared upper bound exceeds the clearance budget before layer three.','missing survey':'A completed layer lacks its survey.','overload':'At least one rail exceeds the assumed derated capacity.','cooling loss':'The assumed forced cooling path is unavailable.','flexure':'Modeled lateral displacement exceeds the study limit.','slow signal':'Signal delay and skew exceed one 200 ns sample.','clock fault':'Clock residual exceeded the allowed window.','unexpected rise':'New material exceeded the declared bound before the alarm arrived.','common bias':'The measurement shared the forecast error. Only hidden simulation truth exposed the contact.'};
+const cases=()=>data.cases.filter(r=>r.mode===el('mode').value);
+const current=()=>cases().find(r=>r.case===el('scenario').value);
+const historyFor=()=>data.trace.filter(r=>r.case===el('scenario').value);
+for(const r of cases())el('scenario').add(new Option(r.case,r.case));
+el('scenario').value='cooling loss';
+function table(id,rows){
+ const t=el(id);t.replaceChildren();
+ for(const [style,...cells] of rows){let row=t.insertRow();row.className=style;for(const value of cells)row.insertCell().textContent=value}
+}
+function draw(){
+ const r=current(),history=historyFor(),i=+el('time').value,v=history[i];
+ el('stats').innerHTML=[['Cabinet',(+v.temperature_C).toFixed(1)+' °C'],['Rail margin',v.rail_W+' W'],['Signal margin',v.spare_ns+' ns'],['Edge gap',v.ticks+' ticks'],['Lateral allowance used',v.lateral_mm+' mm']].map(([k,n])=>'<div>'+k+'<strong>'+n+'</strong></div>').join('');
+ const x=j=>39+481*j/119,y=t=>186-(t-40)*2.5;
+ const path=history.map((p,j)=>x(j)+','+y(p.temperature_C)).join(' ');
+ el('chart').innerHTML=[40,50,70,90,110].map(t=>'<text x="5" y="'+(y(t)+4)+'" fill="#355469" font-size="12">'+t+'°</text><path d="M39 '+y(t)+'h481" stroke="'+(t===50?'#cc6933':'#d6e0e2')+'"/>').join('')+'<polyline fill="none" stroke="#068377" stroke-width="3" points="'+path+'"/><path stroke="#103e55" d="M'+x(i)+' 6V186"/><circle fill="#103e55" cx="'+x(i)+'" cy="'+y(v.temperature_C)+'" r="5"/><text x="36" y="207" font-size="12">0.5 min</text><text x="479" y="207" font-size="12">60 min</text>';
+ el('stamp').textContent='Sample at '+(+v.seconds/60)+' min';
+ el('alarm').textContent=v.alarm?'Latched · '+v.alarm:'No alarm at this sample';
+ el('result').innerHTML='<strong>'+r.strips+' / 234 strips</strong>'+r.result+(r.checked_gap_mm?' · '+r.checked_gap_mm+' mm gap':'')+(r.violation==='1'?'<output>Interference missed or detected late</output>':'');
+ el('reason').textContent=why[r.case];
+ el('first').disabled=!r.trip_s;
+ el('ack').disabled=r.result==='complete'&&r.violation==='0';
+ el('entries').textContent=notes.filter(n=>n.case===r.case&&n.mode===r.mode).map(n=>n.note).join(' • ');
+ table('cases',cases().map(p=>[(p===r?'active ':'')+(+p.violation?'danger':''),p.case,p.result,p.strips,p.checked_gap_mm||'—',+p.violation?'Interference':+p.strips?'Within model':'Blocked']));
+}
+function renderFrame(){
+ const {links,solution:s}=data.frames[el('structure').value];
+ const a=el('yaw').value*Math.PI/180,scale=Number(el('scale').value);
+ const project=([x,y,z])=>[380+.30*((x-362)*Math.cos(a)+(z+452)*Math.sin(a)),345-.264*y+.072*((z+452)*Math.cos(a)-(x-362)*Math.sin(a))];
+ const parts=['<rect width="760" height="395" rx="8" fill="#f3f7f8"/>'];
+ for(const factor of [0,scale])for(const [id,x,y,z,X,Y,Z,dx,dy,dz,dX,dY,dZ,stress] of links){
+  const [u,v]=project([x+dx*factor,y+dy*factor,z+dz*factor]),[r,t]=project([X+dX*factor,Y+dY*factor,Z+dZ*factor]);
+  const c=!factor?'#7b8f9c':stress>s[9]*.6?'#cc6329':'#07726f';
+  parts.push('<path d="M'+u+' '+v+' L'+r+' '+t+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-width="'+(factor?4:1.5)+'" stroke-dasharray="'+(factor?'none':'3 4')+'"><title>'+id+' · '+stress+' MPa</title></path>');
+  if(factor&&id==='T30 equivalent'&&Y<300)parts.push('<circle cx="'+r+'" cy="'+t+'" r="7" fill="#102d40"/>');
+ }
+ el('frame').innerHTML=parts.join('');
+ el('frameStats').innerHTML=[['First mode',s[0].toFixed(2)+' Hz'],['Peak normal stress',s[9].toFixed(2)+' MPa'],['Tip shift',Math.hypot(s[3]+s[6],s[4]+s[7],s[5]+s[8]).toFixed(3)+' mm']].map(([k,n])=>'<div>'+k+'<strong>'+n+'</strong></div>').join('');
+}
+for(const id of ['structure','yaw','scale'])el(id).oninput=renderFrame;
+renderFrame();
+table('motion',data.motion.map(r=>['',r.seed,r.case,...[r.linear_mm,r.adaptive_mm,r.selected_mm].map(n=>n?(n*1000).toFixed(3):'—')]));
+for(const id of ['mode','scenario'])el(id).onchange=()=>{el('entry').value='';draw()};
+el('time').oninput=draw;
+el('first').onclick=()=>{el('time').value=historyFor().findIndex(r=>r.alarm);draw()};
+el('ack').onclick=()=>{const r=current(),note=el('entry').value.trim();if(!note){el('entry').focus();return}notes.push({...r,note});el('entry').value='';draw()};
+el('save').onclick=()=>{let a=document.createElement('a');a.download='OpenWeld-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({machine_release:false,simulation_only:true,selected:current(),notes},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+draw();
+</script></html>

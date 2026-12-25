@@ -11,8 +11,8 @@ from pathlib import Path
 HERE = Path(__file__).parent.resolve()
 
 
-def review(name):
-    folder = HERE / name
+def review(name, *, directory=HERE):
+    folder = directory / name
 
     def cli(*args):
         subprocess.run(["kicad-cli", *args], cwd=folder, check=True)

@@ -12,3 +12,4 @@ run_*.json
 /hardware/arc_one/pilot/monitor/*.kicad_prl
 /hardware/arc_one/pilot/outputs/*.kicad_prl
 /hardware/arc_one/cell/*/*.kicad_prl
+/hardware/arc_one/variants/*/*.kicad_prl

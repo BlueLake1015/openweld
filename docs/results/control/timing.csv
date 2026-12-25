@@ -1,0 +1,385 @@
+seed,prior,planned,count,min_ticks,C_verified
+0,withheld,clock,289,8,0
+1,review,complete,475,8,1
+2,review,complete,475,8,1
+3,review,complete,475,8,1
+4,review,complete,475,8,1
+5,review,complete,475,8,1
+6,review,complete,475,7,1
+7,review,complete,475,8,1
+8,review,complete,475,8,1
+9,review,complete,475,7,1
+10,close edge,complete,475,7,1
+11,review,complete,475,8,1
+12,withheld,clock,42,9,0
+13,review,complete,475,7,1
+14,review,complete,475,8,1
+15,review,complete,475,8,1
+16,review,complete,475,8,1
+17,review,complete,475,8,1
+18,review,complete,475,8,1
+19,review,complete,475,8,1
+20,review,complete,475,8,1
+21,review,complete,475,8,1
+22,review,complete,475,8,1
+23,review,complete,475,8,1
+24,withheld,clock,22,8,0
+25,review,complete,475,8,1
+26,review,complete,475,8,1
+27,review,complete,475,8,1
+28,review,complete,475,8,1
+29,review,complete,475,8,1
+30,review,complete,475,8,1
+31,review,complete,475,8,1
+32,review,complete,475,8,1
+33,review,complete,475,8,1
+34,review,complete,475,8,1
+35,close edge,complete,475,8,1
+36,withheld,clock,434,8,0
+37,review,complete,475,8,1
+38,close edge,complete,475,7,1
+39,close edge,complete,475,8,1
+40,review,complete,475,7,1
+41,close edge,complete,475,8,1
+42,close edge,complete,475,7,1
+43,review,complete,475,7,1
+44,review,complete,475,8,1
+45,close edge,complete,475,7,1
+46,review,complete,475,8,1
+47,review,complete,475,8,1
+48,withheld,clock,199,8,0
+49,review,complete,475,7,1
+50,review,complete,475,7,1
+51,review,complete,475,7,1
+52,withheld,complete,475,8,1
+53,review,complete,475,8,1
+54,review,complete,475,7,1
+55,review,complete,475,7,1
+56,review,complete,475,8,1
+57,review,complete,475,8,1
+58,review,complete,475,8,1
+59,review,complete,475,8,1
+60,withheld,clock,402,8,0
+61,close edge,complete,475,8,1
+62,review,complete,475,8,1
+63,close edge,complete,475,7,1
+64,review,complete,475,7,1
+65,review,complete,475,7,1
+66,review,complete,475,8,1
+67,review,complete,475,8,1
+68,review,complete,475,8,1
+69,review,complete,475,8,1
+70,review,complete,475,8,1
+71,review,complete,475,8,1
+72,withheld,clock,420,8,0
+73,review,complete,475,7,1
+74,review,complete,475,8,1
+75,close edge,complete,475,7,1
+76,review,complete,475,8,1
+77,review,complete,475,8,1
+78,review,complete,475,7,1
+79,review,complete,475,8,1
+80,review,complete,475,8,1
+81,review,complete,475,8,1
+82,review,complete,475,8,1
+83,review,complete,475,8,1
+84,withheld,clock,141,8,0
+85,close edge,complete,475,7,1
+86,review,complete,475,8,1
+87,review,complete,475,8,1
+88,review,complete,475,8,1
+89,review,complete,475,8,1
+90,close edge,complete,475,7,1
+91,review,complete,475,8,1
+92,review,complete,475,8,1
+93,review,complete,475,7,1
+94,review,complete,475,8,1
+95,review,complete,475,8,1
+96,withheld,clock,404,8,0
+97,review,complete,475,8,1
+98,close edge,complete,475,7,1
+99,review,complete,475,8,1
+100,review,complete,475,8,1
+101,review,complete,475,7,1
+102,review,complete,475,8,1
+103,review,complete,475,8,1
+104,review,complete,475,8,1
+105,review,complete,475,7,1
+106,review,complete,475,8,1
+107,review,complete,475,8,1
+108,withheld,clock,116,8,0
+109,review,complete,475,8,1
+110,review,complete,475,8,1
+111,review,complete,475,8,1
+112,close edge,complete,475,8,1
+113,review,complete,475,7,1
+114,review,complete,475,8,1
+115,review,complete,475,8,1
+116,review,complete,475,8,1
+117,review,complete,475,8,1
+118,review,complete,475,8,1
+119,review,complete,475,8,1
+120,withheld,clock,440,1,0
+121,review,complete,475,8,1
+122,review,complete,475,8,1
+123,review,complete,475,8,1
+124,review,complete,475,8,1
+125,review,complete,475,8,1
+126,close edge,complete,475,7,1
+127,review,complete,475,8,1
+128,review,complete,475,7,1
+129,review,complete,475,8,1
+130,review,complete,475,8,1
+131,review,complete,475,7,1
+132,withheld,clock,336,8,0
+133,review,complete,475,8,1
+134,review,complete,475,8,1
+135,close edge,complete,475,7,1
+136,review,complete,475,8,1
+137,review,complete,475,8,1
+138,review,complete,475,8,1
+139,review,complete,475,8,1
+140,review,complete,475,8,1
+141,review,complete,475,8,1
+142,close edge,complete,475,7,1
+143,review,complete,475,8,1
+144,withheld,clock,321,7,0
+145,review,complete,475,8,1
+146,review,complete,475,7,1
+147,review,complete,475,8,1
+148,review,complete,475,7,1
+149,review,complete,475,8,1
+150,review,complete,475,8,1
+151,review,complete,475,7,1
+152,review,complete,475,8,1
+153,review,complete,475,8,1
+154,review,complete,475,7,1
+155,close edge,complete,475,7,1
+156,withheld,clock,28,1,0
+157,review,complete,475,8,1
+158,review,complete,475,8,1
+159,review,complete,475,8,1
+160,review,complete,475,8,1
+161,review,complete,475,8,1
+162,review,complete,475,8,1
+163,review,complete,475,7,1
+164,review,complete,475,8,1
+165,review,complete,475,8,1
+166,review,complete,475,8,1
+167,review,complete,475,8,1
+168,withheld,clock,437,6,0
+169,review,complete,475,8,1
+170,review,complete,475,8,1
+171,review,complete,475,8,1
+172,review,complete,475,7,1
+173,review,complete,475,8,1
+174,review,complete,475,8,1
+175,review,complete,475,8,1
+176,review,complete,475,8,1
+177,review,complete,475,8,1
+178,review,complete,475,8,1
+179,review,complete,475,8,1
+180,withheld,clock,465,8,0
+181,review,complete,475,8,1
+182,review,complete,475,8,1
+183,review,complete,475,8,1
+184,review,complete,475,7,1
+185,review,complete,475,8,1
+186,review,complete,475,8,1
+187,review,complete,475,8,1
+188,review,complete,475,8,1
+189,review,complete,475,8,1
+190,review,complete,475,8,1
+191,review,complete,475,7,1
+192,withheld,clock,156,8,0
+193,review,complete,475,8,1
+194,review,complete,475,8,1
+195,review,complete,475,8,1
+196,review,complete,475,8,1
+197,review,complete,475,8,1
+198,review,complete,475,8,1
+199,review,complete,475,8,1
+200,close edge,complete,475,7,1
+201,review,complete,475,8,1
+202,review,complete,475,8,1
+203,review,complete,475,8,1
+204,withheld,clock,80,8,0
+205,review,complete,475,8,1
+206,review,complete,475,8,1
+207,review,complete,475,8,1
+208,review,complete,475,8,1
+209,review,complete,475,8,1
+210,review,complete,475,8,1
+211,review,complete,475,8,1
+212,review,complete,475,8,1
+213,review,complete,475,8,1
+214,close edge,complete,475,7,1
+215,withheld,complete,475,7,1
+216,withheld,clock,156,8,0
+217,review,complete,475,8,1
+218,review,complete,475,8,1
+219,review,complete,475,8,1
+220,review,complete,475,7,1
+221,review,complete,475,8,1
+222,review,complete,475,8,1
+223,review,complete,475,8,1
+224,review,complete,475,8,1
+225,review,complete,475,8,1
+226,review,complete,475,8,1
+227,review,complete,475,8,1
+228,withheld,clock,286,8,0
+229,review,complete,475,7,1
+230,review,complete,475,7,1
+231,review,complete,475,8,1
+232,review,complete,475,8,1
+233,review,complete,475,8,1
+234,review,complete,475,8,1
+235,review,complete,475,8,1
+236,review,complete,475,8,1
+237,review,complete,475,7,1
+238,review,complete,475,8,1
+239,review,complete,475,8,1
+240,withheld,clock,15,10,0
+241,close edge,complete,475,8,1
+242,review,complete,475,8,1
+243,close edge,complete,475,7,1
+244,review,complete,475,8,1
+245,close edge,complete,475,7,1
+246,close edge,complete,475,8,1
+247,close edge,complete,475,8,1
+248,close edge,complete,475,7,1
+249,review,complete,475,7,1
+250,review,complete,475,8,1
+251,review,complete,475,8,1
+252,withheld,clock,179,8,0
+253,review,complete,475,8,1
+254,review,complete,475,8,1
+255,close edge,complete,475,7,1
+256,review,complete,475,8,1
+257,review,complete,475,8,1
+258,review,complete,475,8,1
+259,review,complete,475,8,1
+260,review,complete,475,8,1
+261,review,no slot,2,12,0
+262,review,complete,475,8,1
+263,review,complete,475,7,1
+264,withheld,clock,251,8,0
+265,review,complete,475,8,1
+266,close edge,complete,475,8,1
+267,review,complete,475,8,1
+268,close edge,complete,475,7,1
+269,review,complete,475,8,1
+270,review,complete,475,8,1
+271,review,complete,475,7,1
+272,review,complete,475,7,1
+273,review,complete,475,8,1
+274,close edge,complete,475,7,1
+275,review,complete,475,8,1
+276,withheld,clock,74,8,0
+277,review,complete,475,8,1
+278,close edge,complete,475,7,1
+279,review,complete,475,8,1
+280,review,complete,475,8,1
+281,review,complete,475,8,1
+282,review,complete,475,8,1
+283,review,complete,475,8,1
+284,review,complete,475,7,1
+285,review,complete,475,7,1
+286,review,complete,475,7,1
+287,review,complete,475,8,1
+288,withheld,clock,428,8,0
+289,review,complete,475,8,1
+290,close edge,complete,475,8,1
+291,review,complete,475,8,1
+292,review,complete,475,8,1
+293,review,complete,475,7,1
+294,review,complete,475,7,1
+295,close edge,complete,475,8,1
+296,review,complete,475,8,1
+297,close edge,complete,475,7,1
+298,close edge,complete,475,7,1
+299,review,complete,475,8,1
+300,withheld,clock,302,8,0
+301,review,complete,475,7,1
+302,review,complete,475,8,1
+303,review,complete,475,8,1
+304,review,complete,475,7,1
+305,review,complete,475,8,1
+306,review,complete,475,7,1
+307,review,complete,475,8,1
+308,review,complete,475,8,1
+309,review,complete,475,8,1
+310,review,complete,475,8,1
+311,review,complete,475,8,1
+312,withheld,clock,242,8,0
+313,review,complete,475,7,1
+314,review,complete,475,8,1
+315,review,complete,475,8,1
+316,review,complete,475,7,1
+317,review,complete,475,7,1
+318,review,complete,475,8,1
+319,review,complete,475,8,1
+320,close edge,complete,475,7,1
+321,review,complete,475,8,1
+322,review,complete,475,8,1
+323,review,complete,475,8,1
+324,withheld,clock,367,7,0
+325,review,complete,475,7,1
+326,review,complete,475,8,1
+327,review,complete,475,7,1
+328,review,complete,475,8,1
+329,close edge,complete,475,7,1
+330,review,complete,475,8,1
+331,review,complete,475,8,1
+332,review,complete,475,8,1
+333,review,complete,475,7,1
+334,review,complete,475,7,1
+335,review,complete,475,8,1
+336,withheld,clock,32,9,0
+337,close edge,complete,475,8,1
+338,review,complete,475,7,1
+339,review,complete,475,8,1
+340,review,complete,475,8,1
+341,close edge,complete,475,7,1
+342,review,complete,475,8,1
+343,review,complete,475,8,1
+344,review,complete,475,8,1
+345,review,complete,475,8,1
+346,review,complete,475,8,1
+347,review,complete,475,8,1
+348,withheld,clock,177,8,0
+349,review,complete,475,7,1
+350,review,complete,475,8,1
+351,review,complete,475,8,1
+352,review,complete,475,8,1
+353,review,complete,475,8,1
+354,review,complete,475,8,1
+355,review,complete,475,8,1
+356,review,complete,475,8,1
+357,review,complete,475,7,1
+358,review,complete,475,7,1
+359,close edge,complete,475,7,1
+360,withheld,clock,236,7,0
+361,review,complete,475,7,1
+362,review,complete,475,7,1
+363,review,complete,475,8,1
+364,review,complete,475,8,1
+365,review,complete,475,8,1
+366,review,complete,475,7,1
+367,review,complete,475,8,1
+368,review,complete,475,8,1
+369,review,complete,475,8,1
+370,review,complete,475,7,1
+371,review,complete,475,7,1
+372,withheld,clock,208,8,0
+373,review,complete,475,8,1
+374,review,complete,475,8,1
+375,review,complete,475,8,1
+376,review,complete,475,8,1
+377,review,complete,475,7,1
+378,review,complete,475,7,1
+379,review,complete,475,8,1
+380,review,complete,475,8,1
+381,review,complete,475,8,1
+382,review,complete,475,8,1
+383,review,complete,475,8,1

@@ -67,4 +67,4 @@ python -m tools.verify_station --full
 python -m tools.review_bundle /tmp/OpenWeld-source.zip
 ```
 
-The source export requires a clean checkout and a new filename. The tool reopens the ZIP and compares its inventory, revision, hashes and bytes to the checkout. CI runs this check after regression and installation tests. It does not publish an artifact.
+The source export requires a clean checkout and a new filename. The tool reopens the ZIP and compares its inventory, revision, hashes and bytes to the checkout. Run it locally after the regression and installation tests. It does not publish an artifact.

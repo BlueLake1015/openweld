@@ -45,7 +45,7 @@ The accelerated run repeats one 95-station data set 2,000 times in one native pr
 
 ### Local installation
 
-The tested Linux environment uses Python 3.12 with venv and Tk, Git, Make, C/C++, Autoconf, Automake, Bison, Flex, Cairo and OpenGL runtime libraries. See the [CI workflow](../../.github/workflows/review.yml) and [pinned Python packages](../../tools/review-py312.txt). Installation needs a package index or cache. MatIEC comes from the full archive or the [pinned compiler bootstrap](16-station.md). Run from the repository root in a fresh checkout.
+The tested Linux environment uses Python 3.12 with venv and Tk, Git, Make, C/C++, Autoconf, Automake, Bison, Flex, Cairo and OpenGL runtime libraries. On Ubuntu 24.04 the system packages are `python3.12-venv python3-tk automake bison flex build-essential libcairo2 libgl1 libxrender1 libxext6`. See the [pinned Python packages](../../tools/review-py312.txt). Installation needs a package index or cache. MatIEC comes from the full archive or the [pinned compiler bootstrap](16-station.md). Run from the repository root in a fresh checkout.
 
 ```bash
 bash tools/install_review.sh

@@ -55,4 +55,4 @@ python -m tools.moving_page --source build/moving --out build/moving
 python -m tools.verify_station --full
 ```
 
-The full check rebuilds the peer, compares both decompressed acquisitions, controller records, material report, strip schedule and HTML with the repository evidence and runs the older suites. Separately, `python -m cad.arc_one.buildup --out build/solids` uses the recorded plans and local CAD code to regenerate all three STEP archives. Browser interaction and CAD regeneration are separate from CI. See the [priority register](../results/priorities.csv) for unresolved dependencies.
+The full check rebuilds the peer, compares both decompressed acquisitions, controller records, material report, strip schedule and HTML with the repository evidence and runs the older suites. Separately, `python -m cad.arc_one.buildup --out build/solids` uses the recorded plans and local CAD code to regenerate all three STEP archives. Browser interaction and CAD regeneration are separate from the full check. See the [priority register](../results/priorities.csv) for unresolved dependencies.

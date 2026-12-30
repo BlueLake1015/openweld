@@ -11,10 +11,14 @@ axes:                  # travel of the torch tip
   Z: {min: 0, max: 245, speed: 15, accel: 150}
 screw_lead_mm: null    # documents say 8, CAD parts say 4. Measure all four screws.
 park: [40, 290, 200]
+
+drives:                # used only for the real gantry
+  steps_per_rev: 3200
+  encoder_counts_per_mm: 1000
+  board_ip: 192.168.1.121
 safe_lift_mm: 20       # lift after a weld or a process fault
 
-offset_speed: 5        # how fast corrections may move Y and Z
-offset_accel: 100
+offset_speed: 5        # share of the Y and Z speed reserved for corrections
 
 scanner:
   lead_mm: 60          # ahead of the torch in +X

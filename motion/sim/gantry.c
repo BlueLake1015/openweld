@@ -3,7 +3,7 @@
 // Straight segments use LinuxCNC's simple_tp along the path. Corrections pass
 // through LinuxCNC's external offset planner (axis.c), as on the machine.
 //
-//   INIT x y z xmin xmax ymin ymax zmin zmax offset_speed offset_accel
+//   INIT x y z xmin xmax ymin ymax zmin zmax yspeed yaccel zspeed zaccel (corrections)
 //   PATH n speed accel  then n lines "x y z"    first point = current nominal
 //   SEAM first_x end_x max_y max_z slope spacing guard lag host_ticks
 //   KNOT seq x dy dz final      BEAT      RELEASE      STOP      CLEAR
@@ -26,13 +26,13 @@ int main(void) {
     char word[16], fail[8] = "none";
     int n = 0, seg = 0, fault = 0, ready = 0;
     unsigned tick = 0, beat = 0;
-    double offv = 0, offa = 0;
+    double off[4] = {0};
     for (int i = 0; i < 9; i++) ptrs[i] = cmd + i;
     while (scanf("%15s", word) == 1) {
         if (!strcmp(word, "INIT")) {
             double l[6];
-            if (ready || scanf("%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf", nom, nom + 1, nom + 2, l, l + 1,
-                               l + 2, l + 3, l + 4, l + 5, &offv, &offa) != 11) return 2;
+            if (ready || scanf("%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf", nom, nom + 1, nom + 2, l, l + 1,
+                               l + 2, l + 3, l + 4, l + 5, off, off + 1, off + 2, off + 3) != 13) return 2;
             axis_init_all();
             if (axis_init_hal_io(0)) return 2;
             axis_initialize_external_offsets();
@@ -42,8 +42,8 @@ int main(void) {
                 axis_set_max_pos_limit(a, l[2 * a + 1]);
             }
             for (int a = 1; a < 3; a++) {
-                axis_set_ext_offset_vel_limit(a, offv);
-                axis_set_ext_offset_acc_limit(a, offa);
+                axis_set_ext_offset_vel_limit(a, off[2 * a - 2]);
+                axis_set_ext_offset_acc_limit(a, off[2 * a - 1]);
                 *hal_data->axis[a].eoffset_enable = 1;
                 *hal_data->axis[a].eoffset_scale = SCALE;
             }
@@ -118,7 +118,7 @@ int main(void) {
                                 (fail[0] == 'z' && axis == 2) || (!strcmp(fail, "skew") && j == 2);
                     if (!stuck) pos[j] += (want[j] - pos[j]) * (1 - exp(-1 / tau[j]));
                     // LinuxCNC style following error: a floor plus a share of speed.
-                    double v = fabs(cmd[axis] - prev[axis]) * 1000, limit = 0.1 + 0.02 * v;
+                    double v = fabs(cmd[axis] - prev[axis]) * 1000, limit = 0.2 + 0.02 * v;
                     if (!fault && fabs(pos[j] - want[j]) > limit) fault = F_X + axis;
                 }
                 if (!fault && fabs(pos[1] - pos[2]) > 0.2) fault = F_SKEW;

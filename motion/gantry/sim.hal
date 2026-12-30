@@ -1,0 +1,37 @@
+# Simulated motors, encoders, home switches and E-stop. No hardware.
+loadrt ow_axis count=4
+loadrt sim_home_switch count=4
+setp ow-axis.0.tau-ms 8
+setp ow-axis.1.tau-ms 13
+setp ow-axis.2.tau-ms 14
+setp ow-axis.3.tau-ms 10
+net pos-cmd-0 => ow-axis.0.cmd
+net pos-cmd-1 => ow-axis.1.cmd
+net pos-cmd-2 => ow-axis.2.cmd
+net pos-cmd-3 => ow-axis.3.cmd
+net pos-fb-0 ow-axis.0.fb => sim-home-switch.0.cur-pos
+net pos-fb-1 ow-axis.1.fb => sim-home-switch.1.cur-pos
+net pos-fb-2 ow-axis.2.fb => sim-home-switch.2.cur-pos
+net pos-fb-3 ow-axis.3.fb => sim-home-switch.3.cur-pos
+# The machine starts close to its switches. The two Y switches are 0.15 mm apart.
+setp sim-home-switch.0.home-pos -1
+setp sim-home-switch.1.home-pos -1
+setp sim-home-switch.2.home-pos -1.15
+setp sim-home-switch.3.home-pos 1
+net home-0 sim-home-switch.0.home-sw
+net home-1 sim-home-switch.1.home-sw
+net home-2 sim-home-switch.2.home-sw
+net home-3 sim-home-switch.3.home-sw
+sets estop-ok 1
+
+addf ow-axis.0 servo-thread
+addf ow-axis.1 servo-thread
+addf ow-axis.2 servo-thread
+addf ow-axis.3 servo-thread
+addf sim-home-switch.0 servo-thread
+addf sim-home-switch.1 servo-thread
+addf sim-home-switch.2 servo-thread
+addf sim-home-switch.3 servo-thread
+addf motion-command-handler servo-thread
+addf motion-controller servo-thread
+addf ow-seam servo-thread

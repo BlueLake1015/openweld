@@ -1,0 +1,75 @@
+component ow_seam "Live seam corrections for LinuxCNC external offsets";
+description """Applies Y and Z corrections, indexed by measured X. The host sends one
+knot at a time: it writes knot-x, knot-y, knot-z and last-knot, then increases seq, and
+waits until accepted equals seq. On any fault the correction is held and stop goes
+true. Connect stop to motion.feed-inhibit. Not a safety function.""";
+license "GPLv2";
+option singleton yes;
+include "ow_seam.h"; // before the pin macros, which would clash with its field names
+pin in bit run "Rising edge starts a pass. False returns the correction to zero";
+pin in bit clear "Hold the correction but stop judging it, so the torch can be lifted";
+pin in float first_x;
+pin in float end_x;
+pin in float max_y;
+pin in float max_z;
+pin in float max_slope;
+pin in float max_spacing;
+pin in float guard;
+pin in float max_lag;
+pin in u32 host_ticks "Servo periods allowed without a change of heartbeat";
+pin in u32 heartbeat;
+pin in u32 seq;
+pin in float knot_x;
+pin in float knot_y;
+pin in float knot_z;
+pin in bit last_knot;
+pin in float torch_x "Measured torch X";
+pin in float applied_y;
+pin in float applied_z;
+pin in float scale "mm per count, same as eoffset-scale";
+pin out s32 counts_y;
+pin out s32 counts_z;
+pin out float want_y;
+pin out float want_z;
+pin out u32 accepted;
+pin out u32 fault_code;
+pin out bit stop;
+pin out bit finished;
+variable int was_running;
+function _;
+;;
+#include <rtapi_math.h>
+static ows_seam s;
+FUNCTION(_) {
+    (void)period;
+    if (!run) {
+        ows_seam zero = {0};
+        s = zero;
+        was_running = 0;
+    } else if (!was_running) {
+        ows_limits l = {max_y, max_z, max_slope, max_spacing, guard, max_lag, host_ticks};
+        ows_start(&s, l, first_x, end_x);
+        was_running = 1;
+    }
+    if (clear && s.running) {
+        s.fault = 0;
+        s.running = 0; // y and z keep their last values
+    }
+    if (s.running) {
+        if (seq != s.next) {
+            ows_knot k = {knot_x, knot_y, knot_z};
+            ows_push(&s, seq, k, last_knot, torch_x);
+        }
+        ows_tick(&s, torch_x, applied_y, applied_z, heartbeat);
+    }
+    want_y = s.y;
+    want_z = s.z;
+    if (scale > 1e-6) {
+        counts_y = (int)floor(s.y / scale + 0.5);
+        counts_z = (int)floor(s.z / scale + 0.5);
+    }
+    accepted = s.next;
+    fault_code = s.fault;
+    stop = s.fault != 0;
+    finished = s.done;
+}

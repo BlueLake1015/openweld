@@ -14,7 +14,7 @@ First weld: a visible V-groove in about 6 mm mild steel, torch vertical.
 | Mechanical | Torch head study (T30), scanner mount, fixture, frame stiffness model | MIG torch clamp, brake for the vertical axis, confirmed screws and frame lengths, released drawings |
 | Electrical | Motor controller and encoder wiring map, supervisor circuit, input and test boards | One supervisor board ready to make, one cabinet drawing set, final safety circuit |
 | Firmware | Weld supervisor with 55 host tests, encoder and exposure recorder | Review of the MIG start and stop timing, tests on a real board |
-| Software | Complete two-pass job with live seam tracking, in simulation | LinuxCNC driver for the real gantry, real scanner driver |
+| Software | Complete two-pass job with live seam tracking, run on the real LinuxCNC controller with simulated motors | Real scanner driver, first run of the motor card settings |
 
 ## Build plan
 
@@ -22,7 +22,7 @@ Work without parts:
 
 1. **Trim** the project to one machine. *Done.*
 2. **Gantry welding.** Scan, touch check and two weld passes. PAROL6 is removed. *Done in simulation.*
-3. **LinuxCNC.** Run the complete controller in simulation, with the hardware configuration beside it. Only the driver file should differ. The older simulated Siemens PLC and desktop app go once this replaces them.
+3. **LinuxCNC.** The complete controller runs the job with simulated motors. The motor card configuration sits beside it and differs only in the driver file. *Done, card settings untested.*
 4. **Live tracking.** Corrections during the first pass, arc off if tracking is lost, later passes reuse the corrected path. *Done in simulation.*
 5. **Mechanical design.** One torch head, frame, Z brake, motor mounts, fixture and guarding, with drawings and a parts list.
 6. **Electrical design.** One supervisor board, one cabinet, one wiring set and the safety circuit.
@@ -47,7 +47,7 @@ openweld simulate programs/v_groove_100mm.yaml                  # dry run
 openweld simulate programs/v_groove_100mm.yaml --mode SIM_ARC --shift-y 0.6 --heat-y 0.4
 ```
 
-[How a job runs, what stops it and its known limits](docs/build/01-gantry-welding.md)
+[How a job runs, what stops it and its known limits](docs/build/01-gantry-welding.md) · [Running it on LinuxCNC](docs/build/02-linuxcnc.md)
 
 The simulation needs `cc` and `c++`. The older desktop app also needs `bash tools/build_station.sh`, which downloads and builds a PLC compiler.
 
@@ -63,7 +63,7 @@ The simulation needs `cc` and `c++`. The older desktop app also needs `bash tool
 | `hardware/arc_one/` | Boards, wiring map and cabinet studies |
 | `electrical/` | Supervisor circuit, calculations and netlist |
 | `tools/` | Simulators, design checks and the desktop app |
-| `docs/build/` | Guides. Start with 01 and 06. The others describe earlier Arc One studies. |
+| `docs/build/` | Guides. Start with 01, 02 and 06. The others describe earlier Arc One studies. |
 | `docs/learn/` | Course written for the earlier PAROL6 arm. The principles still apply. |
 
 ## Earlier work

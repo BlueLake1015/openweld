@@ -20,6 +20,8 @@ FAULTS = {
     52: "Y_FOLLOWING",
     53: "Z_FOLLOWING",
     54: "Y_SKEW",
+    55: "MACHINE_OFF",
+    56: "CONTROLLER",
     60: "SEAM_STATE",
     61: "SEAM_SEQUENCE",
     62: "SEAM_RANGE",

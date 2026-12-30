@@ -248,7 +248,8 @@ class WeldSequence:
     def _to(self, x=None, y=None, z=None, speed=None, each=None) -> bool:
         n = self.gantry.state().nominal
         goal = [n[i] if v is None else v for i, v in enumerate((x, y, z))]
-        limit = self.machine.axes["Z"].speed if x is None and y is None else self.job.air_speed
+        m = self.machine
+        limit = m.plan_speed("Z") if x is None and y is None else min(self.job.air_speed, m.plan_speed("Y"))
         return self._run([n, goal], min(speed or limit, limit), each)
 
     def _above(self, x: float, y: float, surface: float) -> None:

@@ -70,8 +70,9 @@ class SimGantry(Gantry):
     def __init__(self, clock: SimClock, machine: Machine):
         self.clock, self.m = clock, machine
         self.proc = _Process("gantry")
+        offsets = [v * machine.offset_ratio(k) for k in "YZ" for v in (machine.axes[k].speed, machine.axes[k].accel)]
         limits = [v for k in "XYZ" for v in (machine.axes[k].min, machine.axes[k].max)]
-        self.proc.send("INIT " + " ".join(map(str, [*machine.park, *limits, machine.offset_speed, machine.offset_accel])))
+        self.proc.send("INIT " + " ".join(map(str, [*machine.park, *limits, *offsets])))
         self.estop = False
         self.times: list[float] = []
         self.poses: list[tuple[float, float, float]] = []
@@ -134,6 +135,12 @@ class SimGantry(Gantry):
 
     def estop_ok(self) -> bool:
         return not self.estop
+
+    def sim_fail(self, kind: str) -> None:
+        if kind == "estop":
+            self.estop = True
+        else:
+            self.proc.send(f"FAIL {kind}")
 
     def close(self) -> None:
         self.proc.close()
@@ -357,12 +364,13 @@ FAULT_KINDS = (
 class SimCell:
     """Everything needed to run one job in simulation."""
 
-    def __init__(self, machine: Machine, job: Job, mode: Mode, plate: Plate | None = None, seed: int = 1):
+    def __init__(self, machine: Machine, job: Job, mode: Mode, plate: Plate | None = None, seed=1, gantry=None, clock=None):
         self.machine, self.job, self.mode = machine, job, Mode(mode)
         seam = job.seams[0]
         self.plate = plate or plate_for(job, seam)
-        self.clock = SimClock()
-        self.gantry = SimGantry(self.clock, machine)
+        self.clock = clock or SimClock()
+        self.gantry = gantry or SimGantry(self.clock, machine)
+        self.hang_report: dict | None = None
         self.scanner = SimScanner(self.clock, self.gantry, self.plate, machine, seed)
         self.welder = SimWelder(self.clock, self.gantry, self.plate, mode != Mode.DRY_RUN, job.wps.wire_mm)
         self.scanner.arc_on = lambda: self.welder.arc
@@ -389,7 +397,9 @@ class SimCell:
         for item in list(self.pending):
             kind, at = item
             early = kind == "no_arc" and phase == "LOWER"
-            if early or (phase == "TRAVEL" and g.x >= self.plate.start_x + at):
+            # A negative distance breaks something during the run-up, before the arc.
+            running = phase == "TRAVEL" or (at < 0 and phase == "RUN_UP" and self.sequence.tracker is not None)
+            if early or (running and g.x >= self.plate.start_x + at):
                 self.pending.remove(item)
                 self._break(kind, g)
 
@@ -397,6 +407,7 @@ class SimCell:
         w, ahead = self.welder, g.x + self.machine.scanner.lead_mm
         if kind == "estop":
             w._inputs("estop=0")
+            self.gantry.sim_fail(kind)
         elif kind == "door":
             w._inputs("door=0")
         elif kind == "key_dry":
@@ -414,11 +425,27 @@ class SimCell:
         elif kind == "scanner_late":
             self.scanner.latency_s = 0.4
         elif kind == "y_stall":
-            self.gantry.proc.send("FAIL y")
+            self.gantry.sim_fail("y")
         elif kind == "skew":
-            self.gantry.proc.send("FAIL skew")
+            self.gantry.sim_fail("skew")
         elif kind == "link_lost":
             w.link_down = True
+
+    def hang_at(self, at_mm: float) -> None:
+        """Freeze the welding program for one second and record what the machine does."""
+        sleep = self.clock.sleep
+
+        def freeze(dt):
+            sleep(dt)
+            if self.hang_report is None and self.welder.arc and self.gantry.state().x > self.plate.start_x + at_mm:
+                start = self.clock.now()
+                self.hang_report = {}
+                sleep(1.0)
+                g = self.gantry.state()
+                self.hang_report = {"fault": g.fault, "arc_for_s": self.welder.arc_log[-1][0] - start, "x": g.x}
+                self.hang_report["trigger"] = self.welder.trigger
+
+        self.clock.sleep = freeze
 
     def run(self):
         return self.sequence.run(self.job)

@@ -1,6 +1,6 @@
 # Gantry welding with live seam tracking
 
-This is the main guide for the machine: a 3-axis gantry that scans a V-groove, then welds it while following the seam. **It runs in simulation only.** There is no driver for the real gantry yet, and nothing has been built or welded.
+This is the main guide for the machine: a 3-axis gantry that scans a V-groove, then welds it while following the seam. **It runs in simulation only.** Nothing has been built or welded. The motion can run on the [full LinuxCNC controller](02-linuxcnc.md) or on a faster simulator.
 
 ## Try it
 

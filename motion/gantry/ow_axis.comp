@@ -1,0 +1,14 @@
+component ow_axis "Simulated motor and encoder. Never load this on the real gantry";
+license "GPLv2";
+pin in float cmd;
+pin out float fb "Encoder reading, 1 um steps";
+pin in bit stuck "The motor stops following";
+param rw float tau_ms = 10 "Lag of the axis";
+variable double pos;
+function _;
+;;
+#include <rtapi_math.h>
+FUNCTION(_) {
+    if (!stuck) pos += (cmd - pos) * (period * 1e-6 / (tau_ms + period * 1e-6));
+    fb = floor(pos * 1000 + 0.5) / 1000;
+}

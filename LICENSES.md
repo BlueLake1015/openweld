@@ -28,4 +28,5 @@ The following third-party exceptions take precedence over the licence of a paren
 
 | Component | Licence | How OpenWeld uses it |
 |---|---|---|
+| [LinuxCNC 2.9.9](https://github.com/LinuxCNC/linuxcnc) | GPL-2.0, parts LGPL | Downloaded and built locally by `tools/build_linuxcnc.sh`. `openweld/io/linuxcnc.py` imports its Python modules at run time. Apache-2.0 and GPL-2.0-only are generally considered incompatible, so get advice before distributing the two together. |
 | NumPy, SciPy, pandas, scikit-learn, Matplotlib, CadQuery, schemdraw, PyYAML, pyserial | Their own (Apache-2.0, BSD, LGPL/Apache, MIT …) | Python dependencies |

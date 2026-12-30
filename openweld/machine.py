@@ -56,11 +56,19 @@ class Machine:
     park: tuple[float, float, float]
     safe_lift_mm: float
     offset_speed: float
-    offset_accel: float
     scanner: Scanner
     tracking: Tracking
     screw_lead_mm: float | None
     confirmed: dict
+    drives: dict
+
+    def offset_ratio(self, axis: str) -> float:
+        """Share of an axis kept free for corrections (LinuxCNC OFFSET_AV_RATIO)."""
+        return self.offset_speed / self.axes[axis].speed if axis in "YZ" else 0.0
+
+    def plan_speed(self, axis: str) -> float:
+        """Fastest programmed speed once that share is taken off."""
+        return self.axes[axis].speed * (1 - self.offset_ratio(axis))
 
     def unconfirmed(self) -> list[str]:
         missing = [k for k in MUST_CONFIRM if not self.confirmed.get(k)]
@@ -93,7 +101,7 @@ def load_machine(path: str | Path = DEFAULT) -> Machine:
         park=tuple(map(float, d["park"])),
         safe_lift_mm=float(d["safe_lift_mm"]),
         offset_speed=float(d["offset_speed"]),
-        offset_accel=float(d["offset_accel"]),
+        drives=dict(d["drives"]),
         scanner=_section(Scanner, d["scanner"], "scanner"),
         tracking=_section(Tracking, d["tracking"], "tracking"),
         screw_lead_mm=d.get("screw_lead_mm"),
@@ -103,6 +111,8 @@ def load_machine(path: str | Path = DEFAULT) -> Machine:
     problems = []
     if any(a.min >= a.max or a.speed <= 0 or a.accel <= 0 for a in axes.values()):
         problems.append("axis limits")
+    if any(not 0 < m.offset_ratio(k) <= 0.9 for k in "YZ"):
+        problems.append("offset_speed must be above 0 and at most 90 % of the Y and Z speed")
     if not m.inside(*m.park):
         problems.append("park position outside travel")
     if min(s.lead_mm, s.rate_hz, s.max_latency_s, s.half_width_mm, s.half_range_mm) <= 0:

@@ -32,12 +32,6 @@ def add_tracking(sub):
             cmd.add_argument("--follow", type=Path)
             cmd.add_argument("--marks", type=Path)
         cmd.set_defaults(fn=run)
-    texture = commands.add_parser(
-        "texture", help="screen registered zero-gap follow bursts against reference texture"
-    )
-    for key in ("input", "survey", "follow", "out"):
-        texture.add_argument("--" + key, type=Path, required=True)
-    texture.set_defaults(fn=run)
     latch = commands.add_parser(
         "audit-latch", help="compare OWLAT1 counts to a recorded ROS follow pass"
     )
@@ -70,11 +64,6 @@ def add_tracking(sub):
         cap.add_argument("--" + flag, type=Path, required=True)
     cap.add_argument("--plan", type=Path, help="optional matching offline reference")
     cap.set_defaults(fn=run)
-    audit = commands.add_parser("audit-ri", help="check a steady TIG travel recording, no device access")
-    audit.add_argument("--input", type=Path, required=True)
-    audit.add_argument("--word-order", choices=["little", "big"], required=True)
-    audit.add_argument("--out", type=Path, required=True)
-    audit.set_defaults(fn=run)
     for action, help_text in [
         ("scan", "build a lateral path from registered profiles"),
         ("replay", "replay a saved plan, optionally with new measurements"),
@@ -176,20 +165,6 @@ def measurements(a, setup, expected=None):
 
 def run(a):
     try:
-        if a.action == "texture":
-            from .texture import review_stream
-
-            stream = nullcontext(sys.stdin) if str(a.follow) == "-" else a.follow.open("rt")
-            with a.input.open("rt") as source, stream as follow:
-                rows = []
-                for record in review_stream(source, follow, json.loads(a.survey.read_text())):
-                    rows.append(record)
-                    print(json.dumps(record, allow_nan=False), flush=True)
-            write(
-                a.out,
-                {"schema": "openweld.texture.review.v1", "machine_release": False, "observations": rows},
-            )
-            return 0
         if a.action == "mark-joints":
             from .junction import reviewer
 
@@ -257,13 +232,6 @@ def run(a):
             result = {
                 k: v for k, v in record.items() if k not in ("trigger_poses", "x_gauge", "y_gauge")
             }
-        elif a.action == "audit-ri":
-            from .pilot import audit_status
-
-            with a.input.open() as stream:
-                states = audit_status((json.loads(line) for line in stream), a.word_order)
-            write(a.out, {"observation_only": True, "samples": states})
-            result = {"samples": len(states)}
         elif a.action == "demo":
             from .demo import experiment
 

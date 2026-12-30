@@ -48,7 +48,7 @@ def trial(exe, mode, raw=""):
 
 def compare(exe):
     rows = []
-    old = read(OUT.parent / "vendor/alias.csv")
+    old = read(OUT.parent / "encoder/alias.csv")
     new = csv.DictReader(io.StringIO(trial(exe, "compare")))
     for a, b in zip(old, new, strict=True):
         if (

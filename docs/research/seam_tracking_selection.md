@@ -1,6 +1,8 @@
 # Seam tracking for OpenWeld's zero-gap TIG joint
 
-Reviewed 2026-12-21 · [Reference job](../../programs/butt_joint_100mm.yaml) · [Earlier 14-project comparison](../../reports/Deployment%20ready%20welding%20robot%20projects.md)
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
+Reviewed 2026-12-21 · [Reference job](../../programs/butt_joint_100mm.yaml) · Earlier 14-project comparison
 
 **Product selection update.** The [combined tracking and hardware audit](tracking_audit/README.md) found no qualifying product base. The options below are individual components and commercial benchmarks.
 

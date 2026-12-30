@@ -13,14 +13,8 @@ import pytest
 
 from openweld.tracking.detectors import locate
 from openweld.tracking.gantry import Frame
-from openweld.tracking.pilot import (
-    audit_status,
-    frames,
-    profile,
-    ri_status,
-    staged_targets,
-)
-from tools.pilot_trial import CAL, SETUP, cloud, run, sample
+from openweld.tracking.pilot import frames, profile, staged_targets
+from tools.pilot_trial import CAL, SETUP, cloud, run
 
 
 def test_end_to_end(tmp_path):
@@ -86,44 +80,8 @@ def test_deadline():
         next(staged_targets(SETUP, [290] * 95, [f], 19.7))
 
 
-def test_decoder():
-    data = bytes.fromhex(sample(0)["hex"])
-    for order in ["big", "little"]:
-        b = bytearray(data)
-        b[8:10] = (1234).to_bytes(2, order)
-        b[10:12] = (456).to_bytes(2, order)
-        status = ri_status(b, order)
-        assert status["voltage_v"] == 12.34 and status["current_a"] == 45.6
-    with pytest.raises(ValueError):
-        ri_status(data[:-1], "big")
 
 
-@pytest.mark.parametrize(
-    "fault",
-    ["heartbeat", "gap", "motion", "current", "touch", "collision", "error", "overload", "warning"],
-)
-def test_feedback_faults(fault):
-    rows = [sample(i) for i in range(31)]
-    if fault == "heartbeat":
-        for r in rows:
-            r["hex"] = rows[0]["hex"]
-    elif fault == "gap":
-        del rows[4:9]
-    else:
-        offset, mask = {
-            "motion": (1, 2),
-            "current": (0, 16),
-            "touch": (0, 128),
-            "collision": (1, 1),
-            "error": (17, 1),
-            "overload": (1, 8),
-            "warning": (0, 4),
-        }[fault]
-        data = bytearray.fromhex(rows[11]["hex"])
-        data[offset] ^= mask
-        rows[11]["hex"] = data.hex()
-    with pytest.raises(ValueError):
-        audit_status(rows, "big")
 
 
 def test_monitor_pin_map():

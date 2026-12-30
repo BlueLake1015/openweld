@@ -1,11 +1,8 @@
 import json
-import subprocess
 
 import pytest
 
-from tools.build_console import build
 from tools.cell_package import OUT, boards, cost, power, read, sheets
-from tools.metric_motion import KINDS, ROOT, simulate
 from tools.stop_review import review
 
 
@@ -60,14 +57,3 @@ def test_stop_review():
             review(bad, limits)
 
 
-def test_console_and_planner(tmp_path):
-    d = ROOT / "docs/results/metric"
-    assert build() == (d / "console.html").read_text()
-    subprocess.run(["make", "-C", ROOT / "motion", f"BUILD={tmp_path}", "all"], check=True)
-    for kind in KINDS:
-        record = json.loads((d / f"{kind}-review.json").read_text())
-        result = simulate(record, tmp_path / "metric")
-        assert result["simulation_only"] and max(result["peak_yz_mm"]) < 0.002
-        record["targets"][5]["target_yz_mm"][1] += 1
-        with pytest.raises(ValueError):
-            simulate(record, tmp_path / "metric")

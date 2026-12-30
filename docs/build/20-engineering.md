@@ -1,6 +1,8 @@
 # OpenWeld v64 · Arc One engineering review
 
-The [phase register](../results/review/phases.csv) covers batches 9–14 and links them to the [priority register](../results/priorities.csv) and [commissioning records](../../hardware/arc_one/pilot/validation.csv). Each entry describes the remaining work. All 17 commissioning records are unresolved. This package has **no fabrication, machine or welding approval**.
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
+The phase register covers batches 9–14 and links them to the [priority register](../results/priorities.csv) and [commissioning records](../../hardware/arc_one/pilot/validation.csv). Each entry describes the remaining work. All 17 commissioning records are unresolved. This package has **no fabrication, machine or welding approval**.
 
 Start with the [mechanical sheets](../../cad/arc_one/service/service.pdf), [electrical drawings](../../hardware/arc_one/cell/CAB3/harness.pdf) and [annotated image results](../results/validation/external.json). The [v28 inspector](../results/moving/inspect.html) still shows the original simulation. The new **LinuxCNC bursts** mode runs in the desktop.
 
@@ -60,9 +62,9 @@ The operator can save an integrity-checked backup to a fresh filename. Restore w
 
 ## Batch 14 · Review package and reproduction
 
-[Materials](../results/review/materials.csv) separates 89 equipment lines, 89 donor product names and 87 component groups. Use [quotes](../results/review/quotes.csv) for pricing. Donor references and board detail must not be added again to assembly prices. [Catalog subtotals](../results/review/estimate.json) cover only eight lines. There are no supplier quotations. The [sourcing candidates](../results/digital/sourcing.csv) remain unapproved.
+Materials separates 89 equipment lines, 89 donor product names and 87 component groups. Use quotes for pricing. Donor references and board detail must not be added again to assembly prices. Catalog subtotals cover only eight lines. There are no supplier quotations. The [sourcing candidates](../results/digital/sourcing.csv) remain unapproved.
 
-[Failure modes](../results/review/fmea.csv) are a preliminary qualitative analysis with discipline assignments. Occurrence, severity and detectability require a multidisciplinary assessment. The [factory and site acceptance forms](../results/review/acceptance.csv) reserve criteria, evidence and witness fields. All 34 records are unexecuted. Completing forms does not change the commissioning register.
+Failure modes are a preliminary qualitative analysis with discipline assignments. Occurrence, severity and detectability require a multidisciplinary assessment. The factory and site acceptance forms reserve criteria, evidence and witness fields. All 34 records are unexecuted. Completing forms does not change the commissioning register.
 
 Run from the root of a clean checkout after the review environment is installed. The full verification rebuilds software evidence and checks the committed release records. External images, CAD, KiCad, Pico builds and UI checks are separate.
 

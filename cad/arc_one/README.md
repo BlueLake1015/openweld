@@ -1,8 +1,10 @@
 # Integrated Arc One layout
 
-[Full STEP, zipped](cell/OpenWeld-cell.step.zip) · [Additions only](cell/additions.step) · [Placement table](cell/placement.csv) · [Checks](cell/fit.json)
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
 
-![Combined study with the sensor and cabinet](cell/assembly.png)
+Full STEP, zipped · [Additions only](cell/additions.step) · [Placement table](cell/placement.csv) · [Checks](cell/fit.json)
+
+
 
 This study combines the original Arc One geometry with a 30 mm scanner lead, modified head plate, window carrier, keeper, sacrificial pane, provisional air-knife and service-loop volumes, OW-G01 coupon, support riser and a separate open-front cabinet. Source STEP X is travel, Y is vertical, Z is transverse. Units are mm. The imported machine is a single reference compound to avoid duplicate assembly-name conflicts. It retains all 1,257 solid instances. The 36 additions re-import with the base as 1,293 solids. Original equipment such as the Duet is still present in the reference geometry. The LinuxCNC layout reserves alternative equipment space. The old torch and replacement scanner envelope are references.
 

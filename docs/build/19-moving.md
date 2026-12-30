@@ -1,5 +1,7 @@
 # OpenWeld v28 moving profile review
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
 Download the [standalone inspector](../results/moving/inspect.html) and open it in a browser. Click the plot to select a station. Compare **Scan** and **Follow** on **Y** or **Z**. At the initial station, choose repeats 1, 2 and 3 to see a missing return, clipping and a usable profile. Change the material study and the controller fault independently below the plots.
 
 **Engineering hold.** The original three-pass path intersects the tall simulated buildup. Its raised alternative is a geometry experiment. All [17 commissioning records](../../hardware/arc_one/pilot/validation.csv) remain unresolved. These tools only read local data or run isolated simulations. No hardware was connected.
@@ -35,11 +37,11 @@ The screen intersects the XY intervals of all 21 translating head boxes with ear
 
 | Follow path | Cumulative buildup above plate, mm | Path rises, mm | Minimum gap, mm | STEP at leg 244 |
 |---|---|---|---:|---|
-| Original, low | 0.5 / 1 / 1.5 | 0 / 0.5 / 0.5 | 0.943512 | [Low](../../cad/arc_one/buildup/B28-low.step.zip) |
-| Original, high | 1 / 2 / 3 | 0 / 0.5 / 0.5 | **−0.556488** | [Interference](../../cad/arc_one/buildup/B28-high.step.zip) |
-| Raised, high | 1 / 2 / 3 | 0 / 1 / 2 | 0.943512 | [Raised](../../cad/arc_one/buildup/B28-raised.step.zip) |
+| Original, low | 0.5 / 1 / 1.5 | 0 / 0.5 / 0.5 | 0.943512 | Low |
+| Original, high | 1 / 2 / 3 | 0 / 0.5 / 0.5 | **−0.556488** | Interference |
+| Raised, high | 1 / 2 / 3 | 0 / 1 / 2 | 0.943512 | Raised |
 
-The [CAD generator](../../cad/arc_one/buildup.py) builds horizontal slices of the union of earlier strips. At the same XY on pass 3, section 2, the provisional cylindrical nozzle and the tall original study intersect by **18.361938 mm³**. Both comparison poses have zero modeled overlap. The raised study first reaches its minimum on pass 1 and ties it at the comparison pose. [Solid checks](../../cad/arc_one/buildup/solids.json) measure the modeled nozzle before export. Each STEP was re-imported and checked for validity and 39 solids. The full swept check uses boxes. No continuous solid clearance or process qualification is implied.
+The CAD generator builds horizontal slices of the union of earlier strips. At the same XY on pass 3, section 2, the provisional cylindrical nozzle and the tall original study intersect by **18.361938 mm³**. Both comparison poses have zero modeled overlap. The raised study first reaches its minimum on pass 1 and ties it at the comparison pose. Solid checks measure the modeled nozzle before export. Each STEP was re-imported and checked for validity and 39 solids. The full swept check uses boxes. No continuous solid clearance or process qualification is implied.
 
 ## Batch 8 · Local inspection and verification
 

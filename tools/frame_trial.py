@@ -10,8 +10,14 @@ import numpy as np
 from scipy.linalg import eigh, solve
 
 from tools.m92_motion import BOUNDS, CENTER, HIGH, LOW, MODEL
-from tools.production import CAD, export, read
-from tools.production import OUT as SOURCE
+from tools.pilot_cabinet import ROOT, read, write
+
+CAD = ROOT / "cad/arc_one/conversion"
+OUT = ROOT / "docs/results/mechanics"
+
+
+def export(out, name, cols, rows):
+    write(out / (name + ".csv"), cols.split(), rows)
 
 
 def element(a, b, side, wall):
@@ -187,24 +193,6 @@ def fit():
             ]
 
 
-def rotation():
-    # The proposed ring centre coincides with the PAP envelope centre. Evaluate
-    # carriage travel required to preserve the torch point during rotation.
-    for r in read(SOURCE.parent / "adaptive/rotary.csv"):
-        i = int(r["station"])
-        target = np.array([float(r[k]) for k in ("dx_mm", "dy_mm", "dz_mm")]) * 385 / 300
-        yield [
-            i,
-            *np.round(target, 5),
-            round(float(np.linalg.norm(target)), 5),
-            "outside Y" if abs(target[1]) > 5 else "check pose",
-            "HOLD",
-        ]
-
-
-OUT = SOURCE.parent / "mechanics"
-
-
 def generate(out):
     out.mkdir(exist_ok=True, parents=True)
     modes = []
@@ -237,7 +225,6 @@ def generate(out):
         "set members radial_mm registration_mm tilt_deg spare_mm status release",
         fit(),
     )
-    export(out, "rotation", "station dx_mm dy_mm dz_mm shift_mm correction release", rotation())
 
 
 if __name__ == "__main__":

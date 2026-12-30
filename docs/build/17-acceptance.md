@@ -1,5 +1,7 @@
 # Software acceptance and remaining evidence
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
 **Status — engineering simulation only.** No machine was purchased, wired, flashed, moved or used for welding. The results below describe software tests. All [17 commissioning entries](../../hardware/arc_one/pilot/validation.csv) retain their previous state, including the legacy Duet homing hold. The original process qualification remains outside the present scope.
 
 ## What was exercised
@@ -21,13 +23,13 @@ Run the following from the project root in the development environment. The veri
 python -m tools.verify_station --full
 ```
 
-The [endurance test](../../tools/endurance.py) creates new motion and PLC instances for every pass. Seeds 1200–1327 alternate word order. The worst interpolated discrepancies were 0.006171 mm Y and 0.003162 mm Z. Maximum simulated skew was 0.001 mm. These estimates come from the same synthetic scene assumed by the simulation. The 6,570,880 virtual ticks are not elapsed production runtime. The test does not characterize resource leaks in a continuously operating controller, physical wear, heat, noise, EMC, high-frequency arc interference or frozen hardware.
+The endurance test creates new motion and PLC instances for every pass. Seeds 1200–1327 alternate word order. The worst interpolated discrepancies were 0.006171 mm Y and 0.003162 mm Z. Maximum simulated skew was 0.001 mm. These estimates come from the same synthetic scene assumed by the simulation. The 6,570,880 virtual ticks are not elapsed production runtime. The test does not characterize resource leaks in a continuously operating controller, physical wear, heat, noise, EMC, high-frequency arc interference or frozen hardware.
 
 After any target, software, fixture or configuration change, preserve the original input and evidence, regenerate outputs into a separate directory and investigate any changed diagnostic or accepted path. Restore a known review database and compare its job and event counts. Never edit the expected values just to remove a failure.
 
 ### Detector decision
 
-The [pinned weldscan network](../../openweld/tracking/_weldscan/model.py) was trained on CPU for 1,600 steps of 16 new synthetic examples per step, seed 71. [Weights](../results/station/keypoints.npz) are numerical arrays. The [review script](../../tools/learning_review.py) loads them without pickle. The following comparison uses fresh synthetic profiles with known roots. Mean absolute errors are in profile indices. The geometric errors cover accepted cases only. The network predicts on every input, including flat controls, so direct error comparisons involve different coverage.
+The pinned weldscan network was trained on CPU for 1,600 steps of 16 new synthetic examples per step, seed 71. [Weights](../results/station/keypoints.npz) are numerical arrays. The review script loads them without pickle. The following comparison uses fresh synthetic profiles with known roots. Mean absolute errors are in profile indices. The geometric errors cover accepted cases only. The network predicts on every input, including flat controls, so direct error comparisons involve different coverage.
 
 | Reflection setting | Geometric coverage | Geometric MAE | Neural MAE over all 120 | Geometric and neural roots within 15 indices |
 |---|---:|---:|---:|---:|
@@ -52,7 +54,7 @@ The [connectivity reference](../../hardware/arc_one/cell/inspection/reference.cs
 
 Copy [observations.csv](../../hardware/arc_one/cell/inspection/observations.csv) to a working file. For each endpoint, enter the cluster ID reported by an independent connectivity test and its record reference. All electrically joined terminals within a group share one cluster ID. Each unconnected terminal needs its own unique cluster ID. The [checker](../../tools/harness_review.py) flags omissions, unexpected joins and opens, including swapped conductors. It does not measure insulation, resistance, voltage, creepage, shielding, load capacity or signal quality.
 
-The [73-line quote template](../results/station/quotes-template.csv) drops S01B and S02 and adds T30–T38. It keeps alternative drive, bench and production scopes separate. Enter supplier, quote reference, unit price in net EUR and ISO expiry date in a copy. The [quote checker](../../tools/release_review.py) rejects duplicate IDs and changes to baseline quantities. It excludes expired and missing offers. Catalog examples do not count as supplier offers. Mechanical overlaps, controller options, labor, freight and site work prevent a reliable finished-product cost.
+The [73-line quote template](../results/station/quotes-template.csv) drops S01B and S02 and adds T30–T38. It keeps alternative drive, bench and production scopes separate. Enter supplier, quote reference, unit price in net EUR and ISO expiry date in a copy. The quote checker rejects duplicate IDs and changes to baseline quantities. It excludes expired and missing offers. Catalog examples do not count as supplier offers. Mechanical overlaps, controller options, labor, freight and site work prevent a reliable finished-product cost.
 
 The [service register](../results/station/service.csv) maps changes to affected records and potential spares. Verify the as-built revision and vendor service intervals before authorizing a replacement. For each commissioning record in a copy of the [evidence template](../results/station/evidence-template.csv), provide the equipment revision, method, record location, reviewer, UTC date and either `observed` or `deviation`. Leave a wholly missing record blank. The checker only validates completeness and flags records for independent review. It cannot grant acceptance.
 

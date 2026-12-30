@@ -14,7 +14,6 @@ from tools.pilot_cabinet import read
 from tools.register import register
 from tools.registration_trial import records
 from tools.spatial_trial import example
-from tools.station_page import render
 from tools.station_trial import EXPECTED, OUT, run
 from tools.verify_station import same_geometry
 from tools.workflow import STREAM, Desk, teaching
@@ -201,7 +200,6 @@ def test_stream_summary():
             assert r["targets"] == 87 and r["ack"] == 95 and max(r["peak_yz_mm"]) < 0.01
     trace = read(OUT / "stream.csv")
     assert len(trace) == 5134 and trace[-1]["phase"] == "50"
-    assert render() == (OUT / "station.html").read_text()
     with pytest.raises(ValueError):
         run("invalid")
 
@@ -252,22 +250,3 @@ def test_restart():
         evidence(data)
 
 
-def test_quote_scope():
-    from datetime import date
-
-    from tools.release_review import estimate, template
-
-    as_of = date(2026, 12, 22)
-    rows = read(OUT / "quotes-template.csv")
-    assert rows == template()
-    assert len(rows) == 73 and all(row["id"] not in ("S01B", "S02") for row in rows)
-    d = next(row for row in rows if row["id"] == "D1-D4")
-    d.update(supplier="example", quote_ref="dummy", net_eur_each="13.00", valid_until="2027-01-01")
-    report = estimate(rows, as_of)
-    assert report["quoted_net_eur_by_scope"] == {"cell": "52.00"}
-    assert report["complete_cell_cost"] is None and not report["purchase_authorized"]
-    d["valid_until"] = "2025-01-02"
-    assert estimate(rows, as_of)["expired"] == ["D1-D4"]
-    d["qty"] = "0"
-    with pytest.raises(ValueError):
-        estimate(rows, as_of)

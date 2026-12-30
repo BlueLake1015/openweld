@@ -13,7 +13,6 @@ from openweld.tracking.latch import compare
 from openweld.tracking.metric import analyze
 from openweld.tracking.passes import classify, passes
 from openweld.tracking.shadow import read_baseline
-from tools.dry_acceptance import pattern_check
 from tools.fixture_study import AXES, EA, SIM, harness, torque
 from tools.integration import CAD, EXPECTED, FAULTS, OUT, ROOT, screen, store
 from tools.metric_trials import KINDS, fixture
@@ -56,15 +55,6 @@ def test_torque_and_quotes():
     assert [r["id"] for r in quotes] == json.loads((EA.parent / "summary.json").read_text())["pricing"][
         "unpriced_ids"
     ]
-
-
-def test_pattern_evidence(tmp_path):
-    audit, job = pattern_check(tmp_path)
-    assert audit == json.loads((OUT / "report.json").read_text())["pattern"]
-    assert classify(job) == "groove"
-    assert len(audit["clock_screen"]) == 9
-    for ppm, period, peak in audit["synthetic_anchored_ppm_period_ns_peak_us"]:
-        assert peak < 10 and period == 10000 + ppm / 100
 
 
 @pytest.mark.parametrize(
@@ -143,19 +133,6 @@ def test_trace_rejection():
             assert status == "rejected" and not result["paths"] and not result["machine_release"]
         assert db.execute("SELECT COUNT(DISTINCT sha256) FROM trials").fetchone() == (4,)
         assert not db.execute("SELECT * FROM transitions").fetchall()
-
-
-def test_matrix():
-    rows = read(OUT / "matrix.csv")
-    assert len(rows) == len({(r["trial"], r["big_endian"], r["case"]) for r in rows}) == 220
-    for row in rows:
-        code = EXPECTED[FAULTS.index(row["case"])]
-        assert int(row["fault"]) == code
-        assert row["status"] == ("latched" if code else "simulation")
-        assert int(row["accepted_targets"]) == (0 if code else 87)
-    report = json.loads((OUT / "report.json").read_text())
-    assert report["latched"] == 198 and report["nominal"] == 22 and not report["machine_release"]
-    assert len(report["open_or_held"]) == 17
 
 
 def test_pc_excluded_from_control_supply():

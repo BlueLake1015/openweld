@@ -10,7 +10,10 @@ from matplotlib import pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.patches import Rectangle
 
-from tools.production import CAD, OUT, read, write
+from tools.pilot_cabinet import ROOT, read, write
+
+CAD = ROOT / "cad/arc_one/conversion"
+OUT = CAD / "inspection"
 
 NAVY = "#15364a"
 TEAL = "#03736b"

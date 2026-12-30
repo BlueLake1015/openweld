@@ -188,33 +188,7 @@ class Window:
         row.pack(fill="x")
         self.button(row, "Run summary", self.summary, "left")
         self.button(row, "Compare last two revisions", self.compare, "left")
-        self.button(
-            row,
-            "Tracking dashboard",
-            lambda: webbrowser.open((OUT.parent / "product/dashboard.html").as_uri()),
-            "left",
-        )
         self.button(row, "Inspect recorder trace", self.trace_review, "left")
-        row = ttk.Frame(reports)
-        row.pack(fill="x")
-        self.button(
-            row,
-            "Joint evidence",
-            lambda: webbrowser.open((OUT.parent / "evidence/review.html").as_uri()),
-            "left",
-        )
-        self.button(
-            row,
-            "Engineering holds",
-            lambda: webbrowser.open((OUT.parent / "production/review.html").as_uri()),
-            "left",
-        )
-        self.button(
-            row,
-            "Virtual cell",
-            lambda: webbrowser.open((OUT.parent / "twin/review.html").as_uri()),
-            "left",
-        )
         self.scope = tk.Canvas(reports, height=252, bg="#102d40", highlightthickness=0)
         self.scope.bind("<Configure>", lambda _: self.draw_scope())
         self.trace = None

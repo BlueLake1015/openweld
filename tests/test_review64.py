@@ -3,19 +3,16 @@
 import json
 from collections import Counter
 from contextlib import closing
-from datetime import date
 
 import numpy as np
 import pytest
 
 from openweld.tracking.adaptive import Review
 from openweld.tracking.metric import KINDS
-from tools.cabinet_study import OUT as CAB
 from tools.coupled import OUT as VALID
 from tools.desk_copy import duplicate
 from tools.image_validation import stripe
 from tools.pilot_cabinet import ROOT, read
-from tools.release64 import OUT, estimate, quotes
 from tools.structure import OUT as CAD
 from tools.structure import beam
 from tools.workflow import COUPLED, HOME, Desk, actor, policy_identity, project_sensor
@@ -45,14 +42,6 @@ def test_compliance_sensitivity():
     assert any(r["allowance_mm"] == "0" and r["state"] == "interference" for r in fits)
 
 
-def test_power_hold():
-    assert len(read(CAB / "branches.csv")) == 36
-    pads = read(CAB / "pads.csv")
-    assert len(pads) == 165 and len({p["board"] for p in pads}) == 7
-    assert all(r["status"] == "HOLD" for r in pads)
-    assert all(len(r["changed_signals"].split()) == 2 for r in read(CAB / "swaps.csv"))
-    assert sum(r["model"] == "missed" for r in read(CAB / "faults.csv")) == 11
-    assert all(r["unresolved"] for r in read(CAB / "loads.csv"))
 
 
 def test_external():
@@ -137,14 +126,3 @@ def test_desktop_role_and_revision(tmp_path):
         assert duplicate(db, tmp_path / "copy.db")["counts"]["history"] == 3
 
 
-def test_release():
-    assert len(read(OUT / "materials.csv")) == 265
-    rows = read(OUT / "quotes.csv")
-    assert len(rows) == 89 and rows == quotes()
-    assert len(estimate(rows, date.today(), quotes())["missing"]) == 89
-    phases = read(OUT / "phases.csv")
-    assert [int(r["phase"]) for r in phases] == list(range(29, 65))
-    assert all(r["release"] == "HOLD" and (ROOT / r["evidence"]).is_file() for r in phases)
-    assert len(read(OUT / "fmea.csv")) == 17
-    forms = read(OUT / "acceptance.csv")
-    assert len(forms) == 34 and all(r["status"] == "UNEXECUTED" for r in forms)

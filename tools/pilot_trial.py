@@ -67,16 +67,6 @@ def capture(path, truth, trajectory, setup):
             )
 
 
-def sample(i):
-    # Synthetic feedback for decoder verification only. No command image.
-    data = bytearray(40)
-    data[0] = 0x7A | ((i // 10) % 2)
-    data[1] = 0x03
-    data[8:10] = (1234).to_bytes(2, "big")
-    data[10:12] = (456).to_bytes(2, "big")
-    return {"time_s": i * 0.05, "hex": data.hex()}
-
-
 def run(out,lead=60):
     setup=replace(SETUP,lead_mm=lead)
     out.mkdir(parents=True, exist_ok=False)
@@ -90,7 +80,6 @@ def run(out,lead=60):
     baseline = plan(setup, frames(scan, setup))
     # Replay a recording with the original carriage path and a shifted seam.
     capture(follow, truth, baseline,setup)
-    (out / "ri.jsonl").write_text("".join(json.dumps(sample(i)) + "\n" for i in range(31)))
 
     def invoke(action, *args):
         if main(["track", action, *map(str, args)]) != 0:
@@ -115,9 +104,6 @@ def run(out,lead=60):
         "--scancontrol",
         "--out",
         out / "review.json",
-    )
-    invoke(
-        "audit-ri", "--input", out / "ri.jsonl", "--word-order", "big", "--out", out / "ri-review.json"
     )
     targets = json.loads((out / "review.json").read_text())["targets"]
 

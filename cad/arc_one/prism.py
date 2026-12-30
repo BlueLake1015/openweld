@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import cadquery as cq
 import numpy as np
 
-from .sweep import OUT, PRODUCT, identify, read, write
+from .sweep import OUT, identify, read, write
 
 
 def volume(shape):
@@ -110,6 +110,6 @@ def generate(archive, dest):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive", type=Path)
-    p.add_argument("--out", type=Path, default=PRODUCT.parent / "production/prisms.csv")
+    p.add_argument("--out", type=Path, default=OUT / "prisms.csv")
     args = p.parse_args()
     generate(args.archive, args.out)

@@ -11,18 +11,14 @@ from zipfile import ZipFile
 import pytest
 
 from openweld.cli import main
-from tools.bench_console import (
-    OUT,
-    ROOT,
-    SHADOW,
-    Feed,
-    read_baseline,
-    server,
-    standalone,
-)
+from openweld.tracking.shadow import read_baseline
 from tools.drive_study import AXES, PD, read, resolve
 from tools.hal_events import generate
 from tools.latch_trial import trial
+from tools.pilot_cabinet import ROOT
+
+OUT = ROOT / "docs/results/bench"
+SHADOW = OUT.parent / "shadow"
 
 
 @pytest.mark.parametrize("lead", [4, 8])
@@ -185,32 +181,6 @@ def test_process_vectors():
                     fault, fault
                 )
             assert sub[-1]["virtual_ready"] == sub[-1]["virtual_start"] == "0"
-
-
-def test_observer():
-    assert standalone() == (OUT / "station.html").read_text()
-    ref = read_baseline(SHADOW / "scan.json.gz")
-    events = (SHADOW / "follow.jsonl").read_text()
-    for raw in [events[:-100], events + events, events.replace('"id": 0', '"id": 1', 1), "{"]:
-        feed = Feed(ref)
-        feed.consume(io.StringIO(raw))
-        assert feed.snapshot()["status"] == "Rejected"
-    feed = Feed(ref)
-    feed.consume(io.StringIO(events))
-    with server(feed, 0) as listener:
-        worker = threading.Thread(target=listener.serve_forever, daemon=True)
-        worker.start()
-        try:
-            with urlopen(f"http://127.0.0.1:{listener.server_port}/events", timeout=3) as response:
-                data = json.load(response)
-            assert data["status"] == "Complete" and len(data["rows"]) == 95
-            assert data["rows"][0][2] == str(json.loads(events.splitlines()[0])["capture_ns"])
-        finally:
-            listener.shutdown()
-            worker.join()
-    feed.status = "Receiving"
-    feed.last = time.monotonic() - 1
-    assert feed.snapshot()["status"] == "Stale"
 
 
 def test_scanner_callback_patch(tmp_path):

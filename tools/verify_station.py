@@ -30,14 +30,6 @@ def same_geometry(left, right):
     return left == right
 
 
-def same_replay(left, right):
-    """Compare only the embedded JSON numerically. Require the exact HTML template."""
-    prefix, suffix = (ROOT / "tools/replay.html").read_bytes().split(b"__PAYLOAD__")
-    if not all(page.startswith(prefix) and page.endswith(suffix) for page in (left, right)):
-        return False
-    return same_geometry(*(json.loads(page[len(prefix) : -len(suffix)]) for page in (left, right)))
-
-
 def verify(full=False):
     checks = []
 
@@ -57,55 +49,25 @@ def verify(full=False):
                 left, right = (dest / filename).read_bytes(), (files / filename).read_bytes()
                 if filename.endswith(".gz"):
                     left, right = gzip.decompress(left), gzip.decompress(right)
-                if filename == "replay.html":
-                    equal = same_replay(left, right)
-                else:
-                    equal = left == right or (
-                        filename in {"curve-review.json", "path.json", "curve.json.gz", "fiducials.json"}
-                        and same_geometry(json.loads(left), json.loads(right))
-                    )
+                equal = left == right or (
+                    filename in {"curve-review.json", "path.json", "curve.json.gz", "fiducials.json"}
+                    and same_geometry(json.loads(left), json.loads(right))
+                )
                 if not equal:
                     raise ValueError(f"{filename} differs from recorded evidence")
                 checks.append(filename)
 
         execute("bash", "tools/build_station.sh")
-        execute(sys.executable, "-m", "tools.check_electrical")
         run("registration_trial", ["scan.jsonl.gz", "follow.jsonl.gz"], OUT / "brackets")
         run("station_trial", ["stream.json", "stream.csv"])
         run("commission_review", ["commission.json", "evidence-template.csv"])
         run("spatial_trial", ["curve-review.json", "curve.json.gz", "fiducials.json"])
         digital = OUT.parent / "digital"
         run("digital_trial", ["path.json"], digital)
-        run("material_review", ["equipment.csv", "components.csv", "cost.json"], digital)
         moving = OUT.parent / "moving"
         run("buildup", ["clearance.json", "strips.csv"], moving)
-        run("moving_page", ["inspect.html"], moving)
         validation = OUT.parent / "validation"
-        run("joint_study", ["joint.csv", "visibility.csv", "distortion.csv"], validation)
         run("burst_recorder", ["scan.owlat2", "follow.owlat2", "capture.csv"], validation)
-        run(
-            "release64",
-            ["materials.csv", "quotes.csv", "estimate.json", "phases.csv", "fmea.csv", "acceptance.csv"],
-            OUT.parent / "review",
-        )
-        run(
-            "cabinet_study",
-            ["loads.csv", "branches.csv", "pads.csv", "swaps.csv", "faults.csv", "thermal.csv"],
-            ROOT / "hardware/arc_one/cell/CAB3",
-        )
-        run(
-            "vendor_review",
-            [
-                "clock.csv",
-                "motion.csv",
-                "optics.csv",
-                "selection.csv",
-                "independent.csv",
-                "intake.json",
-                "alias.csv",
-            ],
-            OUT.parent / "vendor",
-        )
         run(
             "edge_trial",
             [
@@ -122,153 +84,7 @@ def verify(full=False):
             OUT.parent / "encoder",
         )
         product = OUT.parent / "product"
-        run("product_materials", ["takeoff.csv", "placements.csv"], product)
-        run("access_review", ["doors.csv", "service.csv", "vibration.csv"], product)
-        run("product_page", ["dashboard.html"], product)
-        intake = OUT.parent / "intake"
-        run(
-            "batch23",
-            [
-                "intake.json",
-                "phases.csv",
-                "motion.csv",
-                "plc.json",
-                "blank/request.json",
-                "blank/independent.csv",
-                "blank/quotes.csv",
-                "blank/states.csv",
-                "blank/lead.csv",
-            ],
-            intake,
-        )
-        commissioning = OUT.parent / "commissioning"
-        run("commission_page", ["review.html"], commissioning)
-        run(
-            "commission_pack",
-            [
-                "phases.csv",
-                "acceptance.json",
-                "blank/acceptance.csv",
-                "blank/reference.csv",
-                "blank/observed.csv",
-                "blank/continuity.csv",
-            ],
-            commissioning,
-        )
         if full:
-            run(
-                "datum_trial",
-                [
-                    "correction.csv",
-                    "faults.csv",
-                    "repeated.csv",
-                    "scan.jsonl.gz",
-                    "follow.jsonl.gz",
-                    "review.html",
-                ],
-                OUT.parent / "datum",
-            )
-            run(
-                "sync_trial",
-                [
-                    "comparison.csv",
-                    "example.csv",
-                    "example.owlat3f",
-                    "stress.csv",
-                    "clock.csv",
-                    "service.csv",
-                    "review.html",
-                ],
-                OUT.parent / "synchronization",
-            )
-            run(
-                "zero_gap_trial",
-                [
-                    "comparison.csv",
-                    "stress.csv",
-                    "controller.csv",
-                    "tracking.csv",
-                    "held_out.csv",
-                    "review.html",
-                ],
-                OUT.parent / "zero_gap",
-            )
-            run(
-                "clearance_trial",
-                [
-                    "cases.csv",
-                    "paths.csv",
-                    "tolerance.csv",
-                    "sweep.csv",
-                    "clamps.csv",
-                    "summary.json",
-                    "review.html",
-                ],
-                OUT.parent / "clearance",
-            )
-            run(
-                "paired_trial",
-                [
-                    "motion.csv",
-                    "joints.csv",
-                    "faults.csv",
-                    "orientation.csv",
-                    "contrast.csv",
-                    "timing.csv",
-                    "scan.jsonl.gz",
-                    "follow.jsonl.gz",
-                    "scan.owlat3f",
-                    "follow.owlat3f",
-                    "drift.json",
-                    "report.json",
-                    "review.html",
-                ],
-                OUT.parent / "paired",
-            )
-            run("trace_trial", ["timing.csv", "ambiguous.owtrace", "done.owtrace"], commissioning)
-            run(
-                "bias_trial",
-                [
-                    "bias.csv",
-                    "profiles.csv",
-                    "offline-observed.csv",
-                    "offline-reference.csv",
-                    "online-observed.csv",
-                    "online-reference.csv",
-                ],
-                commissioning,
-            )
-            run(
-                "rehearse",
-                [
-                    "clearance.csv",
-                    "leads.csv",
-                    "switches.csv",
-                    "stops.csv",
-                    "continuity.csv",
-                    "repeated.csv",
-                ],
-                commissioning,
-            )
-            run(
-                "field_trial",
-                [
-                    "matrix.csv",
-                    "field.json",
-                    "controller.csv",
-                    "drift.csv",
-                    "scan.jsonl.gz",
-                    "follow.jsonl.gz",
-                    "scan.owlat3f",
-                    "follow.owlat3f",
-                ],
-                intake,
-            )
-            run(
-                "residual_trial",
-                ["residual.csv", "contrast.csv", "trapezoid.csv", "endurance.csv", "bow.csv"],
-                product,
-            )
             run(
                 "product_audit",
                 [
@@ -282,72 +98,14 @@ def verify(full=False):
                 ],
                 product,
             )
-            run("transport_trial", ["transport.csv"], product)
             run("coupled", ["coupled.json"], validation)
             run("moving_trial", ["scan.jsonl.gz", "follow.jsonl.gz", "motion.csv", "runs.json"], moving)
             run("variable_trial", ["controller.json", "trace.csv"], digital)
             run(
-                "dry_acceptance",
-                ["matrix.csv", "report.json", "replay.html"],
-                OUT.parent / "integration",
-            )
-            execute(sys.executable, "-m", "tools.endurance", "--out", folder / "endurance.json")
-            if json.loads((folder / "endurance.json").read_text()) != json.loads(
-                (OUT / "endurance.json").read_text()
-            ):
-                raise ValueError("endurance regression")
-            checks.append("endurance.json")
-            run(
-                "production",
-                [
-                    "post.csv",
-                    "thermal.csv",
-                    "fasteners.csv",
-                    "components.csv",
-                    "materials.csv",
-                    "watch.csv",
-                    "signal.csv",
-                ],
-                OUT.parent / "production",
-            )
-            run("adaptive_trial", ["motion.csv", "rotary.csv", "layers.csv"], OUT.parent / "adaptive")
-            run("robust_trial", ["exposures.csv", "gain.csv"], OUT.parent / "adaptive")
-            run(
-                "sourcing",
-                [
-                    "requests.csv",
-                    "drives.csv",
-                    "replacement.csv",
-                    "status.json",
-                    "curve.csv",
-                    "rails.csv",
-                ],
-                OUT.parent / "sourcing",
-            )
-            run("production_page", ["review.html"], OUT.parent / "production")
-            run(
-                "control_trial",
-                ["motion.csv", "clearance.csv", "optical.csv", "timing.csv"],
-                OUT.parent / "control",
-            )
-            run(
                 "frame_trial",
-                ["modes.csv", "members.csv", "tolerances.csv", "rotation.csv"],
+                ["modes.csv", "members.csv", "tolerances.csv"],
                 OUT.parent / "mechanics",
             )
-            run(
-                "electronics_trial",
-                ["budget.csv", "response.csv", "assembly.csv"],
-                OUT.parent / "electronics",
-            )
-            run("twin_trial", ["cases.csv", "trace.csv", "review.html"], OUT.parent / "twin")
-            run("reservation_trial", ["burst.csv", "sections.csv"], OUT.parent / "reservations")
-            run(
-                "envelope_trial",
-                ["clearance.csv", "fit.csv", "delay.csv", "cooling.csv"],
-                OUT.parent / "reservations",
-            )
-            run("evidence_trial", ["texture.csv", "replay.csv", "bounds.csv"], OUT.parent / "evidence")
             execute(sys.executable, "-m", "pytest")
         else:
             execute(
@@ -364,22 +122,8 @@ def verify(full=False):
                 "tests/test_moving_trial.py",
                 "tests/test_buildup.py",
                 "tests/test_review64.py",
-                "tests/test_vendor.py",
                 "tests/test_edge.py",
                 "tests/test_product.py",
-                "tests/test_batch23.py",
-                "tests/test_batch24.py",
-                "tests/test_datum.py",
-                "tests/test_synchronization.py",
-                "tests/test_zero_gap.py",
-                "tests/test_clearance.py",
-                "tests/test_paired.py",
-                "tests/test_production.py",
-                "tests/test_adaptive.py",
-                "tests/test_sourcing.py",
-                "tests/test_integrated.py",
-                "tests/test_reservations.py",
-                "tests/test_evidence.py",
             )
     return {"machine_release": False, "simulation_only": True, "reproduced": checks}
 

@@ -8,7 +8,7 @@ from contextlib import closing
 from pathlib import Path
 
 from tools.desk_report import report
-from tools.product_audit import ROOT
+from tools.pilot_cabinet import ROOT
 from tools.workflow import COUPLED, Desk, policy_identity
 
 
@@ -18,9 +18,6 @@ def check(policy=None):
     for name in (
         "build/motion/stream",
         "build/process/peer",
-        "docs/results/product/dashboard.html",
-        "docs/results/production/review.html",
-        "docs/results/twin/review.html",
         "docs/results/station/fiducials.json",
     ):
         with (ROOT / name).open("rb") as f:

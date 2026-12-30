@@ -135,5 +135,3 @@ def test_cad_reports():
     assert set(record["variants"]) == {"30", "60"}
     for study in record["variants"].values():
         assert not study["static_conflicts"] and not study["swept_box_candidates"]
-    with ZipFile(d / "OpenWeld-cell.step.zip") as z:
-        assert z.namelist() == ["OpenWeld-cell.step"] and z.testzip() is None

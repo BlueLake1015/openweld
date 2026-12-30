@@ -10,14 +10,6 @@ from contextlib import closing
 import numpy as np
 import pytest
 
-from openweld.tracking.metric import GRID
-from openweld.tracking.residual import (
-    ResidualReview,
-    consensus,
-    contrast_line,
-    flat_root,
-    registered_line,
-)
 from tools.desk_copy import duplicate
 from tools.desk_report import archive, report
 from tools.product_audit import OUT, ROOT, boards, channels, read
@@ -25,29 +17,12 @@ from tools.stripe_trial import ridge
 from tools.workflow import Desk, actor
 
 
-def test_phase_evidence():
-    phases = read(OUT / "phases.csv")
-    assert [int(r["phase"]) for r in phases] == list(range(72, 142))
-    assert all(
-        int(r["batch"]) == 16 + (int(r["phase"]) - 72) // 10
-        and (ROOT / r["evidence"]).is_file()
-        and r["remaining"]
-        for r in phases
-    )
+def test_material_records():
     assert len(read(OUT / "takeoff.csv")) == 89
     assert len(read(OUT / "placements.csv")) == 165
     assert len(read(OUT / "dependencies.csv")) == len(
         (ROOT / "tools/review-py312.txt").read_text().splitlines()
     )
-
-
-def test_mask_controls():
-    masks = read(OUT / "glare.csv")
-    for case in ("clean", "stress", "shift"):
-        rows = [r for r in masks if r["case"] == case]
-        assert [int(r["id"]) for r in rows] == list(range(2901, 3001))
-        assert np.mean([int(r["intersection"]) / int(r["union"]) for r in rows]) > 0.53
-    assert sum(int(r["positive_pixels"]) for r in masks if r["case"] in ("blank", "glare_only")) == 0
 
 
 @pytest.mark.parametrize("name,count", [("exp_ori", 441), ("exp_val", 222), ("UNLS", 10)])
@@ -69,82 +44,6 @@ def test_stripe():
         ridge(a)
 
 
-def test_intensity():
-    a = np.full((5, 2048), 0.75)
-    assert contrast_line(a) is None
-    a[:, 1010:1016] = 0.55
-    r = contrast_line(a)
-    assert abs(r - ((1012.5 / 2047) * 12 - 6)) < 0.003
-    assert registered_line(r, None) is None and registered_line(r, r + 0.4) is None
-    assert registered_line(r, r + 0.02) == r
-    a[:, 1200:1206] = 0.55
-    assert contrast_line(a) is None
-    with pytest.raises(ValueError):
-        contrast_line(a[:4])
-    rows = read(OUT / "contrast.csv")
-    assert sum(int(r["gated_wrong_over_50um"]) for r in rows if r["case"] == "near-scratch") > 200
-
-
-def test_flanks():
-    z = np.clip(abs(GRID - 0.12) - 0.7, 0, 1.3) - 1.3
-    assert flat_root(z) == pytest.approx((0.12, -1.3))
-    assert flat_root(GRID * 0) is None
-    z[300] += 0.3
-    with pytest.raises(ValueError):
-        flat_root(z)
-    assert not any(int(r["located"]) for r in read(OUT / "trapezoid.csv") if r["case"] != "clear")
-
-
-def test_diagnostic_only():
-    assert consensus(None, (1, 2, 3)) is None
-    assert consensus(100, (20, 30, 40)) is None
-    assert consensus(100, (101, 100, 120)) is None
-    assert 100 < consensus(100, (80, 103, 120)) < 103
-    rows = read(OUT / "fusion.csv")
-    assert not any(r["fused"] for r in rows if r["case"].startswith("flat"))
-    assert all(r["geometry"] for r in rows if r["fused"])
-
-
-@pytest.mark.parametrize(
-    "key,bad",
-    [
-        ("stamp", 0),
-        ("s", 0),
-        ("ready", 0.5),
-        ("quality", 0.2),
-        ("measured", None),
-        ("measured", [0.42, 0]),
-        ("measured", [np.nan, 0]),
-        ("reference", [0]),
-    ],
-)
-def test_latch(key, bad):
-    review = ResidualReview()
-    review.observe(0, 0, 0.03, [0, 0], [0, 0], 0.85)
-    good = {
-        "s": 1,
-        "stamp": 0.3,
-        "ready": 0.34,
-        "reference": [0, 0],
-        "measured": [0.01, 0],
-        "quality": 0.9,
-    }
-    with pytest.raises(ValueError):
-        review.observe(**{**good, key: bad})
-    with pytest.raises(ValueError, match="closed"):
-        review.observe(**good)
-
-
-def test_station_trials():
-    rows = read(OUT / "endurance.csv")
-    assert sum(int(r["samples"]) for r in rows) == 73728
-    assert np.mean([float(r["filtered_rms"]) for r in rows]) < 0.01
-    assert [int(r["station"]) for r in read(OUT / "residual.csv")] == [*range(4, 43), *range(50, 91)]
-    b = read(OUT / "bow.csv")
-    assert any(float(r["minimum_gap_mm"]) < 0 for r in b)
-    assert all(float(r["minimum_gap_mm"]) > 0 for r in b if int(r["compensated"]))
-
-
 def test_master():
     m = json.loads((OUT / "assembly.json").read_text())
     rows = read(OUT / "assembly.csv")
@@ -160,8 +59,6 @@ def test_drills_and_pinout():
 
 
 def test_injection():
-    rows = read(OUT / "transport.csv")
-    assert len(rows) == 24 and all(r["iec_fault"] == "3" and r["final_phase"] == "90" for r in rows)
     stats = Counter((r["shot_drift_ticks"], r["result"]) for r in read(OUT / "async.csv"))
     assert stats == {("0", "complete"): 96, ("0", "ambiguous"): 4, ("2", "ambiguous"): 100}
 
@@ -216,25 +113,6 @@ def test_migration(tmp_path):
             db.execute("UPDATE runs SET operator='first'")
             with pytest.raises(ValueError, match="provenance"):
                 report(db)
-
-
-def test_reacquisition_windows():
-    from openweld.tracking.residual import reacquisition_windows
-
-    data = [(i, i * 0.3, 0.5 if i == 4 else 0.8, 0.0, 0.0) for i in range(16) if i != 10]
-    assert list(reacquisition_windows(data)) == [(0, 3), (5, 8), (11, 14)]
-    with pytest.raises(ValueError):
-        list(reacquisition_windows(data + data))
-
-
-def test_access_review():
-    from tools.access_review import doors, dynamics, services
-
-    candidates = list(doors())
-    assert len({r[0] for r in candidates}) == 20
-    assert sum(1 for r in candidates if r[-1] == "candidate") == 16
-    assert all(r[2] >= 0 for r in services())
-    assert len(list(dynamics())) == 90
 
 
 def test_workspace_check():

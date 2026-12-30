@@ -90,8 +90,6 @@ def run(
     acquisition_test=False,
     period_ms=2,
     station_report=False,
-    metrology=None,
-    timing=None,
 ):
     if (
         case not in CASES
@@ -103,8 +101,6 @@ def run(
         or not 0 <= seed <= 999999
     ):
         raise ValueError("unexpected simulation")
-    if timing is not None and reference is None:
-        raise ValueError("paired reference required")
     if reference is None:
         reference, _ = scan(seed, period_ms=period_ms)
     baseline = reference.finish()["observations"]
@@ -113,9 +109,8 @@ def run(
     if edges != [147, 185, 193, 233]:
         raise ValueError("unexpected reference boundaries")
     rng = np.random.default_rng(seed + 10000)
-    follower = MovingReview(header(True, period_ms, metrology, timing), reference)
+    follower = MovingReview(header(True, period_ms), reference)
     records = follower.review.records
-    planned = records if timing is None else []
     _, xs, _ = drive()
     triggers = crossings(xs).tolist()
     begin, stop, resume, end = [
@@ -171,7 +166,7 @@ def run(
             poses.append((x, l, r, z))
             i = len(records)
             if not rejection and i < 95 and tick == triggers[i] + 4 * period_ms + 1:
-                pending = capture(i, triggers[i], poses, rng, True, period_ms, metrology, timing)
+                pending = capture(i, triggers[i], poses, rng, True, period_ms)
                 if network is not None:
                     network(pending)
                 if i == 74 and not (case == "late" and network is not None):
@@ -181,16 +176,14 @@ def run(
                     rejection = "no complete burst by deadline"
                 elif tick * 1_000_000 >= pending["ready_ns"]:
                     try:
-                        observation = follower.push(pending)
-                        if timing is not None:
-                            planned.append(timing.correct(observation, xs))
+                        follower.push(pending)
                     except ValueError as exc:
                         if not acquisition_test and (case not in OPTICAL or i != 74):
                             raise
                         rejection = str(exc)
                     rows.append(pending)
                     pending = None
-            yy, zz = interpolate(x, planned)
+            yy, zz = interpolate(x, records)
             if planner is not None:
                 yy, zz = planner(tick, interpolate(x, baseline), (yy, zz))
             left, right, height = round(l, 3), round(r, 3), round(z, 3)
@@ -256,29 +249,18 @@ def run(
         "peak_follow_mm": round(peak, 6),
     }
     if not fault:
-        review = follower.finish()
-        if "datum" in review:
-            report["datum"] = review["datum"]
-        if timing is not None:
-            timing.record(poses, rows, follower)
-            report["timing"] = review["timing"]
-
-        def expected(j):
-            if timing is None:
-                return truth(j, True)
-            return timing.moved(j, True, np.searchsorted(xs, 143 + j) / 1000)
-
+        follower.finish()
         errors = []
-        for rec in planned:
+        for rec in records:
             if rec["target"] is not None:
                 j = rec["index"]
-                errors.append(np.subtract(rec["target"], expected(j)))
+                errors.append(np.subtract(rec["target"], truth(j, True)))
         p = np.array(poses)
         checkpoints = [r["x_mm"] for r in records if r["target"] is not None]
         actual = np.column_stack(
             [np.interp(checkpoints, p[:, 0], v) for v in ((p[:, 1] + p[:, 2]) / 2, p[:, 3])]
         )
-        err = actual - np.array([expected(x - 143) for x in checkpoints])
+        err = actual - np.array([truth(x - 143, True) for x in checkpoints])
         if station_report:
             report["stations"] = [
                 [int(x - 143), *np.round(yz, 7).tolist()]

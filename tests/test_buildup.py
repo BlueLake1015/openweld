@@ -46,24 +46,3 @@ def test_study():
     for bad in ((1, 1, 2), (0.5, 1, float("nan")), (-1, 2, 3)):
         with pytest.raises(ValueError, match="heights"):
             screen(data["updated"]["route"], bad)
-
-
-def test_steps():
-    folder = CAD.parent / "buildup"
-    evidence = json.loads((folder / "solids.json").read_text())
-    for label in ("low", "high", "raised"):
-        record = evidence[label]
-        assert record["leg"] == 244 and record["solids"] == 39
-        assert not record["machine_release"]
-        if label == "high":
-            assert record["nozzle_overlap_mm3"] > 18 and record["nozzle_distance_mm"] == 0
-        else:
-            assert record["nozzle_overlap_mm3"] == 0 and record["nozzle_distance_mm"] > 0.94
-        with ZipFile(folder / f"B28-{label}.step.zip") as z:
-            assert z.namelist() == [f"B28-{label}.step"] and z.testzip() is None
-    assert evidence["high"]["position_mm"] == evidence["low"]["position_mm"]
-    assert np.subtract(evidence["raised"]["position_mm"], evidence["high"]["position_mm"]).tolist() == [
-        0,
-        0,
-        1.5,
-    ]

@@ -1,12 +1,14 @@
 # OWLAT3 · Passive encoder acquisition review
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
 Download the [timing viewer](../results/encoder/inspect.html) and open it locally. Try four transitions with a 2,100 ns offset. The 100 kHz model reads zero. The 5 MHz model counts all four. Change the CPU service budget to 1,500 cycles to see an overrun.
 
 **Engineering hold.** The new RP2040 firmware is a separate, uncommissioned recorder for offline review. It has no motor, process or safety outputs. Keep [V05 and V16](../../hardware/arc_one/pilot/validation.csv) open pending independent measurements. This work does not start physical commissioning. The v70 and v71 labels refer to software revisions.
 
 ## What changed
 
-[OWLAT2](21-vendor.md) processed every sample at 100 kHz. The new [PIO program](../../firmware/latch/changes.pio) samples the same [16 OW-LAT inputs](../../hardware/arc_one/cell/OW-LAT/pins.csv) together every 25 system clocks. The [firmware](../../firmware/latch/edge.c) requires the reported system clock to be 125 MHz. Each interval is nominally 200 ns. Both program branches occupy the same number of cycles unless the receive FIFO stalls.
+OWLAT2 processed every sample at 100 kHz. The new [PIO program](../../firmware/latch/changes.pio) samples the same [16 OW-LAT inputs](../../hardware/arc_one/cell/OW-LAT/pins.csv) together every 25 system clocks. The [firmware](../../firmware/latch/edge.c) requires the reported system clock to be 125 MHz. Each interval is nominally 200 ns. Both program branches occupy the same number of cycles unless the receive FIFO stalls.
 
 The first sample and each changed sample generate two 32-bit words. One stores the 16 inputs, the other the sample number from the PIO counter. A DMA channel transfers these pairs from the joined RX FIFO to a 32 KiB aligned circular buffer. See the [RP2040 data sheet](https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-1-rp2040-datasheet.pdf?disposition=inline&template=academic) chapters 2.5 and 3. The consumer checks the completed transfer count both before and after the pair copy. A half-written pair waits. A backlog reaching 8,192 words invalidates the run. The buffer can carry at most 4,095 complete unread pairs before that threshold.
 
@@ -31,7 +33,7 @@ The firmware exports only after acquisition stops. A valid log has a fixed heade
 | [Buffer pressure](../results/encoder/backlog.csv) | At one simultaneous event every six sample intervals, a consumer serving one every eight intervals overran |
 | [Independent axis schedules](../results/encoder/staggered.csv) | Staggered 25,000 / 25,000 / 25,000 / 16,667 transitions in one virtual second. A 1,250-cycle service budget kept up. The 1,500- and 2,000-cycle budgets overran |
 
-The 1,038 ns input is the earlier [one-metre encoder option study](../results/vendor/clock.csv). It is not a measured minimum at the pins. The [host model](../../firmware/latch/edge_trial.c) interprets the assembled PIO instructions used in the firmware, including the wrap and delay fields. Constant samples between scheduled moves are fast-forwarded in the long fixture runs. The short sweeps explicitly execute both branches. The host supplies ideal FIFO transfers and synthetic CPU servicing. It does not simulate physical input synchronization, metastability, DMA contention, actual CPU execution time, cable effects or electrical noise. Event counters and buffer budgets are separate from physical throughput.
+The 1,038 ns input is the earlier one-metre encoder option study. It is not a measured minimum at the pins. The [host model](../../firmware/latch/edge_trial.c) interprets the assembled PIO instructions used in the firmware, including the wrap and delay fields. Constant samples between scheduled moves are fast-forwarded in the long fixture runs. The short sweeps explicitly execute both branches. The host supplies ideal FIFO transfers and synthetic CPU servicing. It does not simulate physical input synchronization, metastability, DMA contention, actual CPU execution time, cable effects or electrical noise. Event counters and buffer budgets are separate from physical throughput.
 
 The complete replays synthesize integer steps between saved moving observations and deliberately leave a quiet interval around the exposure. They test data handling, not the probability of a real collision between edges and strobes. The 30 ns negative control demonstrates the continuing sampling limit. Verify all four channels, transient spacing, sampling jitter, timestamp alignment, capture losses and sustained service under load against an independent instrument before considering position evidence. The 1 kΩ input resistors do not establish receiver compatibility. No connection to machine wiring or direct encoder tap is authorized.
 

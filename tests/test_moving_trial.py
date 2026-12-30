@@ -85,5 +85,3 @@ def test_moving_desk(tmp_path):
             assert status == ("completed" if case == "normal" else "latched")
             assert r["fault"] == CASES[case] and r["job"] == 998 and r["big_endian"]
         assert desk.snapshot()["alarms"] == 2
-
-

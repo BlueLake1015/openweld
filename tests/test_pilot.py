@@ -80,10 +80,6 @@ def test_deadline():
         next(staged_targets(SETUP, [290] * 95, [f], 19.7))
 
 
-
-
-
-
 def test_monitor_pin_map():
     root = Path(__file__).resolve().parents[1]
     d = root / "hardware/arc_one/pilot/monitor"

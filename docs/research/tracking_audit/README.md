@@ -1,6 +1,8 @@
 # Product decision for a welding robot with seam tracking
 
-21 December 2026 · [OpenWeld reference joint](../../../programs/butt_joint_100mm.yaml) · [Earlier sensor tests](../seam_tracking_selection.md)
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
+21 December 2026 · OpenWeld reference joint · [Earlier sensor tests](../seam_tracking_selection.md)
 
 **No verified match.** Arc One is excluded because its released programs follow preset trajectories. FAIRINO exposes the features through an SDK while keeping the controller implementation outside it. Neither satisfies the complete product requirement.
 
@@ -34,7 +36,7 @@ The logger [names its correction files](https://github.com/SinWookRyu/DANDY_Weld
 | [CodeIt welding planner](https://github.com/StoicLee/codeit/blob/1ca4dd986da6a4f1bef6faf3ee8813ff7916f91d/weldplanner/src/weave_fusion_planner.cpp#L2405-L2500) | Laser observation error feeds a trajectory correction. There is also a through-arc planner. | [External controller dependency](https://github.com/StoicLee/codeit/blob/1ca4dd986da6a4f1bef6faf3ee8813ff7916f91d/CMakeLists.txt#L65-L82), no full open machine or project licence. |
 | [Cartesian Welding Robot](https://github.com/marco-ceballos-juarez/Cartesian-Welding-Robot/tree/1327a9a69365053279e9b4f7c847a9d97d6951c0/software) | Mechanical assets, KiCad boards and CAN tests. | Motion and trajectory directories contain documentation. No implemented seam feedback. |
 | [FORGE](https://github.com/NSSRS/FORGE/blob/2de8931f19e91b7c4edc65fb49187a61e0735a59/README.md#L28-L36) | Wall-climbing robot chassis, motor interface and teleoperation. | Even automatic chassis tracking is listed as future work. |
-| [Arc One](../foundation_selection.md#product-hardware-follow-up) and [OpenWeld](../../../openweld/sequencer.py#L341-L402) | Physical metal deposition on one platform and simulated height-corrected travel on the other. | Neither implements the required sensing and lateral correction. |
+| [Arc One](../foundation_selection.md#product-hardware-follow-up) and OpenWeld | Physical metal deposition on one platform and simulated height-corrected travel on the other. | Neither implements the required sensing and lateral correction. |
 
 ## Scope and reproducibility
 

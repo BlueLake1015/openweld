@@ -1,0 +1,40 @@
+# Arc One gantry settings. Millimetres, seconds. Z is up, X is the travel direction.
+#
+# `confirmed` lists what has been MEASURED on the real machine. Everything here
+# still comes from CAD or assumption, so `openweld run` refuses to use it.
+name: Arc One
+confirmed: {}          # e.g. {axes: "2027-02-01 AB", screws: ..., scanner: ..., torch: ..., stops: ...}
+
+axes:                  # travel of the torch tip
+  X: {min: 0, max: 380, speed: 25, accel: 200}
+  Y: {min: 0, max: 511, speed: 25, accel: 200}      # rail coverage of the T30 head, not a switch position
+  Z: {min: 0, max: 245, speed: 15, accel: 150}
+screw_lead_mm: null    # documents say 8, CAD parts say 4. Measure all four screws.
+park: [40, 290, 200]
+safe_lift_mm: 20       # lift after a weld or a process fault
+
+offset_speed: 5        # how fast corrections may move Y and Z
+offset_accel: 100
+
+scanner:
+  lead_mm: 60          # ahead of the torch in +X
+  offset_y_mm: 0.0     # scanner centre relative to the torch tip
+  offset_z_mm: -1.5    # zero height of the profile relative to the torch tip
+  half_width_mm: 12.0
+  half_range_mm: 7.5
+  rate_hz: 25
+  clock_offset_s: 0.0  # scanner time minus motion time
+  max_latency_s: 0.15
+
+tracking:
+  max_y_mm: 3.0        # largest correction against the scanned path
+  max_z_mm: 2.0
+  max_slope: 0.15      # mm of correction per mm of travel
+  jump_mm: 0.8         # a reading further than this from the trend is ignored
+  window_mm: 2.5       # half width of the smoothing window
+  min_readings: 5      # accepted readings needed per window
+  coast_mm: 10         # travel allowed on the last good correction, e.g. over a tack
+  sensor_timeout_s: 0.5
+  guard_mm: 5          # corrections must stay this far ahead of the torch
+  lag_mm: 0.5          # allowed gap between requested and applied correction
+  host_timeout_ms: 100

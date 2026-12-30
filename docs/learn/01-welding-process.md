@@ -1,5 +1,7 @@
 # 01 — The welding process: GTAW (TIG) for robot builders
 
+> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in the Git tag `archive-2026-12-30`.
+
 ## Goals
 
 After this module you can:

@@ -2,7 +2,9 @@
 
 > Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
 
-Reviewed 2026-12-21 · [Reference job](../../programs/butt_joint_100mm.yaml) · Earlier 14-project comparison
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
+Reviewed 2026-12-21 · Reference job · Earlier 14-project comparison
 
 **Product selection update.** The [combined tracking and hardware audit](tracking_audit/README.md) found no qualifying product base. The options below are individual components and commercial benchmarks.
 
@@ -16,7 +18,7 @@ Reviewed 2026-12-21 · [Reference job](../../programs/butt_joint_100mm.yaml) · 
 
 Offline seam tracking here means measuring the actual joint before ignition, transforming it into a robot path and replaying that path. CAD offline programming generates a nominal path and is useful separately. Online tracking means new sensor observations change the torch's lateral position as the arc travels. Height control alone, logging under an arc and following prerecorded waypoints each leave that requirement open.
 
-[OW-JOB-001](../../programs/butt_joint_100mm.yaml) specifies two 1 mm AISI 304 sheets with a flush, zero-gap square butt seam and 94 mm of travel. The [sequencer](../../openweld/sequencer.py#L341-L402) probes height at the ends, computes a corrected line and submits one linear travel move. A line laser measuring height alone may see a flat surface all the way across this joint. A camera that also measures surface contrast is worth testing before any motion integration. Physical results are [still pending](../results/physical_results.md).
+OW-JOB-001 specifies two 1 mm AISI 304 sheets with a flush, zero-gap square butt seam and 94 mm of travel. The sequencer probes height at the ends, computes a corrected line and submits one linear travel move. A line laser measuring height alone may see a flat surface all the way across this joint. A camera that also measures surface contrast is worth testing before any motion integration. Physical results are still pending.
 
 ## Evidence behind the shortlist
 
@@ -92,5 +94,5 @@ PY
 ## What would justify a pilot
 
 1. **Verify the hardware pairing before purchase.** FAIRINO's [November 24 SDK update](https://github.com/FAIR-INNOVATION/fairino-python-sdk/commit/ac543e974e9a622ee22f3b1a86242ba09d64c7cc) added Cartesian offset and welder functions. Its [record and replay](https://github.com/FAIR-INNOVATION/fairino-python-sdk/blob/ac543e974e9a622ee22f3b1a86242ba09d64c7cc/linux/fairino/Robot.py#L16441-L16485) and [tracking](https://github.com/FAIR-INNOVATION/fairino-python-sdk/blob/ac543e974e9a622ee22f3b1a86242ba09d64c7cc/linux/fairino/Robot.py#L14701-L14715) methods forward requests to the controller. The [supported protocols](https://fairino-doc-en.readthedocs.io/4.0.2/CobotsManual/robot_peripherals.html#line-laser-sensor) do not guarantee model compatibility. [Full-V FV-210-ZO-TD](https://www.fullv-sensor.com/laser-weld-tracking-sensor/thin-butt-series-laser-weld-tracking-sensor/butt-series-laser-weld-tracking-sensor-fv-210.html) is a candidate for a sample trial because its manufacturer specifies combined vision and laser sensing for zero-gap TIG. Confirm the exact controller, firmware, sensor, welding source and any paid options in writing.
-2. **Prove detection and replay independently.** Have the supplier scan actual zero-gap coupons, a shifted joint and an unjointed sheet with the same finish. Compare the saved path against independent measurements. Verify the replay with the arc disabled. Use OpenWeld's [five-point 0.3 mm dry-run target](../build/04-validation.md#4-joint-line-check-at-5-points-d5) as a screening criterion only.
-3. **Prove live correction separately.** Require synchronized sensor, robot pose, applied offset and arc-state logs on a known deviation. Compare replay alone with tracking enabled. Report peak and percentile lateral error, dropouts, latency and weld inspection results. Require evidence of safe response to stale data, sensor loss and excessive offsets. Physical trials remain subject to the [cell validation](../build/04-validation.md) and [qualified handover](../build/05-live-welding-handover.md) or the supplier's equivalent for its own cell.
+2. **Prove detection and replay independently.** Have the supplier scan actual zero-gap coupons, a shifted joint and an unjointed sheet with the same finish. Compare the saved path against independent measurements. Verify the replay with the arc disabled. Use OpenWeld's five-point 0.3 mm dry-run target as a screening criterion only.
+3. **Prove live correction separately.** Require synchronized sensor, robot pose, applied offset and arc-state logs on a known deviation. Compare replay alone with tracking enabled. Report peak and percentile lateral error, dropouts, latency and weld inspection results. Require evidence of safe response to stale data, sensor loss and excessive offsets. Physical trials remain subject to the cell validation and qualified handover or the supplier's equivalent for its own cell.

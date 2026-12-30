@@ -248,5 +248,3 @@ def test_restart():
     data[0]["result"] = "passed"
     with pytest.raises(ValueError):
         evidence(data)
-
-

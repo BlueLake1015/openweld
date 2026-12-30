@@ -1,4 +1,4 @@
-"""Engineering regression and negative controls for Batches 35–38."""
+"""Gantry frame stiffness model."""
 
 # SPDX-License-Identifier: Apache-2.0
 
@@ -8,26 +8,6 @@ import pytest
 from tools.frame_trial import CENTER, analyze, element, geometry
 from tools.frame_trial import OUT as MECH
 from tools.pilot_cabinet import read
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 @pytest.mark.parametrize("axis", range(3))
@@ -51,49 +31,3 @@ def test_mesh():
     with pytest.raises(ValueError):
         geometry(CENTER + 1000, True)
     assert len(read(MECH / "modes.csv")) == 72
-
-
-
-
-
-
-
-
-@pytest.mark.parametrize("case", SCENARIOS)
-def test_trace(case):
-    rows = list(scenario(studies(), case))
-    assert len(rows) == 120
-    if case == "cooling loss":
-        assert next(r[1] for r in rows if r[-1]) == 1620
-    if case == "nominal":
-        assert not any(r[-1] for r in rows)
-    alarms = [r[-1] for r in rows if r[-1]]
-    if alarms:
-        assert [r[-1] for r in rows[-len(alarms) :]] == alarms
-
-
-def test_combined():
-    result = list(cases(studies()))
-    assert len(result) == 20 and all(r[-1] == "HOLD" for r in result)
-    for mode in ("online", "offline"):
-        table = {r[1]: r for r in result if r[0] == mode}
-        assert table["nominal"][2] == 234
-        assert table["unbounded rise"][2] == 156
-        assert table["unexpected rise"][4] == "rise exceeded"
-        assert {k for k, v in table.items() if v[-2]} == {"unexpected rise", "common bias"}
-
-
-
-
-
-
-def test_twin_missing_input():
-    inputs = studies()
-    for r in inputs["modes"]:
-        r["dynamic_x"] = "nan"
-    with pytest.raises(ValueError):
-        list(scenario(inputs, "nominal"))
-
-
-
-

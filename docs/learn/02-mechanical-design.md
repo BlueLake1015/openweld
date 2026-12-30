@@ -1,5 +1,9 @@
 # 02 — Mechanical design: a torch on a 3-D-printed arm
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
+> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in the Git tag `archive-2026-12-30`.
+
 ## Goals
 
 After this module you can:
@@ -276,7 +280,7 @@ analysis:
    σ = 0.05 mm and side faces at the two ends of the seam, B = **187 mm**, this is 0.38 mrad,
    which moves the seam ends (±47 mm) by **0.018 mm**. One small block with B = 20 mm gives
    0.17 mm. The calibration Monte Carlo agrees: see
-   [../results/simulated_results.md](../results/simulated_results.md) §6.
+   ../results/simulated_results.md §6.
 2. **Coplanar faces made in one setup.** The two side faces are on one steel piece, FX-06,
    ground together to a common-zone flatness of **0.02 mm**. Two separate blocks would add
    their alignment error directly to the result.
@@ -337,7 +341,7 @@ The error budget in [06-calibration.md](06-calibration.md) closes it.
 4. **CAD: another barrel.** Change `torch.barrel_d` in `cad/params_input.json` to 22.2 mm.
    The build stops and tells you the required `axis_offset` (51 mm, `cad/README.md` §11).
    Set it, rebuild, and run `pytest tests/test_cad.py`. Then **restore** the file.
-5. **Bench: stiffness.** Do the optional bracket test of [../build/02-assembly.md](../build/02-assembly.md)
+5. **Bench: stiffness.** Do the optional bracket test of ../build/02-assembly.md
    checkpoint 2b and compare with 0.0035 mm. Explain the difference: set screws, printed
    parts, the dial-indicator stand.
 6. **Paper: datum baseline.** For σ = 0.03 mm, what baseline gives ≤ 0.01 mm at the seam
@@ -385,7 +389,7 @@ print(round(f(np.array([0, 0, -1.]), np.array([0, 1., 0]), 0.0015)*1e3, 3), roun
 
 These are simulated or calculated values. The physical counterparts (tool mass 382 ± 15 g,
 insulation, coplanarity, cable force) are measured during assembly and commissioning and
-recorded in [../results/physical_results.md](../results/physical_results.md).
+recorded in ../results/physical_results.md.
 
 ## Troubleshooting
 

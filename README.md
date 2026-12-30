@@ -13,21 +13,22 @@ First weld: a visible V-groove in about 6 mm mild steel, torch vertical.
 |---|---|---|
 | Mechanical | Torch head study (T30), scanner mount, fixture, frame stiffness model | MIG torch clamp, brake for the vertical axis, confirmed screws and frame lengths, released drawings |
 | Electrical | Motor controller and encoder wiring map, supervisor circuit, input and test boards | One supervisor board ready to make, one cabinet drawing set, final safety circuit |
-| Firmware | Weld supervisor with 55 host tests, encoder and exposure recorder | MIG start and stop sequence, tests on a real board |
-| Software | Seam tracking, simulated closed loop, welding sequence (PAROL6 only) | Welding sequence on the gantry, LinuxCNC hardware configuration, tracking during the weld |
+| Firmware | Weld supervisor with 55 host tests, encoder and exposure recorder | Review of the MIG start and stop timing, tests on a real board |
+| Software | Complete two-pass job with live seam tracking, in simulation | LinuxCNC driver for the real gantry, real scanner driver |
 
 ## Build plan
 
-Work without parts, in this order:
+Work without parts:
 
-1. **Trim** the project to one machine. *Done on this branch.*
-2. **Gantry welding.** Move the welding sequence from PAROL6 to the gantry, then remove PAROL6.
-3. **LinuxCNC.** Run the real controller in simulation, with the hardware configuration beside it. Only the driver file should differ. The simulated Siemens PLC goes once this replaces it.
-4. **Tracking during the weld.** One tracking method, limited corrections, arc off if tracking is lost.
-5. **Mechanical design.** One torch head, frame, vertical-axis brake, motor mounts, fixture and guarding, with drawings and a parts list.
+1. **Trim** the project to one machine. *Done.*
+2. **Gantry welding.** Scan, touch check and two weld passes. PAROL6 is removed. *Done in simulation.*
+3. **LinuxCNC.** Run the complete controller in simulation, with the hardware configuration beside it. Only the driver file should differ. The older simulated Siemens PLC and desktop app go once this replaces them.
+4. **Live tracking.** Corrections during the first pass, arc off if tracking is lost, later passes reuse the corrected path. *Done in simulation.*
+5. **Mechanical design.** One torch head, frame, Z brake, motor mounts, fixture and guarding, with drawings and a parts list.
 6. **Electrical design.** One supervisor board, one cabinet, one wiring set and the safety circuit.
-7. **Firmware.** MIG sequence, one recorder, and every fault tested on the host.
+7. **Firmware.** MIG timing, one recorder, and every fault tested on the host.
 8. **Virtual acceptance test.** The same scripts later run on the machine.
+9. **Second tracking method.** Weave the torch and read the welding current, as a check that does not depend on the scanner.
 
 When parts arrive: measure and enter machine settings, test the cabinet unloaded, run dry with a dummy torch, calibrate and track with no arc, validate safety independently, then weld test pieces.
 
@@ -41,30 +42,33 @@ pytest                                      # Python tests
 make -C firmware/weld_supervisor test       # supervisor firmware on the host
 make -C motion test                         # LinuxCNC offset planner
 
-openweld track demo --out tracking_runs/example
+openweld plan     programs/v_groove_100mm.yaml
+openweld simulate programs/v_groove_100mm.yaml                  # dry run
+openweld simulate programs/v_groove_100mm.yaml --mode SIM_ARC --shift-y 0.6 --heat-y 0.4
 ```
 
-The closed-loop simulation and desktop app also need `bash tools/build_station.sh`, which downloads and builds a PLC compiler.
+[How a job runs, what stops it and its known limits](docs/build/01-gantry-welding.md)
+
+The simulation needs `cc` and `c++`. The older desktop app also needs `bash tools/build_station.sh`, which downloads and builds a PLC compiler.
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
-| `openweld/` | Python package: welding sequence, weld procedure, calibration, `tracking/` for the seam tracker |
+| `openweld/` | `weld.py` runs a job. `tracking/live.py` follows the seam. `sim/cell.py` is the simulated machine. |
+| `machine/`, `programs/` | Machine settings and weld jobs |
 | `motion/` | LinuxCNC components, simulation configuration and C tests |
 | `firmware/` | `weld_supervisor/` controls the arc. `latch/` records encoders and exposures. The rest is test equipment. |
-| `cad/arc_one/` | Gantry head, fixture and frame. The other files in `cad/` are for PAROL6. |
+| `cad/arc_one/` | Gantry head, fixture and frame |
 | `hardware/arc_one/` | Boards, wiring map and cabinet studies |
 | `electrical/` | Supervisor circuit, calculations and netlist |
 | `tools/` | Simulators, design checks and the desktop app |
-| `docs/build/` | Guides. 07 to 35 cover Arc One, 00 to 05 still describe the PAROL6 cell. |
-| `docs/learn/` | Course on welding, mechanics, electronics and control |
-
-PAROL6 code, CAD and guides stay until step 2 replaces them.
+| `docs/build/` | Guides. Start with 01 and 06. The others describe earlier Arc One studies. |
+| `docs/learn/` | Course written for the earlier PAROL6 arm. The principles still apply. |
 
 ## Earlier work
 
-Zero-gap tracking, rotary heads, multipass studies, supplier forms and older dashboards were removed on 2026-12-30. Everything is in the Git tag `archive-2026-12-30`:
+The PAROL6 arm, zero-gap tracking, rotary heads, multipass studies, supplier forms and older dashboards were removed on 2026-12-30. Everything is in the Git tag `archive-2026-12-30`:
 
 ```bash
 git show archive-2026-12-30:docs/build/39-evidence.md
@@ -79,17 +83,15 @@ git checkout archive-2026-12-30 -- docs/build/39-evidence.md   # bring a file ba
 | weldscan algorithms and Arc One reference configuration | MIT and CC0-1.0 respectively |
 | Hardware designs (`cad/` designs, `electrical/`) | CERN-OHL-S-2.0 |
 | Documentation (`docs/`) | CC-BY-SA-4.0 |
-| `third_party/parol6_description/` | CC-BY-4.0, © Source Robotics (modified: meshes removed, tool hook added) |
+| `motion/`, `third_party/linuxcnc/` | GPL-2.0-only |
 
-Details: [LICENSES.md](LICENSES.md). The PAROL6 Python API (GPL-3.0) is not included; it is installed
-separately.
+Details: [LICENSES.md](LICENSES.md).
 
 ## Acknowledgements and attribution
 
 - Josh Kaura, [weldscan](https://github.com/joshkaura/Robotics-Research), MIT. The tracking package uses its laser profile analysis and synthetic generator.
 
-- **Source Robotics / Petar Crnjak**: PAROL6 arm, firmware, Python API, documentation and the
-  robot_descriptions models that OpenWeld's kinematics, dynamics and limits are built on.
+- **Source Robotics / Petar Crnjak**: PAROL6 arm, which earlier versions of OpenWeld were built on.
   [PAROL6-Desktop-robot-arm](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm),
   [robot_descriptions](https://github.com/Source-Robotics/robot_descriptions),
   [PAROL6-python-API](https://github.com/PCrnjak/PAROL6-python-API),
@@ -104,5 +106,6 @@ separately.
   vision and seam-tracking approaches.
 - **[DIY-Welding-Positioner-ESP32-P4](https://github.com/catorendal-a11y/DIY-Welding-Positioner-ESP32-P4)**
   (MIT): the rotary-axis extension path.
-- **[MuJoCo](https://github.com/google-deepmind/mujoco)**, **[CadQuery](https://github.com/CadQuery/cadquery)**,
+- **[LinuxCNC](https://github.com/LinuxCNC/linuxcnc)**: motion planner sources used in the simulation.
+- **[CadQuery](https://github.com/CadQuery/cadquery)**,
   **[schemdraw](https://schemdraw.readthedocs.io)**.

@@ -1,0 +1,25 @@
+# OW-JOB-010: first weld for the gantry. V-groove butt joint in 6 mm mild steel,
+# 100 mm long, MAG, two passes. Plate about 120 x 150 mm with 10 mm run-off at each end.
+#
+#   openweld plan     programs/v_groove_100mm.yaml
+#   openweld simulate programs/v_groove_100mm.yaml
+#   openweld simulate programs/v_groove_100mm.yaml --mode SIM_ARC --heat-y 0.5
+#
+# The welding values are starting points for a qualified welder, not a qualified procedure.
+job: OW-JOB-010
+machine: ../machine/arc_one.yaml
+work_origin_mm: [143, 290, 105]   # seam start on the plate surface, machine coordinates
+
+wps:
+  name: OW-WPS-010 MAG V-groove, 6 mm S235, two passes
+  groove: {thickness_mm: 6, angle_deg: 60, gap_mm: 2, face_mm: 1}
+  wire_mm: 1.0
+  stickout_mm: 15
+  passes:
+    - {name: root, current_a: 130, voltage_v: 18.5, wire_feed_m_min: 4.8, travel_speed_mm_s: 5}
+    - {name: cap, current_a: 190, voltage_v: 24, wire_feed_m_min: 8, travel_speed_mm_s: 6, offset_z_mm: 3}
+
+seams:
+  - name: groove_100
+    start_mm: [0, 0, 0]
+    end_mm: [100, 0, 0]

@@ -1,25 +1,29 @@
 # 09 — Build lab: from an empty bench to the live-weld gate
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
+> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in the Git tag `archive-2026-12-30`.
+
 This module is the hands-on spine of the course. It turns modules 01–08 into twelve labs,
 **A to L**. Each lab has a goal, the parts it needs, steps, the expected results (simulated
 and physical, kept apart) and a sign-off. The labs follow the build order of
-[../build/00-overview.md](../build/00-overview.md), and the detailed procedures live in the
+../build/00-overview.md, and the detailed procedures live in the
 build documents:
 
 | Labs | Build document |
 |---|---|
 | A–C | (software and firmware only) |
-| D–E | `electrical/README.md` §13, [../build/03-commissioning.md](../build/03-commissioning.md) steps 5–6 |
-| F–H | [../build/02-assembly.md](../build/02-assembly.md), commissioning steps 1–4 and 7–8 |
+| D–E | `electrical/README.md` §13, ../build/03-commissioning.md steps 5–6 |
+| F–H | ../build/02-assembly.md, commissioning steps 1–4 and 7–8 |
 | I | commissioning steps 9–12 |
-| J–K | [../build/04-validation.md](../build/04-validation.md) |
-| L | [../build/05-live-welding-handover.md](../build/05-live-welding-handover.md) |
+| J–K | ../build/04-validation.md |
+| L | ../build/05-live-welding-handover.md |
 
 > **The rule of this module:** no arc before **Lab L**, and Lab L is run by a **qualified
 > welding operator**, after the go/no-go sign-off. Until then the key switch stays in **DRY**,
 > where the arc is impossible in hardware.
 
-Record every physical result in [../results/physical_results.md](../results/physical_results.md)
+Record every physical result in ../results/physical_results.md
 under the given ID. Never copy a simulated value into that file.
 
 ```mermaid
@@ -89,7 +93,7 @@ side-mounted torch, each with its number.
 ## Lab D — Weld I/O Supervisor on the bench
 
 **Goal:** a working WIS, tested without a welder.
-**Needs:** WIS parts ([../build/01-bom.md](../build/01-bom.md) §D), bench supply, multimeter,
+**Needs:** WIS parts (../build/01-bom.md §D), bench supply, multimeter,
 scope.
 
 1. Build it per `electrical/README.md` and `electrical/pinout.md`; flash it.
@@ -116,7 +120,7 @@ E10 recorded.
    300 ms. **E8:** force a K1+K2 request and expect INTERLOCK. **E9:** door open while armed
    gives DOOR.
 
-Simulated reference: in [../results/simulated_results.md](../results/simulated_results.md)
+Simulated reference: in ../results/simulated_results.md
 §5, every injected fault ends with trigger and sense off. **Sign-off E:** E4, E6–E9 recorded.
 
 ## Lab F — PAROL6 robot
@@ -124,10 +128,10 @@ Simulated reference: in [../results/simulated_results.md](../results/simulated_r
 **Goal:** a homed robot that the OpenWeld adapter can drive.
 
 1. Build or unpack the PAROL6 (official instructions). Print TH-01 in ASA
-   ([../build/02-assembly.md](../build/02-assembly.md) stage 1).
+   (../build/02-assembly.md stage 1).
 2. Home it. **C1:** the J5 witness marks align; `j5_homing_offset` is 8900.
 3. Install the PAROL6 Python API at the pinned commit and start `parol6-server`
-   ([../build/03-commissioning.md](../build/03-commissioning.md) step 2).
+   (../build/03-commissioning.md step 2).
 4. **C8:** run the adapter's call sequence against the real API (commissioning step 3). The
    adapter was only tested against a fake client, so this is where its assumptions meet
    reality.
@@ -141,7 +145,7 @@ Simulated reference: in [../results/simulated_results.md](../results/simulated_r
 
 **Goal:** the mechanical parts assembled and measured.
 
-1. Torch holder: [02-assembly.md](../build/02-assembly.md) stage 2. Expect **E1** > 10 MΩ
+1. Torch holder: 02-assembly.md stage 2. Expect **E1** > 10 MΩ
    (likely > 100 MΩ) and a tool mass of 382 ± 15 g.
 2. Mount it (stage 3): blue threadlocker; J5 homing with the torch fitted does not touch
    anything else.
@@ -185,7 +189,7 @@ Simulated reference: in [../results/simulated_results.md](../results/simulated_r
    ≤ 0.10 mm; cycle 60 ± 5 s. The sense circuit stays on during travel, so any contact
    raises **DRAG**.
 2. **D4** clearance pass at 0.5 mm arc length: no DRAG
-   ([../build/04-validation.md](../build/04-validation.md) §3).
+   (../build/04-validation.md §3).
 3. **D5** joint-line check at 5 points: ≤ 0.3 mm.
 4. **C10** wrist temperature after 30 min of cycling: ≤ 70 °C. **C11/D6** datum re-touch:
    ≤ 0.10 mm change (lost-step check).
@@ -200,11 +204,11 @@ physical spread is the real information.
 
 **Goal:** prove on the real cell that every fault ends in a safe state, then sign off.
 
-1. **F1–F7** ([04-validation.md](../build/04-validation.md) §5): E-stop mid-travel, door,
+1. **F1–F7** (04-validation.md §5): E-stop mid-travel, door,
    USB unplug, key turned, sense lead disconnected, no contact, a 2 mm shim on the seam
    (DRAG).
 2. Review groups E, C, D and F against their limits. Sign the go/no-go
-   ([04-validation.md](../build/04-validation.md) §6 and the bottom of
+   (04-validation.md §6 and the bottom of
    `physical_results.md`).
 
 **Sign-off K:** the go/no-go is signed by the responsible person. **No-go means: back to
@@ -216,7 +220,7 @@ Lab I or the failing group.**
 **Who:** a **qualified welding operator** (ISO 14732 for mechanized welding, or your local
 equivalent). The learner watches from outside the screens.
 
-1. The operator reads [../build/05-live-welding-handover.md](../build/05-live-welding-handover.md)
+1. The operator reads ../build/05-live-welding-handover.md
    and checks the prerequisites: E, C, D, F passed and signed.
 2. Cell checks: PPE, screens, **fume extraction on (stainless gives Cr(VI) fumes)**, fire
    extinguisher, gas leak check, welder in lift-arc / 2T / DCEN / downslope 0 /

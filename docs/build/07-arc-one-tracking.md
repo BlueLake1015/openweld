@@ -1,5 +1,7 @@
 # Arc One and weldscan integration
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
 **Dry-run only.** `openweld track` calculates lateral targets for a Cartesian gantry. It can build a path from registered profiles, replay that path, and update it one observation at a time during a simulated pass. It has no motor, firmware or welder output. The original PAROL6 sequencer and G-code exporter remain independent. Do not send these JSON results to machinery.
 
 ## Run the two passes
@@ -57,7 +59,7 @@ A Python caller can iterate [replay](../../openweld/tracking/gantry.py) with an 
 - The demo uses a 94 mm path with 1 mm spacing, 3 mm/s X speed, 4 mm sensor lead and 40 ms simulated delivery delay. A measurement is compared with the offline Y at the same **future** X. The correction moves 80% toward that residual, limited to 0.25 mm change per station. The simulation rejects a residual over 1.25 mm, a target jump over 0.5 mm or an observation outside a ±5 mm band.
 - Missing, extra, reordered, late or spatially mismatched observations invalidate the run. The delay must be at most 100 ms and strictly less than the time available before the target. Exposure time tolerance is the smaller of 10 ms and one quarter of a sample period. Registration tolerance in X is half a configured step.
 - The [detector](../../openweld/tracking/detectors.py) checks valid returns, opposite wall slopes, depth, width and wall-fit support before accepting the weldscan intersection. A burst needs a majority of all exposures within three samples of the median valid estimate. The demo synthesizes independent exposures at an identical pose. Real camera timing, correlated glare and motion during a burst require separate testing.
-- All thresholds are experimental. A scratch can mimic a dark line. A flush joint without optical contrast is unobservable by the contrast detector. This experiment does not validate the [OW-JOB-001 zero-gap stainless joint](../../programs/butt_joint_100mm.yaml).
+- All thresholds are experimental. A scratch can mimic a dark line. A flush joint without optical contrast is unobservable by the contrast detector. This experiment does not validate the OW-JOB-001 zero-gap stainless joint.
 
 ## Results and limitations
 

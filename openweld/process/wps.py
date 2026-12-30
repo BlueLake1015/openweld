@@ -1,127 +1,143 @@
-"""Weld Procedure Specification (WPS) for robotic lift-arc GTAW (TIG).
+"""MIG/MAG weld procedure for a V-groove, with one entry per weld pass.
 
-A WPS fixes every variable that changes the weld.  The default below is a
-*starting point* for the procedure qualification that a qualified welding
-operator performs on coupons (docs/build/05-live-welding-handover.md); it is
-not a qualified procedure.
-
-Heat input follows EN 1011-1 / ISO/TR 17671-1:
-    Q [J/mm] = k * U [V] * I [A] / v [mm/s]
-with thermal efficiency k = 0.6 for GTAW.
+The numbers are starting points for a qualified welder to develop on test
+pieces. This is not a qualified procedure.
 """
+
+# SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+import math
+from dataclasses import dataclass, field, fields
 
-GTAW_THERMAL_EFFICIENCY = 0.6  # EN 1011-1 Table 1, process 141 (TIG)
+THERMAL_EFFICIENCY = 0.8  # EN 1011-1, processes 131/135 (MIG/MAG)
 
 
-def arc_voltage_estimate(current_a: float, arc_length_mm: float) -> float:
-    """Rough argon GTAW arc-voltage model, U = 8.0 + 1.6 L + 0.01 I.
+@dataclass(frozen=True)
+class Groove:
+    """Symmetric single V, plates level, copper or ceramic backing."""
 
-    Fitted to typical published values (about 10-12 V for 1-2 mm arcs at
-    30-100 A in argon).  It is a teaching approximation: the real voltage
-    depends on tungsten tip angle, gas and contamination, and should be
-    measured with the optional isolated voltage channel."""
-    return 8.0 + 1.6 * arc_length_mm + 0.01 * current_a
+    thickness_mm: float = 6.0
+    angle_deg: float = 60.0  # included angle
+    gap_mm: float = 2.0  # root opening
+    face_mm: float = 1.0  # unbevelled land at the root
+
+    @property
+    def depth_mm(self) -> float:
+        """Plate surface down to the top of the root face."""
+        return self.thickness_mm - self.face_mm
+
+    @property
+    def wall(self) -> float:
+        """Sideways mm per mm of depth on each wall."""
+        return math.tan(math.radians(self.angle_deg / 2))
+
+    @property
+    def width_mm(self) -> float:
+        return self.gap_mm + 2 * self.depth_mm * self.wall
+
+    @property
+    def area_mm2(self) -> float:
+        return self.gap_mm * self.thickness_mm + self.depth_mm**2 * self.wall
+
+
+@dataclass(frozen=True)
+class WeldPass:
+    name: str
+    current_a: float  # expected. MIG current follows wire feed and stick-out.
+    voltage_v: float
+    wire_feed_m_min: float
+    travel_speed_mm_s: float
+    offset_y_mm: float = 0.0  # from the tracked groove centre
+    offset_z_mm: float = 0.0  # above the root
+
+
+def default_passes() -> list[WeldPass]:
+    return [
+        WeldPass("root", 130, 18.5, 4.8, 5.0),
+        WeldPass("cap", 190, 24.0, 8.0, 6.0, offset_z_mm=3.0),
+    ]
 
 
 @dataclass
 class WeldProcedure:
-    name: str = "OW-WPS-001 autogenous square butt, 1.0 mm AISI 304"
-    process: str = "141 GTAW (TIG), lift-arc start, DCEN, autogenous (no filler)"
-    material: str = "AISI 304 / 1.4301 austenitic stainless sheet"
-    thickness_mm: float = 1.0
-    joint: str = "square butt, zero gap, clamped on grooved copper backing bar"
-    # electrical
-    current_a: float = 45.0
-    arc_length_mm: float = 1.5
-    # motion
-    travel_speed_mm_s: float = 3.0
-    push_angle_deg: float = 10.0  # torch leans forward in travel direction
-    work_angle_deg: float = 0.0  # sideways tilt from the plate normal (butt: 0)
-    start_dwell_s: float = 0.8  # hold after arc OK to form the puddle
-    crater_dwell_s: float = 0.6  # hold at the end before arc off (crater fill)
-    run_on_mm: float = 0.0  # extra travel past seam ends (tabs) if used
-    # gas
-    shielding_gas: str = "argon 99.996 % (ISO 14175 I1)"
-    gas_flow_l_min: float = 8.0
-    preflow_s: float = 0.5  # welder-controlled; robot waits this long after trigger
-    postflow_s: float = 6.0  # welder-controlled; robot holds still at least postflow_hold_s
-    postflow_hold_s: float = 3.0
-    # electrode
-    tungsten: str = "EWLa-2 (2 % lanthanated), 1.6 mm, 30 deg included grind, 0.2 mm flat"
-    tungsten_stickout_mm: float = 4.0
-    cup: str = "#6 (9.5 mm) gas lens"
-    # touch sensing / lift arc
-    search_clearance_mm: float = 5.0  # start the touch search this far above nominal
-    search_distance_mm: float = 10.0  # give up after this travel
-    search_speed_mm_s: float = 2.0
-    lift_speed_mm_s: float = 3.0
-    # supervision thresholds
-    arc_on_threshold_a: float = 10.0
-    arc_start_timeout_s: float = 3.0
+    name: str = "OW-WPS-010 MAG V-groove, 6 mm S235, two passes"
+    process: str = "135 MAG, solid wire"
+    material: str = "S235 / A36 mild steel"
+    groove: Groove = field(default_factory=Groove)
+    passes: list[WeldPass] = field(default_factory=default_passes)
+    wire_mm: float = 1.0
+    wire: str = "ISO 14341 G3Si1 (ER70S-6)"
+    gas: str = "M21, Ar + 18 % CO2"
+    gas_flow_l_min: float = 14.0
+    stickout_mm: float = 15.0  # contact tip to work
+    preflow_s: float = 0.3
+    start_dwell_s: float = 0.3
+    crater_dwell_s: float = 0.4
+    postflow_hold_s: float = 1.5
+    interpass_wait_s: float = 30.0
+    # supervision, sent to the weld supervisor
+    arc_on_a: float = 30.0
+    arc_start_timeout_s: float = 2.0
     arc_lost_timeout_s: float = 0.2
-    notes: list[str] = field(default_factory=list)
 
-    # ------------------------------------------------------------- derived
-    @property
-    def arc_voltage_v(self) -> float:
-        return arc_voltage_estimate(self.current_a, self.arc_length_mm)
+    def heat_input_j_mm(self, p: WeldPass) -> float:
+        return THERMAL_EFFICIENCY * p.voltage_v * p.current_a / p.travel_speed_mm_s
 
-    @property
-    def arc_power_w(self) -> float:
-        return self.arc_voltage_v * self.current_a
+    def deposit_mm2(self, p: WeldPass) -> float:
+        wire = math.pi / 4 * self.wire_mm**2
+        return wire * p.wire_feed_m_min * 1000 / 60 / p.travel_speed_mm_s
 
-    @property
-    def heat_input_j_per_mm(self) -> float:
-        return GTAW_THERMAL_EFFICIENCY * self.arc_voltage_v * self.current_a / self.travel_speed_mm_s
+    def fill(self) -> float:
+        """Deposited area over groove area. About 1.1 leaves a small cap."""
+        return sum(map(self.deposit_mm2, self.passes)) / self.groove.area_mm2
 
-    def weld_time_s(self, seam_length_mm: float) -> float:
-        return (seam_length_mm + 2 * self.run_on_mm) / self.travel_speed_mm_s + self.start_dwell_s + self.crater_dwell_s
-
-    def to_dict(self) -> dict:
-        d = asdict(self)
-        d["derived"] = {
-            "arc_voltage_v_est": round(self.arc_voltage_v, 2),
-            "arc_power_w_est": round(self.arc_power_w, 1),
-            "heat_input_j_per_mm_est": round(self.heat_input_j_per_mm, 1),
-        }
-        return d
+    def check(self) -> list[str]:
+        """Problems as 'ERROR: ...' or 'WARN: ...'."""
+        out = []
+        g = self.groove
+        if not (3 <= g.thickness_mm <= 20 and 40 <= g.angle_deg <= 90 and 0 <= g.gap_mm <= 4):
+            out.append("ERROR: groove outside 3-20 mm, 40-90 deg, 0-4 mm gap")
+        if not 0 <= g.face_mm < g.thickness_mm - 2:
+            out.append("ERROR: groove too shallow to track")
+        if g.width_mm > 16:
+            out.append("ERROR: groove wider than the scanner can see with both plate surfaces")
+        if not self.passes:
+            out.append("ERROR: no weld passes")
+        for p in self.passes:
+            if not 40 <= p.current_a <= 300:
+                out.append(f"ERROR: {p.name}: current outside 40-300 A")
+            if not 14 <= p.voltage_v <= 34:
+                out.append(f"ERROR: {p.name}: voltage outside 14-34 V")
+            if not 2 <= p.travel_speed_mm_s <= 15:
+                out.append(f"ERROR: {p.name}: travel speed outside 2-15 mm/s")
+            if not 1.5 <= p.wire_feed_m_min <= 20:
+                out.append(f"ERROR: {p.name}: wire feed outside 1.5-20 m/min")
+            if abs(p.offset_y_mm) > g.width_mm / 2 or not 0 <= p.offset_z_mm <= g.thickness_mm + 2:
+                out.append(f"ERROR: {p.name}: offset outside the groove")
+            if self.arc_on_a >= 0.5 * p.current_a:
+                out.append(f"ERROR: {p.name}: arc-on level must be well below the weld current")
+            heat = self.heat_input_j_mm(p)
+            if not 200 <= heat <= 2000:
+                out.append(f"WARN: {p.name}: heat input {heat:.0f} J/mm is unusual for this plate")
+        if self.passes and not 0.95 <= self.fill() <= 1.4:
+            out.append(f"WARN: passes fill {self.fill() * 100:.0f} % of the groove (aim for 105-125 %)")
+        if not 10 <= self.stickout_mm <= 20:
+            out.append("ERROR: stick-out outside 10-20 mm")
+        if self.gas_flow_l_min < 10:
+            out.append("WARN: gas flow below 10 l/min")
+        if not 0.1 <= self.arc_start_timeout_s <= 10 or not 0.01 <= self.arc_lost_timeout_s <= 2:
+            out.append("ERROR: arc timeouts outside the supervisor's range")
+        return out
 
     @classmethod
-    def from_dict(cls, d: dict) -> "WeldProcedure":
-        d = {k: v for k, v in d.items() if k in cls.__dataclass_fields__}
+    def from_dict(cls, d: dict) -> WeldProcedure:
+        d = dict(d)
+        unknown = set(d) - {f.name for f in fields(cls)}
+        if unknown:
+            raise ValueError(f"wps: unknown fields {sorted(unknown)}")
+        if "groove" in d:
+            d["groove"] = Groove(**d["groove"])
+        if "passes" in d:
+            d["passes"] = [WeldPass(**p) for p in d["passes"]]
         return cls(**d)
-
-    # ----------------------------------------------------------- validation
-    def check(self, robot_max_tcp_speed_mm_s: float = 200.0) -> list[str]:
-        """Return a list of problems ('ERROR: ...' or 'WARN: ...')."""
-        p: list[str] = []
-        if not 5 <= self.current_a <= 200:
-            p.append(f"ERROR: current {self.current_a} A outside 5-200 A design range of the torch/supervisor")
-        if not 0.5 <= self.arc_length_mm <= 3.0:
-            p.append("ERROR: arc length must be 0.5-3.0 mm for lift-arc GTAW on thin sheet")
-        if self.arc_length_mm > 1.5 * 1.6 + 0.1:
-            p.append("WARN: arc length > 1.5x electrode diameter widens the arc and lowers penetration")
-        if not 0.5 <= self.travel_speed_mm_s <= 15:
-            p.append("ERROR: travel speed outside 0.5-15 mm/s")
-        if self.travel_speed_mm_s > 0.2 * robot_max_tcp_speed_mm_s:
-            p.append("WARN: travel speed above 20 % of robot TCP limit; path accuracy degrades")
-        if not 0 <= self.push_angle_deg <= 20:
-            p.append("WARN: push angle outside 0-20 deg is unusual for autogenous TIG")
-        if self.gas_flow_l_min < 5 or self.gas_flow_l_min > 15:
-            p.append("WARN: argon flow outside 5-15 l/min for a #6 gas-lens cup")
-        if self.postflow_s < 0.5 * self.current_a / 10:
-            p.append("WARN: post-flow shorter than ~1 s per 20 A; tungsten may oxidise")
-        if self.postflow_hold_s > self.postflow_s:
-            p.append("ERROR: postflow_hold_s cannot exceed the welder's postflow_s")
-        if self.search_speed_mm_s > 5:
-            p.append("ERROR: touch search faster than 5 mm/s overshoots (stepper stop latency)")
-        if self.arc_on_threshold_a >= 0.5 * self.current_a:
-            p.append("ERROR: arc-on threshold must be well below the weld current")
-        hi = self.heat_input_j_per_mm
-        lo_t, hi_t = 30.0 * self.thickness_mm, 200.0 * self.thickness_mm
-        if not lo_t <= hi <= hi_t:
-            p.append(f"WARN: heat input {hi:.0f} J/mm outside the {lo_t:.0f}-{hi_t:.0f} J/mm band typical for {self.thickness_mm} mm")
-        return p

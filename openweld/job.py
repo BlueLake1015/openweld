@@ -1,121 +1,44 @@
-"""Job files (YAML) and cell calibration files (JSON).
+"""Weld jobs (YAML). Example: programs/v_groove_100mm.yaml."""
 
-A job never contains robot coordinates: seams are in the work-object frame,
-and the calibration file maps that frame (and the torch tip) to whatever
-robot runs the job.  Example: programs/butt_joint_100mm.yaml.
-"""
+# SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
-import json
-from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 import yaml
 
-from .process.path import Seam
+from .machine import Machine, load_machine
 from .process.wps import WeldProcedure
-from .sim.scenario import load_layout, work_frame_nominal
-from .tool import TorchTool
+from .weld import Job, Seam
+
+OPTIONS = {
+    "scan_speed": float, "air_speed": float, "clear_mm": float, "live_tracking": bool, "touch_check": bool,
+    "touch_beside_mm": float, "touch_tolerance_mm": float,
+}  # fmt: skip
 
 
-@dataclass
-class CellCalibration:
-    T_flange_tcp: np.ndarray
-    T_base_work: np.ndarray
-    touch_latency_s: float = 0.0
-    tcp_frame: str = "model"  # 'model' or 'api' flange frame (PAROL6 adapter)
-    source: str = "nominal (CAD + layout study) - NOT CALIBRATED"
-    residuals: dict = field(default_factory=dict)
-    date: str = ""
-
-    def tool_in_model_flange(self) -> np.ndarray:
-        """The TCP expressed in the MODEL flange frame (what the planner and
-        the simulator use), whatever frame the calibration was stored in."""
-        if self.tcp_frame == "api":
-            from .io.parol6_backend import T_MODELFLANGE_APIFLANGE
-
-            return T_MODELFLANGE_APIFLANGE @ self.T_flange_tcp
-        return self.T_flange_tcp
-
-    @property
-    def calibrated(self) -> bool:
-        return not self.source.startswith("nominal")
-
-    def to_json(self) -> str:
-        return json.dumps(
-            {
-                "T_flange_tcp": np.round(self.T_flange_tcp, 9).tolist(),
-                "T_base_work": np.round(self.T_base_work, 9).tolist(),
-                "touch_latency_s": self.touch_latency_s,
-                "tcp_frame": self.tcp_frame,
-                "source": self.source,
-                "residuals": self.residuals,
-                "date": self.date,
-            },
-            indent=1,
-        )
-
-    @classmethod
-    def from_json(cls, text: str) -> "CellCalibration":
-        d = json.loads(text)
-        return cls(
-            np.array(d["T_flange_tcp"]),
-            np.array(d["T_base_work"]),
-            d.get("touch_latency_s", 0.0),
-            d.get("tcp_frame", "model"),
-            d.get("source", ""),
-            d.get("residuals", {}),
-            d.get("date", ""),
-        )
-
-    @classmethod
-    def nominal(cls) -> "CellCalibration":
-        return cls(TorchTool().T_flange_tcp, work_frame_nominal(load_layout()))
-
-
-@dataclass
-class JobSpec:
-    name: str
-    description: str
-    wps: WeldProcedure
-    seams: list[Seam]
-    spin_deg: float | None  # None = let the planner choose
-    calibration_file: str | None
-    robot: dict
-    supervisor: dict
-
-
-def load_job(path: str | Path) -> JobSpec:
-    p = Path(path)
-    d = yaml.safe_load(p.read_text())
-    wps = WeldProcedure.from_dict(d.get("wps", {}))
-    seams = [
-        Seam(
-            s["name"],
-            np.array(s["start_mm"], dtype=float) / 1000.0,
-            np.array(s["end_mm"], dtype=float) / 1000.0,
-            np.array(s.get("normal", [0, 0, 1]), dtype=float),
-        )
-        for s in d["seams"]
-    ]
-    spin = d.get("spin_deg", "auto")
-    cal = d.get("calibration_file")
-    if cal is not None and not Path(cal).is_absolute():
-        cal = str((p.parent / cal).resolve())
-    return JobSpec(
-        d["job"],
-        d.get("description", ""),
-        wps,
-        seams,
-        None if spin in (None, "auto") else float(spin),
-        cal,
-        d.get("robot", {"backend": "sim"}),
-        d.get("supervisor", {"backend": "sim"}),
-    )
-
-
-def load_calibration(spec: JobSpec) -> CellCalibration:
-    if spec.calibration_file and Path(spec.calibration_file).exists():
-        return CellCalibration.from_json(Path(spec.calibration_file).read_text())
-    return CellCalibration.nominal()
+def load_job(path: str | Path) -> tuple[Job, Machine]:
+    path = Path(path)
+    d = yaml.safe_load(path.read_text())
+    unknown = set(d) - {"job", "machine", "work_origin_mm", "wps", "seams", "options"}
+    if unknown:
+        raise ValueError(f"job: unknown fields {sorted(unknown)}")
+    machine = load_machine(path.parent / d["machine"])
+    origin = np.array(d["work_origin_mm"], dtype=float)
+    if origin.shape != (3,) or not np.isfinite(origin).all():
+        raise ValueError("work_origin_mm: expected X, Y, Z")
+    seams = []
+    for s in d["seams"]:
+        a, b = (np.array(s[k], dtype=float) + origin for k in ("start_mm", "end_mm"))
+        if a.shape != (3,) or b.shape != (3,) or not np.isfinite([a, b]).all():
+            raise ValueError(f"seam {s['name']}: expected X, Y, Z for start and end")
+        seams.append(Seam(s["name"], tuple(a.tolist()), tuple(b.tolist())))
+    if not seams:
+        raise ValueError("job has no seams")
+    options = d.get("options") or {}
+    for key, value in options.items():
+        kind = OPTIONS.get(key)
+        if kind is None or (kind is bool) != isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError(f"options.{key}: unknown or wrong type")
+    return Job(str(d["job"]), WeldProcedure.from_dict(d.get("wps") or {}), seams, **options), machine

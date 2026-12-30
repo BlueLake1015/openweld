@@ -1,0 +1,116 @@
+"""Machine settings: one YAML file shared by the simulation and the real gantry."""
+
+# SPDX-License-Identifier: Apache-2.0
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, fields
+from pathlib import Path
+
+import yaml
+
+DEFAULT = Path(__file__).resolve().parents[1] / "machine/arc_one.yaml"
+# Nothing may move on hardware until every one of these has been measured.
+MUST_CONFIRM = ("axes", "screws", "scanner", "torch", "stops")
+
+
+@dataclass(frozen=True)
+class Axis:
+    min: float
+    max: float
+    speed: float
+    accel: float
+
+
+@dataclass(frozen=True)
+class Scanner:
+    lead_mm: float
+    offset_y_mm: float
+    offset_z_mm: float
+    half_width_mm: float
+    half_range_mm: float
+    rate_hz: float
+    clock_offset_s: float
+    max_latency_s: float
+
+
+@dataclass(frozen=True)
+class Tracking:
+    max_y_mm: float
+    max_z_mm: float
+    max_slope: float
+    jump_mm: float
+    window_mm: float
+    min_readings: int
+    coast_mm: float
+    sensor_timeout_s: float
+    guard_mm: float
+    lag_mm: float
+    host_timeout_ms: int
+
+
+@dataclass(frozen=True)
+class Machine:
+    name: str
+    axes: dict[str, Axis]
+    park: tuple[float, float, float]
+    safe_lift_mm: float
+    offset_speed: float
+    offset_accel: float
+    scanner: Scanner
+    tracking: Tracking
+    screw_lead_mm: float | None
+    confirmed: dict
+
+    def unconfirmed(self) -> list[str]:
+        missing = [k for k in MUST_CONFIRM if not self.confirmed.get(k)]
+        if self.screw_lead_mm is None and "screws" not in missing:
+            missing.append("screws")
+        return missing
+
+    def inside(self, x: float, y: float, z: float) -> bool:
+        return all(self.axes[k].min <= v <= self.axes[k].max for k, v in zip("XYZ", (x, y, z), strict=True))
+
+
+def _section(cls, data, where):
+    names = {f.name for f in fields(cls)}
+    if not isinstance(data, dict) or set(data) != names:
+        raise ValueError(f"{where}: expected exactly {sorted(names)}")
+    for key, value in data.items():
+        if type(value) not in (int, float) or not math.isfinite(value):
+            raise ValueError(f"{where}.{key}: not a number")
+    return cls(**data)
+
+
+def load_machine(path: str | Path = DEFAULT) -> Machine:
+    d = yaml.safe_load(Path(path).read_text())
+    if set(d.get("axes", {})) != set("XYZ"):
+        raise ValueError("axes: expected X, Y and Z")
+    axes = {k: _section(Axis, v, f"axes.{k}") for k, v in d["axes"].items()}
+    m = Machine(
+        name=d["name"],
+        axes=axes,
+        park=tuple(map(float, d["park"])),
+        safe_lift_mm=float(d["safe_lift_mm"]),
+        offset_speed=float(d["offset_speed"]),
+        offset_accel=float(d["offset_accel"]),
+        scanner=_section(Scanner, d["scanner"], "scanner"),
+        tracking=_section(Tracking, d["tracking"], "tracking"),
+        screw_lead_mm=d.get("screw_lead_mm"),
+        confirmed=d.get("confirmed") or {},
+    )
+    s, t = m.scanner, m.tracking
+    problems = []
+    if any(a.min >= a.max or a.speed <= 0 or a.accel <= 0 for a in axes.values()):
+        problems.append("axis limits")
+    if not m.inside(*m.park):
+        problems.append("park position outside travel")
+    if min(s.lead_mm, s.rate_hz, s.max_latency_s, s.half_width_mm, s.half_range_mm) <= 0:
+        problems.append("scanner values must be positive")
+    if t.guard_mm + t.window_mm + 1 >= s.lead_mm:
+        problems.append("scanner lead too short for the tracking window and guard distance")
+    if min(t.max_y_mm, t.max_z_mm, t.max_slope, t.jump_mm, t.window_mm, t.min_readings, t.coast_mm) <= 0:
+        problems.append("tracking limits must be positive")
+    if problems:
+        raise ValueError("; ".join(problems))
+    return m

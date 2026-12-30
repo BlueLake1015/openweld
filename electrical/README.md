@@ -1,4 +1,7 @@
 <!-- SPDX-License-Identifier: CERN-OHL-S-2.0 -->
+
+> This circuit was designed on the PAROL6 arm. The supervisor part carries over to the gantry. The robot stop wiring does not: the gantry needs its own safety circuit and a Z brake. See [safety](../docs/build/06-safety.md).
+
 # OpenWeld electrical design: the Weld I/O Supervisor (WIS)
 
 This folder holds the electrical design of the OpenWeld cell: a PAROL6 desktop

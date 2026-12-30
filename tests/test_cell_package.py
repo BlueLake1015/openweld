@@ -55,5 +55,3 @@ def test_stop_review():
         bad[i][key] = value
         with pytest.raises(ValueError):
             review(bad, limits)
-
-

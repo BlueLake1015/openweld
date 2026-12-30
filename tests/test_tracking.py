@@ -143,7 +143,7 @@ def test_cli_round_trip_no_hardware(tmp_path, monkeypatch):
     def forbidden(*args):
         pytest.fail("tracking tried to open a machine")
 
-    monkeypatch.setattr("openweld.cli._hardware", forbidden)
+    monkeypatch.setattr("openweld.io.supervisor.SupervisorWeldIO.__init__", forbidden)
     folder = tmp_path / "demo"
     assert main(["track", "demo", "--sensor", "contrast", "--out", folder.as_posix()]) == 0
     results = json.loads((folder / "results.json").read_text())

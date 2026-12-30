@@ -3,7 +3,7 @@ CFLAGS ?= -O2 -Wall -Wextra -std=c11
 UPSTREAM = ../third_party/linuxcnc
 BUILD = ../build/motion
 .PHONY: all test
-all: $(BUILD)/stream $(BUILD)/replay $(BUILD)/feedback $(BUILD)/metric $(BUILD)/shadow $(BUILD)/station
+all: $(BUILD)/stream $(BUILD)/replay $(BUILD)/feedback $(BUILD)/metric $(BUILD)/shadow $(BUILD)/station $(BUILD)/gantry
 $(BUILD)/%: sim/%.c $(wildcard linuxcnc/*.h) $(wildcard sim/shim/*.h) $(wildcard $(UPSTREAM)/*.[ch])
 	mkdir -p $(BUILD)
 	$(CC) $(CFLAGS) -Isim/shim -Ilinuxcnc -I$(UPSTREAM) $< $(UPSTREAM)/simple_tp.c -lm -o $@
@@ -12,6 +12,8 @@ test: all
 	$(BUILD)/test_offset
 	$(CC) $(CFLAGS) -Ilinuxcnc sim/test_feedback.c -o $(BUILD)/test_feedback
 	$(BUILD)/test_feedback
+	$(CC) $(CFLAGS) -Ilinuxcnc sim/test_seam.c -lm -o $(BUILD)/test_seam
+	$(BUILD)/test_seam
 
 # Optional build-only check. No install or HAL connection.
 HALCOMPILE ?= halcompile

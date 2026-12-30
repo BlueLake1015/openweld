@@ -42,8 +42,6 @@ def test_compliance_sensitivity():
     assert any(r["allowance_mm"] == "0" and r["state"] == "interference" for r in fits)
 
 
-
-
 def test_external():
     counts = json.loads((VALID / "external.json").read_text())
     rows = read(VALID / "stripe.csv")
@@ -124,5 +122,3 @@ def test_desktop_role_and_revision(tmp_path):
         with pytest.raises(ValueError, match="unreviewed"):
             d.execute(rid, "test", "normal")
         assert duplicate(db, tmp_path / "copy.db")["counts"]["history"] == 3
-
-

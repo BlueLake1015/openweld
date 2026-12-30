@@ -1,5 +1,9 @@
 # 10 — Troubleshooting
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
+> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in the Git tag `archive-2026-12-30`.
+
 One place to look things up by symptom, across the whole cell. Each entry gives
 **symptom → likely causes → checks (with commands or measurements) → fixes → where it is
 explained**. Start with the fault code if you have one (§1), then the area (§2–§6).
@@ -13,7 +17,7 @@ General method, in this order:
    `estop`, `door`, `arc_lost`, `key_dry`, `key_live`, `no_arc`.
 3. **Change one thing at a time**, and re-run the check that failed.
 4. **Never bypass an interlock** to find a fault. Fix the cause. The key stays in DRY until
-   the go/no-go ([../build/04-validation.md](../build/04-validation.md)).
+   the go/no-go (../build/04-validation.md).
 
 ## 1. Fault codes
 
@@ -30,7 +34,7 @@ General method, in this order:
 | `TRIGGER_REFUSED` | the WIS refused `TRIG 1` | key DRY (`KEY_DRY`), not armed, sense gap < 50 ms, gas or I_SENSOR, relay feedback | the reply reason (`ERR TRIG <why>`) | fix the cause named | 03 §2 |
 | `NO_ARC` | no arc current within the start timeout | lift-arc not selected on the welder, gas off, contaminated tungsten, trigger wiring, Hall sensor not on the work lead | welder mode; `STATUS i=`; scope K1 | welder in lift-arc/2T; gas on; clean tungsten; Hall on the work lead | [01-welding-process.md](01-welding-process.md), 03 §5 |
 | `ARC_LOST` | current below the threshold for more than `arc_lost_timeout_s` | arc too long (calibration or touch error), draughts, gas cover lost, work lead loose | arc length in the log; touch heights | re-touch; check `h_start`/`h_end`; shield from draughts; tighten the lead | 01, 06 |
-| `DRAG` | the tungsten touched the work during dry-run travel | raised spot (distortion, tack), fixture tilt not captured by the end touches, arc length set too short | photograph the coupon; run the 0.5 mm clearance pass (D4) | flatten or clamp the coupons; touch more points; check the WPS arc length | [../build/04-validation.md](../build/04-validation.md) §3 |
+| `DRAG` | the tungsten touched the work during dry-run travel | raised spot (distortion, tack), fixture tilt not captured by the end touches, arc length set too short | photograph the coupon; run the 0.5 mm clearance pass (D4) | flatten or clamp the coupons; touch more points; check the WPS arc length | ../build/04-validation.md §3 |
 | `ESTOP` / `DOOR` | the safety chain opened | button pressed, door opened, broken wire in a channel | safety-relay LEDs | release, close, reset | 03 §2 |
 | `KEY` | the key was turned during a run | — (by design, any key change disarms) | | restart the job | [../build/06-safety.md](../build/06-safety.md) |
 | `INTERLOCK` | trigger and sense requested together, trigger seen in a dry run, or relay feedback ≠ command for ≥ 50 ms | host bug; K1/K2 41-42 feedback wiring; welded relay contact | `DIAG`; feedback inputs GP7/GP8 | fix the wiring; replace a welded relay (force-guided: its NC stays open) | 03 §2 |
@@ -53,7 +57,7 @@ General method, in this order:
 | Symptom | Likely causes | Checks | Fixes | See |
 |---|---|---|---|---|
 | TCP drifts over hours; re-touches disagree | coupler set screws slipping on the 8 mm J6 shaft; printed holder creeping when warm; lost steps | datum re-touch (C11): > 0.10 mm change; paint mark across coupler and shaft | blue threadlocker; ASA holder at 100 % infill; re-torque after 10 h; re-home and recalibrate | [02-mechanical-design.md](02-mechanical-design.md) |
-| J5 homing stops in the wrong place or hits the tool | another tool part reaches the switch first; holder modified | watch a slow homing; witness marks (C1) | use the unmodified TH-01; master J5 and record the new offset (default 8900) | [../build/02-assembly.md](../build/02-assembly.md) stage 3 |
+| J5 homing stops in the wrong place or hits the tool | another tool part reaches the switch first; holder modified | watch a slow homing; witness marks (C1) | use the unmodified TH-01; master J5 and record the new offset (default 8900) | ../build/02-assembly.md stage 3 |
 | Lost steps (poses wrong after a run) | joint overloaded: heavier torch, stiff cable, collision, current reduced | `openweld plan` utilisation; cable force (C7 ≤ 3 N); motor temperature | lighter cable loop and balancer; lower speeds; never raise motor current to compensate | [05-motion-control.md](05-motion-control.md) |
 | Wrist housing or J4/J5 motors hot | long duty cycle; torch spun so the wrist is over the plume; shield bent | case temperature after 30 min (C10 ≤ 70 °C); planner spin | rest periods; use the planned spin; re-bend TH-05 | 02 §3 |
 | Coupon edges wavy, joint opens during the weld | clamps too far from the joint, too loose; bar not crowned | free strip width; screw torque 2–3 N·m | clamp 7–8 mm from the joint; re-crown the bars | 02 §5 |
@@ -78,7 +82,7 @@ General method, in this order:
 |---|---|---|---|---|
 | `openweld plan`: seam NOT executable | fixture moved outside the reachable region; new torch geometry; calibration file wrong | `cad/cell_layout.json`; `tools/layout_study.py` | move the fixture to the layout study's choice; rebuild the CAD and re-run the study | [04-kinematics.md](04-kinematics.md), 05 |
 | "branch flip" or IK failure on a straight move | the controller's warm-started IK jumped to another wrist configuration near a limit | the planner's `q_first`; joint margins | approach via planned joints (`move_joints`); choose another spin | 04 |
-| Robot moves the "wrong way" on a TRF jog | the API flange frame has Y/Z flipped (KI-11); tool frame not set | C2/C3 orientation checks | `set_tool` through the adapter; `tcp_frame: api` after a pivot calibration | [../build/03-commissioning.md](../build/03-commissioning.md) step 4 |
+| Robot moves the "wrong way" on a TRF jog | the API flange frame has Y/Z flipped (KI-11); tool frame not set | C2/C3 orientation checks | `set_tool` through the adapter; `tcp_frame: api` after a pivot calibration | ../build/03-commissioning.md step 4 |
 | Taught poses off by ~13.5 mm along J6 | mixing the API flange (37 mm from the wrist centre) with the model flange (50.5 mm) | which frame the TCP was entered in | always use the pivot-calibrated TCP (`tcp_frame: api`) | 04, 06 |
 | Tests fail after editing code | changed a convention or a default | `.venv/bin/python -m pytest -x` | read the failing test's docstring: each states what it proves | 08 |
 | `pip install -e .[dev]` then the thermal tests fail | old checkout without scipy in the extras | `python -c "import scipy"` | reinstall the extras | README |
@@ -92,12 +96,12 @@ General method, in this order:
 | Work frame shifted 0.4–0.7 mm sideways | electrode-flank offset not subtracted, or a different grind angle | log line `3-2-1 fit … flank_offsets_mm` (≈ 0.41 side, 0.70 end) | keep `flank_correction=True`; regrind to 30° or pass the angle | 06, 02 §6 |
 | Work frame yaw wrong | side touches on one pad only; step touched at different depths | touch points used; top-plane fit | use both pads (187 mm baseline); keep the local-top depth rule | 06 §7 |
 | Touch latency varies between runs | poll phase (10 ms window); too few repeats | repeat `calibrate latency` | default 8 repeats with randomised start; average several runs | 06 §4 |
-| h_start/h_end spread > 0.10 mm over 10 dry cycles | backlash or coupler slip; dirty coupon surface; touch speed too high | repeat at 1 mm/s; clean | clean the coupons; keep the search speed ≤ 2 mm/s; check the coupler | [../build/04-validation.md](../build/04-validation.md) §2 |
+| h_start/h_end spread > 0.10 mm over 10 dry cycles | backlash or coupler slip; dirty coupon surface; touch speed too high | repeat at 1 mm/s; clean | clean the coupons; keep the search speed ≤ 2 mm/s; check the coupler | ../build/04-validation.md §2 |
 
 ## 6. Process (live welding: qualified operator)
 
 These apply only after the go/no-go and only with a qualified welding operator
-([../build/05-live-welding-handover.md](../build/05-live-welding-handover.md)). The checks
+(../build/05-live-welding-handover.md). The checks
 below are the operator's judgement, guided by the logs.
 
 | Symptom | Likely causes | Checks | Fixes | See |

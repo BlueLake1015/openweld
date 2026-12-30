@@ -1,5 +1,7 @@
 # Choosing an open-source foundation for a welding robot
 
+> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+
 Research report, 2026-12-20. Every repository fact below comes from the GitHub REST API (`gh api`), a
 shallow clone of the repository, or the project's own documentation, all read on 2026-12-20 unless
 another date is given. Commit hashes are the heads that were inspected.
@@ -88,7 +90,7 @@ components, deployed in practice, and its technology reused in other robots.
 | Annin Robotics **AR4** | No official GitHub repository (`Chris-Annin/AR4` returns 404). The Chris-Annin repos were last pushed 2018–2019. Mark 5 is declared the final revision (Hackster). | Software licence not confirmed | CAD package reported as paid ($99, third-party review). Files are distributed from the vendor site. Payload: vendor 1.9 kg, RoboDK 1 kg. | Not found | Fails R1/R2 as an open, maintained all-in-one |
 | [ycheng517/ar4_ros_driver](https://github.com/ycheng517/ar4_ros_driver) | 2026-04-04; release 3.0.0 (2024-12-03); 152★ | MIT | ROS 2 driver only | – | Software only |
 | [GTEC-UDC/linuxcnc_gantry_robot](https://github.com/GTEC-UDC/linuxcnc_gantry_robot) | 2026-12-10; releases v2025-08-01 and v2026-12-10 | CC-BY-SA-4.0 | 5.3 × 5.2 × 1 m gantry: igus dryve D1 drives, Mesa 7I96S/7I77, LinuxCNC, OptiTrack calibration, wiring diagram | No: positioning research | Too large and expensive, not a welder. Its calibration approach is a useful reference. |
-| [catorendal-a11y/DIY-Welding-Positioner-ESP32-P4](https://github.com/catorendal-a11y/DIY-Welding-Positioner-ESP32-P4) (`94e944d`) | **v2.4.1 (2026-11-15)**, "tested on the machine"; push 2026-12-01 | MIT | Single-axis rotator controller (ESP32-P4 touch board): wiring, builder guide, simulator, tests | **Yes**: owner reports v2.3.0–v2.4.1 working on the assembled machine, including TIG HF | Active and real, but one axis. Planned as the rotary-axis extension (see [../transfer.md](../transfer.md)). |
+| [catorendal-a11y/DIY-Welding-Positioner-ESP32-P4](https://github.com/catorendal-a11y/DIY-Welding-Positioner-ESP32-P4) (`94e944d`) | **v2.4.1 (2026-11-15)**, "tested on the machine"; push 2026-12-01 | MIT | Single-axis rotator controller (ESP32-P4 touch board): wiring, builder guide, simulator, tests | **Yes**: owner reports v2.3.0–v2.4.1 working on the assembled machine, including TIG HF | Active and real, but one axis. Planned as the rotary-axis extension (see ../transfer.md). |
 | CodeMakesItGo/Ardunio-Welding-Positioner | last commit 2021-06-01 | None | Arduino code | – | Unmaintained |
 | V1 Engineering MPCNC_Primo / LowRider | MPCNC_Primo pushed 2022-02-21; no LowRider repo on GitHub | None on GitHub | Designs are on the vendor site | – | Not maintained on GitHub |
 | [OpenBuilds/OpenBuilds-CONTROL](https://github.com/OpenBuilds/OpenBuilds-CONTROL) | v1.0.390 (2025-06-02) | GPL-3.0 | Sender software only | – | Software only, stale |
@@ -170,7 +172,7 @@ open arm, and **the welding capability is what this repository adds and document
 | Raspberry Pi Pico, force-guided relays, safety relay module, 2-NC E-stop, key switch, isolated DC/DC, opto, ±200 A open-loop Hall transducer, 24 V supplies | `electrical/README.md` §12 |
 | Fume extraction, welding screens, PPE, fire extinguisher | `docs/build/06-safety.md` |
 
-The full BOM with quantities is in [../build/01-bom.md](../build/01-bom.md). Prices there are estimates.
+The full BOM with quantities is in ../build/01-bom.md. Prices there are estimates.
 
 ## 6. Upgrade path: MIG and gantries
 
@@ -178,7 +180,7 @@ The process layer (WPS, seams, touch-then-weld sequence, supervisor) does not de
 `openweld/io/gcode.py` exports the same seam and WPS as RepRapFirmware G-code for an
 arcResearch-style gantry. Touch sensing becomes `G38.2` probing, and the weld trigger is `M42 P1`,
 wired through the same supervisor interlocks. A gantry carries a MIG torch and wire feeder easily, so
-that is the recommended route for MIG. Details are in [../transfer.md](../transfer.md).
+that is the recommended route for MIG. Details are in ../transfer.md.
 
 ## 7. Licence plan
 

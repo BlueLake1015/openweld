@@ -1,70 +1,8 @@
-"""Hardware abstraction layer (HAL).
-
-The weld sequencer talks only to these two interfaces, so the same job runs
-on the simulator, on a PAROL6, on a G-code gantry or on any other arm for
-which someone writes a ~200-line adapter.  See docs/learn/08-software.md.
-"""
+"""Weld supervisor and clock interfaces. The gantry and scanner are in `gantry.py`."""
 from __future__ import annotations
 
 import abc
 from dataclasses import dataclass, field
-
-import numpy as np
-
-
-class Motion(abc.ABC):
-    """Handle on a motion that was started without waiting."""
-
-    @abc.abstractmethod
-    def done(self) -> bool: ...
-
-    @abc.abstractmethod
-    def cancel(self) -> None: ...
-
-
-class RobotBackend(abc.ABC):
-    """Motion interface. Poses are 4x4 TCP poses in the robot base frame (m)."""
-
-    name: str = "robot"
-
-    @abc.abstractmethod
-    def set_tool(self, T_flange_tcp: np.ndarray) -> None:
-        """Tell the controller where the TCP is (OpenWeld tool frame: +Z out
-        of the torch along the electrode)."""
-
-    @abc.abstractmethod
-    def tcp_pose(self) -> np.ndarray: ...
-
-    @abc.abstractmethod
-    def flange_pose(self) -> np.ndarray:
-        """Pose of the controller's flange frame (used for TCP calibration)."""
-
-    @abc.abstractmethod
-    def move_joint(self, T_target: np.ndarray, speed_fraction: float = 0.3) -> Motion:
-        """Joint-interpolated move (free/air moves only)."""
-
-    def move_joints(self, q_model: np.ndarray, speed_fraction: float = 0.3) -> Motion:
-        """Joint move to planned joint angles (model convention, rad).
-
-        Preferred for the first approach of a program: a Cartesian joint move
-        lets the controller's IK pick the arm configuration, which may be a
-        different branch from the one the planner verified."""
-        raise NotImplementedError
-
-    @abc.abstractmethod
-    def move_linear(self, T_target: np.ndarray, speed: float) -> Motion:
-        """Straight-line TCP move at ``speed`` m/s (constant tool speed)."""
-
-    @abc.abstractmethod
-    def stop(self) -> None:
-        """Stop motion as fast as the controller allows (not a safety stop)."""
-
-    @abc.abstractmethod
-    def estop_ok(self) -> bool:
-        """The robot controller's own E-stop input is healthy."""
-
-    def close(self) -> None:  # pragma: no cover - optional
-        pass
 
 
 @dataclass
@@ -120,6 +58,10 @@ class WeldIO(abc.ABC):
 
     @abc.abstractmethod
     def reset_faults(self) -> bool: ...
+
+    def configure(self, key: str, value: int) -> int:
+        """Set a supervisor limit. Only allowed while it is idle."""
+        raise NotImplementedError
 
     def close(self) -> None:  # pragma: no cover - optional
         pass

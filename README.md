@@ -9,28 +9,25 @@ First weld: a visible V-groove in about 6 mm mild steel, torch vertical.
 
 ## Where it stands
 
-| Area | Exists today | Still missing |
+The work that needs no parts is done, except one comparison of the scanner driver with the maker's own library. **What exists is a design that works in simulation, not a machine.**
+
+| Area | Exists | Only real parts can settle |
 |---|---|---|
-| Mechanical | Complete design: MIG head with trip coupling, fixture, brake motor, enclosure. Drawings and parts lists | Measurements of the bought parts, cable routing, fume airflow |
-| Electrical | Motor controller and encoder wiring map, supervisor circuit, input and test boards | One supervisor board ready to make, one cabinet drawing set, final safety circuit |
-| Firmware | Weld supervisor with 55 host tests, encoder and exposure recorder | Review of the MIG start and stop timing, tests on a real board |
-| Software | Complete two-pass job with live seam tracking, run on the real LinuxCNC controller with simulated motors | Real scanner driver, first run of the motor card settings |
+| Mechanical | Torch head with trip coupling, fixture, enclosure, cable routes, fume airflow. Drawings, parts lists, assembly guide | Real sizes of bought parts, stiffness, fit |
+| Electrical | Supervisor board with production files, complete cabinet circuit, study of 145 single faults | First power-up, interference from the arc |
+| Firmware | Weld supervisor for MIG with 65 host tests, compiles for the real Pico | Behaviour on a real board |
+| Software | Two-pass job with live tracking on LinuxCNC, scanner driver, operator screen, calibration, acceptance test | Tuning, real scanner data in arc light |
+| Safety | Two-channel stop circuit, draft risk assessment | Independent validation |
+| Welding | Starting values only | Weld quality, procedure qualification |
 
-## Build plan
+## From here to a weld
 
-Work without parts:
-
-1. **Trim** the project to one machine. *Done.*
-2. **Gantry welding.** Scan, touch check and two weld passes. PAROL6 is removed. *Done in simulation.*
-3. **LinuxCNC.** The complete controller runs the job with simulated motors. The motor card configuration sits beside it and differs only in the driver file. *Done, card settings untested.*
-4. **Live tracking.** Corrections during the first pass, arc off if tracking is lost, later passes reuse the corrected path. *Done in simulation.*
-5. **Mechanical design.** One torch head, frame, Z brake, motor mounts, fixture and guarding, with drawings and a parts list. *Done on paper, nothing measured.*
-6. **Electrical design.** One supervisor board, one cabinet, one wiring set and the safety circuit.
-7. **Firmware.** MIG timing, one recorder, and every fault tested on the host.
-8. **Virtual acceptance test.** The same scripts later run on the machine.
-9. **Second tracking method.** Weave the torch and read the welding current, as a check that does not depend on the scanner.
-
-When parts arrive: measure and enter machine settings, test the cabinet unloaded, run dry with a dummy torch, calibrate and track with no arc, validate safety independently, then weld test pieces.
+1. Read the "confirm before ordering" lists in the [mechanical](docs/build/03-mechanical.md#confirm-before-ordering) and [electrical](docs/build/24-electrical.md#confirm-before-ordering) guides, and ask the suppliers.
+2. Order and [assemble](docs/build/04-assembly.md).
+3. [Start up and calibrate](docs/build/26-startup.md), step by step, without an arc.
+4. Pass the [acceptance test](docs/build/27-acceptance.md), dry.
+5. Have the [safety](docs/build/28-risk-assessment.md) validated independently.
+6. Weld test pieces with a qualified welder.
 
 ## Quick start
 
@@ -42,29 +39,37 @@ pytest                                      # Python tests
 make -C firmware/weld_supervisor test       # supervisor firmware on the host
 make -C motion test                         # LinuxCNC offset planner
 
-openweld plan     programs/v_groove_100mm.yaml
-openweld simulate programs/v_groove_100mm.yaml                  # dry run
+openweld screen --simulate                                      # operator screen, then open http://127.0.0.1:8080
+openweld simulate programs/v_groove_100mm.yaml                  # dry run in the terminal
 openweld simulate programs/v_groove_100mm.yaml --mode SIM_ARC --shift-y 0.6 --heat-y 0.4
+openweld accept   programs/v_groove_100mm.yaml --simulate --speed 0
 ```
 
-[How a job runs, what stops it and its known limits](docs/build/01-gantry-welding.md) · [Running it on LinuxCNC](docs/build/02-linuxcnc.md) · [Mechanical design](docs/build/03-mechanical.md)
+The simulation needs `cc` and `c++`.
 
-The simulation needs `cc` and `c++`. The older desktop app also needs `bash tools/build_station.sh`, which downloads and builds a PLC compiler.
+| Guide | |
+|---|---|
+| [How a job runs](docs/build/01-gantry-welding.md) | What stops it, how accurate it is, known limits |
+| [LinuxCNC](docs/build/02-linuxcnc.md) · [Scanner](docs/build/05-scanner.md) | Motion control and laser scanner |
+| [Mechanics](docs/build/03-mechanical.md) · [Assembly](docs/build/04-assembly.md) · [Electrics](docs/build/24-electrical.md) | Building it |
+| [Startup](docs/build/26-startup.md) · [Acceptance](docs/build/27-acceptance.md) · [Operating](docs/build/25-operator.md) | Using it |
+| [Safety](docs/build/06-safety.md) · [Draft risk assessment](docs/build/28-risk-assessment.md) | Read before anything else |
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
-| `openweld/` | `weld.py` runs a job. `tracking/live.py` follows the seam. `sim/cell.py` is the simulated machine. |
+| `openweld/` | `weld.py` runs a job. `tracking/live.py` follows the seam. `station.py` reaches the real or simulated machine. `screen.py`, `calibrate.py` and `accept.py` are the tools around it. |
 | `machine/`, `programs/` | Machine settings and weld jobs |
 | `motion/` | LinuxCNC components, simulation configuration and C tests |
-| `firmware/` | `weld_supervisor/` controls the arc. `latch/` records encoders and exposures. The rest is test equipment. |
+| `firmware/` | `weld_supervisor/` controls the arc. The rest is test equipment that the machine does not need. |
 | `cad/gantry/` | Mechanical design, drawings and parts lists |
 | `cad/arc_one/` | Earlier studies, replaced by `cad/gantry/` |
-| `hardware/arc_one/` | Boards, wiring map and cabinet studies |
-| `electrical/` | Supervisor circuit, calculations and netlist |
-| `tools/` | Simulators, design checks and the desktop app |
-| `docs/build/` | Guides. Start with 01, 02, 03 and 06. The others describe earlier Arc One studies. |
+| `hardware/gantry/` | Supervisor board and cabinet, with drawings and lists |
+| `hardware/arc_one/` | Earlier board and cabinet studies |
+| `electrical/` | Course on the earlier TIG supervisor circuit |
+| `tools/` | Earlier simulators and the desktop app with its simulated PLC (needs `tools/build_station.sh`) |
+| `docs/build/` | The guides listed above. The other numbers describe earlier Arc One studies. |
 | `docs/learn/` | Course written for the earlier PAROL6 arm. The principles still apply. |
 
 ## Earlier work
@@ -82,7 +87,7 @@ git checkout archive-2026-12-30 -- docs/build/39-evidence.md   # bring a file ba
 |---|---|
 | Original software and firmware | Apache-2.0 |
 | weldscan algorithms and Arc One reference configuration | MIT and CC0-1.0 respectively |
-| Hardware designs (`cad/` designs, `electrical/`) | CERN-OHL-S-2.0 |
+| Hardware designs (`cad/` designs, `hardware/gantry/`, `electrical/`) | CERN-OHL-S-2.0 |
 | Documentation (`docs/`) | CC-BY-SA-4.0 |
 | `motion/`, `third_party/linuxcnc/` | GPL-2.0-only |
 

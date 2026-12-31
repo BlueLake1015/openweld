@@ -30,7 +30,7 @@ So the arc also has two ways to stop: the trigger and the welder's mains. The ma
 
 **The key does more than before.** In DRY, the welder has no mains at all. A dry run cannot make an arc, even with a welded relay.
 
-**The door** unlocks only while the button is held, the machine is idle and the supervisor agrees: arc off for 60 seconds. Unlocking alone already stops the machine.
+**The door** unlocks only while the button is held, the machine is idle and the supervisor agrees: arc off for 210 seconds, until the fume is gone. Unlocking alone already stops the machine.
 
 ## What the fault study found
 

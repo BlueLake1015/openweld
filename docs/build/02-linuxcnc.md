@@ -26,19 +26,16 @@ The build script unpacks a few packages in the build folder and installs nothing
 
 ## What was checked
 
-On the real controller with simulated motors: homing with two Y motors, a two-pass weld, a dry run, and nine faults. When the welding program freezes, LinuxCNC stops the motion after 0.1 s by itself and the supervisor cuts the arc after 0.3 s.
+On the real controller with simulated motors: homing with two Y motors, a two-pass weld, a weaving pass, a dry run, nine faults and the whole [acceptance test](27-acceptance.md). When the welding program freezes, LinuxCNC stops the motion after 0.1 s by itself and the supervisor cuts the arc after 0.3 s.
 
-For the real card, only this was checked: every pin name exists in the 2.9.9 driver, and the file loads against a stand-in with the same pins. A stand-in cannot show wrong wiring, wrong signs or bad tuning.
+For the real card, only this was checked: every pin name exists in the 2.9.9 driver, the terminals match the [cabinet drawings](24-electrical.md), and the file loads against a stand-in with the same pins. LinuxCNC leaves E-stop only when the safe supply, the motor contactors, the torch coupling and the safety relay all agree. A stand-in cannot show wrong wiring, wrong signs or bad tuning.
 
 ## Before the real gantry
 
 `openweld config --hardware --out DIR` writes the real configuration, but only after the axes, screws and stops are marked as measured in the machine file. Then, in this order:
 
 1. Install LinuxCNC from its own installer image on the control PC. The simulation build is not for this.
-2. Confirm every input and output number in `mesa.hal` against the cabinet drawings.
-3. With motors disconnected: check that switches, E-stop status and the card's watchdog behave.
-4. With motors connected and no torch: check directions and scales one axis at a time, then home, then tune.
-5. Survey the home switches. Their 1 mm distance to the travel limits is an assumption.
-6. Measure the delay between a scanner exposure and the matching position. Simulated exposures use the same clock as the motion, so this is not tested at all.
+2. Follow the [startup guide](26-startup.md). It covers wiring checks, directions, scales, homing, tuning and the brake.
+3. Survey the home switches. Their 1 mm distance to the travel limits is an assumption.
 
 **LinuxCNC is not a safety system.** The safety relay must remove drive power and hold the Z axis without it. See [safety](06-safety.md).

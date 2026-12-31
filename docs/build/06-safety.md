@@ -6,19 +6,20 @@
 
 ## Hazards of this machine
 
-| Hazard | Why | Planned measures | Still open |
-|---|---|---|---|
-| Arc radiation | MIG arc is brighter than TIG at these currents | Full enclosure or welding screens, no arc with the key in DRY | Enclosure design |
-| Fume | MAG on steel produces far more fume than TIG | Extraction at the arc, interlocked with welding | Extraction and airflow |
-| Fire and burns | Spatter, hot plate, wire cut-offs | Nothing flammable in the cell, fire watch, extinguisher | Site rules |
-| Electric shock | Mains supply, welding circuit | Certified welder, bonding, cabinet by a qualified electrician | Cabinet design and test |
-| Stray welding current | Current returning through rails, bearings or encoders | Work lead directly on the fixture, insulated torch mount | Torch mount design and insulation test |
-| Crushing and impact | Gantry motion, dual Y drive | Fixed guards, interlocked access, safe stop | Safe stop circuit and stopping distance |
-| **Falling Z axis** | The head is heavy and a screw can run back without power | Brake or counterbalance that holds without power | Not designed yet |
-| Unexpected start | Restart after a fault or power loss | Manual reset, no automatic restart | Validation |
-| Laser scanner | Reflections from bright metal | Scanner class and guarding per manufacturer, shutter with access | Product not chosen |
-| Gas | Argon and CO2 displace air, cylinders can fall | Ventilation, leak checks, chained cylinders | Site rules |
-| Hot wire at the torch | Wire is live and sharp when the arc is on or feeding | Trigger only through the supervisor, guards closed | Validation |
+| Hazard | Main measures in the design | Still open |
+|---|---|---|
+| Arc radiation | Closed enclosure with filter window. In DRY and with the door open the welder has no mains | Light check on the real machine |
+| Fume | Extraction with airflow switch, no arc without it. Door locked for 210 s after the last arc | Airflow is calculated, not measured |
+| Fire and burns | Steel enclosure, splash plate | Site rules, fire watch |
+| Electric shock | Lockable main switch, earthing, residual current device | First test by an electrician |
+| Stray welding current | Insulated torch and fixture, own return cable | Insulation test |
+| Crushing | Door lock and E-stops cut motor power on two contactors | Stopping distance |
+| **Falling Z axis** | Brake that closes without power, switched on both wires, tested before each shift | It is a single brake |
+| Unexpected start | Monitored reset, then switching on at the screen | Validation |
+| Laser scanner | Closed cell | Laser class. The door does not switch the laser off |
+| Gas | Pressure switch only | Ventilation, leak checks, chained cylinders |
+
+The [draft risk assessment](28-risk-assessment.md) goes through all of them, with what to check on the real machine.
 
 ## What enforces what
 
@@ -26,13 +27,13 @@ Software and firmware can only remove permission for the arc. They can never cre
 
 | Layer | Enforces | Where |
 |---|---|---|
-| Hardware | No arc without the safety relay, with the key in DRY, or with the touch circuit connected | [Supervisor circuit](../../electrical/README.md) |
-| Firmware | Heartbeat, no arc, arc lost, door, key and relay faults, latched until reset | `firmware/weld_supervisor` |
+| Hardware | E-stops and door remove motor power, brake release, trigger and welder mains. No arc with the key in DRY or with the touch circuit connected | [Cabinet](24-electrical.md) |
+| Firmware | Heartbeat, no arc, arc lost, arc that does not stop, stuck wire, gas, fume, torch collision, door, key and relay faults, latched until reset | `firmware/weld_supervisor` |
 | Motion controller | Stops when corrections stop, are wrong or arrive late | `motion/linuxcnc/ow_seam.h` |
-| Program | Checks every 10 ms, arc off before motion stop, dry-run contact check | `openweld/weld.py` |
+| Program | Checks every 10 ms, arc off before motion stop, no welding without a clean dry run | `openweld/weld.py`, `openweld/runner.py` |
 | People | Dry run first, key custody, qualified operator, fire watch | Procedures, to be written for the site |
 
-**The motion stop in this repository is ordinary software.** A real cell also needs a safety-rated stop that removes drive power and holds Z, designed and validated by a qualified person.
+**The software stops are ordinary software.** The stop that counts is the safety relay with its contactors. It is designed and studied for single faults, but not built and not validated.
 
 ## Standards to start from
 

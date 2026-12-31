@@ -210,9 +210,61 @@ def sheet(part: Part):
     return fig
 
 
+def flat_sheet(part: Part):
+    """Unfolded blank with its bend lines."""
+    face, bends = part.sheet.flat()
+    b = bounds(face)
+    w, h = b[3], b[4]
+    fig = plt.figure(figsize=(16.54, 11.69))
+    ax = fig.add_axes((0.05, 0.10, 0.55, 0.80))
+    for e in face.Edges():
+        c = BRepAdaptor_Curve(e.wrapped)
+        pts = GCPnts_QuasiUniformDeflection(c, 0.05)
+        ax.plot(*zip(*[(pts.Value(i).X(), pts.Value(i).Y()) for i in range(1, pts.NbPoints() + 1)], strict=True), color=INK, lw=1.0)
+    size = max(w, h)
+    for i, (e, up) in enumerate(bends):
+        (x0, y0, _), (x1, y1, _) = e.startPoint().toTuple(), e.endPoint().toTuple()
+        ax.plot((x0, x1), (y0, y1), color=ACCENT, lw=0.9, ls=(0, (8, 3, 2, 3)))
+        flat = abs(y1 - y0) < abs(x1 - x0)
+        far = (w, y0) if flat else (x0, h)
+        ax.text((x0 + x1) / 2, (y0 + y1) / 2, str(i + 1), fontsize=8, color=ACCENT, ha="center", va="center", bbox=dict(fc="white", ec="none", pad=1))
+        at = f"y = {y0:.1f}" if flat else f"x = {x0:.1f}"
+        ax.annotate(f"{i + 1}: {at}, {'up' if up else 'down'}", far, textcoords="offset points", xytext=(6, -3) if flat else (-3, 6),
+                    fontsize=8, color=ACCENT, rotation=0 if flat else 90, va="center" if flat else "bottom", ha="left" if flat else "center")
+    pad = 0.05 * size + 3
+    for a, c, text, turn in (((0, -pad), (w, -pad), f"{w:.1f}", 0), ((-pad, 0), (-pad, h), f"{h:.1f}", 90)):
+        ax.annotate("", a, c, arrowprops=dict(arrowstyle="<->", color=INK, lw=0.7))
+        ax.text((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, text, ha="center", va="center", rotation=turn, fontsize=10, color=INK, bbox=dict(fc="white", ec="none", pad=1.5))
+    ax.set_xlim(-2 * pad, w + 0.25 * size)
+    ax.set_ylim(-2 * pad, h + 0.25 * size)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    s = part.sheet
+    fig.text(0.63, 0.90, "Flat pattern", fontsize=11, weight="bold", color=INK)
+    notes = [
+        f"Cut from {s.t:g} mm sheet. DXF file: {part.ref}_flat.dxf",
+        "Its layers are CUT, BEND_UP and BEND_DOWN.",
+        f"All bends 90 degrees, inside radius {s.r:g} mm.",
+        "Bend lines are the middle of the bend. Up means towards the viewer.",
+        f"Neutral line at K = {s.k:.3g} of the thickness (DIN 6935).",
+        f"Every bend takes {s.deduction:.2f} mm off the sum of its two outside lengths.",
+        "Workshops use their own K. If yours differs, unfold the STEP file with it instead.",
+        "Bend one test piece first and measure it.",
+    ]  # fmt: skip
+    for i, n in enumerate(notes):
+        fig.text(0.63, 0.87 - 0.022 * i, f"{i + 1}.  {n}", fontsize=8.5, color=INK)
+    rows = [("Part", f"{part.ref}  {part.name}, flat pattern"), ("Material", part.material), ("Quantity", str(part.qty))]
+    for i, (a, c) in enumerate(rows):
+        fig.text(0.63, 0.155 - 0.021 * i, a, fontsize=8.5, color=PALE, weight="bold")
+        fig.text(0.70, 0.155 - 0.021 * i, c, fontsize=10 if i == 0 else 9, color=INK, weight="bold" if i == 0 else "normal")
+    fig.text(0.63, 0.035, "OpenWeld gantry  ·  CERN-OHL-S-2.0  ·  mm  ·  not to scale  ·  design never built or tested", fontsize=8, color=ACCENT)
+    fig.add_artist(plt.Rectangle((0.015, 0.02), 0.97, 0.955, fill=False, ec=INK, lw=1))
+    return fig
+
+
 def write(parts, path):
     with PdfPages(path, metadata={"Title": "OpenWeld gantry drawings", "CreationDate": None}) as pdf:
         for p in parts:
-            fig = sheet(p)
-            pdf.savefig(fig)
-            plt.close(fig)
+            for fig in (sheet(p), flat_sheet(p)) if p.sheet else (sheet(p),):
+                pdf.savefig(fig)
+                plt.close(fig)

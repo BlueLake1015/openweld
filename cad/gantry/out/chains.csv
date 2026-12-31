@@ -1,0 +1,9 @@
+chain,links,length mm,layer,cables in order,width used mm,width inside mm
+Y left,13,598,outside of the bend,W51 W52 W21,21.7,25.0
+Y left,13,598,inside of the bend,W24 W31 W34 W41,21.5,25.0
+Y right,13,598,outside of the bend,W11 W14 W25,22.6,25.0
+Y right,13,598,inside of the bend,H01 W61,7.9,25.0
+X,11,506,outside of the bend,W14 W25 W51 W52,32.4,38.0
+X,11,506,inside of the bend,W24 W34 W41 W61 H01,27.4,38.0
+Z,11,506,outside of the bend,W14 W25 W51 W52,32.4,38.0
+Z,11,506,inside of the bend,W24 W41 W61 H01,22.5,38.0

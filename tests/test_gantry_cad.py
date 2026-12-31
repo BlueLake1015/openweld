@@ -48,7 +48,7 @@ def test_bolt_holes_line_up():
 
 def test_screws_fit_their_threads():
     """Same positions, and the clearance hole belongs to the thread behind it."""
-    from cad.gantry import guard
+    from cad.gantry import guard, mounts
 
     def sized(part, axis):
         return {(q, d) for a, q, d, _, _ in drawing.cylinders(part) if a == axis}
@@ -64,7 +64,8 @@ def test_screws_fit_their_threads():
         pairs = {q for q, d in sized(solids[loose], axis) if d in clear and (q, clear[d]) in threads}
         assert len(pairs) == count, (loose, threaded)
     assert {q for q, _ in sized(guard.inlet_wall(), 1)} >= set(guard.TRAP_HOLES)
-    assert {q for q, d in sized(guard.baffle(), 1) if d == 5.5} == set(guard.TRAP_HOLES)
+    assert {q for q, d in sized(guard.baffle().solid(), 1) if d == 5.5} == set(guard.TRAP_HOLES)
+    assert {q for q, _ in sized(mounts.deflector(), 1)} == set(guard.TRAP_HOLES)
     walls = {q for q, _ in sized(guard.wall(), 1)}
     assert {q for q, _ in sized(guard.inlet_wall(), 1)} - walls == set(guard.TRAP_HOLES)  # no open holes left
 

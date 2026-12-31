@@ -1,0 +1,29 @@
+id,name,from,to,type,outside mm,order m,calculated m,flexing,way
+W11,X motor,cabinet,X motor,"4 x 0.75 mm2, screened",7.5,5.5,5.05,yes,P cabinet; P down; P beam; P link; P rise; P rail; chain Y right; P bridge; X motor
+W12,Y left motor,cabinet,Y left motor,"4 x 0.75 mm2, screened",7.5,4.0,3.56,no,P cabinet; P down; P beam; P link; YL motor
+W13,Y right motor,cabinet,Y right motor,"4 x 0.75 mm2, screened",7.5,3.0,2.8,no,P cabinet; P down; P beam; YR motor
+W14,Z motor,cabinet,Z motor,"4 x 0.75 mm2, screened",7.5,6.5,6.32,yes,P cabinet; P down; P beam; P link; P rise; P rail; chain Y right; P bridge; P turn; chain X; carriage; chain Z; Z motor
+W21,X encoder,cabinet,X motor,"4 x 2 x 0.14 mm2, screened pairs",6.0,5.0,4.96,yes,S cabinet; S down; S back; S back left; S rise; S rail; chain Y left; X encoder
+W22,Y left encoder,cabinet,Y left motor,"4 x 2 x 0.14 mm2, screened pairs",6.0,4.0,3.65,no,S cabinet; S down; S back; S back left; YL encoder
+W23,Y right encoder,cabinet,Y right motor,"4 x 2 x 0.14 mm2, screened pairs",6.0,3.0,2.86,no,S cabinet; S down; S back; YR encoder
+W24,Z encoder,cabinet,Z motor,"4 x 2 x 0.14 mm2, screened pairs",6.0,7.0,6.94,yes,S cabinet; S down; S back; S back left; S rise; S rail; chain Y left; S bridge; chain X; carriage; chain Z; Z encoder
+W25,Z brake,cabinet,Z motor,2 x 0.75 mm2,5.5,6.5,6.32,yes,P cabinet; P down; P beam; P link; P rise; P rail; chain Y right; P bridge; P turn; chain X; carriage; chain Z; Z motor
+W31,X home switch,cabinet,X switch,2 x 0.34 mm2,4.5,5.0,4.79,yes,S cabinet; S down; S back; S back left; S rise; S rail; chain Y left; X home
+W32,Y left home switch,cabinet,Y left switch,2 x 0.34 mm2,4.5,4.0,3.57,no,S cabinet; S down; S back; S back left; YL home
+W33,Y right home switch,cabinet,Y right switch,2 x 0.34 mm2,4.5,3.0,2.88,no,S cabinet; S down; S back; YR home
+W34,Z home switch,cabinet,Z switch,2 x 0.34 mm2,4.5,6.0,5.97,yes,S cabinet; S down; S back; S back left; S rise; S rail; chain Y left; S bridge; chain X; Z home
+W41,Trip coupling,cabinet,coupling pins,"2 x 0.25 mm2, screened",4.5,7.0,6.95,yes,S cabinet; S down; S back; S back left; S rise; S rail; chain Y left; S bridge; chain X; carriage; chain Z; column; trip
+W42,Door lock,cabinet,door lock,10 x 0.5 mm2,8.0,2.5,2.35,no,S cabinet; door lock
+W43,Door emergency stop,cabinet,box beside the door,4 x 0.75 mm2,6.5,2.5,2.14,no,door stop
+W44,Stack light,cabinet,stack light,6 x 0.5 mm2,6.5,3.0,2.5,no,light
+W45,Fume airflow switch,cabinet,switch on the roof,2 x 0.34 mm2,4.5,3.0,2.72,no,roof switches
+W46,Gas pressure switch,cabinet,switch on the roof,2 x 0.34 mm2,4.5,3.0,2.72,no,roof switches
+W47,Fume extractor,cabinet,extractor on the floor,3 G 1.0 mm2,6.5,5.0,4.85,no,
+W51,Scanner power,cabinet,scanner,maker's cable,7.0,7.0,6.99,yes,S cabinet; S down; S back; S back left; S rise; S rail; chain Y left; S bridge; chain X; carriage; chain Z; column; scanner
+W52,Scanner Ethernet,operator PC,scanner,maker's cable,6.7,8.5,8.49,yes,S cabinet; S down; S back; S back left; S rise; S rail; chain Y left; S bridge; chain X; carriage; chain Z; column; scanner
+W61,"Touch circuit, torch",cabinet,torch clamp,"1 x 0.75 mm2, silicone",3.2,6.5,6.43,yes,P cabinet; P down; P beam; P link; P rise; P rail; chain Y right; P bridge; P turn; chain X; carriage; chain Z; column; torch lead
+W62,"Touch circuit, work",cabinet,"fixture, own M5 screw","1 x 0.75 mm2, silicone",3.2,5.0,4.57,no,P cabinet; P down; P beam; sense wall; sense
+W63,Welding return,welder,fixture lug M10,50 mm2 welding cable,15.5,4.0,3.68,no,return
+W64,Arc current sensor,cabinet,sensor on the right wall,"3 x 0.34 mm2, screened",5.0,3.5,3.25,no,
+H01,Scanner air,air filter below the cabinet,window frame,"4 mm hose, flame retardant",4.0,6.0,5.99,yes,P cabinet; P down; P beam; P link; P rise; P rail; chain Y right; P bridge; P turn; chain X; carriage; chain Z; column; scanner air
+H02,Shielding gas,gas cylinder,wire feeder,gas hose 6 x 12 mm,12.0,5.5,5.15,no,

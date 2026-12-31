@@ -10,6 +10,7 @@ import cadquery as cq
 
 from . import base
 from .part import ALU, STEEL, Item, Part, box, cut, join, rod
+from .sheet import Sheet
 
 X0, X1 = -275.5167 - base.ZERO[0], 1004.4833 - base.ZERO[0]
 Y0, Y1 = -232.385 + base.ZERO[1], 1047.617 + base.ZERO[1]
@@ -32,6 +33,7 @@ GROMMET = (265.0, 280.0)  # torch cable comes in above the work
 FUME = (265.0, 780.0)
 INLET = (339.0, 60.0, 939.0, 260.0)  # opening in the left lower panel, panel coordinates
 TRAP_HOLES = [(319, 45), (959, 45), (319, 275), (639, 275), (959, 275)]  # light trap to panel
+TRAP_DEPTH = 60.0
 
 
 def wall():
@@ -46,16 +48,24 @@ def inlet_wall():
 
 
 def baffle():
-    """Light trap over the air inlet: air turns twice, arc light does not get through."""
+    """Light trap over the air inlet: air turns twice, arc light does not get through.
+
+    A front, two sides and a top, each with an edge turned inwards for the screws.
+    """
     x0, z0, x1, z1 = INLET
-    d = 60.0
-    shell = box(x0 - 40, -d, z0 - 30, x1 + 40, 0, z1 + 30)
-    shell = cut(shell, box(x0 - 39, -d + 1, z0 - 31, x1 + 39, 1, z1 + 29))
-    flange = box(x0 - 40, -1, z0 - 30, x1 + 40, 0, z1 + 60)
-    flange = cut(flange, box(x0 - 5, -2, z0 - 31, x1 + 5, 1, z1 + 5))
-    p = join(shell, flange)
-    return cut(p, *[rod(5.5, (x, -3, z), (x, 3, z)) for x, z in TRAP_HOLES],
-               *[rod(16, (x, -d - 2, z1 + 15), (x, -d + 3, z1 + 15)) for x in (x0 - 20, 639, x1 + 20)])
+    x0, z0, x1, d = x0 - 40, z0 - 30, x1 + 40, TRAP_DEPTH
+    front = cut(box(x0, -d, z0, x1, -d + 1, z1 + 30), *[box(a, -d - 1, z1 + 28, a + 2, 0, z1 + 31) for a in (x0, x1 - 2)])
+    plates, bends = [front], []
+    for a, b, edge in ((x0, x0 + 1, x0 + 35), (x1 - 1, x1, x1 - 35)):
+        side = cut(box(a, -d, z0, b, 0, z1 + 28), box(a - 1, -2, z1 + 4, b + 1, 1, z1 + 40))
+        lip = box(min(a, edge), -1, z0, max(b, edge), 0, z1 + 4)
+        plates += [side, lip]
+        bends += [(0, len(plates) - 2), (len(plates) - 2, len(plates) - 1)]
+    plates += [box(x0 + 2, -d, z1 + 29, x1 - 2, 0, z1 + 30), box(x0 + 2, -1, z1 + 5, x1 - 2, 0, z1 + 30)]
+    bends += [(0, 5), (5, 6)]
+    screws = [rod(5.5, (x, -3, z), (x, 3, z)) for x, z in TRAP_HOLES]
+    access = [rod(16, (x, -d - 2, z), (x, -d + 3, z)) for x, z in TRAP_HOLES if z > z1]
+    return Sheet(1, 1, plates, bends, screws + access)
 
 
 def door_skin():
@@ -116,9 +126,9 @@ def wall_items():
     back = [flat.translate((X0 + 1, Y1, z)) for z in (lower, upper)]
     front = flat.translate((X0 + 1, Y0 - SKIN, upper))
     side = flat.rotate(cq.Vector(), cq.Vector(0, 0, 1), 90)  # now spans Y, thickness towards -X
-    right = [side.translate((X1 + SKIN, Y0 + 1, z)) for z in (lower, upper)]
+    right = side.translate((X1 + SKIN, Y0 + 1, upper))  # the lower one has the cable entries, see mounts.py
     left = side.translate((X0, Y0 + 1, upper))
-    shapes = [*back, front, *right, left]
+    shapes = [*back, front, right, left]
     for i, s in enumerate(shapes):
         yield Item(f"G01-{i + 1}", s, "fixed", "lightsteelblue")
 
@@ -126,17 +136,18 @@ def wall_items():
         return s.rotate(cq.Vector(), cq.Vector(0, 0, 1), -90).translate((X0 - SKIN, Y0 + 1 + W, lower))
 
     yield Item("G02", on_left(inlet_wall()), "fixed", "lightsteelblue")
-    yield Item("G03", on_left(baffle()), "fixed", "steelblue")
+    yield Item("G03", on_left(baffle().solid()), "fixed", "steelblue")
 
 
 def parts() -> list[Part]:
     laser = "Laser cut"
     coat = "Deburr, powder coat matt dark grey on both sides"
     return [
-        Part("G01", "Wall panel", wall(), STEEL, laser, qty=6, flat=True, finish=coat),
+        Part("G01", "Wall panel", wall(), STEEL, laser, qty=5, flat=True, finish=coat),
         Part("G02", "Wall panel with air inlet", inlet_wall(), STEEL, laser, flat=True, finish=coat),
-        Part("G03", "Inlet light trap", baffle(), STEEL, "Laser cut, bend, spot weld", finish=coat,
-             notes=("Open at the bottom. Mount outside, over the opening in G02", "1 mm sheet",
+        Part("G03", "Inlet light trap", baffle().solid(), STEEL, "Laser cut and bend", finish=coat, sheet=baffle(),
+             notes=("Open at the bottom. Mount outside, over the opening in G02",
+                    "Close the four corner gaps with weld or black sealant: no light may pass",
                     "The three 16 mm holes are for the screwdriver. Plug them afterwards")),
         Part("G04", "Door skin", door_skin(), STEEL, laser, flat=True, finish=coat),
         Part("G05", "Window rim", window_rim(), ALU, laser, face="+y", flat=True,

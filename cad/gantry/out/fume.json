@@ -1,0 +1,53 @@
+{
+  "assumed": {
+    "fume_mg_s": 6.0,
+    "manganese_share": 0.1,
+    "manganese_limit_mg_m3": 0.05,
+    "leak_area_m2": 0.012,
+    "capture_m_s": 0.5,
+    "mixing": 3.0,
+    "torch_draught_m_s": 0.5,
+    "duct_length_m": 4.0,
+    "duct_bends": 3,
+    "duct_friction": 0.06
+  },
+  "enclosure_m3": 2.867,
+  "areas_m2": {
+    "trap": 0.04,
+    "panel": 0.12,
+    "deflector": 0.096,
+    "duct": 0.01767
+  },
+  "least_flow_to_hold_the_fume_m3_h": 93.6,
+  "chosen_flow_m3_h": 650.0,
+  "air_changes_per_minute": 3.778,
+  "speeds_m_s": {
+    "light trap": 4.514,
+    "past the deflector": 1.881,
+    "duct": 10.22,
+    "average upwards in the enclosure": 0.1102
+  },
+  "pressure_loss_Pa": {
+    "inlet": 54.36,
+    "roof collar": 31.32,
+    "duct": 228.6,
+    "total outside the extractor": 314.3
+  },
+  "door_pull_N": 58.73,
+  "extractor": {
+    "flow_m3_h": 650.0,
+    "free_pressure_Pa": 400,
+    "filter": "welding fume class W3 to ISO 21904, the highest class (99 % separation or more)"
+  },
+  "airflow_switch": {
+    "suction_at_the_collar_Pa": 148.3,
+    "trips_below_flow_m3_h": 455.0,
+    "set_to_Pa": 72.68
+  },
+  "clearing": {
+    "fume_while_welding_mg_m3": 33.23,
+    "fume_allowed_mg_m3": 0.5,
+    "seconds": 199.9
+  },
+  "run_on_before_the_door_opens_s": 210
+}

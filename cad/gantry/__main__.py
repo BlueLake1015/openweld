@@ -1,10 +1,10 @@
 """Build and check the mechanical design.
 
-python -m cad.gantry check      overlaps, travel and cable chains
-python -m cad.gantry files      STEP, DXF, drawings and parts lists in cad/gantry/out
-python -m cad.gantry loads      hand calculations in cad/gantry/out/loads.json
+python -m cad.gantry check      overlaps, travel, cable chains, cables and flat patterns
+python -m cad.gantry files      STEP, DXF, drawings, parts and cable lists in cad/gantry/out
+python -m cad.gantry loads      hand calculations: loads.json and fume.json
 python -m cad.gantry assembly   the whole machine as one STEP file in build/cad
-xvfb-run -a python -m cad.gantry view [head|weld|machine|enclosure ...]
+xvfb-run -a python -m cad.gantry view [head|weld|machine|wiring|enclosure|step1 ...]
 """
 
 # SPDX-License-Identifier: Apache-2.0
@@ -15,11 +15,11 @@ from . import base
 
 
 def check() -> int:
+    from . import assembly, chains, routing
     from . import check as c
 
     (same, pairs), (near, moving, poses) = c.machine_check()
     welding, transit = c.fixture_check()
-    chains = c.chain_check()
     own = c.original_check(c.travel())
     bad = 0
     for title, found in (
@@ -27,7 +27,11 @@ def check() -> int:
         (f"Closer than {c.GAP:g} mm over the whole travel ({moving} pairs, {poses} positions)", near),
         ("Head to fixture while welding", welding[0]),
         (f"Head to fixture with the wire at Z {c.transit_height():.0f} or higher", transit[0]),
-        ("Cable chains", chains),
+        ("Cable chains to all other parts", c.chain_check()),
+        ("Cables and hoses to all other parts", routing.reach_check() or routing.clash_check()),
+        ("Cable chains to cables and to each other", routing.chain_check()),
+        ("Room and bend radius in the cable chains", chains.fill_check(routing.CABLES)),
+        ("Flat patterns", [(p.ref, x) for p in assembly.parts() if p.sheet for x in p.sheet.check()]),
         ("Original parts meeting inside the travel", [o for o in own if not c.known(o)]),
     ):
         print(f"{'FAIL' if found else 'ok  '} {title}")

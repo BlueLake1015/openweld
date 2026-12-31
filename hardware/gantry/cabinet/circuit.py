@@ -142,14 +142,14 @@ DEVICES: dict[str, Device] = {
     "S13": Device("Home Y right", "Original Arc One switch, NC contact", "field", "W33"),
     "S14": Device("Home Z", "Original Arc One switch, NC contact", "field", "W34"),
     "H1": Device("Stack light", "Green, amber, blue, red, LED 24 V, common plus", "field", "W44"),
-    "B1": Device("Arc current sensor", "Open-loop Hall, 5 V ratiometric, 400 A, e.g. Tamura L01Z400S05", "field", "W65"),
+    "B1": Device("Arc current sensor", "Open-loop Hall, 5 V ratiometric, 400 A, e.g. Tamura L01Z400S05", "field", "W64"),
     "B2": Device("Arc voltage sensor", "Isolated converter, 0 to 100 V in, 0 to 5 V out, 24 V supply, DIN rail"),
     "F41": Device("Arc voltage plus", "In-line fuse 0.1 A, 250 V, at the feeder", "field", "W66"),
     "F42": Device("Arc voltage minus", "In-line fuse 0.1 A, 250 V, at the work lead", "field", "W66"),
     "B5": Device("Laser scanner", "Micro-Epsilon LLT30x0-25/BL, 24 V", "field", "W51"),
     "E1": Device("Torch", "Welding circuit plus (MIG)", "field", "W61"),
     "E2": Device("Work clamp on the fixture", "Welding circuit minus (MIG)", "field", "W62"),
-    "W1": Device("MIG welder, feeder", "See the requirements in the guide", "field", "W64"),
+    "W1": Device("MIG welder, feeder", "See the requirements in the guide", "field", "W65"),
     "PC": Device("Control PC", "x86, two gigabit network ports, LinuxCNC", "field", "W71"),
     "EA1": Device("PE bar", "Protective earth bar in the cabinet"),
 }  # fmt: skip
@@ -344,7 +344,7 @@ class Wiring:
         return next(n for n, pins in self.nets.items() if pin in pins)
 
 
-STRIP = {"W80": "XD", "W66": "XW", "W61": "XW", "W62": "XW", "W64": "XW", "W47": "XP", "W11": "XP", "W12": "XP", "W13": "XP", "W14": "XP"}
+STRIP = {"W80": "XD", "W66": "XW", "W61": "XW", "W62": "XW", "W65": "XW", "W47": "XP", "W11": "XP", "W12": "XP", "W13": "XP", "W14": "XP"}
 COLOUR = {"mains": "black", "earth": "green-yellow", "power": "black", "control": "dark blue"}
 
 

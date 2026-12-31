@@ -31,12 +31,16 @@ FLAG, FLAG_DROP = 1231, 110.0  # Z home flag: slide it down the column so it tri
 
 Y_FLAGS, Y_SPACER = (1223, 1224), 10.0  # Y home flags, moved back by a spacer each
 
+BACK_PLATE = 1121
+CABLE_HOLES = [(-27.0, 425.0), (555.0, 425.0)]  # x and z of the two holes to drill in it, 45 mm
+
 MOTORS = {44: "Y left", 55: "Y right", 529: "X", 824: "Z"}
 SCREWS = {46: (0, -1, 0), 53: (0, -1, 0), 523: (1, 0, 0), 826: (0, 0, -1)}  # away from the motor
 REPLACED = (
     set(MOTORS)
     | {45, 54, 531, 825}  # couplings with a 6.35 mm bore
     | {1068, 1071}  # electronics panel, build platform
+    | {1124}  # chain mount on the carriage, now D05
     | set(range(1072, 1082))  # hold-down clamps of the old platform
     | set(range(1117, 1122)) - {1121}  # roof, screens and vacuum port
     | set(range(1125, 1222))  # printer controller and power box
@@ -102,5 +106,8 @@ def solids() -> dict[int, tuple[cq.Solid, str]]:
             s = s.translate(cq.Vector(0, 0, -FLAG_DROP))
         if i in Y_FLAGS:
             s = s.translate(cq.Vector(0, Y_SPACER, 0))
+        if i == BACK_PLATE:
+            holes = [cq.Solid.makeCylinder(22.5, 40, cq.Vector(x, 750, z), cq.Vector(0, 1, 0)) for x, z in CABLE_HOLES]
+            s = s.cut(*holes).Solids()[0]
         out[i] = (s, row["motion"])
     return out

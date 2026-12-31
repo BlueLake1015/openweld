@@ -1,34 +1,34 @@
 id,from,to,type,cores,length_m
-W11,,,,4,measure
-W12,,,,4,measure
-W13,,,,4,measure
-W14,,,,4,measure
-W21,,,,6,measure
-W22,,,,6,measure
-W23,,,,6,measure
-W24,,,,6,measure
-W25,,,,2,measure
-W31,,,,2,measure
-W32,,,,2,measure
-W33,,,,2,measure
-W34,,,,2,measure
-W41,,,,2,measure
-W42,,,,8,measure
-W43,,,,4,measure
-W44,,,,5,measure
-W45,,,,2,measure
-W46,,,,2,measure
-W47,,,,3,measure
+W11,cabinet,X motor,"4 x 0.75 mm2, screened",4,5.5
+W12,cabinet,Y left motor,"4 x 0.75 mm2, screened",4,4.0
+W13,cabinet,Y right motor,"4 x 0.75 mm2, screened",4,3.0
+W14,cabinet,Z motor,"4 x 0.75 mm2, screened",4,6.5
+W21,cabinet,X motor,"4 x 2 x 0.14 mm2, screened pairs",6,5.0
+W22,cabinet,Y left motor,"4 x 2 x 0.14 mm2, screened pairs",6,4.0
+W23,cabinet,Y right motor,"4 x 2 x 0.14 mm2, screened pairs",6,3.0
+W24,cabinet,Z motor,"4 x 2 x 0.14 mm2, screened pairs",6,7.0
+W25,cabinet,Z motor,2 x 0.75 mm2,2,6.5
+W31,cabinet,X switch,2 x 0.34 mm2,2,5.0
+W32,cabinet,Y left switch,2 x 0.34 mm2,2,4.0
+W33,cabinet,Y right switch,2 x 0.34 mm2,2,3.0
+W34,cabinet,Z switch,2 x 0.34 mm2,2,6.0
+W41,cabinet,coupling pins,"2 x 0.25 mm2, screened",2,7.0
+W42,cabinet,door lock,10 x 0.5 mm2,8,2.5
+W43,cabinet,box beside the door,4 x 0.75 mm2,4,2.5
+W44,cabinet,stack light,6 x 0.5 mm2,5,3.0
+W45,cabinet,switch on the roof,2 x 0.34 mm2,2,3.0
+W46,cabinet,switch on the roof,2 x 0.34 mm2,2,3.0
+W47,cabinet,extractor on the floor,3 G 1.0 mm2,3,5.0
 W48,"K0, supervisor",KM3 Welder contactor box,5 x 0.75 mm2 (one spare),4,measure
-W51,,,,2,measure
-W61,,,,1,measure
-W62,,,,1,measure
-W64,Cabinet XW,W1 Welder or feeder control socket,"3 x 2 x 0.5 mm2 shielded pairs, 300 V",6,measure
-W65,A2 Supervisor,B1 Current sensor,4 x 0.25 mm2 shielded,3,measure
+W51,cabinet,scanner,maker's cable,2,7.0
+W61,cabinet,torch clamp,"1 x 0.75 mm2, silicone",1,6.5
+W62,cabinet,"fixture, own M5 screw","1 x 0.75 mm2, silicone",1,5.0
+W64,cabinet,sensor on the right wall,"3 x 0.34 mm2, screened",3,3.5
+W65,Cabinet XW,W1 Welder or feeder control socket,"3 x 2 x 0.5 mm2 shielded pairs, 300 V",6,measure
 W66,Cabinet XW,"Fuses F41, F42 at the feeder","2 x 0.75 mm2, 600 V",2,measure
 W80,Cabinet XD,Cabinet door,Single wires 0.75 mm2 in a hose,14,measure
-W52,B5 Laser scanner,"PC, second network port",Maker's Ethernet cable,-,measure
+W52,B5 Laser scanner,"PC, second network port",Maker's Ethernet cable,-,8.5
 W71,A1 Motion card,"PC, first network port","Ethernet CAT5e or better, shielded, direct",-,measure
 W72,A2 Weld supervisor,PC,"USB cable with an isolator, 5 m at most",-,measure
-W63,E2 Fixture,"W1 Welder minus, through sensor B1",Welding cable 50 mm2,-,measure
+W63,E2 Fixture,"W1 Welder minus, through sensor B1",Welding cable 50 mm2,-,4.0
 W48L,KM3 Welder contactor,W1 Welder mains input,To suit the welder,-,measure

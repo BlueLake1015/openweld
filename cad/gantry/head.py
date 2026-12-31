@@ -12,6 +12,7 @@ import math
 
 from .base import COLUMN, REACH
 from .part import ALU, G10, STAINLESS, STEEL, Item, Part, box, cut, join, rod, slab
+from .sheet import Sheet
 
 STICKOUT = 15.0  # wire tip below the nozzle
 TUBE = 37.0  # torch handle tube
@@ -37,6 +38,8 @@ MOVING = (34.5, 48.5)
 FIXED = (54.0, 70.0)
 PLATE = (70.0, REACH)
 BRACKET = (20.0, 28.0)
+
+SADDLE_Z = 600.0  # torch cable saddle above the wire tip
 
 COLUMN_BOLTS = [(x, z) for x in (-30, -10, 10, 30) for z in (157, 277)]
 POSTS = [(x, z) for x in (85, 150) for z in (205, 272)]
@@ -167,24 +170,19 @@ def window_cover():
 
 def splash_plate():
     """1.5 mm sheet, bent once. Folds around the bracket edge."""
-    p = join(
-        box(40, -18, 22, 41.5, 18, 60),
-        box(40, -26, 60, 41.5, 26, 180),
-        box(40, 26, 105, 41.5, 29.5, 180),
-        box(41.5, 28, 105, 72, 29.5, 180),
-    )
-    return cut(p, *through(SPLASH_SCREWS, 4.5, 27, 30))
+    face = join(box(40, -18, 22, 41.5, 18, 60), box(40, -26, 60, 41.5, 26, 180), box(40, 26, 105, 41.5, 29.5, 180))
+    return Sheet(1.5, 1.5, [face, box(40, 28, 105, 72, 29.5, 180)], [(0, 1)], through(SPLASH_SCREWS, 4.5, 27, 30))
 
 
 def cable_saddle():
     """Carries the torch cable so its weight does not load the trip coupling."""
-    z = 600.0
+    z = SADDLE_Z
     base = box(-38, REACH - 4, z - 25, 38, REACH, z + 25)
-    arm = box(-32, -30, z + 21, 32, REACH - 4, z + 25)
+    base = cut(base, *[box(a, REACH - 5, z + 16, b, REACH + 1, z + 26) for a, b in ((-39, -32), (32, 39))])
+    arm = box(-32, -30, z + 21, 32, REACH, z + 25)
     notch = [rod(30, (0, 0, z), (0, 0, z + 30)), box(-15, -31, z, 15, 0, z + 30)]
-    p = cut(join(base, arm), *notch)
-    p = cut(p, *through([(x, y) for x in (-30, 30) for y in (z - 12, z + 8)], 5.5, REACH - 4, REACH))
-    return cut(p, *[rod(5.5, (x, -12, z), (x, -12, z + 30)) for x in (-24, 24)])
+    bolts = through([(x, y) for x in (-30, 30) for y in (z - 12, z + 8)], 5.5, REACH - 4, REACH)
+    return Sheet(4, 4, [base, arm], [(0, 1)], [*notch, *bolts, *[rod(5.5, (x, -12, z), (x, -12, z + 30)) for x in (-24, 24)]])
 
 
 def parts() -> list[Part]:
@@ -214,10 +212,9 @@ def parts() -> list[Part]:
                     "Air: M5 port, 3 mm channel, six 1 mm jets below the pane")),
         Part("H09", "Window cover", window_cover(), STAINLESS, "Laser cut", face="+z", flat=True,
              notes=("Countersink the four holes for M3",)),
-        Part("H10", "Splash plate", splash_plate(), STAINLESS, sheet, face="-x",
-             notes=("Inside bend radius 1.5",)),
-        Part("H11", "Torch cable saddle", cable_saddle(), STEEL, sheet, face="+z",
-             finish="Deburr, zinc plate", notes=("Inside bend radius 4",)),
+        Part("H10", "Splash plate", splash_plate().solid(), STAINLESS, sheet, face="-x", sheet=splash_plate()),
+        Part("H11", "Torch cable saddle", cable_saddle().solid(), STEEL, sheet, face="+z",
+             finish="Deburr, zinc plate", sheet=cable_saddle()),
     ]
 
 

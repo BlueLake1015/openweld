@@ -1,4 +1,4 @@
-"""Motors, travel stops, cable chains and feet for the original Arc One frame.
+"""Motors, travel stops, home flags and feet for the original Arc One frame.
 
 All shapes are in machine coordinates. Moving ones are given with the wire tip at
 machine zero and carried by their group.
@@ -7,14 +7,13 @@ machine zero and carried by their group.
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
-import math
-
 import cadquery as cq
 
 from openweld.machine import load_machine
 
 from . import base
 from .part import ALU, STEEL, Item, Part, bounds, box, cut, join, rod
+from .sheet import Sheet
 
 MOTOR = {"frame": 57.3, "body": 81.0, "shaft": 21.0, "kg": 0.83}
 BRAKE_BODY = 122.0  # motor with brake, estimated from the brake versions of the same series
@@ -97,80 +96,6 @@ def stops():
             yield Item(f"stop {name} {end}", ring, screw_group, "red", 0.012, False)
 
 
-# Cable chain, inner 30 x 15 mm, bend radius 48. Fits the original Arc One brackets.
-CHAIN = {"radius": 48.0, "height": 23.0, "width": 40.0}
-
-
-def loop(fixed, moving, length, low, side0, side1, axis):
-    """Side view of a chain: lower run from `fixed`, bend, upper run back to `moving`."""
-    r, h = CHAIN["radius"], CHAIN["height"]
-    way = -1 if axis == "Y" else 1
-    bend = (fixed + moving + way * (length - math.pi * r)) / 2
-    top = low + 2 * r + h
-    if way * (bend - fixed) < 5 or way * (bend - moving) < 5:
-        raise ValueError("cable chain too short")
-
-    def block(a, b, z0, z1):
-        a, b = sorted((a, b))
-        return box(a, side0, z0, b, side1, z1) if axis == "X" else box(side0, a, z0, side1, b, z1)
-
-    centre = (low + top) / 2
-    ends = [(bend, side0, centre), (bend, side1, centre)] if axis == "X" else [(side0, bend, centre), (side1, bend, centre)]
-    arch = rod(2 * r + h, *ends).cut(rod(2 * r - h, *ends))
-    arch = arch.intersect(block(bend, bend + way * (r + h), low, top))
-    return join(block(fixed, bend, low, low + h), block(moving, bend, top - h, top), arch.Solids()[0])
-
-
-def chain_lengths():
-    axes = load_machine().axes
-    # Half the travel, the bend and room for the first links at each end.
-    return {k: 5 * round((axes[k].max / 2 + math.pi * 48 + 90) / 5) for k in "XY"}
-
-
-Y_RAIL_TOP = 590.0 - base.ZERO[2]
-
-
-def y_chain(y):
-    """On top of the right side rail, ahead of the bridge."""
-    x0 = 684.0 - base.ZERO[0]
-
-    def moving(at):
-        return base.shift("Y", (0, at, 0)).y + BRIDGE_FRONT - 8
-
-    middle = moving(load_machine().axes["Y"].max / 2)
-    return loop(middle, moving(y), chain_lengths()["Y"], Y_RAIL_TOP, x0, x0 + 40, "Y")
-
-
-def x_chain(x):
-    """Behind the bridge, on the original stiffener and carriage bracket. Rides on Y."""
-    y0 = 491.524 + base.ZERO[1] + base.shift("Y", (0, 0, 0)).y
-
-    def moving(at):
-        return 256.87 - base.ZERO[0] + base.shift("X", (at, 0, 0)).x + 20
-
-    middle = moving(load_machine().axes["X"].max / 2)
-    return loop(middle, moving(x), chain_lengths()["X"], 682.5 - base.ZERO[2], y0, y0 + 40, "X")
-
-
-BRIDGE_FRONT = 463.5 + base.ZERO[1]  # front of the X rails, at the source pose
-BRIDGE_TOP = 722.5 - base.ZERO[2]
-
-
-def chain_bracket():
-    """Holds the moving end of the Y chain. Machine coordinates at the source pose."""
-    x0 = 684.0 - base.ZERO[0]
-    y0 = BRIDGE_FRONT
-    p = join(
-        box(x0 + 2, y0 - 38, BRIDGE_TOP, x0 + 38, y0 + 28, BRIDGE_TOP + 4),
-        box(x0 + 2, y0 - 38, Y_RAIL_TOP + 119, x0 + 38, y0 - 34, BRIDGE_TOP + 4),
-        box(x0 + 2, y0 - 38, Y_RAIL_TOP + 119, x0 + 38, y0 - 8, Y_RAIL_TOP + 123),
-    )
-    slot = y0 + 18  # centre line of the bridge extrusion
-    p = cut(p, *[rod(5.5, (x0 + dx, slot, BRIDGE_TOP - 1), (x0 + dx, slot, BRIDGE_TOP + 9)) for dx in (10, 30)])
-    z = Y_RAIL_TOP + 119
-    return cut(p, *[rod(4.5, (x0 + dx, y0 - 21, z - 1), (x0 + dx, y0 - 21, z + 9)) for dx in (12, 28)])
-
-
 def foot(x=0.0, y=0.0, side=-1, level=-203.2):
     """Angle that bolts a frame beam to the bench. side: which way it points."""
     a, b = sorted((y, y + side * 4)), sorted((y, y + side * 45))
@@ -189,9 +114,9 @@ def feet():
 
 def x_flag():
     """Trips the X home switch at X = 9. Carriage coordinates with the tip at zero."""
-    x, y, z = -72.9, 154.41, 552.3  # tip of the flag, back of the chain mount, its left screw
-    p = join(box(x, y, z - 9, -44, y + 2, z + 9), box(x, y, z - 9, x + 2, y + 17, z))
-    return cut(p, rod(5.5, (-53, y - 1, z), (-53, y + 3, z)))
+    x, y, z = -72.9, 154.2, 552.3  # tip of the flag, back of D05, its left screw
+    wide = cut(box(x, y, z - 9, -44, y + 2, z + 9), box(x - 1, y - 1, z, x + 5, y + 3, z + 1.5))
+    return Sheet(2, 2, [wide, box(x, y, z - 9, x + 2, y + 17, z)], [(0, 1)], [rod(5.5, (-53, y - 1, z), (-53, y + 3, z))])
 
 
 def y_spacer(x=-100.0):
@@ -200,23 +125,17 @@ def y_spacer(x=-100.0):
 
 
 def parts() -> list[Part]:
-    sheet = "Laser cut and bend"
     return [
-        Part("D01", "Y chain bracket", chain_bracket(), STEEL, sheet, face="+z", finish="Deburr, zinc plate",
-             notes=("Two bends, inside radius 4",)),
         Part("D02", "Frame foot", foot(), STEEL, "Saw and drill, angle 45 x 45 x 4", qty=4, face="+z",
              finish="Deburr, zinc plate"),
-        Part("D03", "X home flag", x_flag(), STEEL, sheet, face="+y", finish="Deburr, zinc plate",
-             notes=("Inside bend radius 2",)),
+        Part("D03", "X home flag", x_flag().solid(), STEEL, "Laser cut and bend", face="+y", finish="Deburr, zinc plate", sheet=x_flag()),
         Part("D04", "Y home flag spacer", y_spacer(), ALU, "Lathe", qty=2, face="-y"),
     ]
 
 
 def items() -> list[Item]:
     out = [*motors(), *stops()]
-    b = parts()[0]
-    out.append(Item("D01", at_zero(b.solid, "Y"), "Y", "steelblue", b.mass_kg))
-    out.append(Item("D03", x_flag(), "XY", "steelblue", 0.01))
+    out.append(Item("D03", x_flag().solid(), "XY", "steelblue", 0.01))
     out += [Item(f"D04-{i + 1}", y_spacer(x), "Y", "goldenrod", 0.008) for i, x in enumerate((-100.0, 630.0))]
     out += [Item(f"D02-{i + 1}", f, "fixed", "steelblue", 0.08) for i, f in enumerate(feet())]
     return out

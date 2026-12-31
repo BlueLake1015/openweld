@@ -9,20 +9,28 @@ H07,Bracket post,4,Aluminium EN AW-6082 T6,Lathe,42 x 16 x 16,0.019,Deburr all e
 H08,Window frame,1,Aluminium EN AW-6082 T6,CNC mill,114.5 x 44 x 10,0.062,Deburr all edges 0.3 mm
 H09,Window cover,1,Stainless steel 1.4301,Laser cut,114.5 x 44 x 1.5,0.031,Deburr all edges 0.3 mm
 H10,Splash plate,1,Stainless steel 1.4301,Laser cut and bend,158 x 55.5 x 32,0.12,Deburr all edges 0.3 mm
-H11,Torch cable saddle,1,Steel S235JR,Laser cut and bend,112 x 76 x 50,0.293,"Deburr, zinc plate"
+H11,Torch cable saddle,1,Steel S235JR,Laser cut and bend,112 x 76 x 50,0.289,"Deburr, zinc plate"
 F01,Insulating sheet,1,Glass-epoxy EP GC 202 (G10 / FR-4),Laser or router cut,260 x 240 x 6,0.683,Deburr all edges 0.3 mm
 F02,Fixture base,1,Steel S235JR,Saw and drill,260 x 240 x 15,7.23,"Deburr, oil or paint"
 F03,"Riser, square tube 60 x 60 x 5",2,Steel S235JR,Saw and drill,180 x 60 x 60,1.544,Deburr all edges 0.3 mm
-F04,Fixture deck,1,Steel S235JR,CNC mill,220 x 200 x 15,4.506,Deburr all edges 0.3 mm
+F04,Fixture deck,1,Steel S235JR,CNC mill,220 x 200 x 15,4.505,Deburr all edges 0.3 mm
 F05,Copper backing bar,1,Copper Cu-ETP,CNC mill,200 x 40 x 10,0.693,Deburr all edges 0.3 mm
 F06,Clamp bar,2,Steel S235JR,Saw and drill,194 x 26 x 20,0.772,Deburr all edges 0.3 mm
-D01,Y chain bracket,1,Steel S235JR,Laser cut and bend,66 x 36 x 17.5,0.117,"Deburr, zinc plate"
+D01,"Y chain bracket, right",1,Steel S235JR,Laser cut and bend,82 x 35 x 29.5,0.115,"Deburr, zinc plate"
 D02,Frame foot,4,Steel S235JR,"Saw and drill, angle 45 x 45 x 4",45 x 40 x 40,0.098,"Deburr, zinc plate"
 D03,X home flag,1,Steel S235JR,Laser cut and bend,28.9 x 18 x 17,0.01,"Deburr, zinc plate"
 D04,Y home flag spacer,2,Aluminium EN AW-6082 T6,Lathe,20 x 20 x 10,0.008,Deburr all edges 0.3 mm
-G01,Wall panel,6,Steel S235JR,Laser cut,1278 x 874 x 1,8.765,"Deburr, powder coat matt dark grey on both sides"
+D05,Carriage chain bracket,1,Steel S235JR,Laser cut and bend,242.7 x 172 x 83.8,0.665,"Deburr, zinc plate"
+D06,"Y chain bracket, left",1,Steel S235JR,Laser cut and bend,120 x 69.5 x 27,0.154,"Deburr, zinc plate"
+D07,Z chain arm,1,Aluminium EN AW-5754 H22,Laser cut and bend,152 x 113 x 56,0.155,Deburr
+D08,Y chain bar,2,Aluminium EN AW-6082 T6,Saw and drill flat bar 35 x 12,410 x 35 x 12,0.459,Deburr all edges 0.3 mm
+G01,Wall panel,5,Steel S235JR,Laser cut,1278 x 874 x 1,8.765,"Deburr, powder coat matt dark grey on both sides"
 G02,Wall panel with air inlet,1,Steel S235JR,Laser cut,1278 x 874 x 1,7.822,"Deburr, powder coat matt dark grey on both sides"
-G03,Inlet light trap,1,Steel S235JR,"Laser cut, bend, spot weld",680 x 290 x 60,2.35,"Deburr, powder coat matt dark grey on both sides"
+G03,Inlet light trap,1,Steel S235JR,Laser cut and bend,680 x 260 x 60,2.186,"Deburr, powder coat matt dark grey on both sides"
 G04,Door skin,1,Steel S235JR,Laser cut,1236 x 874 x 1,7.047,"Deburr, powder coat matt dark grey on both sides"
 G05,Window rim,1,Aluminium EN AW-6082 T6,Laser cut,568 x 398 x 2,0.237,Deburr all edges 0.3 mm
 G06,Roof,1,Steel S235JR,Laser cut,1278 x 1278 x 1.5,18.981,"Deburr, powder coat matt dark grey on both sides"
+G07,Wall panel with cable entries,1,Steel S235JR,Laser cut,1278 x 874 x 1,8.695,"Deburr, powder coat matt dark grey on both sides"
+G08,Mounting strip,3,Steel S235JR,Laser cut,345 x 90 x 3,0.694,"Deburr, powder coat matt dark grey on both sides"
+G09,Cabinet bar,2,Steel S235JR,Saw and drill flat bar 60 x 8,900 x 60 x 8,3.382,"Deburr, paint"
+G10,Inlet deflector,1,Steel S235JR,Laser cut,680 x 260 x 1,1.387,"Deburr, powder coat matt dark grey on both sides"

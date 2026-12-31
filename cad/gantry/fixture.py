@@ -22,7 +22,8 @@ TABLE_BOLTS = [(x, y) for x in (-SLOTS, SLOTS) for y in (-95, 95)]
 TUBE_BOLTS = [(x, y) for x in (-60, 60) for y in (-70, 70)]
 STUDS = [(x, y) for x in (-82, 82) for y in (-46, 46)]
 PINS = [(-63, y) for y in (-24, 24)]
-LUG = (0, -90)
+LUG = (0, -90)  # welding return cable
+SENSE = (40, -100)  # touch circuit: its own screw, away from the welding current
 
 
 def drill(p, points, d, z0, z1):
@@ -52,6 +53,7 @@ def deck():
     p = drill(p, TUBE_BOLTS, 6.8, Z2, DECK)
     p = drill(p, STUDS, 6.8, Z2, DECK)  # M8
     p = drill(p, [LUG], 8.5, Z2, DECK)  # M10
+    p = drill(p, [SENSE], 4.2, DECK - 12, DECK)  # M5
     return drill(p, PINS, 6, DECK - 10, DECK)
 
 

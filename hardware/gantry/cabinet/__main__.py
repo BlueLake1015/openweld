@@ -19,8 +19,7 @@ ROUTES = Path(__file__).resolve().parents[3] / "cad/gantry/out/cables.csv"
 FUSE_A = {"F11": 4, "F12": 10, "F13": 6, "F14": 6, "F20": 10, "F21": 5, "F22": 5, "F23": 5, "F24": 5, "F31": 2, "F32": 2, "F33": 2, "F34": 2, "F35": 1}
 TYPES = {  # cables that the machine drawing does not route
     "W48": ("K0, supervisor", "KM3 Welder contactor box", "5 x 0.75 mm2 (one spare)"),
-    "W64": ("Cabinet XW", "W1 Welder or feeder control socket", "3 x 2 x 0.5 mm2 shielded pairs, 300 V"),
-    "W65": ("A2 Supervisor", "B1 Current sensor", "4 x 0.25 mm2 shielded"),
+    "W65": ("Cabinet XW", "W1 Welder or feeder control socket", "3 x 2 x 0.5 mm2 shielded pairs, 300 V"),
     "W66": ("Cabinet XW", "Fuses F41, F42 at the feeder", "2 x 0.75 mm2, 600 V"),
     "W80": ("Cabinet XD", "Cabinet door", "Single wires 0.75 mm2 in a hose"),
 }
@@ -46,9 +45,9 @@ def cable_rows(w: circuit.Wiring) -> list[dict]:
     for cable in sorted(cores):
         r = routed.get(cable, {})
         a, b, kind = TYPES.get(cable, (r.get("from", ""), r.get("to", ""), r.get("type", "")))
-        rows.append({"id": cable, "from": a, "to": b, "type": kind, "cores": cores[cable], "length_m": r.get("length_m", "measure")})
+        rows.append({"id": cable, "from": a, "to": b, "type": kind, "cores": cores[cable], "length_m": r.get("order m", "measure")})
     for cable, a, b, kind in circuit.EXTRA_CABLES:
-        rows.append({"id": cable, "from": a, "to": b, "type": kind, "cores": "-", "length_m": routed.get(cable, {}).get("length_m", "measure")})
+        rows.append({"id": cable, "from": a, "to": b, "type": kind, "cores": "-", "length_m": routed.get(cable, {}).get("order m", "measure")})
     return rows
 
 

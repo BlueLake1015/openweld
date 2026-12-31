@@ -7,18 +7,20 @@ from functools import lru_cache
 
 import cadquery as cq
 
-from . import base, drives, fixture, guard, head
+from . import base, chains, drives, fixture, guard, head, mounts
 from .part import Item, Part
 
 
 def parts() -> list[Part]:
     """Every part to make for this design. Parts of the original machine are extra."""
-    return [*head.parts(), *fixture.parts(), *drives.parts(), *guard.parts()]
+    made = [*head.parts(), *fixture.parts(), *drives.parts(), *chains.parts(), *guard.parts(), *mounts.parts()]
+    order = "HFDG"
+    return sorted(made, key=lambda p: (order.index(p.ref[0]), p.ref))
 
 
 @lru_cache(maxsize=1)
 def new_items() -> list[Item]:
-    out = head.items() + drives.items() + guard.items()
+    out = head.items() + drives.items() + chains.items() + guard.items() + mounts.items()
     for it in fixture.items():
         it.shape = it.shape.translate(cq.Vector(*fixture.CENTRE, 0))
         out.append(it)

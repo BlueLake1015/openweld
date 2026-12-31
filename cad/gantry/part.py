@@ -10,11 +10,12 @@ from OCP.Bnd import Bnd_Box
 from OCP.BRepBndLib import BRepBndLib
 
 ALU = "Aluminium EN AW-6082 T6"
+ALU_SHEET = "Aluminium EN AW-5754 H22"
 STEEL = "Steel S235JR"
 STAINLESS = "Stainless steel 1.4301"
 G10 = "Glass-epoxy EP GC 202 (G10 / FR-4)"
 COPPER = "Copper Cu-ETP"
-DENSITY = {ALU: 2.70, STEEL: 7.85, STAINLESS: 7.90, G10: 1.85, COPPER: 8.93}  # g/cm3
+DENSITY = {ALU: 2.70, ALU_SHEET: 2.67, STEEL: 7.85, STAINLESS: 7.90, G10: 1.85, COPPER: 8.93}  # g/cm3
 
 # Drill sizes that stand for a tapped hole. Clearance holes use other sizes.
 TAPPED = {2.5: "M3", 3.3: "M4", 4.2: "M5", 5.0: "M6", 6.8: "M8", 8.5: "M10"}
@@ -37,6 +38,7 @@ class Part:
     notes: tuple[str, ...] = ()
     flat: bool = False  # also export a DXF outline for cutting
     fits: dict = field(default_factory=dict)  # drawing text for special diameters
+    sheet: object = None  # sheet.Sheet of a bent part: gives the flat pattern
 
     @property
     def mass_kg(self) -> float:

@@ -1,61 +1,61 @@
 {
   "moving_kg": {
-    "Z": 9.786,
-    "X": 11.56,
-    "Y": 16.73
+    "Z": 10.23,
+    "X": 12.83,
+    "Y": 19.5
   },
   "drives": [
     {
       "axis": "X",
       "lead_mm": 4,
-      "force_N": 17.31,
-      "torque_Nm": 0.0361,
-      "margin": 19.94,
+      "force_N": 17.57,
+      "torque_Nm": 0.03641,
+      "margin": 19.77,
       "rpm": 375.0
     },
     {
       "axis": "Y",
       "lead_mm": 4,
-      "force_N": 16.67,
-      "torque_Nm": 0.03533,
-      "margin": 20.38,
+      "force_N": 16.95,
+      "torque_Nm": 0.03566,
+      "margin": 20.19,
       "rpm": 375.0
     },
     {
       "axis": "Z",
       "lead_mm": 4,
-      "force_N": 112.5,
-      "torque_Nm": 0.1479,
-      "margin": 4.868,
+      "force_N": 116.9,
+      "torque_Nm": 0.1533,
+      "margin": 4.697,
       "rpm": 225.0,
-      "back_drive_Nm": 0.008692,
-      "brake_margin_no_friction": 45.82
+      "back_drive_Nm": 0.009089,
+      "brake_margin_no_friction": 43.81
     },
     {
       "axis": "X",
       "lead_mm": 8,
-      "force_N": 17.31,
-      "torque_Nm": 0.04088,
-      "margin": 17.61,
+      "force_N": 17.57,
+      "torque_Nm": 0.04136,
+      "margin": 17.41,
       "rpm": 187.5
     },
     {
       "axis": "Y",
       "lead_mm": 8,
-      "force_N": 16.67,
-      "torque_Nm": 0.03964,
-      "margin": 18.16,
+      "force_N": 16.95,
+      "torque_Nm": 0.04018,
+      "margin": 17.92,
       "rpm": 187.5
     },
     {
       "axis": "Z",
       "lead_mm": 8,
-      "force_N": 112.5,
-      "torque_Nm": 0.2222,
-      "margin": 3.24,
+      "force_N": 116.9,
+      "torque_Nm": 0.2308,
+      "margin": 3.12,
       "rpm": 112.5,
-      "back_drive_Nm": 0.06631,
-      "brake_margin_no_friction": 22.91
+      "back_drive_Nm": 0.06933,
+      "brake_margin_no_friction": 21.91
     }
   ],
   "screws": {
@@ -79,18 +79,18 @@
   },
   "frame": {
     "first_mode_Hz": [
-      9.9,
-      16.1
+      9.8,
+      15.9
     ],
     "sag_change_over_travel_mm": [
-      0.033,
-      0.892,
-      0.345
+      0.037,
+      0.952,
+      0.369
     ],
     "sag_change_along_seam_mm": [
-      0.0017,
-      0.0206,
-      0.0087
+      0.0019,
+      0.0219,
+      0.0093
     ],
     "tip_mm_per_N": {
       "X": 0.0084,
@@ -103,6 +103,18 @@
     "bolt_N": 6250.0,
     "bar_stress_MPa": 121.3,
     "hold_per_plate_N": 12500.0
+  },
+  "cabinet": {
+    "design_load_N": 882.9,
+    "pull_on_each_top_screw_N": 67.1,
+    "screw_grip_N": 2400.0,
+    "grip_margin": 2.718,
+    "bar_stress_MPa": 103.5
+  },
+  "torch_cable_mm": {
+    "furthest": 941.3,
+    "nearest": 711.8,
+    "leave_free": 1050
   },
   "fixture_kg": 18.87,
   "lowest_head_point_mm": 15.0

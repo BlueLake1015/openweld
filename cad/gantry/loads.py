@@ -15,13 +15,14 @@ from scipy.linalg import eigh
 
 from openweld.machine import load_machine
 
-from . import assembly, base, drives, fixture, head
+from . import assembly, base, drives, fixture, head, mounts, routing
 from .part import bounds
 
 G = 9.81
 E_ALU, G_ALU, E_STEEL, G_STEEL = 69e9, 26e9, 205e9, 79.3e9
+M5_PRELOAD = 4.0 / (0.2 * 0.005)  # N at 4 Nm, limited by the T-nut
 MU_NUT = 0.15  # acetal nut on a steel screw, typical book value
-CABLE_KG = 1.0  # share of torch cable, hoses and wires carried by Z
+TORCH_CABLE_KG = 0.7  # share of the torch cable that hangs on the Z column
 MOTOR_NM, BRAKE_NM = 1.2, 2.8  # holding torque of the motor, holding torque of the brake
 PULL_OUT = 0.6  # usable share of the holding torque at these low speeds
 
@@ -56,9 +57,10 @@ def masses() -> dict:
     for i in assembly.original_items():
         if i.group in out:
             out[i.group] += original_kg(i)
-    z = out["XYZ"] + CABLE_KG
-    x = z + out["XY"] + 0.5  # cable chain
-    return {"Z": z, "X": x, "Y": x + out["Y"]}
+    cables = routing.carried_kg()
+    z = out["XYZ"] + TORCH_CABLE_KG + cables["XYZ"]
+    x = z + out["XY"] + cables["XY"]
+    return {"Z": z, "X": x, "Y": x + out["Y"] + cables["Y"]}
 
 
 # ---------------------------------------------------------------- screws
@@ -179,7 +181,7 @@ def beam(a, b, section, wide):
 
 @lru_cache(maxsize=1)
 def head_kg() -> float:
-    return sum(i.kg for i in assembly.new_items() if i.group == "XYZ" and " Z" not in i.ref) + CABLE_KG
+    return sum(i.kg for i in assembly.new_items() if i.group == "XYZ" and " Z" not in i.ref) + TORCH_CABLE_KG + routing.carried_kg()["XYZ"]
 
 
 def frame(pose, tip_force=(0, 0, 0), gravity=True):
@@ -271,6 +273,20 @@ def clamp_bar() -> dict:
     return {"torque_Nm": 10, "bolt_N": bolt, "bar_stress_MPa": stress, "hold_per_plate_N": 2 * bolt}
 
 
+def cabinet() -> dict:
+    """Cabinet on its two bars: screws at the middle rail carry the weight, the top ones the pull."""
+    c = mounts.CABINET
+    weight = 1.5 * c["kg"] * G  # reserve for a door that swings and a hand that leans on it
+    lever = mounts.BAR[1] + c["deep"] / 2
+    height = mounts.BAR[3] - mounts.BAR[2] - 25
+    pull = weight * lever / height / 2
+    grip = 4 * 0.15 * M5_PRELOAD  # four screws near the middle rail, friction only
+    w, t = mounts.BAR[:2]
+    stress = weight * lever / 2 / ((w - 6.8) * t**2 / 6)  # one bar, all bending in one place
+    return {"design_load_N": weight, "pull_on_each_top_screw_N": pull, "screw_grip_N": grip, "grip_margin": grip / weight,
+            "bar_stress_MPa": stress}
+
+
 def summary() -> dict:
     return {
         "moving_kg": masses(),
@@ -280,6 +296,8 @@ def summary() -> dict:
         "coupling_trip_N": trip_forces(),
         "frame": frame_summary(),
         "clamp": clamp_bar(),
+        "cabinet": cabinet(),
+        "torch_cable_mm": routing.torch_cable(),
         "fixture_kg": sum(i.kg for i in fixture.items()),
         "lowest_head_point_mm": min(bounds(i.shape)[2] for i in head.items()),
     }

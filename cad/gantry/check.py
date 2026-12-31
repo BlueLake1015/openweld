@@ -9,7 +9,7 @@ import numpy as np
 
 from openweld.machine import load_machine
 
-from . import assembly, drives, fixture
+from . import assembly, chains, drives, fixture, near
 from .part import bounds, box, boxes_touch
 
 GAP = 3.0  # mm that must stay free between parts that move past each other
@@ -200,36 +200,36 @@ def fixture_check():
     return welding, gaps(items, ids, span)
 
 
-def _chain(job):
-    """Cable chains change shape as they move, so check them pose by pose."""
-    axis, at = job
-    shape = drives.x_chain(at) if axis == "X" else drives.y_chain(at)
-    around, axes, hits = bounds(shape), load_machine().axes, []
-    ends = {k: (axes[k].min, axes[k].max) for k in "XYZ"}
-    for it in _ITEMS:
-        own = bounds(it.shape)
-        for x in (at,) if axis == "X" else ends["X"]:
-            for y in ends["Y"] if axis == "X" else (at,):
-                for z in ends["Z"]:
-                    move = assembly.offset(it.group, (x, y, z))
-                    if axis == "X":  # drawn with the bridge at Y = 0
-                        move = move - assembly.offset("Y", (x, y, z))
-                    here = moved(own, move)
-                    if not boxes_touch(around, here):
-                        continue
-                    body = box(*here) if boxy(it) else it.shape.translate(move)
-                    v = body.intersect(shape).Volume()
-                    if v > 1.0:
-                        hits.append((f"{axis} chain", it.ref, round(v, 1), (x, y, z)))
-    return hits
+CARRIERS = ("D01", "D05", "D06", "D07", "D08", "V-Slot 20x40x750")  # what the chains rest on or hang from
 
 
 def chain_check():
+    """Cable chains change shape as they move, so check them position by position.
+
+    3 mm of free space to everything, except the brackets that carry them.
+    """
     skip = fixture_refs()
     items = [i for i in assembly.new_items() if i.ref not in skip] + assembly.original_items()
-    axes = load_machine().axes
-    jobs = [(k, float(v)) for k in "XY" for v in np.linspace(axes[k].min, axes[k].max, 9)]
-    return sorted({h for r in _run(_chain, jobs, items) for h in r})
+    axes, found = load_machine().axes, {}
+    boxes = np.array([bounds(i.shape) for i in items])
+    grid = {k: np.linspace(axes[k].min, axes[k].max, n) for k, n in (("X", 9), ("Y", 9), ("Z", 5))}
+    for name, group in itertools.product(chains.LINKS, ("fixed", "Y", "XY", "XYZ")):
+        own = np.array([i.group == group for i in items])
+        base = {"Y": "", "X": "Y", "Z": "XY"}[name[0]]  # group that carries the chain
+        vary = [k for k in "XYZ" if k == name[0] or (k in base) != (k in group)]
+        for pose in itertools.product(*(grid[k] if k in vary else (axes[k].min,) for k in "XYZ")):
+            moves = np.tile(assembly.offset(group, pose).toTuple(), (len(items), 1))
+            here = boxes + np.tile(moves, 2)
+            around = np.array(chains.envelope(name, pose))
+            near_by = own & ((here[:, :3] < around[3:] + GAP) & (here[:, 3:] > around[:3] - GAP)).all(axis=1)
+            for k in np.flatnonzero(near_by):
+                carrier = any(c in items[k].ref for c in CARRIERS)
+                pts = near.shell(items[k], moves[k], around, GAP)
+                if len(pts):
+                    d = float(chains.distance(name, pose, pts, shrink=0.5 if carrier else 0.0).min())
+                    if d < (1e-6 if carrier else GAP) and d < found.get((name, items[k].ref), (99,))[0]:
+                        found[name, items[k].ref] = (round(d, 1), tuple(round(float(v)) for v in pose))
+    return [(f"{c} chain", ref, f"{d} mm", at) for (c, ref), (d, at) in found.items()]
 
 
 def transit_height():

@@ -49,8 +49,8 @@ def ini(machine: Machine, display: str, hardware: bool = False) -> str:
             text += f"\nOFFSET_AV_RATIO = {m.offset_ratio(k):.4f}"
         out.append(text)
     for j, k in enumerate(JOINTS):
-        a, up = m.axes[k], k == "Z"  # Z homes upwards, away from the work
-        sign, home = (1, a.max) if up else (-1, a.min)
+        a = m.axes[k]
+        sign, home = (1, a.max) if m.home[k] == "max" else (-1, a.min)
         text = (
             f"[JOINT_{j}]\nTYPE = LINEAR\nMIN_LIMIT = {a.min - 0.01}\nMAX_LIMIT = {a.max + 0.01}\nMAX_VELOCITY = {a.speed}\n"
             f"MAX_ACCELERATION = {a.accel}\nFERROR = {0.2 + 0.02 * a.speed}\nMIN_FERROR = 0.2\nHOME = {home - sign}\nHOME_OFFSET = {home + sign * SWITCH_GAP}\n"
@@ -59,7 +59,7 @@ def ini(machine: Machine, display: str, hardware: bool = False) -> str:
         )
         if hardware:
             text += (
-                f"\nSTEP_SCALE = {m.drives['steps_per_rev'] / m.screw_lead_mm}\nENCODER_SCALE = {m.drives['encoder_counts_per_mm']}\n"
+                f"\nSTEP_SCALE = {m.drives['steps_per_rev'] / m.screw_lead_mm}\nENCODER_SCALE = {m.drives['encoder_counts_per_rev'] / m.screw_lead_mm}\n"
                 f"STEPGEN_MAX_VEL = {a.speed * 1.25}\nSTEPGEN_MAX_ACC = {a.accel * 1.5}\n"
                 "DIRSETUP = 5000\nDIRHOLD = 5000\nSTEPLEN = 5000\nSTEPSPACE = 5000\nP = 20\nFF1 = 1"
             )

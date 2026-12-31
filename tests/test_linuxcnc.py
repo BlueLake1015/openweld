@@ -48,6 +48,10 @@ def test_simulation_and_hardware_share_everything_but_the_driver():
         else:
             assert set(rows) <= set(real[name])
     joint = dict(real["JOINT_1"])
+    assert float(joint["ENCODER_SCALE"]) == 500  # 4000 counts per turn, 8 mm per turn
+    # Home switches: X at the low end, Y and Z at the high end.
+    towards = [float(dict(real[f"JOINT_{j}"])["HOME_SEARCH_VEL"]) > 0 for j in range(4)]
+    assert towards == [False, True, True, True] and float(joint["HOME"]) == M.axes["Y"].max - 1
     assert float(joint["STEP_SCALE"]) == 400 and float(joint["MAX_LIMIT"]) == pytest.approx(M.axes["Y"].max, abs=0.02)
     assert "OFFSET_AV_RATIO" not in dict(sim["AXIS_X"]) and float(dict(sim["AXIS_Z"])["OFFSET_AV_RATIO"]) == 0.3333
 
@@ -131,13 +135,16 @@ def test_card_configuration_loads_with_a_stand_in(tmp_path):
 
 
 # --------------------------------------------------------------- real jobs
+X0, Y0, _ = yaml.safe_load(JOB.read_text())["work_origin_mm"]
+
+
 @pytest.fixture
 def quick(tmp_path):
     """A 40 mm seam on a machine with fast air moves, to keep the real-time runs short."""
     machine = yaml.safe_load(DEFAULT.read_text())
     for k, v in (("X", 80), ("Y", 80), ("Z", 40)):
         machine["axes"][k].update(speed=v, accel=300)
-    machine["park"] = [70, 285, 125]
+    machine["park"] = [X0 - 65, Y0 - 5, 125]
     job = yaml.safe_load(JOB.read_text())
     job["seams"][0]["end_mm"] = [40, 0, 0]
     job["machine"] = "m.yaml"
@@ -146,7 +153,7 @@ def quick(tmp_path):
     (tmp_path / "job.yaml").write_text(yaml.safe_dump(job))
 
     def weld(mode="SIM_ARC", **spec):
-        spec = {"passes": 1, "plate": {"y": 290.8, "wave_mm": 0.3}, **spec}
+        spec = {"passes": 1, "plate": {"y": Y0 + 0.8, "wave_mm": 0.3}, **spec}
         r = run({"job": tmp_path / "job.yaml", "mode": mode, **spec}, 100)
         assert not r["trigger"] and not r["both_relays"] and not r["moving"]
         return r
@@ -156,7 +163,7 @@ def quick(tmp_path):
 
 @needs_linuxcnc
 def test_two_pass_weld(quick):
-    r = quick(passes=2, interpass_wait_s=0.5, options={"touch_check": True}, plate={"y": 290.8, "shift": [0.5, -0.3]})
+    r = quick(passes=2, interpass_wait_s=0.5, options={"touch_check": True}, plate={"y": Y0 + 0.8, "shift": [0.5, -0.3]})
     result = r["result"]
     assert result["success"], result["detail"]
     root, cap = result["seams"][0]["passes"]
@@ -187,12 +194,12 @@ def test_faults(quick, kind, code, detail):
     lifted = any(e["event"] == "torch lifted" for e in result["events"])
     assert lifted == (code in ("ARC_LOST", "NO_ARC"))
     if r["arc_log_end"]:
-        assert r["arc_log_end"][1] < 143 + 25
+        assert r["arc_log_end"][1] < X0 + 25
 
 
 @needs_linuxcnc
 def test_lost_seam(quick):
-    r = quick(plate={"y": 290.8, "tacks": []}, faults=[["scanner_dead", -60]])
+    r = quick(plate={"y": Y0 + 0.8, "tacks": []}, faults=[["scanner_dead", -60]])
     assert r["result"]["fault"] == "TRACKING"
 
 
@@ -202,4 +209,4 @@ def test_frozen_program(quick):
     r = quick(hang_at_mm=8)
     hang = r["hang"]
     assert hang["fault"] == 67 and not hang["trigger"] and hang["arc_for_s"] < 0.36
-    assert hang["x"] < 143 + 8 + 2 and not r["result"]["success"]
+    assert hang["x"] < X0 + 8 + 2 and not r["result"]["success"]

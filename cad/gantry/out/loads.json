@@ -1,0 +1,109 @@
+{
+  "moving_kg": {
+    "Z": 9.786,
+    "X": 11.56,
+    "Y": 16.73
+  },
+  "drives": [
+    {
+      "axis": "X",
+      "lead_mm": 4,
+      "force_N": 17.31,
+      "torque_Nm": 0.0361,
+      "margin": 19.94,
+      "rpm": 375.0
+    },
+    {
+      "axis": "Y",
+      "lead_mm": 4,
+      "force_N": 16.67,
+      "torque_Nm": 0.03533,
+      "margin": 20.38,
+      "rpm": 375.0
+    },
+    {
+      "axis": "Z",
+      "lead_mm": 4,
+      "force_N": 112.5,
+      "torque_Nm": 0.1479,
+      "margin": 4.868,
+      "rpm": 225.0,
+      "back_drive_Nm": 0.008692,
+      "brake_margin_no_friction": 45.82
+    },
+    {
+      "axis": "X",
+      "lead_mm": 8,
+      "force_N": 17.31,
+      "torque_Nm": 0.04088,
+      "margin": 17.61,
+      "rpm": 187.5
+    },
+    {
+      "axis": "Y",
+      "lead_mm": 8,
+      "force_N": 16.67,
+      "torque_Nm": 0.03964,
+      "margin": 18.16,
+      "rpm": 187.5
+    },
+    {
+      "axis": "Z",
+      "lead_mm": 8,
+      "force_N": 112.5,
+      "torque_Nm": 0.2222,
+      "margin": 3.24,
+      "rpm": 112.5,
+      "back_drive_Nm": 0.06631,
+      "brake_margin_no_friction": 22.91
+    }
+  ],
+  "screws": {
+    "length_m": 0.9,
+    "whirl_rpm": 921.6,
+    "buckling_N": 181.2
+  },
+  "coupling_spring": {
+    "rate_N_mm": 18.05,
+    "force_N": 144.4,
+    "stress_MPa": 713.0
+  },
+  "coupling_trip_N": {
+    "+X": 32.94,
+    "-X": 32.94,
+    "+Y": 37.2,
+    "-Y": 59.23,
+    "+Z": 132.0,
+    "-Z": 166.8,
+    "at_rest_min_contact_N": 79.42
+  },
+  "frame": {
+    "first_mode_Hz": [
+      9.9,
+      16.1
+    ],
+    "sag_change_over_travel_mm": [
+      0.033,
+      0.892,
+      0.345
+    ],
+    "sag_change_along_seam_mm": [
+      0.0017,
+      0.0206,
+      0.0087
+    ],
+    "tip_mm_per_N": {
+      "X": 0.0084,
+      "Y": 0.0486,
+      "Z": 0.0193
+    }
+  },
+  "clamp": {
+    "torque_Nm": 10,
+    "bolt_N": 6250.0,
+    "bar_stress_MPa": 121.3,
+    "hold_per_plate_N": 12500.0
+  },
+  "fixture_kg": 18.87,
+  "lowest_head_point_mm": 15.0
+}

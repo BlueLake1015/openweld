@@ -6,17 +6,18 @@ name: Arc One
 confirmed: {}          # e.g. {axes: "2027-02-01 AB", screws: ..., scanner: ..., torch: ..., stops: ...}
 
 axes:                  # travel of the torch tip
-  X: {min: 0, max: 380, speed: 25, accel: 200}
-  Y: {min: 0, max: 511, speed: 25, accel: 200}      # rail coverage of the T30 head, not a switch position
-  Z: {min: 0, max: 245, speed: 15, accel: 150}
+  X: {min: 10, max: 410, speed: 25, accel: 200}
+  Y: {min: 0, max: 525, speed: 25, accel: 200}
+  Z: {min: 85, max: 235, speed: 15, accel: 150}
+home: {X: min, Y: max, Z: max}   # end of travel with the home switch
 screw_lead_mm: null    # documents say 8, CAD parts say 4. Measure all four screws.
 park: [40, 290, 200]
 
 drives:                # used only for the real gantry
   steps_per_rev: 3200
-  encoder_counts_per_mm: 1000
+  encoder_counts_per_rev: 4000   # on the motor, so play in the screw nut stays unseen
   board_ip: 192.168.1.121
-safe_lift_mm: 20       # lift after a weld or a process fault
+safe_lift_mm: 25       # lift after a weld or a process fault. Must clear the fixture clamps
 
 offset_speed: 5        # share of the Y and Z speed reserved for corrections
 

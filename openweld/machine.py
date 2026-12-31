@@ -61,6 +61,7 @@ class Machine:
     screw_lead_mm: float | None
     confirmed: dict
     drives: dict
+    home: dict
 
     def offset_ratio(self, axis: str) -> float:
         """Share of an axis kept free for corrections (LinuxCNC OFFSET_AV_RATIO)."""
@@ -106,6 +107,7 @@ def load_machine(path: str | Path = DEFAULT) -> Machine:
         tracking=_section(Tracking, d["tracking"], "tracking"),
         screw_lead_mm=d.get("screw_lead_mm"),
         confirmed=d.get("confirmed") or {},
+        home=dict(d["home"]),
     )
     s, t = m.scanner, m.tracking
     problems = []
@@ -113,6 +115,8 @@ def load_machine(path: str | Path = DEFAULT) -> Machine:
         problems.append("axis limits")
     if any(not 0 < m.offset_ratio(k) <= 0.9 for k in "YZ"):
         problems.append("offset_speed must be above 0 and at most 90 % of the Y and Z speed")
+    if set(m.home) != set("XYZ") or not set(m.home.values()) <= {"min", "max"}:
+        problems.append("home: expected min or max for X, Y and Z")
     if not m.inside(*m.park):
         problems.append("park position outside travel")
     if min(s.lead_mm, s.rate_hz, s.max_latency_s, s.half_width_mm, s.half_range_mm) <= 0:

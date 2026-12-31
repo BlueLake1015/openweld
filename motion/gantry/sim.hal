@@ -15,8 +15,8 @@ net pos-fb-2 ow-axis.2.fb => sim-home-switch.2.cur-pos
 net pos-fb-3 ow-axis.3.fb => sim-home-switch.3.cur-pos
 # The machine starts close to its switches. The two Y switches are 0.15 mm apart.
 setp sim-home-switch.0.home-pos -1
-setp sim-home-switch.1.home-pos -1
-setp sim-home-switch.2.home-pos -1.15
+setp sim-home-switch.1.home-pos 1
+setp sim-home-switch.2.home-pos 1.15
 setp sim-home-switch.3.home-pos 1
 net home-0 sim-home-switch.0.home-sw
 net home-1 sim-home-switch.1.home-sw

@@ -1,0 +1,1258 @@
+id,motion,product,occurrence
+0,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,1
+1,fixed,V-Slot 20x40x1000 Linear Rail,1
+2,fixed,V-Slot 20x40x1000 Linear Rail,2
+3,fixed,V-Slot 40x40x825 Linear Rail,1
+4,fixed,V-Slot 40x40x825 Linear Rail,2
+5,fixed,V-Slot 20x40x1000 Linear Rail,3
+6,fixed,V-Slot 20x40x1000 Linear Rail,4
+7,fixed,V-Slot 40x40x825 Linear Rail,3
+8,fixed,V-Slot 40x40x825 Linear Rail,4
+9,fixed,Cast Corner Bracket,1
+10,fixed,Cast Corner Bracket,2
+11,fixed,Cast Corner Bracket,3
+12,fixed,Cast Corner Bracket,4
+13,fixed,Cast Corner Bracket,5
+14,fixed,Cast Corner Bracket,6
+15,fixed,Cast Corner Bracket,7
+16,fixed,Cast Corner Bracket,8
+17,fixed,Cast Corner Bracket,9
+18,fixed,Cast Corner Bracket,10
+19,fixed,Cast Corner Bracket,11
+20,fixed,Cast Corner Bracket,12
+21,fixed,Cast Corner Bracket,13
+22,fixed,Cast Corner Bracket,14
+23,fixed,Cast Corner Bracket,15
+24,fixed,Cast Corner Bracket,16
+25,fixed,Cast Corner Bracket,17
+26,fixed,Cast Corner Bracket,18
+27,fixed,Cast Corner Bracket,19
+28,fixed,Cast Corner Bracket,20
+29,fixed,Cast Corner Bracket,21
+30,fixed,Cast Corner Bracket,22
+31,fixed,Cast Corner Bracket,23
+32,fixed,Cast Corner Bracket,24
+33,fixed,Cast Corner Bracket,25
+34,fixed,Cast Corner Bracket,26
+35,fixed,Cast Corner Bracket,27
+36,fixed,Cast Corner Bracket,28
+37,fixed,Cast Corner Bracket,29
+38,fixed,Cast Corner Bracket,30
+39,fixed,Cast Corner Bracket,31
+40,fixed,Cast Corner Bracket,32
+41,fixed,Linear Rail - MGN12R 800mm_800mm,1
+42,fixed,Mount Plate - Nema 23 - 6.35mm Modified,1
+43,fixed,Mount Plate - Nema 23 - 6.35mm Modified,2
+44,fixed,Stepper Motor - Nema 23,1
+45,fixed,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,1
+46,fixed,Leadscrew - T8x4 - 960mm,1
+47,fixed,Thrust Bearing - 8 x 16 x 5 mm,1
+48,fixed,Radial Ball Bearing 8 x 16 x 5 mm,1
+49,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,1
+50,fixed,Mount Plate - Nema 23 - 6.35mm Modified,3
+51,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,2
+52,fixed,Thrust Bearing - 8 x 16 x 5 mm,2
+53,fixed,Leadscrew - T8x4 - 960mm,2
+54,fixed,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,2
+55,fixed,Stepper Motor - Nema 23,2
+56,fixed,Mount Plate - Nema 23 - 6.35mm Modified,4
+57,fixed,Screw - M5 - Low Profile_M5 x 35,1
+58,fixed,Washer 15 x 5 x 2,1
+59,fixed,Screw - M5 - Low Profile_M5 x 35,2
+60,fixed,Washer 15 x 5 x 2,2
+61,fixed,Screw - M5 - Low Profile_M5 x 35,3
+62,fixed,Washer 15 x 5 x 2,3
+63,fixed,Screw - M5 - Low Profile_M5 x 35,4
+64,fixed,Washer 15 x 5 x 2,4
+65,fixed,Washer 15 x 5 x 2,5
+66,fixed,Screw - M5 - Low Profile_M5 x 35,5
+67,fixed,Washer 15 x 5 x 2,6
+68,fixed,Screw - M5 - Low Profile_M5 x 35,6
+69,fixed,Washer 15 x 5 x 2,7
+70,fixed,Screw - M5 - Low Profile_M5 x 35,7
+71,fixed,Washer 15 x 5 x 2,8
+72,fixed,Screw - M5 - Low Profile_M5 x 35,8
+73,fixed,Washer 15 x 5 x 2,9
+74,fixed,Screw - M5 - Low Profile_M5 x 35,9
+75,fixed,Screw - M5 - Low Profile_M5 x 35,10
+76,fixed,Washer 15 x 5 x 2,10
+77,fixed,Washer 15 x 5 x 2,11
+78,fixed,Screw - M5 - Low Profile_M5 x 35,11
+79,fixed,Washer 15 x 5 x 2,12
+80,fixed,Screw - M5 - Low Profile_M5 x 35,12
+81,fixed,Washer 15 x 5 x 2,13
+82,fixed,Screw - M5 - Low Profile_M5 x 35,13
+83,fixed,Washer 15 x 5 x 2,14
+84,fixed,Screw - M5 - Low Profile_M5 x 35,14
+85,fixed,Washer 15 x 5 x 2,15
+86,fixed,Screw - M5 - Low Profile_M5 x 35,15
+87,fixed,Washer 15 x 5 x 2,16
+88,fixed,Screw - M5 - Low Profile_M5 x 35,16
+89,fixed,Washer 15 x 5 x 2,17
+90,fixed,Screw - M5 - Low Profile_M5 x 35,17
+91,fixed,Washer 15 x 5 x 2,18
+92,fixed,Screw - M5 - Low Profile_M5 x 35,18
+93,fixed,Washer 15 x 5 x 2,19
+94,fixed,Screw - M5 - Low Profile_M5 x 35,19
+95,fixed,Washer 15 x 5 x 2,20
+96,fixed,Screw - M5 - Low Profile_M5 x 35,20
+97,fixed,Washer 15 x 5 x 2,21
+98,fixed,Screw - M5 - Low Profile_M5 x 35,21
+99,fixed,Washer 15 x 5 x 2,22
+100,fixed,Screw - M5 - Low Profile_M5 x 35,22
+101,fixed,Washer 15 x 5 x 2,23
+102,fixed,Screw - M5 - Low Profile_M5 x 35,23
+103,fixed,Washer 15 x 5 x 2,24
+104,fixed,Screw - M5 - Low Profile_M5 x 35,24
+105,fixed,Washer 15 x 5 x 2,25
+106,fixed,Screw - M5 - Low Profile_M5 x 35,25
+107,fixed,Washer 15 x 5 x 2,26
+108,fixed,Screw - M5 - Low Profile_M5 x 35,26
+109,fixed,Washer 15 x 5 x 2,27
+110,fixed,Screw - M5 - Low Profile_M5 x 35,27
+111,fixed,Washer 15 x 5 x 2,28
+112,fixed,Screw - M5 - Low Profile_M5 x 35,28
+113,fixed,Washer 15 x 5 x 2,29
+114,fixed,Screw - M5 - Low Profile_M5 x 35,29
+115,fixed,Washer 15 x 5 x 2,30
+116,fixed,Screw - M5 - Low Profile_M5 x 35,30
+117,fixed,Washer 15 x 5 x 2,31
+118,fixed,Screw - M5 - Low Profile_M5 x 35,31
+119,fixed,Washer 15 x 5 x 2,32
+120,fixed,Screw - M5 - Low Profile_M5 x 35,32
+121,fixed,Screw - M5 - Low Profile_M5 x 8,1
+122,fixed,Tee Nut - M5,1
+123,fixed,Tee Nut - M5,2
+124,fixed,Screw - M5 - Low Profile_M5 x 8,2
+125,fixed,Tee Nut - M5,3
+126,fixed,Screw - M5 - Low Profile_M5 x 8,3
+127,fixed,Screw - M5 - Low Profile_M5 x 8,4
+128,fixed,Tee Nut - M5,4
+129,fixed,Screw - M5 - Low Profile_M5 x 8,5
+130,fixed,Screw - M5 - Low Profile_M5 x 8,6
+131,fixed,Screw - M5 - Low Profile_M5 x 8,7
+132,fixed,Screw - M5 - Low Profile_M5 x 8,8
+133,fixed,Tee Nut - M5,5
+134,fixed,Tee Nut - M5,6
+135,fixed,Tee Nut - M5,7
+136,fixed,Tee Nut - M5,8
+137,fixed,Screw - M5 - Low Profile_M5 x 8,9
+138,fixed,Screw - M5 - Low Profile_M5 x 8,10
+139,fixed,Screw - M5 - Low Profile_M5 x 8,11
+140,fixed,Screw - M5 - Low Profile_M5 x 8,12
+141,fixed,Tee Nut - M5,9
+142,fixed,Tee Nut - M5,10
+143,fixed,Tee Nut - M5,11
+144,fixed,Tee Nut - M5,12
+145,fixed,Screw - M5 - Low Profile_M5 x 8,13
+146,fixed,Tee Nut - M5,13
+147,fixed,Screw - M5 - Low Profile_M5 x 8,14
+148,fixed,Tee Nut - M5,14
+149,fixed,Tee Nut - M5,15
+150,fixed,Screw - M5 - Low Profile_M5 x 8,15
+151,fixed,Screw - M5 - Low Profile_M5 x 8,16
+152,fixed,Tee Nut - M5,16
+153,fixed,Screw - M5 - Low Profile_M5 x 8,17
+154,fixed,Screw - M5 - Low Profile_M5 x 8,18
+155,fixed,Screw - M5 - Low Profile_M5 x 8,19
+156,fixed,Screw - M5 - Low Profile_M5 x 8,20
+157,fixed,Tee Nut - M5,17
+158,fixed,Tee Nut - M5,18
+159,fixed,Tee Nut - M5,19
+160,fixed,Tee Nut - M5,20
+161,fixed,Tee Nut - M5,21
+162,fixed,Screw - M5 - Low Profile_M5 x 8,21
+163,fixed,Screw - M5 - Low Profile_M5 x 8,22
+164,fixed,Screw - M5 - Low Profile_M5 x 8,23
+165,fixed,Screw - M5 - Low Profile_M5 x 8,24
+166,fixed,Tee Nut - M5,22
+167,fixed,Tee Nut - M5,23
+168,fixed,Screw - M5 - Low Profile_M5 x 8,25
+169,fixed,Screw - M5 - Low Profile_M5 x 8,26
+170,fixed,Tee Nut - M5,24
+171,fixed,Screw - M5 - Low Profile_M5 x 8,27
+172,fixed,Screw - M5 - Low Profile_M5 x 8,28
+173,fixed,Tee Nut - M5,25
+174,fixed,Tee Nut - M5,26
+175,fixed,Tee Nut - M5,27
+176,fixed,Tee Nut - M5,28
+177,fixed,Screw - M5 - Low Profile_M5 x 8,29
+178,fixed,Screw - M5 - Low Profile_M5 x 8,30
+179,fixed,Screw - M5 - Low Profile_M5 x 8,31
+180,fixed,Screw - M5 - Low Profile_M5 x 8,32
+181,fixed,Tee Nut - M5,29
+182,fixed,Tee Nut - M5,30
+183,fixed,Tee Nut - M5,31
+184,fixed,Tee Nut - M5,32
+185,fixed,Screw - M5 - Low Profile_M5 x 8,33
+186,fixed,Screw - M5 - Low Profile_M5 x 8,34
+187,fixed,Tee Nut - M5,33
+188,fixed,Tee Nut - M5,34
+189,fixed,Screw - M5 - Low Profile_M5 x 8,35
+190,fixed,Screw - M5 - Low Profile_M5 x 8,36
+191,fixed,Tee Nut - M5,35
+192,fixed,Tee Nut - M5,36
+193,fixed,Tee Nut - M5,37
+194,fixed,Screw - M5 - Low Profile_M5 x 8,37
+195,fixed,Tee Nut - M5,38
+196,fixed,Screw - M5 - Low Profile_M5 x 8,38
+197,fixed,Screw - M5 - Low Profile_M5 x 8,39
+198,fixed,Screw - M5 - Low Profile_M5 x 8,40
+199,fixed,Tee Nut - M5,39
+200,fixed,Tee Nut - M5,40
+201,fixed,Tee Nut - M5,41
+202,fixed,Tee Nut - M5,42
+203,fixed,Screw - M5 - Low Profile_M5 x 8,41
+204,fixed,Screw - M5 - Low Profile_M5 x 8,42
+205,fixed,Tee Nut - M5,43
+206,fixed,Tee Nut - M5,44
+207,fixed,Screw - M5 - Low Profile_M5 x 8,43
+208,fixed,Screw - M5 - Low Profile_M5 x 8,44
+209,fixed,Tee Nut - M5,45
+210,fixed,Screw - M5 - Low Profile_M5 x 8,45
+211,fixed,Screw - M5 - Low Profile_M5 x 8,46
+212,fixed,Tee Nut - M5,46
+213,fixed,Screw - M5 - Low Profile_M5 x 8,47
+214,fixed,Tee Nut - M5,47
+215,fixed,Tee Nut - M5,48
+216,fixed,Screw - M5 - Low Profile_M5 x 8,48
+217,fixed,Tee Nut - M5,49
+218,fixed,Screw - M5 - Low Profile_M5 x 8,49
+219,fixed,Screw - M5 - Low Profile_M5 x 8,50
+220,fixed,Screw - M5 - Low Profile_M5 x 8,51
+221,fixed,Screw - M5 - Low Profile_M5 x 8,52
+222,fixed,Tee Nut - M5,50
+223,fixed,Tee Nut - M5,51
+224,fixed,Tee Nut - M5,52
+225,fixed,Tee Nut - M5,53
+226,fixed,Screw - M5 - Low Profile_M5 x 8,53
+227,fixed,Screw - M5 - Low Profile_M5 x 8,54
+228,fixed,Tee Nut - M5,54
+229,fixed,Screw - M5 - Low Profile_M5 x 8,55
+230,fixed,Screw - M5 - Low Profile_M5 x 8,56
+231,fixed,Tee Nut - M5,55
+232,fixed,Tee Nut - M5,56
+233,fixed,Screw - M5 - Low Profile_M5 x 8,57
+234,fixed,Tee Nut - M5,57
+235,fixed,Tee Nut - M5,58
+236,fixed,Screw - M5 - Low Profile_M5 x 8,58
+237,fixed,Screw - M5 - Low Profile_M5 x 8,59
+238,fixed,Screw - M5 - Low Profile_M5 x 8,60
+239,fixed,Tee Nut - M5,59
+240,fixed,Tee Nut - M5,60
+241,fixed,Tee Nut - M5,61
+242,fixed,Screw - M5 - Low Profile_M5 x 8,61
+243,fixed,Screw - M5 - Low Profile_M5 x 8,62
+244,fixed,Tee Nut - M5,62
+245,fixed,Screw - M5 - Low Profile_M5 x 8,63
+246,fixed,Screw - M5 - Low Profile_M5 x 8,64
+247,fixed,Tee Nut - M5,63
+248,fixed,Tee Nut - M5,64
+249,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,2
+250,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,3
+251,fixed,V-Slot 40x40x825 Linear Rail - Assembly Holes,4
+252,fixed,Screw - M5 - Low Profile_M5 x 55,1
+253,fixed,Washer 15 x 5 x 2,33
+254,fixed,Screw - M5 - Low Profile_M5 x 55,2
+255,fixed,Screw - M5 - Low Profile_M5 x 55,3
+256,fixed,Screw - M5 - Low Profile_M5 x 55,4
+257,fixed,Washer 15 x 5 x 2,34
+258,fixed,Washer 15 x 5 x 2,35
+259,fixed,Washer 15 x 5 x 2,36
+260,fixed,Screw - M5 - Low Profile_M5 x 55,5
+261,fixed,Washer 15 x 5 x 2,37
+262,fixed,Screw - M5 - Low Profile_M5 x 55,6
+263,fixed,Washer 15 x 5 x 2,38
+264,fixed,Screw - M5 - Low Profile_M5 x 60,1
+265,fixed,Washer 15 x 5 x 2,39
+266,fixed,Washer 15 x 5 x 2,40
+267,fixed,Screw - M5 - Low Profile_M5 x 60,2
+268,fixed,Screw - M5 - Low Profile_M5 x 14,1
+269,fixed,Washer 15 x 5 x 2,41
+270,fixed,Screw - M5 - Low Profile_M5 x 14,2
+271,fixed,Washer 15 x 5 x 2,42
+272,fixed,Tee Nut - M5,65
+273,fixed,Tee Nut - M5,66
+274,fixed,Washer 15 x 5 x 2,43
+275,fixed,Screw - M5 - Low Profile_M5 x 60,3
+276,fixed,Screw - M5 - Low Profile_M5 x 60,4
+277,fixed,Washer 15 x 5 x 2,44
+278,fixed,Washer 15 x 5 x 2,45
+279,fixed,Screw - M5 - Low Profile_M5 x 14,3
+280,fixed,Screw - M5 - Low Profile_M5 x 14,4
+281,fixed,Washer 15 x 5 x 2,46
+282,fixed,Tee Nut - M5,67
+283,fixed,Tee Nut - M5,68
+284,fixed,Screw - M5 - Low Profile_M5 x 55,7
+285,fixed,Washer 15 x 5 x 2,47
+286,fixed,Washer 15 x 5 x 2,48
+287,fixed,Screw - M5 - Low Profile_M5 x 55,8
+288,fixed,Washer 15 x 5 x 2,49
+289,fixed,Screw - M5 - Low Profile_M5 x 55,9
+290,fixed,Washer 15 x 5 x 2,50
+291,fixed,Screw - M5 - Low Profile_M5 x 55,10
+292,fixed,Washer 15 x 5 x 2,51
+293,fixed,Screw - M5 - Low Profile_M5 x 55,11
+294,fixed,Washer 15 x 5 x 2,52
+295,fixed,Screw - M5 - Low Profile_M5 x 55,12
+296,fixed,Washer 15 x 5 x 2,53
+297,fixed,Screw - M5 - Low Profile_M5 x 60,5
+298,fixed,Screw - M5 - Low Profile_M5 x 60,6
+299,fixed,Washer 15 x 5 x 2,54
+300,fixed,Washer 15 x 5 x 2,55
+301,fixed,Screw - M5 - Low Profile_M5 x 14,5
+302,fixed,Screw - M5 - Low Profile_M5 x 14,6
+303,fixed,Washer 15 x 5 x 2,56
+304,fixed,Tee Nut - M5,69
+305,fixed,Tee Nut - M5,70
+306,fixed,Screw - M5 - Low Profile_M5 x 55,13
+307,fixed,Washer 15 x 5 x 2,57
+308,fixed,Washer 15 x 5 x 2,58
+309,fixed,Screw - M5 - Low Profile_M5 x 55,14
+310,fixed,Washer 15 x 5 x 2,59
+311,fixed,Screw - M5 - Low Profile_M5 x 55,15
+312,fixed,Washer 15 x 5 x 2,60
+313,fixed,Screw - M5 - Low Profile_M5 x 55,16
+314,fixed,Washer 15 x 5 x 2,61
+315,fixed,Screw - M5 - Low Profile_M5 x 55,17
+316,fixed,Washer 15 x 5 x 2,62
+317,fixed,Screw - M5 - Low Profile_M5 x 55,18
+318,fixed,Washer 15 x 5 x 2,63
+319,fixed,Screw - M5 - Low Profile_M5 x 60,7
+320,fixed,Screw - M5 - Low Profile_M5 x 60,8
+321,fixed,Washer 15 x 5 x 2,64
+322,fixed,Washer 15 x 5 x 2,65
+323,fixed,Screw - M5 - Low Profile_M5 x 14,7
+324,fixed,Screw - M5 - Low Profile_M5 x 14,8
+325,fixed,Washer 15 x 5 x 2,66
+326,fixed,Tee Nut - M5,71
+327,fixed,Tee Nut - M5,72
+328,fixed,Screw - M5 - Low Profile_M5 x 55,19
+329,fixed,Washer 15 x 5 x 2,67
+330,fixed,Washer 15 x 5 x 2,68
+331,fixed,Screw - M5 - Low Profile_M5 x 55,20
+332,fixed,Washer 15 x 5 x 2,69
+333,fixed,Screw - M5 - Low Profile_M5 x 55,21
+334,fixed,Washer 15 x 5 x 2,70
+335,fixed,Screw - M5 - Low Profile_M5 x 55,22
+336,fixed,Washer 15 x 5 x 2,71
+337,fixed,Screw - M5 - Low Profile_M5 x 55,23
+338,fixed,Washer 15 x 5 x 2,72
+339,fixed,Screw - M5 - Low Profile_M5 x 55,24
+340,fixed,Radial Ball Bearing 8 x 16 x 5 mm,2
+341,fixed,Washer 15 x 5 x 2,73
+342,fixed,Nut - M5 - Nylock,1
+343,fixed,Washer 15 x 5 x 2,74
+344,fixed,Nut - M5 - Nylock,2
+345,fixed,Washer 15 x 5 x 2,75
+346,fixed,Nut - M5 - Nylock,3
+347,fixed,Washer 15 x 5 x 2,76
+348,fixed,Nut - M5 - Nylock,4
+349,fixed,Washer 15 x 5 x 2,77
+350,fixed,Nut - M5 - Nylock,5
+351,fixed,Nut - M5 - Nylock,6
+352,fixed,Washer 15 x 5 x 2,78
+353,fixed,Washer 15 x 5 x 2,79
+354,fixed,Nut - M5 - Nylock,7
+355,fixed,Washer 15 x 5 x 2,80
+356,fixed,Nut - M5 - Nylock,8
+357,fixed,Screw - M5 - Low Profile_M5 x 65,1
+358,fixed,Nut - M5 - Nylock,9
+359,fixed,Screw - M5 - Low Profile_M5 x 65,2
+360,fixed,Screw - M5 - Low Profile_M5 x 65,3
+361,fixed,Nut - M5 - Nylock,10
+362,fixed,Nut - M5 - Nylock,11
+363,fixed,Screw - M5 - Low Profile_M5 x 65,4
+364,fixed,Nut - M5 - Nylock,12
+365,fixed,Screw - M5 - Low Profile_M5 x 65,5
+366,fixed,Nut - M5 - Nylock,13
+367,fixed,Screw - M5 - Low Profile_M5 x 65,6
+368,fixed,Nut - M5 - Nylock,14
+369,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,1
+370,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,3
+371,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,4
+372,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,5
+373,fixed,Thrust Bearing - 8 x 16 x 5 mm,3
+374,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,6
+375,fixed,Radial Ball Bearing 8 x 16 x 5 mm,3
+376,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,7
+377,fixed,Thrust Bearing - 8 x 16 x 5 mm,4
+378,fixed,Radial Ball Bearing 8 x 16 x 5 mm,4
+379,fixed,Shaft Lock Collar 8mm - 14 x 7 mm,8
+380,fixed,Tee Nut - M3,1
+381,fixed,Tee Nut - M3,2
+382,fixed,Tee Nut - M3,3
+383,fixed,Tee Nut - M3,4
+384,fixed,Tee Nut - M3,5
+385,fixed,Tee Nut - M3,6
+386,fixed,Tee Nut - M3,7
+387,fixed,Tee Nut - M3,8
+388,fixed,Tee Nut - M3,9
+389,fixed,Tee Nut - M3,10
+390,fixed,Tee Nut - M3,11
+391,fixed,Tee Nut - M3,12
+392,fixed,Tee Nut - M3,13
+393,fixed,Tee Nut - M3,14
+394,fixed,Tee Nut - M3,15
+395,fixed,Tee Nut - M3,16
+396,fixed,Tee Nut - M3,17
+397,fixed,Tee Nut - M3,18
+398,fixed,Tee Nut - M3,19
+399,fixed,Tee Nut - M3,20
+400,fixed,Tee Nut - M3,21
+401,fixed,Tee Nut - M3,22
+402,fixed,Tee Nut - M3,23
+403,fixed,Tee Nut - M3,24
+404,fixed,Tee Nut - M3,25
+405,fixed,Tee Nut - M3,26
+406,fixed,Tee Nut - M3,27
+407,fixed,Tee Nut - M3,28
+408,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,2
+409,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,3
+410,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,4
+411,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,5
+412,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,6
+413,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,7
+414,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,8
+415,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,9
+416,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,10
+417,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,11
+418,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,12
+419,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,13
+420,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,14
+421,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,15
+422,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,16
+423,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,17
+424,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,18
+425,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,19
+426,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,20
+427,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,21
+428,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,22
+429,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,23
+430,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,24
+431,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,25
+432,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,26
+433,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,27
+434,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,28
+435,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,29
+436,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,30
+437,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,31
+438,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,32
+439,fixed,Tee Nut - M3,29
+440,fixed,Tee Nut - M3,30
+441,fixed,Tee Nut - M3,31
+442,fixed,Tee Nut - M3,32
+443,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,33
+444,fixed,Tee Nut - M3,33
+445,fixed,Tee Nut - M3,34
+446,fixed,Tee Nut - M3,35
+447,fixed,Tee Nut - M3,36
+448,fixed,Tee Nut - M3,37
+449,fixed,Tee Nut - M3,38
+450,fixed,Tee Nut - M3,39
+451,fixed,Tee Nut - M3,40
+452,fixed,Tee Nut - M3,41
+453,fixed,Tee Nut - M3,42
+454,fixed,Tee Nut - M3,43
+455,fixed,Tee Nut - M3,44
+456,fixed,Tee Nut - M3,45
+457,fixed,Tee Nut - M3,46
+458,fixed,Tee Nut - M3,47
+459,fixed,Tee Nut - M3,48
+460,fixed,Tee Nut - M3,49
+461,fixed,Tee Nut - M3,50
+462,fixed,Tee Nut - M3,51
+463,fixed,Tee Nut - M3,52
+464,fixed,Tee Nut - M3,53
+465,fixed,Tee Nut - M3,54
+466,fixed,Tee Nut - M3,55
+467,fixed,Tee Nut - M3,56
+468,fixed,Tee Nut - M3,57
+469,fixed,Tee Nut - M3,58
+470,fixed,Tee Nut - M3,59
+471,fixed,Tee Nut - M3,60
+472,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,34
+473,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,35
+474,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,36
+475,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,37
+476,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,38
+477,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,39
+478,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,40
+479,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,41
+480,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,42
+481,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,43
+482,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,44
+483,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,45
+484,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,46
+485,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,47
+486,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,48
+487,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,49
+488,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,50
+489,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,51
+490,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,52
+491,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,53
+492,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,54
+493,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,55
+494,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,56
+495,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,57
+496,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,58
+497,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,59
+498,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,60
+499,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,61
+500,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,62
+501,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,63
+502,fixed,Screw - M3 x 9 mm - Socket Head Cap_9 mm,64
+503,fixed,Tee Nut - M3,61
+504,fixed,Tee Nut - M3,62
+505,fixed,Tee Nut - M3,63
+506,fixed,Tee Nut - M3,64
+507,fixed,Linear Rail - MGN12R 800mm_800mm,2
+508,fixed,Spacer - M5 - 6 x 40 mm,1
+509,fixed,Spacer - M5 - 6 x 10 mm,1
+510,fixed,Spacer - M5 - 6 x 40 mm,2
+511,fixed,Spacer - M5 - 6 x 10 mm,2
+512,fixed,Spacer - M5 - 6 x 40 mm,3
+513,fixed,Spacer - M5 - 6 x 10 mm,3
+514,fixed,Spacer - M5 - 6 x 40 mm,4
+515,fixed,Spacer - M5 - 6 x 10 mm,4
+516,fixed,Spacer - M5 - 6 x 40 mm,5
+517,fixed,Spacer - M5 - 6 x 10 mm,5
+518,fixed,Spacer - M5 - 6 x 40 mm,6
+519,fixed,Spacer - M5 - 6 x 10 mm,6
+520,Y,V-Slot 20x80x750 Linear Rail,1
+521,Y,Linear Rail - MGN12R - 700mm_700mm,1
+522,Y,Linear Rail - MGN12R - 700mm_700mm,2
+523,Y,Leadscrew - T8x4 - 810mm,1
+524,Y,Radial Ball Bearing 8 x 16 x 5 mm,5
+525,Y,Thrust Bearing - 8 x 16 x 5 mm,5
+526,Y,Shaft Lock Collar 8mm - 14 x 7 mm,9
+527,Y,X - Y Mounting Plate_LH,1
+528,Y,X - Y Mounting Plate_RH,1
+529,Y,Stepper Motor - Nema 23,3
+530,Y,Washer 15 x 5 x 2,81
+531,Y,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,3
+532,Y,Screw - M5 - Low Profile_M5 x 20,1
+533,Y,Linear Rail Guide - MGN12H,1
+534,Y,Linear Rail Guide - MGN12H,1
+535,Y,Linear Rail Guide - MGN12H,1
+536,Y,Linear Rail Guide - MGN12H,1
+537,Y,Linear Rail Guide - MGN12H,1
+538,Y,Linear Rail Guide - MGN12H,1
+539,Y,Linear Rail Guide - MGN12H,1
+540,Y,Linear Rail Guide - MGN12H,1
+541,Y,Linear Rail Guide - MGN12H,1
+542,Y,Linear Rail Guide - MGN12H,1
+543,Y,Linear Rail Guide - MGN12H,2
+544,Y,Linear Rail Guide - MGN12H,2
+545,Y,Linear Rail Guide - MGN12H,2
+546,Y,Linear Rail Guide - MGN12H,2
+547,Y,Linear Rail Guide - MGN12H,2
+548,Y,Linear Rail Guide - MGN12H,2
+549,Y,Linear Rail Guide - MGN12H,2
+550,Y,Linear Rail Guide - MGN12H,2
+551,Y,Linear Rail Guide - MGN12H,2
+552,Y,Linear Rail Guide - MGN12H,2
+553,Y,Linear Rail Guide - MGN12H,3
+554,Y,Linear Rail Guide - MGN12H,3
+555,Y,Linear Rail Guide - MGN12H,3
+556,Y,Linear Rail Guide - MGN12H,3
+557,Y,Linear Rail Guide - MGN12H,3
+558,Y,Linear Rail Guide - MGN12H,3
+559,Y,Linear Rail Guide - MGN12H,3
+560,Y,Linear Rail Guide - MGN12H,3
+561,Y,Linear Rail Guide - MGN12H,3
+562,Y,Linear Rail Guide - MGN12H,3
+563,Y,Linear Rail Guide - MGN12H,4
+564,Y,Linear Rail Guide - MGN12H,4
+565,Y,Linear Rail Guide - MGN12H,4
+566,Y,Linear Rail Guide - MGN12H,4
+567,Y,Linear Rail Guide - MGN12H,4
+568,Y,Linear Rail Guide - MGN12H,4
+569,Y,Linear Rail Guide - MGN12H,4
+570,Y,Linear Rail Guide - MGN12H,4
+571,Y,Linear Rail Guide - MGN12H,4
+572,Y,Linear Rail Guide - MGN12H,4
+573,Y,Leadscrew Nut Block - T8x4 - Anti Backlash,1
+574,Y,Leadscrew Nut Block - T8x4 - Anti Backlash,2
+575,Y,Shaft Lock Collar 8mm - 14 x 7 mm,10
+576,Y,Screw - M5 - Low Profile_M5 x 20,2
+577,Y,Screw - M5 - Low Profile_M5 x 20,3
+578,Y,Screw - M5 - Low Profile_M5 x 20,4
+579,Y,Washer 15 x 5 x 2,82
+580,Y,Washer 15 x 5 x 2,83
+581,Y,Washer 15 x 5 x 2,84
+582,Y,Screw - M5 - Low Profile_M5 x 65,7
+583,Y,Screw - M5 - Low Profile_M5 x 65,8
+584,Y,Screw - M5 - Low Profile_M5 x 65,9
+585,Y,Nut - M5 - Nylock,15
+586,Y,Nut - M5 - Nylock,16
+587,Y,Nut - M5 - Nylock,17
+588,Y,Screw - M5 - Low Profile_M5 x 20,5
+589,Y,Nut - M5 - Nylock,18
+590,Y,Screw - M5 - Low Profile_M5 x 20,6
+591,Y,Nut - M5 - Nylock,19
+592,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,1
+593,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,2
+594,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,3
+595,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,4
+596,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,5
+597,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,6
+598,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,7
+599,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,8
+600,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,9
+601,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,10
+602,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,11
+603,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,12
+604,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,13
+605,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,14
+606,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,15
+607,Y,Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,16
+608,Y,Shaft Lock Collar 8mm - 14 x 7 mm,11
+609,Y,Thrust Bearing - 8 x 16 x 5 mm,6
+610,Y,Radial Ball Bearing 8 x 16 x 5 mm,6
+611,Y,Shaft Lock Collar 8mm - 14 x 7 mm,12
+612,Y,Screw - M5 - Low Profile_M5 x 20,7
+613,Y,Washer 15 x 5 x 2,85
+614,Y,Screw - M5 - Low Profile_M5 x 20,8
+615,Y,Screw - M5 - Low Profile_M5 x 20,9
+616,Y,Screw - M5 - Low Profile_M5 x 20,10
+617,Y,Washer 15 x 5 x 2,86
+618,Y,Washer 15 x 5 x 2,87
+619,Y,Washer 15 x 5 x 2,88
+620,Y,Screw - M5 - Low Profile_M5 x 20,11
+621,Y,Screw - M5 - Low Profile_M5 x 20,12
+622,Y,Nut - M5 - Nylock,20
+623,Y,Nut - M5 - Nylock,21
+624,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,65
+625,Y,Tee Nut - M3,65
+626,Y,Tee Nut - M3,66
+627,Y,Tee Nut - M3,67
+628,Y,Tee Nut - M3,68
+629,Y,Tee Nut - M3,69
+630,Y,Tee Nut - M3,70
+631,Y,Tee Nut - M3,71
+632,Y,Tee Nut - M3,72
+633,Y,Tee Nut - M3,73
+634,Y,Tee Nut - M3,74
+635,Y,Tee Nut - M3,75
+636,Y,Tee Nut - M3,76
+637,Y,Tee Nut - M3,77
+638,Y,Tee Nut - M3,78
+639,Y,Tee Nut - M3,79
+640,Y,Tee Nut - M3,80
+641,Y,Tee Nut - M3,81
+642,Y,Tee Nut - M3,82
+643,Y,Tee Nut - M3,83
+644,Y,Tee Nut - M3,84
+645,Y,Tee Nut - M3,85
+646,Y,Tee Nut - M3,86
+647,Y,Tee Nut - M3,87
+648,Y,Tee Nut - M3,88
+649,Y,Tee Nut - M3,89
+650,Y,Tee Nut - M3,90
+651,Y,Tee Nut - M3,91
+652,Y,Tee Nut - M3,92
+653,Y,Tee Nut - M3,93
+654,Y,Tee Nut - M3,94
+655,Y,Tee Nut - M3,95
+656,Y,Tee Nut - M3,96
+657,Y,Tee Nut - M3,97
+658,Y,Tee Nut - M3,98
+659,Y,Tee Nut - M3,99
+660,Y,Tee Nut - M3,100
+661,Y,Tee Nut - M3,101
+662,Y,Tee Nut - M3,102
+663,Y,Tee Nut - M3,103
+664,Y,Tee Nut - M3,104
+665,Y,Tee Nut - M3,105
+666,Y,Tee Nut - M3,106
+667,Y,Tee Nut - M3,107
+668,Y,Tee Nut - M3,108
+669,Y,Tee Nut - M3,109
+670,Y,Tee Nut - M3,110
+671,Y,Tee Nut - M3,111
+672,Y,Tee Nut - M3,112
+673,Y,Tee Nut - M3,113
+674,Y,Tee Nut - M3,114
+675,Y,Tee Nut - M3,115
+676,Y,Tee Nut - M3,116
+677,Y,Tee Nut - M3,117
+678,Y,Tee Nut - M3,118
+679,Y,Tee Nut - M3,119
+680,Y,Tee Nut - M3,120
+681,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,66
+682,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,67
+683,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,68
+684,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,69
+685,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,70
+686,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,71
+687,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,72
+688,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,73
+689,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,74
+690,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,75
+691,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,76
+692,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,77
+693,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,78
+694,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,79
+695,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,80
+696,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,81
+697,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,82
+698,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,83
+699,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,84
+700,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,85
+701,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,86
+702,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,87
+703,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,88
+704,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,89
+705,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,90
+706,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,91
+707,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,92
+708,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,93
+709,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,94
+710,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,95
+711,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,96
+712,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,97
+713,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,98
+714,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,99
+715,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,100
+716,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,101
+717,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,102
+718,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,103
+719,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,104
+720,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,105
+721,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,106
+722,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,107
+723,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,108
+724,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,109
+725,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,110
+726,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,111
+727,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,112
+728,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,113
+729,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,114
+730,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,115
+731,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,116
+732,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,117
+733,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,118
+734,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,119
+735,Y,Screw - M3 x 9 mm - Socket Head Cap_9 mm,120
+736,Y,Spacer - M5 - 6 x 40 mm,7
+737,Y,Spacer - M5 - 6 x 10 mm,7
+738,Y,Spacer - M5 - 6 x 40 mm,8
+739,Y,Spacer - M5 - 6 x 10 mm,8
+740,Y,Spacer - M5 - 6 x 40 mm,9
+741,Y,Spacer - M5 - 6 x 10 mm,9
+742,XY,Linear Rail Guide - MGN12H,5
+743,XY,Linear Rail Guide - MGN12H,5
+744,XY,Linear Rail Guide - MGN12H,5
+745,XY,Linear Rail Guide - MGN12H,5
+746,XY,Linear Rail Guide - MGN12H,5
+747,XY,Linear Rail Guide - MGN12H,5
+748,XY,Linear Rail Guide - MGN12H,5
+749,XY,Linear Rail Guide - MGN12H,5
+750,XY,Linear Rail Guide - MGN12H,5
+751,XY,Linear Rail Guide - MGN12H,5
+752,XY,Linear Rail Guide - MGN12H,6
+753,XY,Linear Rail Guide - MGN12H,6
+754,XY,Linear Rail Guide - MGN12H,6
+755,XY,Linear Rail Guide - MGN12H,6
+756,XY,Linear Rail Guide - MGN12H,6
+757,XY,Linear Rail Guide - MGN12H,6
+758,XY,Linear Rail Guide - MGN12H,6
+759,XY,Linear Rail Guide - MGN12H,6
+760,XY,Linear Rail Guide - MGN12H,6
+761,XY,Linear Rail Guide - MGN12H,6
+762,XY,Linear Rail Guide - MGN12H,7
+763,XY,Linear Rail Guide - MGN12H,7
+764,XY,Linear Rail Guide - MGN12H,7
+765,XY,Linear Rail Guide - MGN12H,7
+766,XY,Linear Rail Guide - MGN12H,7
+767,XY,Linear Rail Guide - MGN12H,7
+768,XY,Linear Rail Guide - MGN12H,7
+769,XY,Linear Rail Guide - MGN12H,7
+770,XY,Linear Rail Guide - MGN12H,7
+771,XY,Linear Rail Guide - MGN12H,7
+772,XY,Linear Rail Guide - MGN12H,8
+773,XY,Linear Rail Guide - MGN12H,8
+774,XY,Linear Rail Guide - MGN12H,8
+775,XY,Linear Rail Guide - MGN12H,8
+776,XY,Linear Rail Guide - MGN12H,8
+777,XY,Linear Rail Guide - MGN12H,8
+778,XY,Linear Rail Guide - MGN12H,8
+779,XY,Linear Rail Guide - MGN12H,8
+780,XY,Linear Rail Guide - MGN12H,8
+781,XY,Linear Rail Guide - MGN12H,8
+782,XY,Spacer - M3 - 6 x 6 mm,1
+783,XY,Spacer - M3 - 6 x 6 mm,2
+784,XY,Spacer - M3 - 6 x 6 mm,3
+785,XY,Spacer - M3 - 6 x 6 mm,4
+786,XY,Leadscrew Nut Block - T8x4 - Anti Backlash,3
+787,XY,X - Z Mount Plate,1
+788,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,1
+789,XY,Screw - M5 - Low Profile_M5 x 20,13
+790,XY,Nut - M5 - Nylock,22
+791,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,2
+792,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,3
+793,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,4
+794,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,5
+795,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,6
+796,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,7
+797,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,8
+798,XY,Screw - M5 - Low Profile_M5 x 20,14
+799,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,9
+800,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,10
+801,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,11
+802,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,12
+803,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,13
+804,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,14
+805,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,15
+806,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,16
+807,XY,Spacer - M3 - 6 x 6 mm,5
+808,XY,Spacer - M3 - 6 x 6 mm,6
+809,XY,Spacer - M3 - 6 x 6 mm,7
+810,XY,Spacer - M3 - 6 x 6 mm,8
+811,XY,Spacer - M3 - 6 x 6 mm,9
+812,XY,Spacer - M3 - 6 x 6 mm,10
+813,XY,Nut - M5 - Nylock,23
+814,XY,Spacer - M3 - 6 x 6 mm,11
+815,XY,Spacer - M3 - 6 x 6 mm,12
+816,XY,Spacer - M3 - 6 x 6 mm,13
+817,XY,Spacer - M3 - 6 x 6 mm,14
+818,XY,Spacer - M3 - 6 x 6 mm,15
+819,XY,Spacer - M3 - 6 x 6 mm,16
+820,XYZ,V-Slot 20x80x750 Linear Rail,2
+821,XYZ,Linear Rail - MGN12R - 700mm_700mm,3
+822,XYZ,Linear Rail - MGN12R - 700mm_700mm,4
+823,XYZ,Mount Plate - Nema 23 - Stock OpenBuilds,1
+824,XYZ,Stepper Motor - Nema 23,4
+825,XYZ,Flexible Shaft Coupling 6.35 x 8mm - Nema 23,4
+826,XYZ,Leadscrew - T8x4 - 800mm,1
+827,XYZ,Mount Plate - Nema 23 - Stock OpenBuilds,2
+828,XYZ,Radial Ball Bearing 8 x 16 x 5 mm,7
+829,XYZ,Thrust Bearing - 8 x 16 x 5 mm,7
+830,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,13
+831,XYZ,Thrust Bearing - 8 x 16 x 5 mm,8
+832,XYZ,Radial Ball Bearing 8 x 16 x 5 mm,8
+833,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,14
+834,XYZ,Screw - M5 - Low Profile_M5 x 20,15
+835,XYZ,Washer 15 x 5 x 2,89
+836,XYZ,Washer 15 x 5 x 2,90
+837,XYZ,Screw - M5 - Low Profile_M5 x 20,16
+838,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,121
+839,XYZ,Screw - M5 - Low Profile_M5 x 65,10
+840,XYZ,Nut - M5 - Nylock,24
+841,XYZ,Screw - M5 - Low Profile_M5 x 20,17
+842,XYZ,Washer 15 x 5 x 2,91
+843,XYZ,Screw - M5 - Low Profile_M5 x 20,18
+844,XYZ,Screw - M5 - Low Profile_M5 x 20,19
+845,XYZ,Washer 15 x 5 x 2,92
+846,XYZ,Washer 15 x 5 x 2,93
+847,XYZ,Screw - M5 - Low Profile_M5 x 65,11
+848,XYZ,Screw - M5 - Low Profile_M5 x 65,12
+849,XYZ,Nut - M5 - Nylock,25
+850,XYZ,Nut - M5 - Nylock,26
+851,XYZ,Screw - M5 - Low Profile_M5 x 20,20
+852,XYZ,Screw - M5 - Low Profile_M5 x 20,21
+853,XYZ,Screw - M5 - Low Profile_M5 x 20,22
+854,XYZ,Washer 15 x 5 x 2,94
+855,XYZ,Washer 15 x 5 x 2,95
+856,XYZ,Washer 15 x 5 x 2,96
+857,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,122
+858,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,123
+859,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,124
+860,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,125
+861,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,126
+862,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,127
+863,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,128
+864,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,129
+865,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,130
+866,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,131
+867,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,132
+868,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,133
+869,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,134
+870,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,135
+871,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,136
+872,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,137
+873,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,138
+874,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,139
+875,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,140
+876,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,141
+877,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,142
+878,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,143
+879,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,144
+880,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,145
+881,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,146
+882,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,147
+883,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,148
+884,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,149
+885,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,150
+886,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,151
+887,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,152
+888,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,153
+889,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,154
+890,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,155
+891,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,156
+892,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,157
+893,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,158
+894,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,159
+895,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,160
+896,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,161
+897,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,162
+898,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,163
+899,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,164
+900,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,165
+901,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,166
+902,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,167
+903,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,168
+904,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,169
+905,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,170
+906,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,171
+907,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,172
+908,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,173
+909,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,174
+910,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,175
+911,XYZ,Screw - M3 x 9 mm - Socket Head Cap_9 mm,176
+912,XYZ,Tee Nut - M3,121
+913,XYZ,Tee Nut - M3,122
+914,XYZ,Tee Nut - M3,123
+915,XYZ,Tee Nut - M3,124
+916,XYZ,Tee Nut - M3,125
+917,XYZ,Tee Nut - M3,126
+918,XYZ,Tee Nut - M3,127
+919,XYZ,Tee Nut - M3,128
+920,XYZ,Tee Nut - M3,129
+921,XYZ,Tee Nut - M3,130
+922,XYZ,Tee Nut - M3,131
+923,XYZ,Tee Nut - M3,132
+924,XYZ,Tee Nut - M3,133
+925,XYZ,Tee Nut - M3,134
+926,XYZ,Tee Nut - M3,135
+927,XYZ,Tee Nut - M3,136
+928,XYZ,Tee Nut - M3,137
+929,XYZ,Tee Nut - M3,138
+930,XYZ,Tee Nut - M3,139
+931,XYZ,Tee Nut - M3,140
+932,XYZ,Tee Nut - M3,141
+933,XYZ,Tee Nut - M3,142
+934,XYZ,Tee Nut - M3,143
+935,XYZ,Tee Nut - M3,144
+936,XYZ,Tee Nut - M3,145
+937,XYZ,Tee Nut - M3,146
+938,XYZ,Tee Nut - M3,147
+939,XYZ,Tee Nut - M3,148
+940,XYZ,Tee Nut - M3,149
+941,XYZ,Tee Nut - M3,150
+942,XYZ,Tee Nut - M3,151
+943,XYZ,Tee Nut - M3,152
+944,XYZ,Tee Nut - M3,153
+945,XYZ,Tee Nut - M3,154
+946,XYZ,Tee Nut - M3,155
+947,XYZ,Tee Nut - M3,156
+948,XYZ,Tee Nut - M3,157
+949,XYZ,Tee Nut - M3,158
+950,XYZ,Tee Nut - M3,159
+951,XYZ,Tee Nut - M3,160
+952,XYZ,Tee Nut - M3,161
+953,XYZ,Tee Nut - M3,162
+954,XYZ,Tee Nut - M3,163
+955,XYZ,Tee Nut - M3,164
+956,XYZ,Tee Nut - M3,165
+957,XYZ,Tee Nut - M3,166
+958,XYZ,Tee Nut - M3,167
+959,XYZ,Tee Nut - M3,168
+960,XYZ,Tee Nut - M3,169
+961,XYZ,Tee Nut - M3,170
+962,XYZ,Tee Nut - M3,171
+963,XYZ,Tee Nut - M3,172
+964,XYZ,Tee Nut - M3,173
+965,XYZ,Tee Nut - M3,174
+966,XYZ,Tee Nut - M3,175
+967,XYZ,Tee Nut - M3,176
+968,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,15
+969,XYZ,Shaft Lock Collar 8mm - 14 x 7 mm,16
+970,XYZ,Spacer - M5 - 6 x 40 mm,10
+971,XYZ,Spacer - M5 - 6 x 10 mm,10
+972,XYZ,Spacer - M5 - 6 x 40 mm,11
+973,XYZ,Spacer - M5 - 6 x 10 mm,11
+974,XYZ,Spacer - M5 - 6 x 40 mm,12
+975,XYZ,Spacer - M5 - 6 x 10 mm,12
+976,XY,Linear Rail Guide - MGN12H,9
+977,XY,Linear Rail Guide - MGN12H,9
+978,XY,Linear Rail Guide - MGN12H,9
+979,XY,Linear Rail Guide - MGN12H,9
+980,XY,Linear Rail Guide - MGN12H,9
+981,XY,Linear Rail Guide - MGN12H,9
+982,XY,Linear Rail Guide - MGN12H,9
+983,XY,Linear Rail Guide - MGN12H,9
+984,XY,Linear Rail Guide - MGN12H,9
+985,XY,Linear Rail Guide - MGN12H,9
+986,XY,Linear Rail Guide - MGN12H,10
+987,XY,Linear Rail Guide - MGN12H,10
+988,XY,Linear Rail Guide - MGN12H,10
+989,XY,Linear Rail Guide - MGN12H,10
+990,XY,Linear Rail Guide - MGN12H,10
+991,XY,Linear Rail Guide - MGN12H,10
+992,XY,Linear Rail Guide - MGN12H,10
+993,XY,Linear Rail Guide - MGN12H,10
+994,XY,Linear Rail Guide - MGN12H,10
+995,XY,Linear Rail Guide - MGN12H,10
+996,XY,Linear Rail Guide - MGN12H,11
+997,XY,Linear Rail Guide - MGN12H,11
+998,XY,Linear Rail Guide - MGN12H,11
+999,XY,Linear Rail Guide - MGN12H,11
+1000,XY,Linear Rail Guide - MGN12H,11
+1001,XY,Linear Rail Guide - MGN12H,11
+1002,XY,Linear Rail Guide - MGN12H,11
+1003,XY,Linear Rail Guide - MGN12H,11
+1004,XY,Linear Rail Guide - MGN12H,11
+1005,XY,Linear Rail Guide - MGN12H,11
+1006,XY,Linear Rail Guide - MGN12H,12
+1007,XY,Linear Rail Guide - MGN12H,12
+1008,XY,Linear Rail Guide - MGN12H,12
+1009,XY,Linear Rail Guide - MGN12H,12
+1010,XY,Linear Rail Guide - MGN12H,12
+1011,XY,Linear Rail Guide - MGN12H,12
+1012,XY,Linear Rail Guide - MGN12H,12
+1013,XY,Linear Rail Guide - MGN12H,12
+1014,XY,Linear Rail Guide - MGN12H,12
+1015,XY,Linear Rail Guide - MGN12H,12
+1016,XY,Spacer - M3 - 6 x 6 mm,17
+1017,XY,Spacer - M3 - 6 x 6 mm,18
+1018,XY,Spacer - M3 - 6 x 6 mm,19
+1019,XY,Spacer - M3 - 6 x 6 mm,20
+1020,XY,Leadscrew Nut Block - T8x4 - Anti Backlash,4
+1021,XY,X - Z Mount Plate,2
+1022,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,17
+1023,XY,Screw - M5 - Low Profile_M5 x 20,23
+1024,XY,Nut - M5 - Nylock,27
+1025,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,18
+1026,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,19
+1027,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,20
+1028,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,21
+1029,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,22
+1030,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,23
+1031,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,24
+1032,XY,Screw - M5 - Low Profile_M5 x 20,24
+1033,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,25
+1034,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,26
+1035,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,27
+1036,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,28
+1037,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,29
+1038,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,30
+1039,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,31
+1040,XY,Screw - M3 x16 mm - Button Head Socket Cap_16 mm,32
+1041,XY,Spacer - M3 - 6 x 6 mm,21
+1042,XY,Spacer - M3 - 6 x 6 mm,22
+1043,XY,Spacer - M3 - 6 x 6 mm,23
+1044,XY,Spacer - M3 - 6 x 6 mm,24
+1045,XY,Spacer - M3 - 6 x 6 mm,25
+1046,XY,Spacer - M3 - 6 x 6 mm,26
+1047,XY,Nut - M5 - Nylock,28
+1048,XY,Spacer - M3 - 6 x 6 mm,27
+1049,XY,Spacer - M3 - 6 x 6 mm,28
+1050,XY,Spacer - M3 - 6 x 6 mm,29
+1051,XY,Spacer - M3 - 6 x 6 mm,30
+1052,XY,Spacer - M3 - 6 x 6 mm,31
+1053,XY,Spacer - M3 - 6 x 6 mm,32
+1054,XY,Spacer - M5 - 6 x 10 mm,13
+1055,XY,Spacer - M5 - 6 x 10 mm,14
+1056,XY,Spacer - M5 - 6 x 10 mm,15
+1057,XY,Spacer - M5 - 6 x 10 mm,16
+1058,XY,Washer 15 x 5 x 2,97
+1059,XY,Washer 15 x 5 x 2,98
+1060,XY,Washer 15 x 5 x 2,99
+1061,XY,Washer 15 x 5 x 2,100
+1062,XY,Screw - M5 - Low Profile_M5 x 35,33
+1063,XY,Screw - M5 - Low Profile_M5 x 35,34
+1064,XY,Screw - M5 - Low Profile_M5 x 35,35
+1065,XY,Screw - M5 - Low Profile_M5 x 35,36
+1066,XY,Nut - M5 - Nylock,29
+1067,XY,Nut - M5 - Nylock,30
+1068,fixed,Electronics Panel,1
+1069,fixed,T-Slot Table,1
+1070,fixed,T-Slot Table,1
+1071,fixed,Build Platform,1
+1072,fixed,step block medium,1
+1073,fixed,T-Nut,1
+1074,fixed,Hex Nut,1
+1075,fixed,Stud 3in,1
+1076,fixed,end hold down short,1
+1077,fixed,T-Nut,2
+1078,fixed,Stud 3in,2
+1079,fixed,Hex Nut,2
+1080,fixed,step block medium,2
+1081,fixed,end hold down short,2
+1082,XY,limitSwitch,1
+1083,XY,limitSwitch,1
+1084,XY,limitSwitch,1
+1085,XY,limitSwitch,1
+1086,Y,limitSwitch,2
+1087,Y,limitSwitch,2
+1088,Y,limitSwitch,2
+1089,Y,limitSwitch,2
+1090,fixed,limitSwitch,3
+1091,fixed,limitSwitch,3
+1092,fixed,limitSwitch,3
+1093,fixed,limitSwitch,3
+1094,fixed,limitSwitchWasher,1
+1095,fixed,limitSwitchSpacer,1
+1096,fixed,Tee Nut - M5,73
+1097,fixed,limitSwitchReversed,1
+1098,fixed,limitSwitchReversed,1
+1099,fixed,limitSwitchReversed,1
+1100,fixed,limitSwitchReversed,1
+1101,fixed,Bottom V-Slot 40x40x1100 Linear Rail,1
+1102,fixed,Bottom V-Slot 40x40x1100 Linear Rail,2
+1103,fixed,Bottom V-Slot 40x40x1200 Linear Rail,1
+1104,fixed,Bottom V-Slot 40x40x1200 Linear Rail,2
+1105,fixed,Top V-Slot 40x40x1200 Linear Rail,1
+1106,fixed,Top V-Slot 40x40x1200 Linear Rail,2
+1107,fixed,Top V-Slot 40x40x1100 Linear Rail,1
+1108,fixed,Top V-Slot 40x40x1100 Linear Rail,2
+1109,fixed,Middle V-Slot 40x40x1100 Linear Rail,1
+1110,fixed,Middle V-Slot 40x40x1100 Linear Rail,2
+1111,fixed,Middle V-Slot 40x40x1200 Linear Rail,1
+1112,fixed,Middle V-Slot 40x40x1200 Linear Rail,2
+1113,fixed,V-Slot 40x40x1600 Linear Rail,1
+1114,fixed,V-Slot 40x40x1600 Linear Rail,2
+1115,fixed,V-Slot 40x40x1600 Linear Rail,3
+1116,fixed,V-Slot 40x40x1600 Linear Rail,4
+1117,fixed,0.050aluminum,1
+1118,fixed,EnclosureWeldScreen,1
+1119,fixed,EnclosureWeldScreen,2
+1120,fixed,VacuumMount,1
+1121,fixed,Aluminum Back Plate,1
+1122,XY,z-limit switch mount,1
+1123,XY,z-axis drag chain bracket,1
+1124,XY,y-axis drag chain mount,1
+1125,fixed,power box mount,1
+1126,fixed,NEW Duet3D-6HC-MountingBracket,1
+1127,fixed,P2.PRT.stp,1
+1128,fixed,FAN_4715KL40WB30_2.PRT.stp,1
+1129,fixed,P1.PRT.stp,1
+1130,fixed,1_2.PRT.stp,1
+1131,fixed,1_2.PRT.stp,2
+1132,fixed,TN_1_1_1.PRT.stp,1
+1133,fixed,_S___S_O_S_JL.PRT.stp,1
+1134,fixed,Duet3D-6HC-Simplified,1
+1135,fixed,Duet3D-6HC-Simplified,1
+1136,fixed,Duet3D-6HC-Simplified,1
+1137,fixed,Duet3D-6HC-Simplified,1
+1138,fixed,Duet3D-6HC-Simplified,1
+1139,fixed,Duet3D-6HC-Simplified,1
+1140,fixed,Duet3D-6HC-Simplified,1
+1141,fixed,Duet3D-6HC-Simplified,1
+1142,fixed,Duet3D-6HC-Simplified,1
+1143,fixed,Duet3D-6HC-Simplified,1
+1144,fixed,Duet3D-6HC-Simplified,1
+1145,fixed,Duet3D-6HC-Simplified,1
+1146,fixed,Duet3D-6HC-Simplified,1
+1147,fixed,Duet3D-6HC-Simplified,1
+1148,fixed,Duet3D-6HC-Simplified,1
+1149,fixed,Duet3D-6HC-Simplified,1
+1150,fixed,Duet3D-6HC-Simplified,1
+1151,fixed,Duet3D-6HC-Simplified,1
+1152,fixed,Duet3D-6HC-Simplified,1
+1153,fixed,Duet3D-6HC-Simplified,1
+1154,fixed,Duet3D-6HC-Simplified,1
+1155,fixed,Duet3D-6HC-Simplified,1
+1156,fixed,Duet3D-6HC-Simplified,1
+1157,fixed,Duet3D-6HC-Simplified,1
+1158,fixed,Duet3D-6HC-Simplified,1
+1159,fixed,Duet3D-6HC-Simplified,1
+1160,fixed,Duet3D-6HC-Simplified,1
+1161,fixed,Duet3D-6HC-Simplified,1
+1162,fixed,Duet3D-6HC-Simplified,1
+1163,fixed,Duet3D-6HC-Simplified,1
+1164,fixed,Duet3D-6HC-Simplified,1
+1165,fixed,Duet3D-6HC-Simplified,1
+1166,fixed,Duet3D-6HC-Simplified,1
+1167,fixed,Duet3D-6HC-Simplified,1
+1168,fixed,Duet3D-6HC-Simplified,1
+1169,fixed,Duet3D-6HC-Simplified,1
+1170,fixed,Duet3D-6HC-Simplified,1
+1171,fixed,Duet3D-6HC-Simplified,1
+1172,fixed,Duet3D-6HC-Simplified,1
+1173,fixed,Duet3D-6HC-Simplified,1
+1174,fixed,Duet3D-6HC-Simplified,1
+1175,fixed,Duet3D-6HC-Simplified,1
+1176,fixed,Duet3D-6HC-Simplified,1
+1177,fixed,Duet3D-6HC-Simplified,1
+1178,fixed,Duet3D-6HC-Simplified,1
+1179,fixed,Duet3D-6HC-Simplified,1
+1180,fixed,Duet3D-6HC-Simplified,1
+1181,fixed,Duet3D-6HC-Simplified,1
+1182,fixed,Duet3D-6HC-Simplified,1
+1183,fixed,Duet3D-6HC-Simplified,1
+1184,fixed,Duet3D-6HC-Simplified,1
+1185,fixed,Duet3D-6HC-Simplified,1
+1186,fixed,Duet3D-6HC-Simplified,1
+1187,fixed,Duet3D-6HC-Simplified,1
+1188,fixed,Duet3D-6HC-Simplified,1
+1189,fixed,Duet3D-6HC-Simplified,1
+1190,fixed,Duet3D-6HC-Simplified,1
+1191,fixed,Duet3D-6HC-Simplified,1
+1192,fixed,Duet3D-6HC-Simplified,1
+1193,fixed,Duet3D-6HC-Simplified,1
+1194,fixed,Duet3D-6HC-Simplified,1
+1195,fixed,Duet3D-6HC-Simplified,1
+1196,fixed,Duet3D-6HC-Simplified,1
+1197,fixed,Duet3D-6HC-Simplified,1
+1198,fixed,Duet3D-6HC-Simplified,1
+1199,fixed,Duet3D-6HC-Simplified,1
+1200,fixed,Duet3D-6HC-Simplified,1
+1201,fixed,Duet3D-6HC-Simplified,1
+1202,fixed,Duet3D-6HC-Simplified,1
+1203,fixed,Duet3D-6HC-Simplified,1
+1204,fixed,Duet3D-6HC-Simplified,1
+1205,fixed,Duet3D-6HC-Simplified,1
+1206,fixed,Duet3D-6HC-Simplified,1
+1207,fixed,Duet3D-6HC-Simplified,1
+1208,fixed,Duet3D-6HC-Simplified,1
+1209,fixed,Duet3D-6HC-Simplified,1
+1210,fixed,Duet3D-6HC-Simplified,1
+1211,fixed,Duet3D-6HC-Simplified,1
+1212,fixed,Duet3D-6HC-Simplified,1
+1213,fixed,Duet3D-6HC-Simplified,1
+1214,fixed,Duet3D-6HC-Simplified,1
+1215,fixed,Duet3D-6HC-Simplified,1
+1216,fixed,Duet3D-6HC-Simplified,1
+1217,fixed,Duet3D-6HC-Simplified,1
+1218,fixed,Duet3D-6HC-Simplified,1
+1219,fixed,Duet3D-6HC-Simplified,1
+1220,fixed,Duet3D-6HC-Simplified,1
+1221,fixed,Duet3D-6HC-Simplified,1
+1222,Y,Cast Corner Bracket,33
+1223,Y,x limit switch standoff,1
+1224,Y,x limit switch standoff,2
+1225,Y,V-Slot 20x40x750 Linear Rail,1
+1226,Y,Cast Corner Bracket,34
+1227,Y,Cast Corner Bracket,35
+1228,Y,Cast Corner Bracket,36
+1229,Y,Cast Corner Bracket,37
+1230,Y,Cast Corner Bracket,38
+1231,XYZ,Cast Corner Bracket,39
+1232,XYZ,Hose Clamp,1
+1233,XYZ,Hose Clamp,2
+1234,XYZ,Bottom Sleeve.stp,1
+1235,XYZ,Top sleeve.stp,1
+1236,XYZ,Collar.stp,1
+1237,XYZ,AS 1420 - 1973 - M5 x 14.stp,1
+1238,XYZ,Welder Sheath Top V6.stp,1
+1239,XYZ,Welder Sheath Bottom V6.stp,1
+1240,XYZ,Welder Face.stp,1
+1241,XYZ,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",1
+1242,XYZ,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",2
+1243,XYZ,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",3
+1244,XYZ,"ANSI B18.3.1M - M5x0.8 x 40, FSHCSM.stp",4
+1245,XYZ,Nylon Insert Lock Nut M5.stp,1
+1246,XYZ,Nylon Insert Lock Nut M5.stp,2
+1247,XYZ,Nylon Insert Lock Nut M5.stp,3
+1248,XYZ,Nylon Insert Lock Nut M5.stp,4
+1249,XYZ,Fixed Tubing.stp,1
+1250,XYZ,Copper Tube_6 in,1
+1251,XYZ,Welder Tip.stp,1
+1252,XYZ,Welder Tip.stp,1
+1253,XYZ,Welder Tip.stp,1
+1254,XYZ,Welder Tip.stp,1
+1255,fixed,limitSwitchWasher,2
+1256,Y,limitSwitchWasher,3

@@ -214,7 +214,7 @@ def test_machine_file(tmp_path):
 
 
 def test_command_line(tmp_path, capsys):
-    assert load_job(JOB)[0].seams[0].start == (143, 290, 105)
+    assert load_job(JOB)[0].seams[0].start == (215, 280, 102)
     assert main(["plan", str(JOB)]) == 0
     assert main(["run", str(JOB)]) == 1
     log = tmp_path / "log.json"

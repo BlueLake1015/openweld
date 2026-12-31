@@ -1,0 +1,56 @@
+name in the original Arc One model,true length mm,qty
+Aluminum Back Plate,,1
+Bottom V-Slot 40x40x1100 Linear Rail,1200,2
+Bottom V-Slot 40x40x1200 Linear Rail,1200,2
+Cast Corner Bracket,,39
+Leadscrew - T8x4 - 800mm,800,1
+Leadscrew - T8x4 - 810mm,810,1
+Leadscrew - T8x4 - 960mm,960,2
+Leadscrew Nut Block - T8x4 - Anti Backlash,,4
+Linear Rail - MGN12R - 700mm_700mm,700,4
+Linear Rail - MGN12R 800mm_800mm,800,2
+Linear Rail Guide - MGN12H,,12
+Middle V-Slot 40x40x1100 Linear Rail,1200,2
+Middle V-Slot 40x40x1200 Linear Rail,1200,2
+Mount Plate - Nema 23 - 6.35mm Modified,,4
+Mount Plate - Nema 23 - Stock OpenBuilds,,2
+Nut - M5 - Nylock,,30
+Radial Ball Bearing 8 x 16 x 5 mm,,8
+Screw - M3 x 10 mm - Button Head Socket Cap_10 mm,,16
+Screw - M3 x 9 mm - Socket Head Cap_9 mm,,176
+Screw - M3 x16 mm - Button Head Socket Cap_16 mm,,32
+Screw - M5 - Low Profile_M5 x 14,,8
+Screw - M5 - Low Profile_M5 x 20,,24
+Screw - M5 - Low Profile_M5 x 35,,36
+Screw - M5 - Low Profile_M5 x 55,,24
+Screw - M5 - Low Profile_M5 x 60,,8
+Screw - M5 - Low Profile_M5 x 65,,12
+Screw - M5 - Low Profile_M5 x 8,,64
+Shaft Lock Collar 8mm - 14 x 7 mm,,16
+Spacer - M3 - 6 x 6 mm,,32
+Spacer - M5 - 6 x 10 mm,,16
+Spacer - M5 - 6 x 40 mm,,12
+T-Slot Table,,1
+Tee Nut - M3,,176
+Tee Nut - M5,,73
+Thrust Bearing - 8 x 16 x 5 mm,,8
+Top V-Slot 40x40x1100 Linear Rail,1200,2
+Top V-Slot 40x40x1200 Linear Rail,1200,2
+V-Slot 20x40x1000 Linear Rail,1000,4
+V-Slot 20x40x750 Linear Rail,750,1
+V-Slot 20x80x750 Linear Rail,750,2
+V-Slot 40x40x1600 Linear Rail,1750,4
+V-Slot 40x40x825 Linear Rail - Assembly Holes,825,4
+V-Slot 40x40x825 Linear Rail,825,4
+Washer 15 x 5 x 2,,100
+X - Y Mounting Plate_LH,,1
+X - Y Mounting Plate_RH,,1
+X - Z Mount Plate,,2
+limitSwitch,,3
+limitSwitchReversed,,1
+limitSwitchSpacer,,1
+limitSwitchWasher,,3
+x limit switch standoff,,2
+y-axis drag chain mount,,1
+z-axis drag chain bracket,,1
+z-limit switch mount,,1

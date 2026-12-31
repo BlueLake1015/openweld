@@ -1,0 +1,63 @@
+"""Build and check the mechanical design.
+
+python -m cad.gantry check      overlaps, travel and cable chains
+python -m cad.gantry files      STEP, DXF, drawings and parts lists in cad/gantry/out
+python -m cad.gantry loads      hand calculations in cad/gantry/out/loads.json
+python -m cad.gantry assembly   the whole machine as one STEP file in build/cad
+xvfb-run -a python -m cad.gantry view [head|weld|machine|enclosure ...]
+"""
+
+# SPDX-License-Identifier: Apache-2.0
+import argparse
+import sys
+
+from . import base
+
+
+def check() -> int:
+    from . import check as c
+
+    (same, pairs), (near, moving, poses) = c.machine_check()
+    welding, transit = c.fixture_check()
+    chains = c.chain_check()
+    own = c.original_check(c.travel())
+    bad = 0
+    for title, found in (
+        (f"Overlapping parts ({pairs} pairs)", same),
+        (f"Closer than {c.GAP:g} mm over the whole travel ({moving} pairs, {poses} positions)", near),
+        ("Head to fixture while welding", welding[0]),
+        (f"Head to fixture with the wire at Z {c.transit_height():.0f} or higher", transit[0]),
+        ("Cable chains", chains),
+        ("Original parts meeting inside the travel", [o for o in own if not c.known(o)]),
+    ):
+        print(f"{'FAIL' if found else 'ok  '} {title}")
+        for f in found:
+            print("      ", *f)
+        bad += len(found)
+    return 1 if bad else 0
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(prog="python -m cad.gantry", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("what", choices=("check", "files", "loads", "assembly", "view"))
+    p.add_argument("names", nargs="*")
+    a = p.parse_args()
+    if a.what == "check":
+        return check()
+    from . import out
+
+    if a.what == "files":
+        out.write()
+    elif a.what == "loads":
+        out.write_loads()
+    elif a.what == "assembly":
+        out.write_assembly(base.ROOT / "build/cad/gantry.step")
+    else:
+        from . import view
+
+        view.draw(a.names or view.SCENES, base.ROOT / "docs/build/gantry")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

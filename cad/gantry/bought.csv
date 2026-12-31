@@ -1,0 +1,61 @@
+group,qty,item,specification,used for
+Torch and scanner,1,MIG machine torch,"ABICOR BINZEL AUT 36 KD, straight, air cooled, 1.0 mm wire, 270 A mixed gas at 60 %",Welding
+Torch and scanner,1,Laser line scanner,"Micro-Epsilon scanCONTROL LLT30x0-25/BL with cables, 415 g",Seam tracking
+Torch and scanner,2,Centring ring,8 mm set from the scanner maker,Scanner to H06
+Torch and scanner,10,Protective pane,"Glass 94 x 42.8 x 2 mm, clear for the scanner's laser",Window in H08
+Torch and scanner,1,Air fitting,M5 push-in for 4 mm hose,Air curtain in H08
+Coupling,6,Parallel pin,"ISO 8735, 6 m6 x 24, hardened, internal M4",Seats in H02
+Coupling,3,Bearing ball,"12 mm, 100Cr6, G28",Bonded into H03
+Coupling,3,Compression spring,"EN 10270-1 SH, wire 2.0, mean coil 12.5, 4.5 active turns, free length 28, rate about 18 N/mm",Trip preload
+Coupling,3,Cap screw,"ISO 4762 M5 x 50",Through the springs
+Coupling,3,Lock nut,"ISO 7040 M5",Sets the spring length to 20 mm
+Coupling,6,Washer,M5 with 15 mm outside diameter,Both ends of the springs
+Coupling,6,Cap screw,"ISO 4762 M4 x 6 with ring terminal",Wires the pins in series
+Coupling,1,Epoxy adhesive,"Two-part, at least 80 C",Pins and balls
+Screws,8,Cap screw,"ISO 4762 M5 x 12",H01 to the Z column
+Screws,4,Cap screw,"ISO 4762 M6 x 20",H02 to H01
+Screws,4,Cap screw,"ISO 4762 M6 x 20",H03 to H04
+Screws,4,Cap screw,"ISO 4762 M6 x 35",H05 to H04
+Screws,4,Cap screw,"ISO 4762 M6 x 60 with washer",H06 and H07 to H01
+Screws,3,Cap screw,"ISO 4762 A2 M5 x 25",Scanner to H06
+Screws,2,Cap screw,"ISO 4762 M4 x 12",H08 to H06
+Screws,4,Countersunk screw,"ISO 10642 M3 x 6",H09 to H08
+Screws,2,Button head screw,"ISO 7380 M4 x 8",H10 to H06
+Screws,4,Cap screw,"ISO 4762 M5 x 10",H11 to the Z column
+Screws,1,Cable clamp,"Rubber lined, 26 mm, with two M5 x 16 and nuts",Torch cable on H11
+Screws,1,Cap screw,"ISO 4762 M5 x 40",D03 with the original chain mount (replaces M5 x 35)
+Screws,2,Cap screw,M5 x 10 mm longer than the original flag screws,D04
+Screws,2,Cap screw,"ISO 4762 M5 x 10",D01 to the bridge
+Screws,8,Cap screw,"ISO 4762 M5 x 10",D02 to the frame
+Screws,4,Anchor bolt,M8 to suit the bench or floor,D02
+Screws,22,Drop-in T-nut,M5 for V-slot,"H01, H11, D01, D02"
+Drives,3,Closed-loop stepper motor,"NEMA 23, 1.2 Nm, 1000 line encoder with differential output, 8 mm shaft 21 mm long, e.g. STEPPERONLINE 23HS22-4004D-E1000","X, Y left, Y right"
+Drives,1,Closed-loop stepper motor with brake,"As above with a 24 V spring-applied brake of at least 2 Nm, e.g. STEPPERONLINE 23HS22-4004D-E1000-B280",Z
+Drives,4,Clamp coupling,"8 x 8 mm bore, 20 mm outside, 25 mm long, at least 1.5 Nm",Motor to screw (replaces 6.35 x 8)
+Drives,8,Clamp collar,"8 mm bore, 18 mm outside, 9 mm wide, steel",Travel stops on the screws
+Drives,1,Cable chain,"Outside 40 x 23 mm, bend radius 48, length 440 mm, with end brackets",X
+Drives,1,Cable chain,"Outside 40 x 23 mm, bend radius 48, length 525 mm, with end brackets",Y
+Fixture,4,T-slot stud set,3/8 inch or M10 to suit the table slots,F02 to the table
+Fixture,4,Insulating bush,"Glass-epoxy, 16 mm outside, 21 mm long, to suit the stud",Keeps the fixture insulated
+Fixture,4,Insulating washer,"Glass-epoxy, 30 mm outside, 3 mm thick",Under the stud nuts
+Fixture,8,Cap screw,"ISO 4762 M8 x 16 with washer",F03 to F02 and F04
+Fixture,4,Stud,"DIN 976 M8 x 55",Clamp bars
+Fixture,4,Collar nut,"DIN 6331 M8",Clamp bars
+Fixture,2,Dowel pin,"ISO 8734 6 m6 x 16",Plate stops in F04
+Fixture,1,Cap screw,"ISO 4762 M10 x 20 with spring washer",Return lead lug on F04
+Enclosure,2,Extrusion 20 x 40,832.5 mm,Door frame top and bottom
+Enclosure,2,Extrusion 20 x 40,740 mm,Door frame sides
+Enclosure,4,Corner bracket set,For 20 x 40 extrusion,Door frame
+Enclosure,2,Extrusion 40 x 40,1280 mm,Wire feeder rails on the roof
+Enclosure,3,Hinge,"60 x 62 mm surface hinge, steel, with M5 screws",Door
+Enclosure,1,Safety switch with guard locking,"Omron D4SL-N4NFA-D (24 V DC, locks by spring, opens with power, M20)",Door lock inside the right upright
+Enclosure,1,Lock key,"Omron D4SL-NK2 with two M4 x 10",On the door
+Enclosure,1,Welding curtain pane,"EN ISO 25980, 556 x 386 x 3 mm",Door window. Not for looking straight at the arc
+Enclosure,6,Button head screw,"ISO 7380 M4 x 12 with nut",Window rim
+Enclosure,140,Button head screw,"ISO 7380 M5 x 10 with washer",Panels and roof
+Enclosure,140,Drop-in T-nut,M5 for V-slot,Panels and roof
+Enclosure,5,Button head screw,"ISO 7380 M5 x 12 with nut",G03 to G02
+Enclosure,3,Hole plug,"16 mm, steel, black",Screwdriver holes in G03
+Enclosure,1,Hose collar,150 mm with flange,Fume extraction in the roof
+Enclosure,1,Cable grommet,60 mm hole with brush or split rubber,Torch cable in the roof
+Enclosure,1,Door seal,"Flame-retardant, black, 4 m",Light gaps around the door

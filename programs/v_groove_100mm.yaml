@@ -8,7 +8,7 @@
 # The welding values are starting points for a qualified welder, not a qualified procedure.
 job: OW-JOB-010
 machine: ../machine/arc_one.yaml
-work_origin_mm: [143, 290, 105]   # seam start on the plate surface, machine coordinates
+work_origin_mm: [215, 280, 102]   # seam start on the plate surface, machine coordinates. From cad/gantry/fixture.py
 
 wps:
   name: OW-WPS-010 MAG V-groove, 6 mm S235, two passes

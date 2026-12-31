@@ -1,5 +1,7 @@
 # Integrated Arc One layout
 
+> Earlier studies for a TIG torch. The machine to build is in [`cad/gantry`](../gantry/), described in [the mechanical design](../../docs/build/03-mechanical.md).
+
 > Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
 
 Full STEP, zipped · [Additions only](cell/additions.step) · [Placement table](cell/placement.csv) · [Checks](cell/fit.json)

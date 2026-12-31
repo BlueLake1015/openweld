@@ -26,6 +26,7 @@ openweld = "openweld.cli:main"
 include = ["openweld*"]
 
 [tool.setuptools.package-data]
+"openweld" = ["screen.html"]
 "openweld.tracking" = ["arc_one_config.g.txt", "ARCONELICENSE", "junction.html"]
 "openweld.tracking._weldscan" = ["LICENSE"]
 

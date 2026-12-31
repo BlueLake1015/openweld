@@ -17,11 +17,15 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
 from ..io.linuxcnc import LinuxCNCGantry
 from ..io.linuxcnc_config import write
-from ..machine import load_machine
+from ..machine import Machine, load_machine
+from ..station import SimStation, _SimDevices
+from ..weld import Mode
 from .cell import SimCell, SimClock, plate_for
 from .native import ROOT
 
@@ -56,7 +60,7 @@ class LiveClock(SimClock):
 
 
 class SimLinuxCNC(LinuxCNCGantry):
-    """The LinuxCNC driver on simulated motors. May switch on and home by itself."""
+    """The LinuxCNC driver on simulated motors."""
 
     simulated = True
 
@@ -66,14 +70,15 @@ class SimLinuxCNC(LinuxCNCGantry):
             raise RuntimeError("this is not the simulated machine")
 
     def prepare(self) -> None:
-        lc = self.lc
-        for target in (lc.STATE_ESTOP_RESET, lc.STATE_ON):
-            self._send(self.cmd.state, target)
-            self._until(lambda target=target: self.stat.task_state == target, "switching on")
-        self._send(self.cmd.home, -1)
-        self._until(lambda: all(self.stat.homed[:4]), "homing", 30)
+        self.switch_on()
+        self.home()
         if self.ready():
             raise RuntimeError(", ".join(self.ready()))
+
+    brake_works = True
+
+    def hold_brake(self, closed: bool) -> None:
+        self.hal.set_p("ow-axis.3.stuck", str(int(closed and self.brake_works)))
 
     def sim_fail(self, kind: str) -> None:
         if kind in ("y", "skew"):
@@ -81,6 +86,53 @@ class SimLinuxCNC(LinuxCNCGantry):
                 self.hal.set_p(f"ow-axis.{j}.stuck", "1")
         elif kind == "estop":
             subprocess.run(["halcmd", "sets", "estop-ok", "0"], check=True)
+
+
+class LinuxCNCStation(SimStation):
+    """The simulated station with motion by the real LinuxCNC. Lives inside its sandbox."""
+
+    def __init__(self, machine: Machine, folder: Path, **kw):
+        super().__init__(machine, **kw)
+        self.clock = LiveClock()
+        self.gantry = SimLinuxCNC(machine, self.clock, folder)
+
+    def set_switch(self, name: str, good: bool) -> None:
+        super().set_switch(name, good)
+        if name in ("estop", "door"):
+            level = int(self.switches["estop"] and self.switches["door"])
+            subprocess.run(["halcmd", "sets", "estop-ok", str(level)], check=True)
+            time.sleep(0.2)
+
+    def problems(self) -> list[str]:
+        return self.gantry.ready()
+
+    def position(self):
+        g = self.gantry.state()
+        return g.x, g.y, g.z
+
+    def switch_on(self) -> None:
+        for j in range(4):
+            self.gantry.hal.set_p(f"ow-axis.{j}.stuck", "0")
+        self.gantry.switch_on()
+
+    def home(self) -> None:
+        self.gantry.home()
+
+    @contextmanager
+    def devices(self, job, mode):
+        hooks = list(self.clock.hooks)
+        self.clock.ms = int(self.clock.now()) * 1000  # do not replay idle time. Whole seconds keep the frame pattern
+        self.gantry.release()
+        mode = Mode.SIM_ARC if Mode(mode) == Mode.LIVE else Mode(mode)
+        cell = SimCell(self.machine, job, mode, plate_for(job, job.seams[0], **self.plate), self.seed, self.gantry, self.clock)
+        self._connect(cell)
+        self.clock.sleep(0.05)  # catch up before anything is armed
+        try:
+            yield _SimDevices(cell.gantry, cell.welder, cell.scanner, cell.clock, cell)
+        finally:
+            self._disconnect(cell)
+            self.clock.hooks[:] = hooks
+            cell.welder.close()
 
 
 def run(spec: dict, timeout: float = 240) -> dict:
@@ -115,6 +167,22 @@ def run(spec: dict, timeout: float = 240) -> dict:
             shutil.rmtree(folder, ignore_errors=True)
 
 
+def accept(folder: Path, spec: dict, machine: Machine) -> None:
+    from dataclasses import asdict
+
+    from ..accept import Acceptance
+    from ..io.base import Operator
+
+    station = LinuxCNCStation(machine, folder)
+    station.switch_on()
+    station.home()
+    test = Acceptance(station, spec["job"], Operator(), None, "", True)
+    test.run(set(spec["accept"]) or None)
+    part = folder / "result.part"
+    part.write_text(json.dumps({"results": [asdict(r) for r in test.results], "messages": station.gantry.messages}))
+    part.replace(folder / "result.json")
+
+
 def child(folder: Path) -> None:
     from ..job import load_job
 
@@ -122,8 +190,12 @@ def child(folder: Path) -> None:
     job, machine = load_job(spec["job"])
     job.wps.passes = job.wps.passes[: spec.get("passes", len(job.wps.passes))]
     job.wps.interpass_wait_s = spec.get("interpass_wait_s", job.wps.interpass_wait_s)
+    if "weave" in spec:
+        job.wps.passes = [replace(p, **spec["weave"]) if i else p for i, p in enumerate(job.wps.passes)]
     for key, value in spec.get("options", {}).items():
         setattr(job, key, value)
+    if "accept" in spec:
+        return accept(folder, spec, machine)
     clock = LiveClock()
     gantry = SimLinuxCNC(machine, clock, folder)
     gantry.prepare()

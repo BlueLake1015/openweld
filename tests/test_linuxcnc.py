@@ -188,6 +188,15 @@ def test_two_pass_weld(quick):
 
 
 @needs_linuxcnc
+def test_weave_keeps_the_travel_speed(quick):
+    r = quick(passes=2, interpass_wait_s=0.5, options={"touch_check": False}, weave={"weave_mm": 2.5, "weave_length_mm": 12})
+    assert r["result"]["success"], r["result"]["detail"]
+    cap = r["result"]["seams"][0]["passes"][1]
+    assert cap["speed_mm_s"] == pytest.approx(6, rel=0.05) and abs(cap["arc_balance_a"]) < 1.5
+    assert r["error"]["cap"]["side_rms"] < 0.2 and not r["messages"]
+
+
+@needs_linuxcnc
 def test_dry_run(quick):
     r = quick("DRY_RUN")
     assert r["result"]["success"], r["result"]["detail"]

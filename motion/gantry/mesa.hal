@@ -115,13 +115,18 @@ net estop-ok logic.0.and
 addf logic.0 servo-thread
 
 # Z brake: opens 0.1 s after the motor is under control, closes at once. The motors keep
-# their holding current as long as the safety relay lets them have power.
+# their holding current as long as the safety relay lets them have power. The brake test
+# closes the brake through and2.1.in1 while the motor pulls.
 loadrt timedelay count=1
+loadrt and2 count=2
 setp timedelay.0.on-delay 0.1
 setp timedelay.0.off-delay 0
 net enable-3 => timedelay.0.in
-net brake-open timedelay.0.out => hm2_7i95.0.ssr.00.out-00
+net brake-delay timedelay.0.out => and2.1.in0
+setp and2.1.in1 1
+net brake-open and2.1.out => hm2_7i95.0.ssr.00.out-00
 addf timedelay.0 servo-thread
+addf and2.1 servo-thread
 
 # Supervisor: "motion is healthy". It stops the arc by itself when this goes away.
 # If this computer stops, the card's watchdog switches the output off after 5 ms.
@@ -132,7 +137,6 @@ net motion-ok logic.1.and => hm2_7i95.0.ssr.00.out-01
 addf logic.1 servo-thread
 
 # The door may be unlocked: nothing moves, and the weld program allows it by setting and2.0.in1.
-loadrt and2 count=1
 net motion-idle motion.in-position => and2.0.in0
 setp and2.0.in1 0
 net door-idle and2.0.out => hm2_7i95.0.ssr.00.out-02

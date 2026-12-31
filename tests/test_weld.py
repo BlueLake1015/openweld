@@ -151,6 +151,46 @@ def test_operator_questions_and_welder_settings():
     assert r.fault == "PREFLIGHT" and "outside the welder" in r.detail
 
 
+def weaving(check=None, **changes):
+    j = job(2)
+    j.wps.passes[1] = replace(j.wps.passes[1], weave_mm=2.5, weave_length_mm=12, arc_check_a=check, **changes)
+    return j
+
+
+@pytest.mark.parametrize("moved", [0.0, 1.2, -1.2])
+def test_weave_and_uneven_arc(moved):
+    """The plate moves between the passes. The scanner cannot see that, the current can."""
+
+    def setup(c):
+        c.welder.noise_a = 8.0
+
+        def push():
+            if c.sequence.phase == "INTERPASS":
+                c.plate.y = SEAM.start[1] + moved
+
+        c.clock.hooks.append(push)
+
+    r, c, e = run(j=weaving(), change=setup)
+    cap = r.seams[0].passes[1]
+    assert r.success and cap.speed_mm_s == pytest.approx(6, rel=0.03)
+    assert e["cap"]["side_rms"] == pytest.approx(abs(moved), abs=0.12)
+    if moved:
+        assert abs(cap.arc_balance_a) > 3 and cap.arc_balance_a * moved < 0
+        r, _, _ = run(j=weaving(3.0), change=setup)
+        assert r.fault == "ARC_BALANCE" and ("-Y" if moved > 0 else "+Y") in r.detail
+    else:
+        assert abs(cap.arc_balance_a) < 2
+        assert run(j=weaving(3.0), change=setup)[0].success
+
+
+def test_weave_limits():
+    assert not [p for p in weaving(5).wps.check() if "ERROR" in p]
+    for bad in (dict(weave_mm=4), dict(weave_mm=2.5, weave_length_mm=6), dict(weave_mm=0, arc_check_a=5), dict(weave_mm=2, arc_check_a=100)):
+        w = WeldProcedure()
+        w.passes[1] = replace(w.passes[1], **bad)
+        assert any("ERROR" in p for p in w.check()), bad
+
+
 def test_program_hang_stops_motion_and_arc():
     """If this program freezes, the motion side and the supervisor each stop on their own."""
     with SimCell(M, job(), ARC) as c:
@@ -260,7 +300,12 @@ def test_machine_file(tmp_path):
 def test_command_line(tmp_path, capsys):
     assert load_job(JOB)[0].seams[0].start == (215, 280, 102)
     assert main(["plan", str(JOB)]) == 0
-    assert main(["run", str(JOB)]) == 1
+    with pytest.raises(SystemExit, match="not measured"):  # the real machine, before anything is measured
+        main(["run", str(JOB)])
+    with pytest.raises(SystemExit):  # answering every question with yes is for the simulation only
+        main(["run", str(JOB), "--yes"])
+    fast = ["--simulate", "--speed", "0", "--yes", "--records", str(tmp_path / "records")]
+    assert main(["run", str(JOB), *fast]) == 0 and len(list((tmp_path / "records").glob("*.json"))) == 1
     log = tmp_path / "log.json"
     assert main(["simulate", str(JOB), "--mode", "SIM_ARC", "--fault", "estop@5", "--log", str(log)]) == 2
     assert "STOPPED ESTOP" in capsys.readouterr().out and '"fault": "ESTOP"' in log.read_text()

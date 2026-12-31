@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWeld</title>
+<style>
+:root {
+  color-scheme: light; --page: #f4f4f2; --card: #ffffff; --ink: #191919; --soft: #5c5c5c; --rule: #d9d9d6;
+  --good: #0a7d1c; --warn-bg: #fbb315; --bad: #c62f30; --side: #257de0; --height: #f47230; --act: #1b64be;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --page: #111; --card: #191919; --ink: #efefef; --soft: #a5a5a5; --rule: #383838;
+    --good: #0aac23; --bad: #dc3c3d; --side: #338ced; --height: #e76624; --act: #2370cd; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.35 system-ui, sans-serif; }
+#sim { background: var(--warn-bg); color: #191919; font-weight: 700; text-align: center; padding: 4px; }
+header { padding: 20px 28px; background: var(--card); border-bottom: 1px solid var(--rule); display: flex; gap: 24px; align-items: center; }
+#light { width: 64px; height: 64px; border-radius: 50%; flex: none; background: var(--soft); color: #fff; font-size: 38px; line-height: 64px; text-align: center; font-weight: 700; }
+#big { font-size: 46px; font-weight: 700; line-height: 1.1; }
+#sub { font-size: 22px; color: var(--soft); min-height: 1.35em; }
+#stop { margin-left: auto; background: var(--bad); color: #fff; font-size: 26px; padding: 18px 26px; }
+main { display: grid; grid-template-columns: 300px 1fr 320px; gap: 18px; padding: 18px 28px; }
+section { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+h2 { font-size: 16px; margin: 0 0 10px; color: var(--soft); font-weight: 600; }
+button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 12px 18px; background: var(--act); color: #fff; cursor: pointer; }
+button.plain { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--side); outline-offset: 2px; }
+#checks { list-style: none; margin: 0; padding: 0; font-size: 20px; }
+#checks li { display: flex; gap: 12px; padding: 5px 0; }
+#checks b { width: 1.2em; text-align: center; }
+.ok b { color: var(--good); } .no b { color: var(--bad); } .no { font-weight: 700; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile span { display: block; color: var(--soft); font-size: 15px; } .tile { white-space: nowrap; } .tile strong { font-size: 31px; font-weight: 700; } .tile small { font-size: 18px; color: var(--soft); }
+#bar { height: 20px; border-radius: 6px; background: var(--rule); overflow: hidden; margin: 8px 0 4px; }
+#bar i { display: block; height: 100%; width: 0; background: var(--side); }
+#ask { border: 3px solid var(--warn-bg); } #ask p { font-size: 28px; margin: 0 0 16px; font-weight: 600; } #ask button { font-size: 24px; margin-right: 12px; }
+#work > * { margin-bottom: 14px; } label { display: block; margin: 8px 0; } select, input[type=text] { font: inherit; padding: 8px; width: 100%; background: var(--page); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; } #error { color: var(--bad); font-weight: 600; min-height: 1.35em; }
+svg { width: 100%; height: 200px; display: block; } svg text { fill: var(--soft); font-size: 13px; }
+.key { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin: 0 6px 0 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; } td, th { text-align: left; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--rule); } details { margin-top: 8px; }
+[hidden] { display: none !important; }
+@media (max-width: 1050px) { main { grid-template-columns: 1fr; } #big { font-size: 34px; } header { flex-wrap: wrap; } }
+</style>
+<div id="sim" hidden>SIMULATED MACHINE. No real arc, no real motion.</div>
+<header>
+  <div id="light" aria-hidden="true">–</div>
+  <div role="status" aria-live="polite"><div id="big">Connecting</div><div id="sub"></div></div>
+  <button id="stop" hidden title="Turns the arc off, stops and lifts. In danger use the red E-stop button on the machine.">Stop job</button>
+</header>
+<main>
+  <section><h2>Checks</h2><ul id="checks"></ul>
+    <div id="switches" hidden><h2 style="margin-top:18px">Simulated switches</h2><div class="row" id="swrow"></div></div></section>
+  <section id="work">
+    <div id="ask" hidden style="padding:18px;border-radius:10px"><p id="question"></p><button id="yes">Yes, done</button><button id="no" class="plain">No, stop the job</button></div>
+    <div id="result" hidden></div>
+    <div id="during" hidden><div id="passline"></div><div id="bar"><i></i></div><div id="percent"></div></div>
+    <div id="plot" hidden><h2>Seam correction during the first pass, mm <span class="key" style="background:var(--side)"></span>sideways <span class="key" style="background:var(--height)"></span>height</h2>
+    <svg id="svg" viewBox="0 0 1000 200" preserveAspectRatio="none" role="img" aria-label="Correction along the seam"></svg><div id="tip" style="color:var(--soft);min-height:1.35em"></div>
+    <details><summary>Show as table</summary><table id="points"></table></details></div>
+    <div id="setup">
+      <label>Job <select id="file"></select></label>
+      <table id="passes"></table>
+      <div class="row"><button class="plain" id="on">Switch on</button><button class="plain" id="home">Home the axes</button><button class="plain" id="reset">Reset fault</button><button class="plain" id="lift">Lift torch</button></div>
+      <p class="row" style="margin-top:22px"><button id="dry">Start dry run</button></p>
+      <details><summary>Weld with a real arc</summary>
+        <label>Operator name <input type="text" id="name" maxlength="80" autocomplete="off"></label>
+        <label><input type="checkbox" id="qualified"> I am qualified to weld on this machine.</label>
+        <button id="live">Start welding</button> <small id="need"></small></details>
+    </div>
+    <div id="error" role="alert"></div>
+  </section>
+  <section><h2>Now</h2><div class="tiles">
+    <div class="tile"><span>Current</span><strong id="amps">–</strong> <small>A</small></div>
+    <div class="tile"><span>Voltage</span><strong id="volts">–</strong> <small>V</small></div>
+    <div class="tile"><span>X along the seam</span><strong id="x">–</strong> <small>mm</small></div>
+    <div class="tile"><span>Y</span><strong id="y">–</strong> <small>mm</small></div>
+    <div class="tile"><span>Z height</span><strong id="z">–</strong> <small>mm</small></div>
+    <div class="tile"><span>Door</span><strong id="lock" style="font-size:20px">–</strong></div></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), token = "%TOKEN%";
+let state = {}, chosen = null, shownKnots = -1;
+async function act(action, extra) {
+  $("error").textContent = "";
+  try {
+    const r = await fetch("/do", {method: "POST", headers: {"Content-Type": "application/json", "X-Token": token}, body: JSON.stringify({action, ...extra})});
+    if (!r.ok) $("error").textContent = (await r.json()).error;
+  } catch { $("error").textContent = "No connection to the control program."; }
+  poll(true);
+}
+const set = (id, v) => { if ($(id).textContent !== String(v)) $(id).textContent = v; };
+function light(kind) {
+  const look = {good: ["var(--good)", "✓"], run: ["var(--side)", "▶"], ask: ["#a86f00", "?"], bad: ["var(--bad)", "!"], idle: ["var(--soft)", "–"]}[kind];
+  $("light").style.background = look[0]; set("light", look[1]);
+}
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function checks(s) {
+  const io = s.io; if (!io) return;
+  const homed = !s.problems.some(p => p.includes("homed")), on = !s.problems.some(p => p.includes("off") || p.includes("E-stop"));
+  const rows = [["E-stop circuit", io.estop], ["Door closed", io.door], ["Torch coupling", io.trip], ["Motors on", on], ["Axes homed", homed], ["Gas", io.gas], ["Fume extraction", io.fume || !(io.key === "LIVE" && s.running)], ["No supervisor fault", io.fault === "NONE"]];
+  $("checks").replaceChildren(...rows.map(([t, ok]) => { const li = el("li", null, ok ? "ok" : "no"); li.append(el("b", ok ? "✓" : "✕"), el("span", t)); return li; }), (() => { const li = el("li"); li.append(el("b", "🔑"), el("span", "Key: " + io.key + (io.key === "DRY" ? ", arc impossible" : ", arc possible"))); return li; })());
+}
+function draw(s) {
+  $("plot").hidden = !s.seam; if (!s.seam || s.seam.points.length === shownKnots) return;
+  shownKnots = s.seam.points.length;
+  const L = s.seam.length, peak = Math.max(0.5, ...s.seam.points.flatMap(p => [Math.abs(p[1]), Math.abs(p[2])])), top = peak <= 0.5 ? 0.5 : peak <= 1 ? 1 : peak <= 2 ? 2 : 3;
+  const X = x => 60 + x / L * 920, Y = v => 90 - v / top * 72, line = k => s.seam.points.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[k]).toFixed(1)).join("");
+  const grid = [top, 0, -top].map(v => `<line x1="60" x2="980" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" vector-effect="non-scaling-stroke"/><text x="52" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? "+" : ""}${v}</text>`).join("");
+  const ticks = [0, .25, .5, .75, 1].map(u => `<text x="${X(u * L)}" y="190" text-anchor="${u === 1 ? "end" : "middle"}">${Math.round(u * L)} mm</text>`).join("");
+  $("svg").innerHTML = grid + ticks + [["--side", 1], ["--height", 2]].map(([c, k]) => `<path d="${line(k)}" fill="none" stroke="var(${c})" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join("") + '<line id="hair" y1="12" y2="168" stroke="var(--soft)" vector-effect="non-scaling-stroke" visibility="hidden"/>';
+  $("svg").onmousemove = e => { const r = $("svg").getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * 1000 - 60) / 920 * L, p = s.seam.points.reduce((a, b) => Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a);
+    const h = $("hair"); h.setAttribute("x1", X(p[0])); h.setAttribute("x2", X(p[0])); h.setAttribute("visibility", "visible"); set("tip", `At ${p[0]} mm: ${p[1].toFixed(2)} mm sideways, ${p[2].toFixed(2)} mm height`); };
+  $("svg").onmouseleave = () => { $("hair").setAttribute("visibility", "hidden"); set("tip", ""); };
+  const head = el("tr"); head.append(el("th", "Along the seam, mm"), el("th", "Sideways, mm"), el("th", "Height, mm"));
+  $("points").replaceChildren(head, ...s.seam.points.filter((_, i) => i % 5 === 0).map(p => { const tr = el("tr"); p.forEach(v => tr.append(el("td", v))); return tr; }));
+}
+function show(s) {
+  state = s; $("sim").hidden = !s.simulated; checks(s); draw(s);
+  const io = s.io || {}, r = s.result, q = s.question, ready = s.job && !s.problems.length && io.fault === "NONE" && io.trip;
+  if (q) { light("ask"); set("big", "Your answer is needed"); set("sub", s.pass ? "Between two passes. The arc is off." : "Before the job starts. The machine is standing still."); }
+  else if (s.running) { light("run"); set("big", s.doing || "Starting"); set("sub", (s.mode === "DRY_RUN" ? "Dry run, no arc" : "Never look at the arc without protection") + (s.pass ? ". Pass: " + s.pass : "")); }
+  else if (s.busy) { light("run"); set("big", {switch_on: "Switching on", home: "Homing the axes", reset: "Resetting", lift: "Lifting the torch"}[s.busy]); set("sub", "The machine is moving. Keep out."); }
+  else if (r && !r.success) { light("bad"); set("big", r.title); set("sub", r.do); }
+  else if (r) { light("good"); set("big", r.mode === "DRY_RUN" ? "Dry run finished" : "Weld finished"); set("sub", Math.round(r.seconds) + " seconds"); }
+  else if (!s.job) { light("idle"); set("big", "Choose a job"); set("sub", ""); }
+  else if (ready) { light("good"); set("big", "Ready"); set("sub", s.job.wps); }
+  else { light("bad"); set("big", "Not ready"); set("sub", s.problems.join(", ") || "Look at the checks on the left"); }
+  $("stop").hidden = !s.running; $("ask").hidden = !q; if (q) set("question", q.text);
+  $("setup").hidden = s.running; $("during").hidden = !(s.running && !q);
+  if (s.running) { set("passline", s.pass ? "Pass " + s.pass : ""); const p = s.progress; $("bar").firstElementChild.style.width = (p == null ? 0 : p * 100) + "%"; set("percent", p == null ? "" : Math.round(p * 100) + " % of this pass"); }
+  $("result").hidden = !(r && !s.running);
+  if (r && !s.running) {
+    const box = el("div"); box.append(el("div", r.detail || "")); const t = el("table"), h = el("tr"); ["Pass", "Travel", "Current", "Voltage", "Heat", "Largest correction"].forEach(x => h.append(el("th", x))); t.append(h);
+    r.passes.forEach(p => { const tr = el("tr"), f = (v, u, d) => v == null ? "–" : v.toFixed(d) + " " + u; [p.name + (p.completed ? "" : " (not finished)"), f(p.travel_mm, "mm", 0), f(p.mean_current_a, "A", 0), f(p.mean_voltage_v, "V", 1), f(p.heat_input_j_mm, "J/mm", 0), p.tracked ? p.max_correction_mm.map(v => v.toFixed(2)).join(" / ") + " mm" : "–"].forEach(x => tr.append(el("td", x))); t.append(tr); });
+    box.append(t); if (r.record) box.append(el("small", "Record: " + r.record)); $("result").replaceChildren(box);
+  }
+  set("amps", io.amps ?? "–"); set("volts", io.volts ?? "–"); ["x", "y", "z"].forEach((k, i) => set(k, s.position ? s.position[i].toFixed(1) : "–")); set("lock", io.unlock ? "may open" : "locked");
+  const f = $("file"), names = ["", ...s.jobs]; if (f.options.length !== names.length) f.replaceChildren(...names.map(n => { const o = el("option", n || "Choose"); o.value = n; return o; }));
+  if (s.job && document.activeElement !== f) f.value = s.job.file.split("/").pop();
+  if (s.job && chosen !== s.job.file) { chosen = s.job.file; const h = el("tr"); ["Pass", "Wire feed", "Voltage", "Speed"].forEach(x => h.append(el("th", x))); $("passes").replaceChildren(h, ...s.job.passes.map(p => { const tr = el("tr"); [p.name, p.feed + " m/min", p.volts + " V", p.speed + " mm/s"].forEach(x => tr.append(el("td", x))); return tr; })); }
+  const idle = !s.running && !s.busy; ["on", "home", "reset", "lift", "file"].forEach(b => $(b).disabled = !idle);
+  $("reset").hidden = io.fault === "NONE"; $("dry").disabled = !(ready && idle && io.key === "DRY"); set("need", s.dry_run_done ? "" : "First do a clean dry run of this job."); $("live").disabled = !(ready && idle && s.dry_run_done && io.key === "LIVE" && $("qualified").checked && $("name").value.trim());
+  if (s.message && !$("error").textContent) set("error", s.message);
+  $("switches").hidden = !s.switches;
+  if (s.switches) { const names = {estop: ["E-stop", "released", "pressed"], door: ["Door", "closed", "open"], key: ["Key", "LIVE", "DRY"], gas: ["Gas", "on", "off"], fume: ["Air", "flows", "none"], trip: ["Torch", "seated", "tripped"]};
+    if (!$("swrow").children.length) $("swrow").replaceChildren(...Object.keys(names).map(k => { const b = el("button", "", "plain"); b.id = "sw_" + k; b.onclick = () => act("switch", {name: k, good: !state.switches[k]}); return b; }));
+    for (const [k, [n, g, b]] of Object.entries(names)) set("sw_" + k, n + ": " + (s.switches[k] ? g : b)); }
+}
+let timer;
+async function poll(once) {
+  let s;
+  try { s = await (await fetch("/state")).json(); } catch { s = null; }
+  if (s && !s.error) show(s);
+  else if (s) { light("bad"); set("big", "The control program has a problem"); set("sub", s.error); }
+  else { light("bad"); set("big", "No connection"); set("sub", "The control program is not answering. The supervisor stops the arc by itself."); }
+  if (!once) timer = setTimeout(poll, 200);
+}
+$("file").onchange = e => e.target.value && act("load", {file: e.target.value});
+$("on").onclick = () => act("switch_on"); $("home").onclick = () => act("home"); $("reset").onclick = () => act("reset"); $("lift").onclick = () => act("lift");
+$("dry").onclick = () => act("start", {mode: "DRY_RUN"}); $("live").onclick = () => act("start", {mode: "LIVE", name: $("name").value, qualified: $("qualified").checked});
+$("stop").onclick = () => act("stop"); $("yes").onclick = () => act("answer", {number: state.question.number, yes: true}); $("no").onclick = () => act("answer", {number: state.question.number, yes: false});
+$("qualified").onchange = $("name").oninput = () => show(state); poll();
+</script>
+</html>

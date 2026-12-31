@@ -98,6 +98,10 @@ class Gantry(abc.ABC):
     @abc.abstractmethod
     def estop_ok(self) -> bool: ...
 
+    def hold_brake(self, closed: bool) -> None:
+        """Keep the Z brake closed although the motor is on. Only for the brake test."""
+        raise NotImplementedError
+
     def allow_door(self, allowed: bool) -> None:  # noqa: B027 - the simulation has no lock
         """Tell the machine that nothing will move, so the door may be unlocked."""
 

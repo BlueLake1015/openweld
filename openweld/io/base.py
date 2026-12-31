@@ -88,6 +88,42 @@ class Operator:
         """True: done. False: stop the job. None: no answer yet."""
         return True
 
+    def number(self, question: str) -> float:
+        """Ask for a measured value. Blocks, so only while nothing is armed."""
+        raise NotImplementedError
+
+
+class ConsoleOperator(Operator):
+    """Questions on the keyboard. The program keeps beating while it waits."""
+
+    def __init__(self, yes: bool = False):
+        self.yes = yes  # answer everything with yes, simulation only
+        self._reply: list[bool] = []
+
+    def ask(self, question: str) -> None:
+        import threading
+
+        self._reply = []
+        if self.yes:
+            print(f"{question} yes")
+            self._reply.append(True)
+            return
+        threading.Thread(target=self._read, args=(question, self._reply), daemon=True).start()
+
+    @staticmethod
+    def _read(question: str, reply: list) -> None:
+        reply.append(input(f"{question} [y/n] ").strip().lower() in ("y", "yes"))
+
+    def answer(self) -> bool | None:
+        return self._reply[0] if self._reply else None
+
+    def number(self, question: str) -> float:
+        while True:
+            try:
+                return float(input(f"{question} "))
+            except ValueError:
+                print("Please enter a number, for example 99.8")
+
 
 class Clock(abc.ABC):
     """Time source, so the same sequencer runs in real time or simulated time."""

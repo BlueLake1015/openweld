@@ -27,7 +27,8 @@ import numpy as np
 from .io.base import Clock, Operator, WeldIO
 from .io.gantry import FAULTS, Gantry, ProfileScanner
 from .machine import Machine
-from .process.wps import WeldPass, WeldProcedure
+from .process.wps import THERMAL_EFFICIENCY, WeldPass, WeldProcedure
+from .tracking.arc import ArcBalance, length, weave
 from .tracking.groove import NoGroove
 from .tracking.live import LiveTracker, SeamPath, TrackingLost, build_path, locate
 
@@ -76,6 +77,9 @@ class PassResult:
     travel_mm: float = 0.0
     speed_mm_s: float = 0.0
     mean_current_a: float | None = None
+    mean_voltage_v: float | None = None
+    heat_input_j_mm: float | None = None
+    arc_balance_a: float | None = None  # largest difference between left and right while weaving
     max_correction_mm: tuple[float, float] = (0.0, 0.0)
     readings: int = 0
     rejected: dict = field(default_factory=dict)
@@ -108,7 +112,7 @@ class JobResult:
 
 
 # Faults after which the gantry is healthy and the torch should leave the weld.
-LIFT_AFTER = {"ARC_LOST", "NO_ARC", "DRAG", "TRACKING", "NO_CONTACT", "TOUCH_MISMATCH", "TOUCH_CIRCUIT", "SCAN"}
+LIFT_AFTER = {"ARC_LOST", "NO_ARC", "DRAG", "TRACKING", "NO_CONTACT", "TOUCH_MISMATCH", "TOUCH_CIRCUIT", "SCAN", "STOPPED", "OPERATOR", "ARC_BALANCE"}
 
 
 class WeldSequence:
@@ -138,7 +142,11 @@ class WeldSequence:
         self._arc_expected = False
         self._watch_contact = False
         self._arc_low: float | None = None
-        self._currents: list[float] | None = None
+        self._currents: list[tuple[float, float]] | None = None
+        self.stop_requested = False  # set from another thread, e.g. the operator screen
+        self.progress = 0.0  # share of the current pass
+        self.knots: list[list[float]] = []  # corrections of the tracked pass for the screen: x, sideways, height
+        self.seam_length = 0.0
         self._welded = False  # an arc has burnt in this job, so the wire length is unknown
 
     # ------------------------------------------------------------ logging
@@ -153,6 +161,8 @@ class WeldSequence:
     def _check(self) -> None:
         st = self.st = self.io.status()
         g = self.g = self.gantry.state()
+        if self.stop_requested:
+            raise WeldFault("STOPPED", "stopped on the screen")
         if not st.estop_ok or not self.gantry.estop_ok():
             raise WeldFault("ESTOP", "E-stop chain open")
         if not st.door_closed:
@@ -177,7 +187,7 @@ class WeldSequence:
         if self._watch_contact and st.sense_on and st.touch:
             raise WeldFault("DRAG", "torch touched the work during the dry run")
         if self._currents is not None:
-            self._currents.append(st.current_a)
+            self._currents.append((st.current_a, st.voltage_v))
 
     def _frames(self, code: str) -> list:
         """A lost scanner is no reason to leave the torch in the weld: it ends like lost tracking."""
@@ -199,6 +209,7 @@ class WeldSequence:
             raise WeldFault("TRACKING", str(e)) from None
         for seq, k in enumerate(knots, len(self.tracker.knots) - len(knots) + 1):
             self.gantry.correct(seq, k)
+            self.knots.append([round(float(k.x - self.path.x[0]), 1), round(float(k.dy), 3), round(float(k.dz), 3)])
 
     def _tick(self) -> None:
         self.io.heartbeat()
@@ -241,6 +252,8 @@ class WeldSequence:
             if armed:
                 self._tick()
             else:
+                if self.stop_requested:
+                    raise WeldFault("STOPPED", "stopped on the screen")
                 self.gantry.heartbeat()
                 self.clock.sleep(0.05)
         self._log("answer", yes=answer)
@@ -420,6 +433,7 @@ class WeldSequence:
             self._above(first[0] - lead - 3, y, surface)
             self._frames("SCAN")
             self.gantry.track(path.x[0], path.x[-1])
+            self.knots, self.seam_length = [], float(path.x[-1] - path.x[0])
             offset = self.machine.scanner.clock_offset_s
             self.tracker = LiveTracker(path, self.machine, wps.groove, self.clock.now() + offset)
             self._to(x=first[0], y=first[1], speed=self.job.scan_speed)
@@ -438,11 +452,36 @@ class WeldSequence:
         self._wait(wps.start_dwell_s)
         self._enter("TRAVEL")
         self._currents, t0 = [], self.clock.now()
-        self._run(points, wp.travel_speed_mm_s)
-        res.travel_mm = float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum())
-        res.speed_mm_s = res.travel_mm / (self.clock.now() - t0)
-        if not dry:
-            res.mean_current_a = float(np.mean(self._currents))
+        travel, middle, balance = length(points), points, None
+        speed = wp.travel_speed_mm_s
+        if wp.weave_mm:
+            points = weave(points, wp.weave_mm, wp.weave_length_mm)
+            speed *= length(points) / travel  # the longer way in the same time
+            balance = ArcBalance(wp.weave_mm, wp.weave_length_mm)
+        self.progress = 0.0
+
+        def advance():
+            g = self.g
+            self.progress = float(np.clip((g.x - points[0, 0]) / (points[-1, 0] - points[0, 0]), 0, 1))
+            if balance and not dry:
+                side = g.y - g.offset[0] - float(np.interp(g.x, middle[:, 0], middle[:, 1]))
+                uneven = balance.add(g.x, side, self.st.current_a)
+                res.arc_balance_a = round(balance.worst, 1) if uneven is not None else res.arc_balance_a
+                if uneven is not None and wp.arc_check_a is not None and abs(uneven) > wp.arc_check_a:
+                    where = "+Y" if uneven > 0 else "-Y"
+                    raise WeldFault("ARC_BALANCE", f"the weld runs to the {where} side, {abs(uneven):.0f} A difference")
+
+        try:
+            self._run(points, speed, advance)
+        finally:  # an unfinished pass is part of the weld record too
+            res.travel_mm = round(travel * self.progress, 1)
+            res.speed_mm_s = res.travel_mm / max(self.clock.now() - t0, 1e-3)
+            if not dry and self._currents and res.speed_mm_s > 0:
+                amps, volts = np.mean(self._currents, axis=0)
+                res.mean_current_a = float(amps)
+                if self.machine.welder.voltage_sensor:
+                    res.mean_voltage_v = float(volts)
+                    res.heat_input_j_mm = THERMAL_EFFICIENCY * float(amps * volts) / res.speed_mm_s
         self._currents = None
         self._enter("CRATER")
         self._wait(wps.crater_dwell_s)
@@ -512,7 +551,8 @@ class WeldSequence:
 
     def run(self, job: Job) -> JobResult:
         self.job, self.events, self._t0 = job, [], self.clock.now()
-        self._welded = False
+        self._welded = self.stop_requested = False
+        self.knots = []
         seams: list[SeamResult] = []
         self.gantry.allow_door(True)
         try:

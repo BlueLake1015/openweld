@@ -92,6 +92,8 @@ class SimGantry(Gantry):
         self.poses.append((f[1], (f[2] + f[3]) / 2, f[4]))
 
     def state(self) -> GantryState:
+        if self.estop and not self._state.fault:
+            return GantryState(**{**self._state.__dict__, "fault": 55})
         return self._state
 
     def pose_at(self, t: float):
@@ -133,12 +135,21 @@ class SimGantry(Gantry):
     def heartbeat(self) -> None:
         self.proc.send("BEAT")
 
+    brake_works = True
+
+    def hold_brake(self, closed: bool) -> None:
+        if closed and self.brake_works:
+            self.proc.send("FAIL z")
+        elif not closed:
+            self.proc.send("FAIL none")
+
     def estop_ok(self) -> bool:
         return not self.estop
 
     def sim_fail(self, kind: str) -> None:
-        if kind == "estop":
+        if kind == "estop":  # the contactors take the motor power away, whatever the program does
             self.estop = True
+            self.proc.send("STOP")
         else:
             self.proc.send(f"FAIL {kind}")
 
@@ -253,6 +264,10 @@ class SimWelder(WeldIO):
         self.obeys = True  # False: the arc keeps burning although the trigger is off
         self.wire_stuck = self.stubbed = False
         self.burnt_mm = 0.0  # wire that melted back after the last arc
+        self.pin_radius = 0.0  # calibration pin instead of the wire
+        self.noise_a = 0.0  # random part of the current
+        self.rng = np.random.default_rng(5)
+        self.tip_error = (0.0, 0.0, 0.0)  # the real tip against where the machine believes it is
         self.trigger_ms = 0
         self.current = 0.0
         self.pass_current = 130.0
@@ -289,11 +304,13 @@ class SimWelder(WeldIO):
     def _tip_height(self) -> float:
         """Wire tip above the material below it."""
         g = self.gantry.state()
-        top = float(self.plate.surface(g.x, np.array([g.y]))[0])
-        if not np.isfinite(top):
+        x, y, z = (a + b for a, b in zip((g.x, g.y, g.z), self.tip_error, strict=True))
+        r = self.pin_radius
+        top = np.concatenate([self.plate.surface(x + dx, y + np.array([-r, 0.0, r])) for dx in ((-r, 0.0, r) if r else (0.0,))])
+        if not np.isfinite(top).any():
             return np.inf
-        floor = float(self.plate.centre(g.x)[1]) - self.plate.joint.depth_mm + self.filled_mm
-        return g.z - max(top, floor)
+        floor = float(self.plate.centre(x)[1]) - self.plate.joint.depth_mm + self.filled_mm
+        return z - max(float(np.nanmax(top)), floor)
 
     def _advance(self) -> None:
         now = self.clock.ms
@@ -310,7 +327,7 @@ class SimWelder(WeldIO):
                 self.burnt_mm = 4.0
             if self.arc and (h > 8 or self.blown):
                 self.arc = False
-            self.current = max(0.0, self.pass_current - 4 * h) if self.arc else 0.0
+            self.current = max(0.0, self.pass_current - 4 * h + self.noise_a * self.rng.normal()) if self.arc else 0.0
         else:
             self.arc, self.current = False, 0.0
         touch = int(not self.sense or h + self.burnt_mm <= 0 or self.wire_stuck)
@@ -483,10 +500,13 @@ class SimCell:
             y, z = self.plate_history(part[:, 0], part[:, 1])
             depth = self.job.wps.groove.depth_mm
             ey = part[:, 2] - y - wp.offset_y_mm
+            if wp.weave_mm:  # judge the middle of the weave
+                n = max(1, round(wp.weave_length_mm / wp.travel_speed_mm_s / (self.clock.STEP_MS / 1000)))
+                ey = np.convolve(ey, np.ones(n) / n, mode="valid") if n < ey.size else ey[:0] + 0
             ez = part[:, 3] - (z - depth + wp.offset_z_mm)
             out[wp.name] = {
-                "side_rms": float(np.sqrt(np.mean(ey**2))),
-                "side_max": float(abs(ey).max()),
+                "side_rms": float(np.sqrt(np.mean(ey**2))) if ey.size else 0.0,
+                "side_max": float(abs(ey).max(initial=0)),
                 "height_rms": float(np.sqrt(np.mean(ez**2))),
                 "height_max": float(abs(ez).max()),
             }

@@ -50,6 +50,9 @@ class WeldPass:
     travel_speed_mm_s: float
     offset_y_mm: float = 0.0  # from the tracked groove centre
     offset_z_mm: float = 0.0  # above the root
+    weave_mm: float = 0.0  # sideways to each side. 0: straight
+    weave_length_mm: float = 12.0  # travel for one left and right swing
+    arc_check_a: float | None = None  # stop if left and right current differ by more. None: only record it
 
 
 def default_passes() -> list[WeldPass]:
@@ -115,6 +118,14 @@ class WeldProcedure:
                 out.append(f"ERROR: {p.name}: wire feed outside 1.5-20 m/min")
             if abs(p.offset_y_mm) > g.width_mm / 2 or not 0 <= p.offset_z_mm <= g.thickness_mm + 2:
                 out.append(f"ERROR: {p.name}: offset outside the groove")
+            if p.weave_mm:
+                room = g.gap_mm / 2 + p.offset_z_mm * g.wall + 0.5  # the wire may just reach the wall
+                if not 0 < p.weave_mm <= room:
+                    out.append(f"ERROR: {p.name}: weave of {p.weave_mm} mm hits the groove wall, {room:.1f} mm at most")
+                if not 4 * p.weave_mm <= p.weave_length_mm <= 40:
+                    out.append(f"ERROR: {p.name}: weave length must be between 4 times the weave and 40 mm")
+            if p.arc_check_a is not None and not (p.weave_mm and 0 < p.arc_check_a < p.current_a / 2):
+                out.append(f"ERROR: {p.name}: arc check needs a weave and a limit below half the current")
             if self.arc_on_a >= 0.5 * p.current_a:
                 out.append(f"ERROR: {p.name}: arc-on level must be well below the weld current")
             heat = self.heat_input_j_mm(p)

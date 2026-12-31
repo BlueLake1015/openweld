@@ -101,6 +101,25 @@ class LinuxCNCGantry(Gantry):
         self.expect_on = not out
         return out
 
+    def switch_on(self) -> None:
+        """Leave E-stop and switch the motors on. Only on the operator's request."""
+        self.failed, self.expect_on, self.mode = 0, False, None
+        self.messages.clear()
+        for target in (self.lc.STATE_ESTOP_RESET, self.lc.STATE_ON):
+            self._send(self.cmd.state, target)
+            self._until(lambda target=target: self.stat.task_state == target, "switching on")
+
+    def home(self) -> None:
+        """Find the home switches: Z up first, then X, then both Y motors."""
+        self.expect_on, self.mode = False, None
+        self._send(self.cmd.mode, self.lc.MODE_MANUAL)
+        self._until(lambda: self.stat.task_mode == self.lc.MODE_MANUAL, "manual mode")
+        self._send(self.cmd.teleop_enable, 0)  # a homed machine must go back to single joints first
+        self._until(lambda: self.stat.motion_mode == self.lc.TRAJ_MODE_FREE, "joint mode")
+        self._send(self.cmd.home, -1)
+        self.clock.sleep(0.1)
+        self._until(lambda: all(self.stat.homed[:4]) and not any(self.stat.joint[j]["homing"] for j in range(4)), "homing", 90)
+
     # --------------------------------------------------------- interface
     def state(self) -> GantryState:
         t = self.clock.now()
@@ -134,6 +153,8 @@ class LinuxCNCGantry(Gantry):
         )  # fmt: skip
         self.times.append(t)
         self.poses.append((x, (y1 + y2) / 2, z))
+        if len(self.times) > 40000:  # keep the last few minutes
+            del self.times[:20000], self.poses[:20000]
         return self._cached
 
     def pose_at(self, t: float):
@@ -214,6 +235,9 @@ class LinuxCNCGantry(Gantry):
 
     def estop_ok(self) -> bool:
         return not self.stat.estop
+
+    def hold_brake(self, closed: bool) -> None:
+        self.hal.set_p("and2.1.in1", str(int(not closed)))
 
     def allow_door(self, allowed: bool) -> None:
         if self.hal.component_exists("and2"):  # only in the configuration for the real card

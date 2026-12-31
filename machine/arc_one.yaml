@@ -54,5 +54,5 @@ welder:                # MIG power source and the sensors around it
   voltage_sensor: true # finds a wire that is stuck in the plate
   gas_switch: true
   fume_switch: true
-  fan_after_s: 60      # fan runs on after the last arc
-  door_after_s: 60     # door stays locked after the last arc
+  fan_after_s: 240     # fan runs on after the last arc
+  door_after_s: 210    # door stays locked until the fume is gone. From cad/gantry/fume.py

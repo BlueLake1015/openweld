@@ -13,7 +13,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-# Fault codes from motion/linuxcnc/ow_seam.h and the motion side.
+# Fault codes from motion/components/ow_seam.h and the motion side.
 FAULTS = {
     50: "AXIS_LIMIT",
     51: "X_FOLLOWING",

@@ -15,14 +15,14 @@ import yaml
 from openweld.cli import main
 from openweld.job import load_job
 from openweld.machine import DEFAULT, load_machine
-from openweld.process.wps import Groove, WeldPass, WeldProcedure
+from openweld.wps import Groove, WeldPass, WeldProcedure
 from openweld.sim.cell import FAULT_KINDS, SimCell, plate_for
 from openweld.sim.native import ROOT
 from openweld.weld import Job, Mode, Seam
 
 M = load_machine()
 SEAM = Seam("s", (143, 290, 105), (243, 290, 105))
-JOB = ROOT / "programs/v_groove_100mm.yaml"
+JOB = ROOT / "jobs/v_groove_100mm.yaml"
 ARC, DRY = Mode.SIM_ARC, Mode.DRY_RUN
 
 
@@ -318,7 +318,7 @@ def test_command_line(tmp_path, capsys):
 def test_seam_component(tmp_path):
     exe = tmp_path / "seam"
     subprocess.run(
-        ["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined", "-g", "-I", "motion/linuxcnc",
+        ["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined", "-g", "-I", "motion/components",
          "motion/sim/test_seam.c", "-lm", "-o", exe],
         cwd=ROOT, check=True,
     )  # fmt: skip

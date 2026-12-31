@@ -11,7 +11,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ..process.wps import Groove
+from ..wps import Groove
 
 _PAIRS = np.random.default_rng(7).random((60, 2))  # fixed, so results repeat exactly
 

@@ -26,7 +26,7 @@ from openweld.job import load_job
 from openweld.scanner_cli import add_scanner
 from openweld.sim.cell import Mode, SimCell, SimClock, plate_for
 
-JOB = Path(__file__).parents[1] / "programs/v_groove_100mm.yaml"
+JOB = Path(__file__).parents[1] / "jobs/v_groove_100mm.yaml"
 START = {"manual": 0, "devices": 1, "clock_start": 100, "drift_ppm": 0, "latency": 0.004, "jitter": 0, "loss": 0,
          "swap": 0, "counter_start": 0, "freeze": 0, "cut": 0, "garbage": 0, "seed": 1}  # fmt: skip
 
@@ -242,7 +242,7 @@ def test_scanner_missing_or_wrong(fake):
         fake.lib.ow_fake_model(model)
         with pytest.raises(ScannerError):
             scanner()
-    with pytest.raises(ScannerError, match="05-scanner.md"):
+    with pytest.raises(ScannerError, match="docs/scanner.md"):
         ScanControl(library="/nowhere/libmescan.so")
 
 

@@ -19,7 +19,7 @@ from ..io.base import Clock, WeldIO, WeldIOStatus
 from ..io.gantry import Gantry, GantryState, Profile, ProfileScanner
 from ..io.supervisor import parse_status
 from ..machine import Machine
-from ..process.wps import Groove
+from ..wps import Groove
 from ..weld import Job, Mode, Seam, WeldSequence
 from .native import binary
 

@@ -3,7 +3,7 @@
 //
 // wis_host_sim.cpp - run the REAL supervisor core on a PC over stdin/stdout.
 //
-// The Python client tests (tests/test_supervisor_client.py) spawn this program
+// The Python client tests (tests/test_supervisor.py) spawn this program
 // and talk to it exactly as they would talk to the Pico over USB serial, so
 // the client is tested end-to-end against the firmware logic, not a copy.
 //

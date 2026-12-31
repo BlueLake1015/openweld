@@ -3,7 +3,7 @@
 **An open MIG welding gantry with laser seam tracking.** One machine: the [Arc One](https://github.com/vishnu-ramasamy/arcResearch) 3-axis gantry, moved by LinuxCNC, with a separate supervisor board that controls the arc.
 
 > [!WARNING]
-> **Nothing here has been built or welded.** All results come from simulation or calculation. No safety performance level is claimed. Welding involves lethal voltages, UV radiation, fumes and fire. Live welding is only for a qualified operator, after an independent safety validation. Read [docs/build/06-safety.md](docs/build/06-safety.md).
+> **Nothing here has been built or welded.** All results come from simulation or calculation. No safety performance level is claimed. Welding involves lethal voltages, UV radiation, fumes and fire. Live welding is only for a qualified operator, after an independent safety validation. Read [docs/safety.md](docs/safety.md).
 
 First weld: a visible V-groove in about 6 mm mild steel, torch vertical.
 
@@ -22,11 +22,11 @@ The work that needs no parts is done, except one comparison of the scanner drive
 
 ## From here to a weld
 
-1. Read the "confirm before ordering" lists in the [mechanical](docs/build/03-mechanical.md#confirm-before-ordering) and [electrical](docs/build/24-electrical.md#confirm-before-ordering) guides, and ask the suppliers.
-2. Order and [assemble](docs/build/04-assembly.md).
-3. [Start up and calibrate](docs/build/26-startup.md), step by step, without an arc.
-4. Pass the [acceptance test](docs/build/27-acceptance.md), dry.
-5. Have the [safety](docs/build/28-risk-assessment.md) validated independently.
+1. Read the "confirm before ordering" lists in the [mechanical](docs/mechanical.md#confirm-before-ordering) and [electrical](docs/electrical.md#confirm-before-ordering) guides, and ask the suppliers.
+2. Order and [assemble](docs/assembly.md).
+3. [Start up and calibrate](docs/startup.md), step by step, without an arc.
+4. Pass the [acceptance test](docs/acceptance.md), dry.
+5. Have the [safety](docs/risk-assessment.md) validated independently.
 6. Weld test pieces with a qualified welder.
 
 ## Quick start
@@ -39,35 +39,34 @@ pytest                                      # Python tests
 make -C firmware/weld_supervisor test       # supervisor firmware on the host
 make -C motion test                         # seam corrections on LinuxCNC's planner
 
-openweld screen --simulate                                      # operator screen, then open http://127.0.0.1:8080
-openweld simulate programs/v_groove_100mm.yaml                  # dry run in the terminal
-openweld simulate programs/v_groove_100mm.yaml --mode SIM_ARC --shift-y 0.6 --heat-y 0.4
-openweld accept   programs/v_groove_100mm.yaml --simulate --speed 0
+openweld screen --simulate                    # operator screen, then open http://127.0.0.1:8080
+openweld simulate jobs/v_groove_100mm.yaml    # dry run in the terminal
+openweld simulate jobs/v_groove_100mm.yaml --mode SIM_ARC --shift-y 0.6 --heat-y 0.4
+openweld accept   jobs/v_groove_100mm.yaml --simulate --speed 0
 ```
 
 The simulation needs `cc` and `c++`.
 
-| Guide | |
-|---|---|
-| [How a job runs](docs/build/01-gantry-welding.md) | What stops it, how accurate it is, known limits |
-| [LinuxCNC](docs/build/02-linuxcnc.md) · [Scanner](docs/build/05-scanner.md) | Motion control and laser scanner |
-| [Mechanics](docs/build/03-mechanical.md) · [Assembly](docs/build/04-assembly.md) · [Electrics](docs/build/24-electrical.md) | Building it |
-| [Startup](docs/build/26-startup.md) · [Acceptance](docs/build/27-acceptance.md) · [Operating](docs/build/25-operator.md) | Using it |
-| [Safety](docs/build/06-safety.md) · [Draft risk assessment](docs/build/28-risk-assessment.md) | Read before anything else |
+All guides are listed in [docs](docs/README.md). Read [Safety](docs/safety.md) before anything else.
 
 ## Where things are
 
 | Path | Contents |
 |---|---|
-| `openweld/` | `weld.py` runs a job. `tracking/live.py` follows the seam. `station.py` reaches the real or simulated machine. `screen.py`, `calibrate.py` and `accept.py` are the tools around it. |
-| `machine/`, `programs/` | Machine settings and weld jobs |
-| `motion/` | LinuxCNC components, simulation configuration and C tests |
-| `firmware/weld_supervisor/` | Controls the arc |
-| `cad/gantry/` | Mechanical design, drawings and parts lists |
-| `hardware/gantry/` | Supervisor board and cabinet, with drawings and lists |
-| `tools/` | LinuxCNC build and download of the original Arc One model |
-| `docs/build/` | The guides listed above |
-| `docs/research/` | Background studies from December 2026: which open projects exist, and what they lack |
+| `openweld/` | The program. `weld.py` runs a job, `station.py` reaches the real or simulated machine, `screen.py`, `calibrate.py` and `accept.py` are the tools around it |
+| `openweld/tracking/` | Finds the groove and follows the seam |
+| `openweld/io/`, `openweld/sim/` | Drivers for the real devices, and their simulated versions |
+| `machine/`, `jobs/` | Machine settings and weld jobs. These are the files you edit |
+| `motion/` | What runs on LinuxCNC, and a small simulator of it |
+| `firmware/weld_supervisor/` | Program of the supervisor board, which controls the arc |
+| `hardware/mechanical/` | Mechanical design. Drawings, STEP and DXF files and lists are in `out/` |
+| `hardware/board/` | Supervisor board. KiCad project and production files are in `OW-WS1/` |
+| `hardware/cabinet/` | Cabinet circuit and fault study. Drawings and lists are in `out/` |
+| `docs/` | Guides, pictures and earlier background studies |
+| `tests/`, `tools/` | Python tests, LinuxCNC build, download of the original Arc One model |
+| `third_party/` | LinuxCNC's planner sources, and the downloaded Arc One model |
+
+Temporary files go to `build/` and weld records to `records/`. Neither is in Git.
 
 ## Earlier work
 
@@ -83,7 +82,7 @@ git checkout 175a90e -- docs/learn   # bring files back
 | Part | Licence |
 |---|---|
 | Original software and firmware | Apache-2.0 |
-| Hardware designs (`cad/` designs, `hardware/gantry/`) | CERN-OHL-S-2.0 |
+| Hardware designs (`hardware/`) | CERN-OHL-S-2.0 |
 | Documentation (`docs/`) | CC-BY-SA-4.0 |
 | `motion/`, `third_party/linuxcnc/` | GPL-2.0-only |
 

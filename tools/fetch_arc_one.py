@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "hardware" / "arc_one" / "sources"
+OUT = ROOT / "third_party/arc_one"
 PINS = {
     "vishnu-ramasamy/arcResearch": (
         "6e87e99f68eec3e647680a003c3d60d1aa33c143",

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from ..machine import Machine
 
-HAL = Path(__file__).resolve().parents[2] / "motion/gantry"
+HAL = Path(__file__).resolve().parents[2] / "motion/hal"
 JOINTS = ("X", "Y", "Y", "Z")
 SWITCH_GAP = 1.0  # mm from the travel limit to the home switch. Survey on the real machine.
 

@@ -4,9 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 firmware/weld_supervisor/build/
-run_*.json
-/calibration/cell_calibration.json
-/hardware/arc_one/sources/
+/third_party/arc_one/
 /tracking_runs/
 /build/
 /records/

@@ -14,8 +14,8 @@ TARGETS = {
     "gantry": (
         ["cc", "-std=c11"],
         ["motion/sim/gantry.c", f"{LCNC}/simple_tp.c"],
-        ["motion/sim/shim", "motion/linuxcnc", LCNC],
-        ["motion/linuxcnc/ow_seam.h", f"{LCNC}/axis.c"],
+        ["motion/sim/shim", "motion/components", LCNC],
+        ["motion/components/ow_seam.h", f"{LCNC}/axis.c"],
     ),
     "supervisor": (
         ["c++", "-std=c++17"],

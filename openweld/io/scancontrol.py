@@ -262,14 +262,14 @@ def load_library(path: str | Path | None = None) -> ct.CDLL:
             getattr(lib, name).argtypes, getattr(lib, name).restype = args, _I
         lib.create_llt_device.argtypes, lib.create_llt_device.restype = [], _P
     except (OSError, AttributeError) as e:
-        raise ScannerError(f"scanner library not usable ({e}). See docs/build/05-scanner.md") from None
+        raise ScannerError(f"scanner library not usable ({e}). See docs/scanner.md") from None
     return lib
 
 
 def fake_library() -> Path:
     """Build the stand-in for the maker's library. Needs a source checkout and `cc`."""
     root = Path(__file__).resolve().parents[2]
-    source, folder = root / "integrations/scancontrol/fake_mescan.c", root / "build/scancontrol"
+    source, folder = root / "openweld/sim/fake_mescan.c", root / "build/scancontrol"
     if not source.exists():
         raise ScannerError("the simulated scanner needs a source checkout of OpenWeld")
     folder.mkdir(parents=True, exist_ok=True)

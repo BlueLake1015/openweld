@@ -56,7 +56,7 @@ rm -f "$B/run.sh"
     echo "Building with $JOBS jobs, log in $B/make.log"
     nice make -j"$JOBS" V=0 > "$B/make.log" 2>&1
     . "$SRC/scripts/rip-environment" > /dev/null
-    cp "$ROOT"/motion/linuxcnc/ow_seam.{comp,h} "$ROOT/motion/gantry/ow_axis.comp" "$B/comp/"
+    cp "$ROOT"/motion/components/* "$B/comp/"
     cd "$B/comp"
     halcompile --install ow_seam.comp
     halcompile --install ow_axis.comp
@@ -73,4 +73,4 @@ cd "\$1" && exec unshare -U --map-user=1000 --map-group=1000 -i -n -p --fork --k
     env HOME="\$1" USER=weld RUNTESTS=1 linuxcnc gantry.ini
 RUN
 chmod +x "$B/run.sh"
-echo "LinuxCNC is ready. Try: openweld simulate programs/v_groove_100mm.yaml --controller linuxcnc"
+echo "LinuxCNC is ready. Try: openweld simulate jobs/v_groove_100mm.yaml --controller linuxcnc"

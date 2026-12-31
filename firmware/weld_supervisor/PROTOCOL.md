@@ -7,7 +7,7 @@ K2**, the coil of the **welder's mains contactor KM3**, the fume fan and the doo
 lock. It reads the touch circuit, arc current and voltage, key, door, gas, airflow,
 torch coupling, motion controller and relay contacts. It enforces interlocks and a
 heartbeat watchdog on its own, without help from the PC. The board and wiring are
-in the [electrical guide](../../docs/build/24-electrical.md).
+in the [electrical guide](../../docs/electrical.md).
 
 ```
  PC (openweld.io.supervisor) ──USB CDC──► Pico WIS ──► K1 (welder trigger)   ┐ hardware interlocks
@@ -265,10 +265,12 @@ Rules the host must follow, because the WIS cannot check them:
 4. After the key is turned, `ARM` again. The WIS disarms on any key change.
 
 The Python client in `openweld/io/supervisor.py` implements this protocol. Its
-end-to-end tests (`tests/test_supervisor_client.py`) drive **this firmware
-core** through `test/wis_host_sim`.
+end-to-end tests (`tests/test_supervisor.py`) drive **this firmware
+core** through the host simulator below.
 
-## 11. Host simulator (`test/wis_host_sim`)
+## 11. Host simulator
+
+`make sim` builds `build/wis_host_sim`.
 
 Lines that do not start with `@` are fed byte by byte into `Core::feed()`, as
 on the Pico. Time only moves when you tell it to:
@@ -285,7 +287,7 @@ Start-up state: t = 1000 ms, healthy cell, key in **DRY**.
 
 ```bash
 printf 'CFG welder_ready_ms 0\n@IN key=LIVE\nARM\nTRIG 1\n@IN i=1200\n@T +5\nSTATUS\n@T +400\nSTATUS\n' \
-  | firmware/weld_supervisor/test/wis_host_sim
+  | firmware/weld_supervisor/build/wis_host_sim
 ```
 
 ## 12. Design notes (why it is built this way)

@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from ..machine import Machine
-from ..process.wps import Groove
+from ..wps import Groove
 from .groove import NoGroove, detect
 
 STEP = 1.0  # mm between path stations and between corrections

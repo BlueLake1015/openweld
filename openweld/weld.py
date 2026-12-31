@@ -27,7 +27,7 @@ import numpy as np
 from .io.base import Clock, Operator, WeldIO
 from .io.gantry import FAULTS, Gantry, ProfileScanner
 from .machine import Machine
-from .process.wps import THERMAL_EFFICIENCY, WeldPass, WeldProcedure
+from .wps import THERMAL_EFFICIENCY, WeldPass, WeldProcedure
 from .tracking.arc import ArcBalance, length, weave
 from .tracking.groove import NoGroove
 from .tracking.live import LiveTracker, SeamPath, TrackingLost, build_path, locate

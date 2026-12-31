@@ -14,7 +14,7 @@ from openweld.sim.native import ROOT
 from openweld.station import SimStation
 from openweld.weld import Mode, WeldFault
 
-JOB = ROOT / "programs/v_groove_100mm.yaml"
+JOB = ROOT / "jobs/v_groove_100mm.yaml"
 job, M = load_job(JOB)
 WRONG = {"lead_mm": 61.5, "offset_y_mm": 0.7, "offset_z_mm": -1.1, "clock_offset_s": 0.03}
 
@@ -85,10 +85,10 @@ def test_brake():
 
 @pytest.fixture
 def files(tmp_path):
-    for sub, src in (("programs", JOB), ("machine", DEFAULT)):
+    for sub, src in (("jobs", JOB), ("machine", DEFAULT)):
         (tmp_path / sub).mkdir()
         shutil.copy(src, tmp_path / sub)
-    return tmp_path / "programs" / JOB.name, tmp_path / "machine" / DEFAULT.name
+    return tmp_path / "jobs" / JOB.name, tmp_path / "machine" / DEFAULT.name
 
 
 def test_machine_file_keeps_its_comments(files):

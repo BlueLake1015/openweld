@@ -4,9 +4,9 @@ UPSTREAM = ../third_party/linuxcnc
 BUILD = ../build/motion
 .PHONY: all test
 all: $(BUILD)/gantry
-$(BUILD)/%: sim/%.c $(wildcard linuxcnc/*.h) $(wildcard sim/shim/*.h) $(wildcard $(UPSTREAM)/*.[ch])
+$(BUILD)/%: sim/%.c $(wildcard components/*.h) $(wildcard sim/shim/*.h) $(wildcard $(UPSTREAM)/*.[ch])
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -Isim/shim -Ilinuxcnc -I$(UPSTREAM) $< $(UPSTREAM)/simple_tp.c -lm -o $@
+	$(CC) $(CFLAGS) -Isim/shim -Icomponents -I$(UPSTREAM) $< $(UPSTREAM)/simple_tp.c -lm -o $@
 test: all
-	$(CC) $(CFLAGS) -Ilinuxcnc sim/test_seam.c -lm -o $(BUILD)/test_seam
+	$(CC) $(CFLAGS) -Icomponents sim/test_seam.c -lm -o $(BUILD)/test_seam
 	$(BUILD)/test_seam

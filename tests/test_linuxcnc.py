@@ -22,7 +22,7 @@ M = load_machine()
 DONE = replace(
     M, screw_lead_mm=8, confirmed={k: "2027-01-01 AB" for k in ("axes", "screws", "scanner", "torch", "stops")}
 )
-JOB = ROOT / "programs/v_groove_100mm.yaml"
+JOB = ROOT / "jobs/v_groove_100mm.yaml"
 DRIVER = BUILD / "src-2.9.9/src/hal/drivers/mesa-hostmot2"
 needs_linuxcnc = pytest.mark.skipif(not available(), reason="LinuxCNC is not built")
 

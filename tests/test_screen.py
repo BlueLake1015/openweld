@@ -23,7 +23,7 @@ from openweld.sim.native import ROOT
 from openweld.station import SimStation
 
 M = load_machine()
-JOB = ROOT / "programs/v_groove_100mm.yaml"
+JOB = ROOT / "jobs/v_groove_100mm.yaml"
 
 
 def finish(r: Runner, yes=True, watch=None) -> dict:

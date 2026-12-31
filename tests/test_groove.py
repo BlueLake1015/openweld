@@ -4,7 +4,7 @@
 import numpy as np
 import pytest
 
-from openweld.process.wps import Groove
+from openweld.wps import Groove
 from openweld.sim.cell import Plate
 from openweld.tracking.groove import NoGroove, detect
 

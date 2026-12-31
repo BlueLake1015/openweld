@@ -136,7 +136,7 @@ def _station(a, machine, without=()):
         shift = {"shift": (0.6, -0.3), "heat": (0.4, 0.0)} if a.cmd in ("run", "screen") else {}  # gives the tracking something to do
         return SimStation(machine, speed=a.speed, plate=shift)
     if missing := [k for k in machine.unconfirmed() if k not in without]:
-        raise SystemExit(f"ERROR: not measured on the real machine yet: {', '.join(missing)}. See docs/build/26-startup.md")
+        raise SystemExit(f"ERROR: not measured on the real machine yet: {', '.join(missing)}. See docs/startup.md")
     if not a.supervisor:
         raise SystemExit("ERROR: name the supervisor's port, for example --supervisor /dev/ttyACM0")
     folder = Path(a.records) / "paths"
@@ -331,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_run)
     p = sub.add_parser("calibrate", help="measure scanner position, torch coupling, homing or Z brake")
     p.add_argument("what", choices=["scanner", "torch", "home", "brake"])
-    p.add_argument("job", help="job for the test plate, e.g. programs/v_groove_100mm.yaml")
+    p.add_argument("job", help="job for the test plate, e.g. jobs/v_groove_100mm.yaml")
     p.add_argument("--pin-radius", type=float, default=1.0, metavar="MM", help="radius of the calibration pin at its end")
     p.add_argument("--run-off", type=float, default=10.0, metavar="MM", help="plate before the start of the seam")
     p.add_argument("--times", type=int, default=5)
@@ -350,7 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     machine_options(p)
     p.set_defaults(fn=cmd_accept)
     p = sub.add_parser("screen", help="operator screen in the browser of this computer")
-    p.add_argument("--jobs", default="programs", help="folder with job files")
+    p.add_argument("--jobs", default="jobs", help="folder with job files")
     p.add_argument("--machine", default=DEFAULT)
     p.add_argument("--port", type=int, default=8080)
     machine_options(p)

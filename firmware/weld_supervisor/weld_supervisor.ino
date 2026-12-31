@@ -18,7 +18,7 @@
 // the chip within 100 ms; during and after reset all GPIOs are inputs and the
 // 100 k gate pull-downs hold every MOSFET - and therefore K1/K2 - OFF.
 //
-// Pin map: must match hardware/gantry/board/schematic.py (checked by tests/test_cabinet.py).
+// Pin map: must match hardware/board/schematic.py (checked by tests/test_electrical.py).
 
 #include <hardware/watchdog.h>  // watchdog_caused_reboot() (Pico SDK)
 

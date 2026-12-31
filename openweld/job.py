@@ -1,4 +1,4 @@
-"""Weld jobs (YAML). Example: programs/v_groove_100mm.yaml."""
+"""Weld jobs (YAML). Example: jobs/v_groove_100mm.yaml."""
 
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
@@ -9,7 +9,7 @@ import numpy as np
 import yaml
 
 from .machine import Machine, load_machine
-from .process.wps import WeldProcedure
+from .wps import WeldProcedure
 from .weld import Job, Seam
 
 OPTIONS = {

@@ -59,7 +59,7 @@ constexpr uint32_t kRelayFbMs = 50;
 // Touch input must be stable this long before its value is accepted.
 constexpr uint32_t kTouchDebounceMs = 2;
 // After K2 closes, ignore the touch input for this long: relay bounce plus the
-// RC charge of the welder's output capacitance through R1 (see electrical/).
+// welder's output capacitance charging through the board's 1 kohm touch resistor.
 constexpr uint32_t kSenseSettleMs = 30;
 // "Long ago" clamp for off-timestamps so uint32 millisecond wrap-around
 // (every 49.7 days) can never make an old event look recent.

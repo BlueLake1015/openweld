@@ -8,7 +8,6 @@
     openweld calibrate scanner|torch|home|brake JOB.yaml
     openweld accept    JOB.yaml                 acceptance test
     openweld scanner   check|record|replay      laser scanner, real or simulated
-    openweld track     ...                      older recordings and calibration tools
 """
 
 # SPDX-License-Identifier: Apache-2.0
@@ -290,11 +289,9 @@ def cmd_screen(a) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     from .scanner_cli import add_scanner
-    from .tracking.cli import add_tracking
 
     ap = argparse.ArgumentParser(prog="openweld", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    add_tracking(sub)
     add_scanner(sub)
     p = sub.add_parser("plan", help="check the job without moving anything")
     p.add_argument("job")

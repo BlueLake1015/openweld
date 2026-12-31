@@ -33,11 +33,11 @@ The work that needs no parts is done, except one comparison of the scanner drive
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev,tracking,cad]"
+pip install -e ".[dev,cad]"
 
 pytest                                      # Python tests
 make -C firmware/weld_supervisor test       # supervisor firmware on the host
-make -C motion test                         # LinuxCNC offset planner
+make -C motion test                         # seam corrections on LinuxCNC's planner
 
 openweld screen --simulate                                      # operator screen, then open http://127.0.0.1:8080
 openweld simulate programs/v_groove_100mm.yaml                  # dry run in the terminal
@@ -65,18 +65,17 @@ The simulation needs `cc` and `c++`.
 | `firmware/weld_supervisor/` | Controls the arc |
 | `cad/gantry/` | Mechanical design, drawings and parts lists |
 | `hardware/gantry/` | Supervisor board and cabinet, with drawings and lists |
-| `electrical/` | Course on the earlier TIG supervisor circuit |
-| `tools/` | LinuxCNC build, download of the original Arc One model, and earlier tracking experiments |
-| `docs/build/` | The guides listed above. 07 and 08 describe earlier tracking experiments. |
-| `docs/learn/` | Course written for the earlier PAROL6 arm. The principles still apply. |
+| `tools/` | LinuxCNC build and download of the original Arc One model |
+| `docs/build/` | The guides listed above |
+| `docs/research/` | Background studies from December 2026: which open projects exist, and what they lack |
 
 ## Earlier work
 
-The PAROL6 arm, zero-gap tracking, rotary heads, the desktop app with its simulated PLC, the passive recorders and the first Arc One design studies are gone from the current version. They are in the Git history:
+The PAROL6 arm and its robot course, the TIG supervisor circuit and its course, the first tracking experiments, rotary heads, the desktop app with its simulated PLC, the passive recorders and the first Arc One design studies are gone from the current version. They are in the Git history:
 
 ```bash
-git show 175a90e:docs/build/39-evidence.md
-git checkout 175a90e -- docs/build/39-evidence.md   # bring a file back
+git show 175a90e:docs/learn/00-roadmap.md
+git checkout 175a90e -- docs/learn   # bring files back
 ```
 
 ## Licences
@@ -84,8 +83,7 @@ git checkout 175a90e -- docs/build/39-evidence.md   # bring a file back
 | Part | Licence |
 |---|---|
 | Original software and firmware | Apache-2.0 |
-| weldscan algorithms and Arc One reference configuration | MIT and CC0-1.0 respectively |
-| Hardware designs (`cad/` designs, `hardware/gantry/`, `electrical/`) | CERN-OHL-S-2.0 |
+| Hardware designs (`cad/` designs, `hardware/gantry/`) | CERN-OHL-S-2.0 |
 | Documentation (`docs/`) | CC-BY-SA-4.0 |
 | `motion/`, `third_party/linuxcnc/` | GPL-2.0-only |
 
@@ -93,8 +91,7 @@ Details: [LICENSES.md](LICENSES.md).
 
 ## Acknowledgements and attribution
 
-- Josh Kaura, [weldscan](https://github.com/joshkaura/Robotics-Research), MIT. The tracking package uses its laser profile analysis and synthetic generator.
-
+- Josh Kaura, [weldscan](https://github.com/joshkaura/Robotics-Research), MIT. Earlier versions used its laser profile analysis.
 - **Source Robotics / Petar Crnjak**: PAROL6 arm, which earlier versions of OpenWeld were built on.
   [PAROL6-Desktop-robot-arm](https://github.com/Source-Robotics/PAROL6-Desktop-robot-arm),
   [robot_descriptions](https://github.com/Source-Robotics/robot_descriptions),
@@ -111,5 +108,4 @@ Details: [LICENSES.md](LICENSES.md).
 - **[DIY-Welding-Positioner-ESP32-P4](https://github.com/catorendal-a11y/DIY-Welding-Positioner-ESP32-P4)**
   (MIT): the rotary-axis extension path.
 - **[LinuxCNC](https://github.com/LinuxCNC/linuxcnc)**: motion planner sources used in the simulation.
-- **[CadQuery](https://github.com/CadQuery/cadquery)**,
-  **[schemdraw](https://schemdraw.readthedocs.io)**.
+- **[CadQuery](https://github.com/CadQuery/cadquery)**: the mechanical design is written with it.

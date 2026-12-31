@@ -1,4 +1,4 @@
-"""Fetch pinned reference sources. No builds, device connections, or G-code execution."""
+"""Download the original Arc One model, at a fixed version. Nothing is built or run."""
 
 import subprocess
 import tempfile
@@ -17,10 +17,6 @@ PINS = {
             "arcOne/fullAssemblyCAD",
             "arcOne/repRapFiles",
         ],
-    ),
-    "joshkaura/Robotics-Research": (
-        "d7f525d8baf1b440f93126b8ea34fb955e338529",
-        ["LICENSE", "README.md", "Sample_Data", "src/weldscan"],
     ),
 }
 
@@ -56,11 +52,4 @@ if __name__ == "__main__":
     with zipfile.ZipFile(OUT / "arcResearch/arcOne/arcOneFullAssembly.STEP.zip") as assembly:
         if assembly.testzip() is not None:
             raise RuntimeError("Bad STEP archive")
-    for source, target in [
-        ("arcResearch/arcOne/repRapFiles/config.g", "arc_one_config.g.txt"),
-        ("Robotics-Research/src/weldscan/profiles.py", "_weldscan/profiles.py"),
-        ("Robotics-Research/src/weldscan/synthetic.py", "_weldscan/synthetic.py"),
-    ]:
-        if (OUT / source).read_bytes() != (ROOT / "openweld/tracking" / target).read_bytes():
-            raise RuntimeError(f"Vendored file differs from {source}")
     print(f"Reference sources available in {OUT}")

@@ -1,5 +1,2 @@
-# The pinned inputs are verified byte-for-byte, including line endings.
-openweld/tracking/arc_one_config.g.txt -text
-openweld/tracking/_weldscan/*.py text eol=lf
-third_party/scancontrol/** -text
+# LinuxCNC's own sources stay exactly as published, including line endings.
 third_party/linuxcnc/** -text

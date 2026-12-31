@@ -2,8 +2,7 @@
 // Copyright (c) 2026 OpenWeld contributors
 //
 // wis_analog.h - integer ADC scaling for the arc current and voltage channels.
-// Pure functions (no Arduino), unit-tested on the host. The derivations are
-// written out step by step in electrical/README.md, section "Arc current".
+// Pure functions (no Arduino), unit-tested on the host.
 //
 // Signal chain (both analog channels use the same divider, k = 15k/(10k+15k) = 0.6):
 //
@@ -23,6 +22,11 @@
 //
 // A 400 A sensor with 2.5 V +- 1.5 V has S = 3.75 mV/A: Vnom/S = 1333 A = 13333 dA.
 // MIG short circuits reach 300 to 400 A, so a 200 A sensor would hit its limit.
+//
+// One ADC code is 3.3 V / 4095 / k = 1.34 mV at the sensor, or 0.36 A. No current
+// reads 1861 at a 5 V supply. The RP2040 ADC has small jumps near codes 512, 1536,
+// 2560 (about 250 A) and 3584. Good enough to see whether the arc burns and to log
+// it, not to qualify a welding procedure.
 #pragma once
 
 #include <cstdint>

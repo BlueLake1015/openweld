@@ -1,8 +1,8 @@
 # 10 — Troubleshooting
 
-> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+> Some files mentioned here were removed when the project was focused on the gantry. They are in Git commit `175a90e`.
 
-> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in the Git tag `archive-2026-12-30`.
+> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in Git commit `175a90e`.
 
 One place to look things up by symptom, across the whole cell. Each entry gives
 **symptom → likely causes → checks (with commands or measurements) → fixes → where it is

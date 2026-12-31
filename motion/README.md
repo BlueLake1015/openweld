@@ -1,6 +1,8 @@
 # Arc One correction on simulated LinuxCNC axes
 
-The [ROS 2 paired Y/Z trial](../docs/build/12-streaming-station.md) uses `ow_shadow.comp` logic, a shared sequence and the separate `shadow` simulator. The original Y-only experiment follows.
+> This describes the earlier experiments in this folder. The gantry uses `gantry/`, `linuxcnc/ow_seam.h` and `sim/gantry.c`, described in [LinuxCNC on the gantry](../docs/build/02-linuxcnc.md).
+
+The ROS 2 paired Y/Z trial (`tools/ros_trial.py`) uses `ow_shadow.comp` logic, a shared sequence and the separate `shadow` simulator. The original Y-only experiment follows.
 
 This is a **controller alternative** for evaluation. The Duet controller remains separate. No HAL session, drives, G-code, fieldbus or welder are accessed by these commands. Run from the repository root with a C11 compiler and Make.
 
@@ -15,7 +17,7 @@ make -C motion hal-check
 
 ## Fixed pilot contract
 
-Only the [95-station pilot](../docs/build/09-arc-one-pilot.md) at 3 mm/s and Z = 100 mm is supported. A 1 ms simulated cycle starts at X = 143 minus the lead, with zero Y offset, sequence zero and the pass already at speed. Lead is either 30 or 60 mm. The controller assumes an independently registered X position and a valid observation stream. The synthetic timing guard rejects deviations over 0.005 mm from the constant-speed model. No jog, resume, dwell or direction reversal is implemented.
+Only the 95-station pilot (`tools/pilot_trial.py`) at 3 mm/s and Z = 100 mm is supported. A 1 ms simulated cycle starts at X = 143 minus the lead, with zero Y offset, sequence zero and the pass already at speed. Lead is either 30 or 60 mm. The controller assumes an independently registered X position and a valid observation stream. The synthetic timing guard rejects deviations over 0.005 mm from the constant-speed model. No jog, resume, dwell or direction reversal is implemented.
 
 The producer holds each signed correction in millimetres and its one-based sequence stable through acknowledgement, with a coherent snapshot required at the servo boundary. The first message must arrive after initialization. Arrival is limited to about 100 ms after the corresponding exposure. The heartbeat is independent of the station sequence and must change within 100 ticks. Integration with an actual synchronized producer is outstanding.
 

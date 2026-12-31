@@ -1,8 +1,8 @@
 # 09 — Build lab: from an empty bench to the live-weld gate
 
-> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+> Some files mentioned here were removed when the project was focused on the gantry. They are in Git commit `175a90e`.
 
-> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in the Git tag `archive-2026-12-30`.
+> **About this course.** It was written for the earlier PAROL6 arm with TIG welding, which was removed on 2026-12-30. The principles still apply, but commands and file names no longer match. The gantry is described in [01-gantry-welding.md](../build/01-gantry-welding.md). Old files are in Git commit `175a90e`.
 
 This module is the hands-on spine of the course. It turns modules 01–08 into twelve labs,
 **A to L**. Each lab has a goal, the parts it needs, steps, the expected results (simulated

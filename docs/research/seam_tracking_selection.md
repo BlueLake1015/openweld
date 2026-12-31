@@ -1,8 +1,6 @@
 # Seam tracking for OpenWeld's zero-gap TIG joint
 
-> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
-
-> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+> Some files mentioned here were removed when the project was focused on the gantry. They are in Git commit `175a90e`.
 
 Reviewed 2026-12-21 · Reference job · Earlier 14-project comparison
 

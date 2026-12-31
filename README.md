@@ -62,23 +62,21 @@ The simulation needs `cc` and `c++`.
 | `openweld/` | `weld.py` runs a job. `tracking/live.py` follows the seam. `station.py` reaches the real or simulated machine. `screen.py`, `calibrate.py` and `accept.py` are the tools around it. |
 | `machine/`, `programs/` | Machine settings and weld jobs |
 | `motion/` | LinuxCNC components, simulation configuration and C tests |
-| `firmware/` | `weld_supervisor/` controls the arc. The rest is test equipment that the machine does not need. |
+| `firmware/weld_supervisor/` | Controls the arc |
 | `cad/gantry/` | Mechanical design, drawings and parts lists |
-| `cad/arc_one/` | Earlier studies, replaced by `cad/gantry/` |
 | `hardware/gantry/` | Supervisor board and cabinet, with drawings and lists |
-| `hardware/arc_one/` | Earlier board and cabinet studies |
 | `electrical/` | Course on the earlier TIG supervisor circuit |
-| `tools/` | Earlier simulators and the desktop app with its simulated PLC (needs `tools/build_station.sh`) |
-| `docs/build/` | The guides listed above. The other numbers describe earlier Arc One studies. |
+| `tools/` | LinuxCNC build, download of the original Arc One model, and earlier tracking experiments |
+| `docs/build/` | The guides listed above. 07 and 08 describe earlier tracking experiments. |
 | `docs/learn/` | Course written for the earlier PAROL6 arm. The principles still apply. |
 
 ## Earlier work
 
-The PAROL6 arm, zero-gap tracking, rotary heads, multipass studies, supplier forms and older dashboards were removed on 2026-12-30. Everything is in the Git tag `archive-2026-12-30`:
+The PAROL6 arm, zero-gap tracking, rotary heads, the desktop app with its simulated PLC, the passive recorders and the first Arc One design studies are gone from the current version. They are in the Git history:
 
 ```bash
-git show archive-2026-12-30:docs/build/39-evidence.md
-git checkout archive-2026-12-30 -- docs/build/39-evidence.md   # bring a file back
+git show 175a90e:docs/build/39-evidence.md
+git checkout 175a90e -- docs/build/39-evidence.md   # bring a file back
 ```
 
 ## Licences

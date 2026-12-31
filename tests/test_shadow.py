@@ -131,39 +131,6 @@ def test_timeout_order_and_frame():
                 rec.feed("witness", w, c["stamp_ns"])
 
 
-def test_placement_and_feedback_nets():
-    directory = ROOT / "hardware/arc_one/cell/OW-FB4"
-    assert "Errors 0  Warnings 0" in (directory / "erc.rpt").read_text()
-    with (directory / "pins.csv").open() as stream:
-        p = {(row["ref"], row["pin"]): row["net"] for row in csv.DictReader(stream)}
-    assert len(p) == 128
-    for i, axis in enumerate(("X", "Y1", "Y2", "Z")):
-        enc, j, xt, ls = [f"{label}{i + 1}" for label in ("ENC", "J", "XT", "LS")]
-        for d, t, n in [
-            (14, 1, "A+"),
-            (6, 2, "A-"),
-            (13, 4, "B+"),
-            (5, 5, "B-"),
-            (12, 7, "Z+"),
-            (4, 8, "Z-"),
-        ]:
-            assert p[enc, str(d)] == p[j, str(8 * (i % 3) + t)] == axis + "_" + n
-        assert p[enc, "7"] == p[enc, "8"] == p[xt, "1"] == "V5_" + axis
-        assert p[enc, "2"] == p[enc, "9"] == p[xt, "2"] == "L0V"
-        assert p[j, str(8 * (i % 3) + 6)].startswith("unconnected-")
-        assert p[ls, "2"] == p["J5", str([1, 2, 4, 5][i])] == axis + "_HOME"
-        assert p[xt, "4"] == p[enc, "3"] == axis + "_ALARM"
-    assert p["J5", "3"] == p["J5", "6"] == "F0V"
-    d = ROOT / "cad/arc_one/station"
-    fit = json.loads((d / "fit.json").read_text())
-    assert fit["review_only"] and not fit["source_interferences"]
-    assert fit["swept_box_candidates"] == {"30": [], "60": []}
-    assert fit["post_mm"] + 19.05 + 16 + 1 + fit["world_origin_mm"][1] == pytest.approx(276.192547)
-    for part in ("F10", "F11", "F12", "F13", "E10"):
-        assert (d / (part + ".dxf")).stat().st_size > 10000
-        assert (d / (part + ".step")).read_text().startswith("ISO-10303-21")
-
-
 def test_saved_loopback(exe):
     from openweld.tracking.shadow import read_baseline
 

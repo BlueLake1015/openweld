@@ -11,7 +11,7 @@ from PIL import Image
 from scipy.ndimage import maximum_filter1d, median_filter, uniform_filter1d
 
 from tools.image_validation import stripe
-from tools.pilot_cabinet import ROOT, write
+from tools.table import ROOT, write
 
 OUT = ROOT / "docs/results/product"
 

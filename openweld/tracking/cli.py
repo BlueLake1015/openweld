@@ -32,12 +32,6 @@ def add_tracking(sub):
             cmd.add_argument("--follow", type=Path)
             cmd.add_argument("--marks", type=Path)
         cmd.set_defaults(fn=run)
-    latch = commands.add_parser(
-        "audit-latch", help="compare OWLAT1 counts to a recorded ROS follow pass"
-    )
-    for option in ("input", "survey", "follow", "out"):
-        latch.add_argument("--" + option, type=Path, required=True)
-    latch.set_defaults(fn=run)
     shadow = commands.add_parser("shadow", help="observe a synchronized ROS 2 pass, no machine commands")
     shadow.add_argument("--config", type=Path, required=True)
     shadow.add_argument("--baseline", type=Path, help="first pass JSON for streaming follow mode")
@@ -59,11 +53,6 @@ def add_tracking(sub):
     for axis in "xy":
         head.add_argument("--datum-" + axis + "-mm", type=float, required=True)
     head.set_defaults(fn=run)
-    cap = commands.add_parser("audit-capture", help="review a saved OWCAP1 quadrature and strobe log")
-    for flag in ("input", "setup", "gauge", "out"):
-        cap.add_argument("--" + flag, type=Path, required=True)
-    cap.add_argument("--plan", type=Path, help="optional matching offline reference")
-    cap.set_defaults(fn=run)
     for action, help_text in [
         ("scan", "build a lateral path from registered profiles"),
         ("replay", "replay a saved plan, optionally with new measurements"),
@@ -180,15 +169,6 @@ def run(a):
             write(a.out, report_data)
             print(json.dumps({"frames": len(report_data["records"]), "machine_release": False}))
             return 0
-        if a.action == "audit-latch":
-            from .latch import compare
-            from .shadow import read_baseline
-
-            with a.input.open() as stream:
-                data = compare(stream, read_baseline(a.follow), json.loads(a.survey.read_text()))
-            write(a.out, data)
-            print(json.dumps(data, indent=2))
-            return 0
         if a.action == "shadow":
             from .shadow import listen
 
@@ -217,21 +197,6 @@ def run(a):
             record = review(setup, a.input, a.datum_x_mm, a.datum_y_mm)
             write(a.out, record)
             result = {k: v for k, v in record.items() if k != "readings"}
-        elif a.action == "audit-capture":
-            from .recorder import audit
-
-            setup = Setup(**yaml.safe_load(a.setup.read_text()))
-            reference = None
-            if a.plan:
-                other, reference = read_plan(a.plan)
-                if setup != other:
-                    raise ValueError("reference setup differs from capture")
-            with a.input.open() as stream:
-                record = audit(stream, setup, json.loads(a.gauge.read_text()), reference)
-            write(a.out, record)
-            result = {
-                k: v for k, v in record.items() if k not in ("trigger_poses", "x_gauge", "y_gauge")
-            }
         elif a.action == "demo":
             from .demo import experiment
 

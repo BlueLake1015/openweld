@@ -1,6 +1,6 @@
 # Choosing an open-source foundation for a welding robot
 
-> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+> Some files mentioned here were removed when the project was focused on the gantry. They are in Git commit `175a90e`.
 
 Research report, 2026-12-20. Every repository fact below comes from the GitHub REST API (`gh api`), a
 shallow clone of the repository, or the project's own documentation, all read on 2026-12-20 unless

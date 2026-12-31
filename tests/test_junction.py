@@ -8,7 +8,7 @@ import pytest
 
 from openweld.cli import main
 from openweld.tracking.junction import detect, digest, recorded
-from tools.pilot_cabinet import ROOT, read
+from tools.table import ROOT, read
 
 OUT = ROOT / "docs/results/evidence"
 

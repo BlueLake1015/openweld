@@ -1,6 +1,6 @@
 # Recorded laser images for Arc One
 
-[Electrical design review](../../hardware/arc_one/electrical/README.md) · [Tracking guide](07-arc-one-tracking.md)
+[Tracking guide](07-arc-one-tracking.md)
 
 This dry run takes a stack of saved monochrome images in the format expected from one OV9281 view. It runs the existing V-groove detector and produces a JSON plan or simulated feedback targets. It has no connection to camera hardware, the ZUM controls, the motion board or a welder.
 

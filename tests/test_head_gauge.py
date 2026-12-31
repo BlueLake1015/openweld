@@ -5,7 +5,6 @@ import pytest
 from openweld.tracking.gantry import Frame
 from openweld.tracking.head_gauge import STATIONS, fit, review
 from openweld.tracking.pilot import profile
-from tools.bench_validation import coupon
 from tools.pilot_trial import CAL, SETUP, cloud
 
 
@@ -27,15 +26,6 @@ def test_coupon_sensor_pose(lead, delta, offset):
     assert result["estimated_sensor_y_mm"] == pytest.approx(offset, abs=0.001)
     assert result["estimated_lead_mm"] == pytest.approx(lead + delta, abs=0.001)
     assert sum(r["held_out"] for r in result["readings"]) == 4
-
-
-def test_recording(tmp_path):
-    p = tmp_path / "coupon.jsonl.gz"
-    coupon(p, 60)
-    data = review(SETUP, p, 180, 290)
-    assert data["review_only"]
-    assert abs(data["estimated_lead_mm"] - 60.65) < 0.04
-    assert abs(data["estimated_sensor_y_mm"] + 0.35) < 0.02
 
 
 @pytest.mark.parametrize(

@@ -80,46 +80,6 @@ def test_deadline():
         next(staged_targets(SETUP, [290] * 95, [f], 19.7))
 
 
-def test_monitor_pin_map():
-    root = Path(__file__).resolve().parents[1]
-    d = root / "hardware/arc_one/pilot/monitor"
-
-    def read(path):
-        with path.open() as f:
-            return list(csv.DictReader(f))
-
-    wis = {
-        r["signal"]: r
-        for r in read(root / "electrical/netlist.csv")
-        if r["circuit_cell"].startswith("24V opto")
-    }
-    cables = read(d / "harness.csv")
-    schematic = ET.parse(d / "nets.xml")
-    nodes = {
-        n.attrib["ref"] + "." + n.attrib["pin"]: net.attrib["name"].lstrip("/")
-        for net in schematic.findall(".//nets/net")
-        for n in net.findall("node")
-    }
-    assert len(cables) == 11
-    assert {r["net"] for r in cables} == set(wis) | {"3V3", "GND_A", "GND_B"}
-    upstream = read(root / "hardware/arc_one/electrical/feedback.csv")
-    for row in cables:
-        n = row["net"]
-        pin = row["pico_pin"]
-        socket = "J3." + pin if int(pin) <= 20 else "J4." + str(41 - int(pin))
-        assert nodes[socket] == nodes[row["monitor"]] == n
-        if n in wis:
-            assert wis[n]["pico_pin"] == pin
-            assert any(
-                r["signal"] == n and r["board"] == row["board"] and r["logic"] == row["logic"]
-                for r in upstream
-            )
-    assert all(nodes[f"J3.{i}"].startswith("unconnected-") for i in range(12, 21))
-    assert not re.search(
-        r"gpio_(put|set_mask)|GPIO_OUT", (root / "firmware/monitor/monitor.c").read_text()
-    )
-
-
 def test_ros_message_adapter(tmp_path):
     from types import SimpleNamespace
 

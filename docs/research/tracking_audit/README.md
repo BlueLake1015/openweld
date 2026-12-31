@@ -1,6 +1,6 @@
 # Product decision for a welding robot with seam tracking
 
-> Some files mentioned here were removed when the project was focused on the gantry. They are in the Git tag `archive-2026-12-30`.
+> Some files mentioned here were removed when the project was focused on the gantry. They are in Git commit `175a90e`.
 
 21 December 2026 · OpenWeld reference joint · [Earlier sensor tests](../seam_tracking_selection.md)
 

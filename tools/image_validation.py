@@ -11,7 +11,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter, uniform_filter1d
 from sklearn.ensemble import ExtraTreesClassifier
 
-from tools.pilot_cabinet import ROOT, write
+from tools.table import ROOT, write
 
 OUT = ROOT / "docs/results/validation"
 TIG = "bed7fed3eea64c15aa5a181bf365f1d32c9fb918"

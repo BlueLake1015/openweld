@@ -18,11 +18,6 @@ PINS = {
             "arcOne/repRapFiles",
         ],
     ),
-    "Duet3D/Duet3-Mainboard-6HC": (
-        "e19bf75ebb6a777963d69182e72e1b582f9c334d",
-        ["LICENSE", "README.md", "Duet3_Mainboard_6HC_v1.02"],
-    ),
-    "Duet3D/RepRapFirmware": ("0690b443365cab95abfb03db182718df672b3c5c", []),
     "joshkaura/Robotics-Research": (
         "d7f525d8baf1b440f93126b8ea34fb955e338529",
         ["LICENSE", "README.md", "Sample_Data", "src/weldscan"],
@@ -64,7 +59,6 @@ if __name__ == "__main__":
     for source, target in [
         ("arcResearch/arcOne/repRapFiles/config.g", "arc_one_config.g.txt"),
         ("Robotics-Research/src/weldscan/profiles.py", "_weldscan/profiles.py"),
-        ("Robotics-Research/src/weldscan/model.py", "_weldscan/model.py"),
         ("Robotics-Research/src/weldscan/synthetic.py", "_weldscan/synthetic.py"),
     ]:
         if (OUT / source).read_bytes() != (ROOT / "openweld/tracking" / target).read_bytes():

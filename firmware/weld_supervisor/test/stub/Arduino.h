@@ -21,6 +21,8 @@ namespace stub {
 inline int pin_level[32];    // what digitalRead() returns (inputs)
 inline int pin_out[32];      // last digitalWrite() value
 inline int pin_mode[32];     // -1 = never configured
+inline int pwm[32];          // analogWrite() value per GPIO
+inline uint32_t pwm_range;
 inline int adc_code[32];     // analogRead() value per GPIO (26..28)
 inline uint32_t now_ms = 0;
 inline uint32_t wdt_ms = 0, wdt_feeds = 0;
@@ -39,6 +41,9 @@ inline void digitalWrite(uint8_t p, int v) { stub::pin_out[p] = v; }
 inline int digitalRead(uint8_t p) { return stub::pin_level[p]; }
 inline int analogRead(uint8_t p) { return stub::adc_code[p]; }
 inline void analogReadResolution(int) {}
+inline void analogWriteFreq(uint32_t) {}
+inline void analogWriteRange(uint32_t r) { stub::pwm_range = r; }
+inline void analogWrite(uint8_t p, int v) { stub::pwm[p] = v; }
 inline uint32_t millis() { return stub::now_ms; }
 
 struct StubSerial {

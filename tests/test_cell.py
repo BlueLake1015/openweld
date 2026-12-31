@@ -45,7 +45,8 @@ def test_pico_and_wis():
     p = netmap("OW-SUP")
     source = (ROOT / "firmware/weld_supervisor/weld_supervisor.ino").read_text()
     mapping = {int(gp): sig for sig, gp in re.findall(r"constexpr uint8_t (\w+) = (\d+);", source)}
-    assert len(mapping) == 19
+    # OW-SUP is the older test board. Its two PAROL6 outputs drive other things on OW-WS1.
+    mapping |= {16: "PLC_TOUCH", 17: "PLC_ARC"}
     pico = {
         2: 4,
         3: 5,

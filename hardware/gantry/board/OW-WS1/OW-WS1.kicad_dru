@@ -1,0 +1,4 @@
+(version 1)
+(rule "Touch isolation" (constraint clearance (min 2.95mm)) (condition "A.NetClass == 'Touch' && B.NetClass != 'Touch' && B.NetName != ''"))
+(rule "Setting isolation" (constraint clearance (min 2.95mm)) (condition "A.NetClass == 'Setting' && B.NetClass != 'Setting' && B.NetName != ''"))
+(rule "Touch leads" (constraint clearance (min 0.6mm)) (condition "A.NetName == '/S+' && B.NetName == '/S-'"))

@@ -249,6 +249,10 @@ class SimWelder(WeldIO):
         self.wire_mm = wire_mm
         self.proc = _Process("supervisor")
         self.trigger = self.sense = self.arc = self.stuck_off = self.blown = self.link_down = False
+        self.mains = False  # contactor KM3
+        self.obeys = True  # False: the arc keeps burning although the trigger is off
+        self.wire_stuck = self.stubbed = False
+        self.burnt_mm = 0.0  # wire that melted back after the last arc
         self.trigger_ms = 0
         self.current = 0.0
         self.pass_current = 130.0
@@ -268,7 +272,8 @@ class SimWelder(WeldIO):
             line = self.proc.read()
             if line.startswith("@OUT"):
                 out = dict(kv.split("=") for kv in line.split()[1:])
-                self.trigger, self.sense = out["trig"] == "1", out["sense"] == "1"
+                self.trigger, self.sense, self.mains = (out[k] == "1" for k in ("trig", "sense", "welder"))
+                self.setting_mv = int(out["feed"]), int(out["volt"])
                 self.both_on |= self.trigger and self.sense
                 return reply
             if line.startswith("EV "):
@@ -294,17 +299,23 @@ class SimWelder(WeldIO):
         now = self.clock.ms
         was_on = self.trigger
         h = self._tip_height()
-        if self.trigger:
+        if not self.mains:
+            self.arc, self.current = False, 0.0
+        elif not self.obeys and self.arc:
+            pass  # a welded contact in the power source
+        elif self.trigger:
             fed = now - self.trigger_ms - 250  # gas first, then the wire feeds
             if not self.arc and fed > 0 and not self.stuck_off and not self.blown and h < 0.03 * fed + 1:
                 self.arc = True
+                self.burnt_mm = 4.0
             if self.arc and (h > 8 or self.blown):
                 self.arc = False
             self.current = max(0.0, self.pass_current - 4 * h) if self.arc else 0.0
         else:
             self.arc, self.current = False, 0.0
-        touch = int(not self.sense or h <= 0)
-        self._inputs(f"i={round(self.current * 10)} v={200 if self.arc else 0} touch={touch}")
+        touch = int(not self.sense or h + self.burnt_mm <= 0 or self.wire_stuck)
+        volt = (20 if self.stubbed else 200) if self.arc else 0
+        self._inputs(f"i={round(self.current * 10)} v={volt} touch={touch}")
         self._exchange(f"@T +{self.clock.STEP_MS}")
         if self.trigger and not was_on:
             self.trigger_ms = now
@@ -340,6 +351,9 @@ class SimWelder(WeldIO):
     def set_trigger(self, on: bool) -> bool:
         return self._ok(f"TRIG {int(on)}")
 
+    def set_welder(self, feed_mv: int, volt_mv: int) -> bool:
+        return self._ok(f"SET {feed_mv} {volt_mv}")
+
     def heartbeat(self) -> None:
         self._command("HB")
 
@@ -357,7 +371,7 @@ class SimWelder(WeldIO):
 
 FAULT_KINDS = (
     "estop", "door", "key_dry", "arc_lost", "no_arc", "scanner_dead", "seam_hidden", "seam_jump", "scanner_late",
-    "y_stall", "skew", "link_lost",
+    "y_stall", "skew", "link_lost", "trip", "motion_lost", "fume_lost", "gas_lost", "stubbed", "arc_stuck", "wire_stuck",
 )  # fmt: skip
 
 
@@ -430,6 +444,14 @@ class SimCell:
             self.gantry.sim_fail("skew")
         elif kind == "link_lost":
             w.link_down = True
+        elif kind in ("trip", "motion_lost", "fume_lost", "gas_lost"):
+            w._inputs(f"{kind.split('_')[0]}=0")
+        elif kind == "stubbed":
+            w.stubbed = True
+        elif kind == "arc_stuck":
+            w.obeys = False
+        elif kind == "wire_stuck":
+            w.wire_stuck = True
 
     def hang_at(self, at_mm: float) -> None:
         """Freeze the welding program for one second and record what the machine does."""

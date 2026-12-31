@@ -22,6 +22,10 @@ class WeldIOStatus:
     sense_on: bool = False
     fault: str = "NONE"
     t_ms: int = 0
+    fume_ok: bool = True  # airflow switch
+    trip_ok: bool = True  # torch coupling seated
+    motion_ok: bool = True  # motion controller healthy, seen by the supervisor itself
+    unlock: bool = False  # the supervisor lets the door open
     extra: dict = field(default_factory=dict)
 
 
@@ -32,7 +36,7 @@ class WeldIO(abc.ABC):
       * ``set_trigger(True)`` only succeeds when ARMED, key LIVE, E-stop OK,
         door closed and the sense relay has been off >= 50 ms.
       * ``set_sense(True)`` only succeeds when the trigger is off and there is
-        no arc current.
+        the current is below 5 A.
       * While ARMED, SENSE or ARC the host must call ``heartbeat()`` at least
         every 100 ms; the supervisor faults (trigger off) after 300 ms.
       * Faults latch until ``reset_faults()``.
@@ -59,12 +63,30 @@ class WeldIO(abc.ABC):
     @abc.abstractmethod
     def reset_faults(self) -> bool: ...
 
+    def set_welder(self, feed_mv: int, volt_mv: int) -> bool:
+        """Control voltages for wire feed and welding voltage, 0 to 10000 mV."""
+        raise NotImplementedError
+
     def configure(self, key: str, value: int) -> int:
         """Set a supervisor limit. Only allowed while it is idle."""
         raise NotImplementedError
 
     def close(self) -> None:  # pragma: no cover - optional
         pass
+
+
+class Operator:
+    """The person at the machine. The program asks, then polls for the answer.
+
+    This one says yes to everything and is for simulations.
+    """
+
+    def ask(self, question: str) -> None:
+        self.question = question
+
+    def answer(self) -> bool | None:
+        """True: done. False: stop the job. None: no answer yet."""
+        return True
 
 
 class Clock(abc.ABC):

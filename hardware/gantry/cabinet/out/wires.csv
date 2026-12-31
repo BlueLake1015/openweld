@@ -1,0 +1,241 @@
+number,net,from,to,colour,mm2
+101,101,XM:L,Q0:1,black,1.5
+102,L,XV:L,Q0:2,black,1.5
+102,L,XV:L,F11:1,black,1.5
+102,L,XV:L,F12:1,black,1.5
+102,L,XV:L,F13:1,black,1.5
+102,L,XV:L,F14:1,black,1.5
+103,103,XM:N,Q0:3,black,1.5
+104,N,XV:N,Q0:4,light blue,1.5
+104,N,XV:N,KM4:3,light blue,1.5
+104,N,XV:N,G1:N,light blue,1.5
+104,N,XV:N,G2:N,light blue,1.5
+104,N,XV:N,G3:N,light blue,1.5
+104,N,XV:N,XS1:N,light blue,1.5
+105,105,XM:PE,EA1:1,black,1.5
+106,L11,F11:2,G1:L,black,1.5
+106,L11,G1:L,G3:L,black,1.5
+107,107,F12:2,G2:L,black,1.5
+108,108,F13:2,XS1:L,black,1.5
+109,109,F14:2,KM4:1,black,1.5
+110,110,KM4:2,XP:1,black,1.5
+111,111,KM4:4,XP:2,black,1.5
+201,PE,XV:PE,EA1:2,green-yellow,2.5
+201,PE,XV:PE,G1:PE,green-yellow,2.5
+201,PE,XV:PE,G2:PE,green-yellow,2.5
+201,PE,XV:PE,XS1:PE,green-yellow,2.5
+201,PE,XV:PE,XP:3,green-yellow,2.5
+201,PE,XV:PE,PLATE:PE,green-yellow,2.5
+201,PE,XV:PE,DOOR:PE,green-yellow,2.5
+201,PE,XV:PE,FRAME:PE,green-yellow,2.5
+201,PE,XV:PE,FUME:PE,green-yellow,2.5
+201,PE,XV:PE,A2:X1.3,green-yellow,2.5
+202,0V,XV:0V,EA1:3,green-yellow,2.5
+202,0V,XV:0V,G1:V-,green-yellow,2.5
+202,0V,XV:0V,A2:X1.2,green-yellow,2.5
+202,0V,XV:0V,XF:1,green-yellow,2.5
+202,0V,XV:0V,G3:V-,green-yellow,2.5
+202,0V,XV:0V,A1:P3.2,green-yellow,2.5
+202,0V,XV:0V,K0:A2,green-yellow,2.5
+202,0V,XV:0V,KM1:A2,green-yellow,2.5
+202,0V,XV:0V,KM2:A2,green-yellow,2.5
+202,0V,XV:0V,KM2:54,green-yellow,2.5
+202,0V,XV:0V,K5:A2,green-yellow,2.5
+202,0V,XV:0V,A1:TB6.3,green-yellow,2.5
+202,0V,XV:0V,A1:TB6.6,green-yellow,2.5
+202,0V,XV:0V,A1:TB6.9,green-yellow,2.5
+202,0V,XV:0V,A1:TB6.12,green-yellow,2.5
+203,0V36,XV:0V36,EA1:4,green-yellow,2.5
+203,0V36,XV:0V36,A11:GND,green-yellow,2.5
+203,0V36,XV:0V36,A12:GND,green-yellow,2.5
+203,0V36,XV:0V36,A13:GND,green-yellow,2.5
+203,0V36,XV:0V36,A14:GND,green-yellow,2.5
+203,0V36,XV:0V36,G2:V-,green-yellow,2.5
+301,301,G2:V+,F20:1,black,1.5
+302,302,F20:2,KM1:1,black,1.5
+303,303,KM1:2,KM1:3,black,1.5
+304,304,KM1:4,KM1:5,black,1.5
+305,305,KM1:6,KM2:1,black,1.5
+306,306,KM2:2,KM2:3,black,1.5
+307,307,KM2:4,KM2:5,black,1.5
+308,36V,XV:36V,KM2:6,black,1.5
+308,36V,XV:36V,F21:1,black,1.5
+308,36V,XV:36V,F22:1,black,1.5
+308,36V,XV:36V,F23:1,black,1.5
+308,36V,XV:36V,F24:1,black,1.5
+309,309,F21:2,A11:+V,black,1.5
+310,310,F22:2,A12:+V,black,1.5
+311,311,F23:2,A13:+V,black,1.5
+312,312,F24:2,A14:+V,black,1.5
+401,24V,XV:24V,G1:V+,dark blue,1.0
+401,24V,XV:24V,F31:1,dark blue,1.0
+401,24V,XV:24V,F32:1,dark blue,1.0
+401,24V,XV:24V,F33:1,dark blue,1.0
+401,24V,XV:24V,F34:1,dark blue,1.0
+401,24V,XV:24V,F35:1,dark blue,1.0
+402,24V_S,XV:24V_S,F31:2,dark blue,1.0
+402,24V_S,XV:24V_S,K0:A1,dark blue,1.0
+402,24V_S,XV:24V_S,K0:13,dark blue,1.0
+402,24V_S,XV:24V_S,K0:23,dark blue,1.0
+402,24V_S,XV:24V_S,K0:33,dark blue,1.0
+403,403,F32:2,A2:X1.1,dark blue,1.0
+404,24V_L,XV:24V_L,F33:2,dark blue,1.0
+404,24V_L,XV:24V_L,KM4:A1,dark blue,1.0
+404,24V_L,XV:24V_L,XD:1,dark blue,1.0
+405,405,F34:2,XF:2,dark blue,1.0
+406,24V_M,XV:24V_M,F35:2,dark blue,1.0
+406,24V_M,XV:24V_M,A1:TB5.14,dark blue,1.0
+406,24V_M,XV:24V_M,K0:41,dark blue,1.0
+406,24V_M,XV:24V_M,XF:3,dark blue,1.0
+406,24V_M,XV:24V_M,XF:4,dark blue,1.0
+406,24V_M,XV:24V_M,XF:5,dark blue,1.0
+406,24V_M,XV:24V_M,XF:6,dark blue,1.0
+407,407,G3:V+,A1:P3.1,dark blue,1.0
+501,501,K0:S11,XD:2,dark blue,0.75
+502,502,XD:3,XF:7,dark blue,0.75
+503,503,XF:8,XF:9,dark blue,0.75
+504,S12,XF:10,K0:S12,dark blue,0.75
+504,S12,K0:S12,XD:4,dark blue,0.75
+505,505,K0:S21,XD:5,dark blue,0.75
+506,506,XD:6,XF:11,dark blue,0.75
+507,507,XF:12,XF:13,dark blue,0.75
+508,508,XF:14,K0:S22,dark blue,0.75
+509,509,XD:7,KM1:21,dark blue,0.75
+510,510,KM1:22,KM2:21,dark blue,0.75
+511,511,KM2:22,XF:15,dark blue,0.75
+512,512,XF:16,K0:S34,dark blue,0.75
+601,24V_SAFE,XV:24V_SAFE,K0:14,dark blue,0.75
+601,24V_SAFE,XV:24V_SAFE,KM1:13,dark blue,0.75
+601,24V_SAFE,XV:24V_SAFE,A1:TB6.7,dark blue,0.75
+601,24V_SAFE,XV:24V_SAFE,A2:X1.4,dark blue,0.75
+602,SAFE_KM,K0:24,KM1:A1,dark blue,0.75
+602,SAFE_KM,KM1:A1,XD:8,dark blue,0.75
+603,603,XD:9,XF:17,dark blue,0.75
+604,604,XF:18,A2:X3.5,dark blue,0.75
+605,605,K0:34,KM2:A1,dark blue,0.75
+606,606,KM1:14,KM2:13,dark blue,0.75
+607,DRIVES_ON,KM2:14,K5:11,dark blue,0.75
+607,DRIVES_ON,K5:11,A1:TB6.10,dark blue,0.75
+608,BRAKE+,K5:14,XF:19,dark blue,0.75
+608,BRAKE+,XF:19,V1:1,dark blue,0.75
+609,BRAKE-,XF:20,KM2:53,dark blue,0.75
+609,BRAKE-,KM2:53,V1:2,dark blue,0.75
+610,610,A1:TB5.13,K5:A1,dark blue,0.75
+611,611,K0:42,A1:TB6.11,dark blue,0.75
+701,701,A2:X3.1,XD:10,dark blue,0.75
+702,702,XD:11,K2:11,dark blue,0.75
+703,703,K2:12,K1:A1,dark blue,0.75
+704,704,K1:A2,A2:X3.2,dark blue,0.75
+705,705,A2:X3.3,K1:11,dark blue,0.75
+706,706,K1:12,K2:A1,dark blue,0.75
+707,707,K2:A2,A2:X3.4,dark blue,0.75
+708,708,XW:1,K1:33,dark blue,0.75
+709,709,K1:34,K1:43,dark blue,0.75
+710,710,K1:44,XW:2,dark blue,0.75
+711,711,A2:X6.1,K2:33,dark blue,0.75
+712,712,K2:34,XW:3,dark blue,0.75
+713,713,A2:X6.2,K2:43,dark blue,0.75
+714,714,K2:44,XW:4,dark blue,0.75
+715,715,A2:X9.1,XW:5,dark blue,0.75
+716,716,A2:X9.2,XW:6,dark blue,0.75
+717,717,A2:X9.3,XW:7,dark blue,0.75
+718,718,A2:X9.4,XW:8,dark blue,0.75
+801,24V_I,XV:24V_I,A2:X2.1,dark blue,0.75
+801,24V_I,XV:24V_I,XD:12,dark blue,0.75
+801,24V_I,XV:24V_I,XF:21,dark blue,0.75
+801,24V_I,XV:24V_I,XF:22,dark blue,0.75
+801,24V_I,XV:24V_I,XF:23,dark blue,0.75
+801,24V_I,XV:24V_I,K2:21,dark blue,0.75
+801,24V_I,XV:24V_I,XF:24,dark blue,0.75
+802,802,XD:13,A2:X2.2,dark blue,0.75
+803,803,XF:25,A2:X2.3,dark blue,0.75
+804,804,XF:26,A2:X2.4,dark blue,0.75
+805,805,XF:27,A2:X2.5,dark blue,0.75
+806,806,A2:X2.6,K1:21,dark blue,0.75
+807,807,K1:22,A2:X2.7,dark blue,0.75
+808,808,K2:22,A2:X2.8,dark blue,0.75
+809,TRIP,XF:28,A2:X2.9,dark blue,0.75
+809,TRIP,A2:X2.9,A1:TB6.8,dark blue,0.75
+810,810,A2:X2.11,A1:TB5.16,dark blue,0.75
+811,811,A1:TB5.15,A2:X2.10,dark blue,0.75
+901,901,A2:X4.1,XF:29,dark blue,0.75
+902,902,A2:X4.2,XF:30,dark blue,0.75
+903,903,A2:X4.3,XF:31,dark blue,0.75
+904,904,A2:X4.4,XF:32,dark blue,0.75
+905,905,A2:X4.5,XF:33,dark blue,0.75
+906,906,KM4:A2,A2:X5.2,dark blue,0.75
+907,907,XD:14,A1:TB5.18,dark blue,0.75
+908,LOCK+,A1:TB5.17,XF:34,dark blue,0.75
+908,LOCK+,XF:34,V2:2,dark blue,0.75
+909,LOCK-,XF:35,A2:X5.3,dark blue,0.75
+909,LOCK-,A2:X5.3,V2:1,dark blue,0.75
+1001,1001,A2:X7.1,XF:36,dark blue,0.75
+1002,1002,A2:X7.2,XF:37,dark blue,0.75
+1003,1003,A2:X7.3,XF:38,dark blue,0.75
+1004,1004,A2:X8.1,B2:+24V,dark blue,0.75
+1005,1005,A2:X8.2,B2:0V,dark blue,0.75
+1006,1006,A2:X8.3,B2:OUT,dark blue,0.75
+1007,1007,W1:PLUS,F41:1,dark blue,0.75
+1008,1008,XW:9,B2:IN+,dark blue,0.75
+1009,1009,W1:MINUS,F42:1,dark blue,0.75
+1010,1010,XW:10,B2:IN-,dark blue,0.75
+1011,1011,XF:39,A1:TB6.1,dark blue,0.75
+1012,1012,XF:40,A1:TB6.2,dark blue,0.75
+1013,1013,XF:41,A1:TB6.4,dark blue,0.75
+1014,1014,XF:42,A1:TB6.5,dark blue,0.75
+1101,1101,A1:TB3.2,A11:PUL-,dark blue,0.25
+1102,1102,A1:TB3.3,A11:PUL+,dark blue,0.25
+1103,1103,A1:TB3.4,A11:DIR-,dark blue,0.25
+1104,1104,A1:TB3.5,A11:DIR+,dark blue,0.25
+1105,1105,A1:TB3.8,A12:PUL-,dark blue,0.25
+1106,1106,A1:TB3.9,A12:PUL+,dark blue,0.25
+1107,1107,A1:TB3.10,A12:DIR-,dark blue,0.25
+1108,1108,A1:TB3.11,A12:DIR+,dark blue,0.25
+1109,1109,A1:TB3.14,A13:PUL-,dark blue,0.25
+1110,1110,A1:TB3.15,A13:PUL+,dark blue,0.25
+1111,1111,A1:TB3.16,A13:DIR-,dark blue,0.25
+1112,1112,A1:TB3.17,A13:DIR+,dark blue,0.25
+1113,1113,A1:TB3.20,A14:PUL-,dark blue,0.25
+1114,1114,A1:TB3.21,A14:PUL+,dark blue,0.25
+1115,1115,A1:TB3.22,A14:DIR-,dark blue,0.25
+1116,1116,A1:TB3.23,A14:DIR+,dark blue,0.25
+1201,1201,A11:A+,XP:4,black,0.75
+1202,1202,A11:A-,XP:5,black,0.75
+1203,1203,A11:B+,XP:6,black,0.75
+1204,1204,A11:B-,XP:7,black,0.75
+1205,1205,A12:A+,XP:8,black,0.75
+1206,1206,A12:A-,XP:9,black,0.75
+1207,1207,A12:B+,XP:10,black,0.75
+1208,1208,A12:B-,XP:11,black,0.75
+1209,1209,A13:A+,XP:12,black,0.75
+1210,1210,A13:A-,XP:13,black,0.75
+1211,1211,A13:B+,XP:14,black,0.75
+1212,1212,A13:B-,XP:15,black,0.75
+1213,1213,A14:A+,XP:16,black,0.75
+1214,1214,A14:A-,XP:17,black,0.75
+1215,1215,A14:B+,XP:18,black,0.75
+1216,1216,A14:B-,XP:19,black,0.75
+1301,1301,A1:TB1.1,XF:43,dark blue,0.14
+1302,1302,A1:TB1.2,XF:44,dark blue,0.14
+1303,1303,A1:TB1.3,XF:45,dark blue,0.14
+1304,1304,A1:TB1.4,XF:46,dark blue,0.14
+1305,1305,A1:TB1.5,XF:47,dark blue,0.14
+1306,1306,A1:TB1.6,XF:48,dark blue,0.14
+1307,1307,A1:TB1.9,XF:49,dark blue,0.14
+1308,1308,A1:TB1.10,XF:50,dark blue,0.14
+1309,1309,A1:TB1.11,XF:51,dark blue,0.14
+1310,1310,A1:TB1.12,XF:52,dark blue,0.14
+1311,1311,A1:TB1.13,XF:53,dark blue,0.14
+1312,1312,A1:TB1.14,XF:54,dark blue,0.14
+1313,1313,A1:TB1.17,XF:55,dark blue,0.14
+1314,1314,A1:TB1.18,XF:56,dark blue,0.14
+1315,1315,A1:TB1.19,XF:57,dark blue,0.14
+1316,1316,A1:TB1.20,XF:58,dark blue,0.14
+1317,1317,A1:TB1.21,XF:59,dark blue,0.14
+1318,1318,A1:TB1.22,XF:60,dark blue,0.14
+1319,1319,A1:TB2.1,XF:61,dark blue,0.14
+1320,1320,A1:TB2.2,XF:62,dark blue,0.14
+1321,1321,A1:TB2.3,XF:63,dark blue,0.14
+1322,1322,A1:TB2.4,XF:64,dark blue,0.14
+1323,1323,A1:TB2.5,XF:65,dark blue,0.14
+1324,1324,A1:TB2.6,XF:66,dark blue,0.14

@@ -50,6 +50,47 @@ class Tracking:
 
 
 @dataclass(frozen=True)
+class Welder:
+    settings: str  # "manual" or "analog"
+    feed_at_10v: float | None
+    voltage_at_10v: float | None
+    start_s: float
+    burnback_s: float
+    sensor_a: float
+    voltage_sensor: bool
+    gas_switch: bool
+    fume_switch: bool
+    fan_after_s: float
+    door_after_s: float
+
+    def millivolts(self, feed_m_min: float, voltage_v: float) -> tuple[int, int]:
+        """Control voltages for the welder. Only for analog settings."""
+        out = round(10000 * feed_m_min / self.feed_at_10v), round(10000 * voltage_v / self.voltage_at_10v)
+        if not all(0 <= mv <= 10000 for mv in out):
+            raise ValueError(f"{feed_m_min} m/min and {voltage_v} V are outside the welder's range")
+        return out
+
+
+def _welder(d) -> Welder:
+    names = {f.name for f in fields(Welder)}
+    if not isinstance(d, dict) or set(d) != names:
+        raise ValueError(f"welder: expected exactly {sorted(names)}")
+    w = Welder(**d)
+    if w.settings not in ("manual", "analog"):
+        raise ValueError("welder.settings: expected manual or analog")
+    if w.settings == "analog" and not (w.feed_at_10v and w.voltage_at_10v and min(w.feed_at_10v, w.voltage_at_10v) > 0):
+        raise ValueError("welder: analog settings need feed_at_10v and voltage_at_10v")
+    limits = {"start_s": (0, 60), "burnback_s": (0.1, 5), "sensor_a": (100, 6000), "fan_after_s": (0, 600), "door_after_s": (0, 600)}
+    for name, (lo, hi) in limits.items():
+        value = getattr(w, name)
+        if type(value) not in (int, float) or not lo <= value <= hi:
+            raise ValueError(f"welder.{name}: expected {lo} to {hi}")
+    if any(type(getattr(w, k)) is not bool for k in ("voltage_sensor", "gas_switch", "fume_switch")):
+        raise ValueError("welder: the switches must be true or false")
+    return w
+
+
+@dataclass(frozen=True)
 class Machine:
     name: str
     axes: dict[str, Axis]
@@ -62,6 +103,7 @@ class Machine:
     confirmed: dict
     drives: dict
     home: dict
+    welder: Welder
 
     def offset_ratio(self, axis: str) -> float:
         """Share of an axis kept free for corrections (LinuxCNC OFFSET_AV_RATIO)."""
@@ -108,6 +150,7 @@ def load_machine(path: str | Path = DEFAULT) -> Machine:
         screw_lead_mm=d.get("screw_lead_mm"),
         confirmed=d.get("confirmed") or {},
         home=dict(d["home"]),
+        welder=_welder(d.get("welder")),
     )
     s, t = m.scanner, m.tracking
     problems = []

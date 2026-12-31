@@ -1,0 +1,56 @@
+qty,references,part,value,footprint
+10,C1 C2 C3 C4 C5 C6 C7 C8 C9 C16,10n 50 V X7R,10n,C_0805_2012Metric
+1,C10,"100 uF 50 V, 105 C",100u,CP_Radial_D8.0mm_P3.50mm
+7,C11 C19 C20 C21 C26 C27 C28,100n 50 V X7R,100n,C_0805_2012Metric
+3,C12 C17 C18,4.7 uF 50 V X7R,4u7,C_1210_3225Metric
+2,C13 C14,10 uF 16 V X7R,10u,C_0805_2012Metric
+1,C15,10 nF 1 kV X7R,10n,C_1206_3216Metric
+4,C22 C23 C24 C25,1 uF 25 V X7R,1u,C_0805_2012Metric
+10,D1 D2 D3 D4 D5 D6 D7 D8 D9 D25,1N4148W,1N4148W,D_SOD-123
+9,D10 D11 D12 D13 D14 D15 D16 D17 D18,SMAJ33A,SMAJ33A,D_SMA
+1,D19,SS34,SS34,D_SMA
+1,D20,SMBJ28A,SMBJ28A,D_SMB
+1,D21,B5819W,B5819W,D_SOD-123
+1,D22,Green LED 0805,24 V,LED_0805_2012Metric
+1,D23,Green LED 0805,SAFE,LED_0805_2012Metric
+1,D24,SMBJ15CA,SMBJ15CA,D_SMB
+2,D26 D27,SMAJ12A,SMAJ12A,D_SMA
+3,D28 D29 D30,BAT54S,BAT54S,SOT-23
+1,F1,"Fuse 5 x 20 mm, 2 A T with holder Schurter 0031.8201",2 A T,Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open
+3,F3 F4 F6,"Fuse 5 x 20 mm, 0.5 A F with holder Schurter 0031.8201",0.5 A F,Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open
+1,F5,"Littelfuse TRF250-120, 0.12 A hold, 250 V",PTC 250 V,Fuse_Bourns_MF-RHT050
+1,F7,"Fuse 5 x 20 mm, 1 A F with holder Schurter 0031.8201",1 A F,Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open
+1,J1,"Pin header 1x4, 2.54 mm",Debug,PinHeader_1x04_P2.54mm_Vertical
+1,L1,"Ferrite bead 600 ohm at 100 MHz, 0805",600R,L_0805_2012Metric
+9,Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9,"AO3422 (55 V, specified at 2.5 V gate)",AO3422,SOT-23
+11,R1 R4 R7 R10 R13 R16 R19 R22 R25 R47 R48,4k7 1 % 0.25 W,4k7,R_1206_3216Metric
+9,R2 R5 R8 R11 R14 R17 R20 R23 R26,470 1 %,470,R_0805_2012Metric
+11,R28 R30 R32 R34 R36 R38 R40 R42 R44 R60 R65,100R 1 %,100R,R_0805_2012Metric
+9,R29 R31 R33 R35 R37 R39 R41 R43 R45,100k 1 %,100k,R_0805_2012Metric
+16,R3 R6 R9 R12 R15 R18 R21 R24 R27 R52 R54 R55 R56 R57 R61 R62,10k 1 %,10k,R_0805_2012Metric
+1,R46,1M 1 %,1M,R_1206_3216Metric
+1,R49,2k2 1 % 0.25 W,2k2,R_1206_3216Metric
+1,R50,1k 5 % 1 W pulse proof,1k,R_2512_6332Metric
+1,R51,1k5 1 % 0.25 W,1k5,R_1206_3216Metric
+1,R53,1k 1 % 0.25 W,1k,R_1206_3216Metric
+7,R58 R59 R63 R64 R66 R68 R70,10k 0.1 %,10k,R_0805_2012Metric
+3,R67 R69 R71,15k 0.1 %,15k,R_0805_2012Metric
+1,U1,"Raspberry Pi Pico SC0915 or Pico H, in two 1x20 sockets",Raspberry Pi Pico,Pico
+1,U11,Recom R-78E5.0-0.5,R-78E5.0-0.5,Converter_DCDC_RECOM_R-78E-0.5_THT
+1,U12,"Traco TMA 2412S, 1 W, 1 kV isolation",TMA 2412S,Converter_DCDC_TRACO_TMA-15xxS_24xxS_Single_THT
+1,U13,LTV-817S-C (CTR 200 to 400 %),LTV-817S-C,SMDIP-4_W9.53mm_Clearance8mm
+1,U14,"Traco TMA 2415S, 1 W, 1 kV isolation",TMA 2415S,Converter_DCDC_TRACO_TMA-15xxS_24xxS_Single_THT
+1,U15,LM4040DIM3-5.0 or better,LM4040-5.0,SOT-23
+1,U16,TI ISO7720FDR (outputs low without input supply),ISO7720FDR,SOIC-8_3.9x4.9mm_P1.27mm
+1,U17,TI TLV2372IDR,TLV2372,SOIC-8_3.9x4.9mm_P1.27mm
+9,U2 U3 U4 U5 U6 U7 U8 U9 U10,LTV-817S-C (CTR 200 to 400 %),LTV-817S-C,SMDIP-4_W9.53mm
+1,X1,"Phoenix Contact MC 1,5/ 4-G-3,5 with plug MC 1,5/ 4-ST-3,5",Supply,"PhoenixContact_MC_1,5_4-G-3.5_1x04_P3.50mm_Horizontal"
+1,X2,"Phoenix Contact MC 1,5/ 12-G-3,5 with plug MC 1,5/ 12-ST-3,5",Inputs,"PhoenixContact_MC_1,5_12-G-3.5_1x12_P3.50mm_Horizontal"
+1,X3,"Phoenix Contact MC 1,5/ 6-G-3,5 with plug MC 1,5/ 6-ST-3,5",Relays,"PhoenixContact_MC_1,5_6-G-3.5_1x06_P3.50mm_Horizontal"
+1,X4,"Phoenix Contact MC 1,5/ 6-G-3,5 with plug MC 1,5/ 6-ST-3,5",Stack light,"PhoenixContact_MC_1,5_6-G-3.5_1x06_P3.50mm_Horizontal"
+1,X5,"Phoenix Contact MC 1,5/ 4-G-3,5 with plug MC 1,5/ 4-ST-3,5","Fan, door","PhoenixContact_MC_1,5_4-G-3.5_1x04_P3.50mm_Horizontal"
+1,X6,"Phoenix Contact MC 1,5/ 2-G-3,5 with plug MC 1,5/ 2-ST-3,5",Touch circuit,"PhoenixContact_MC_1,5_2-G-3.5_1x02_P3.50mm_Horizontal"
+1,X7,"Phoenix Contact MC 1,5/ 4-G-3,5 with plug MC 1,5/ 4-ST-3,5",Current sensor,"PhoenixContact_MC_1,5_4-G-3.5_1x04_P3.50mm_Horizontal"
+1,X8,"Phoenix Contact MC 1,5/ 4-G-3,5 with plug MC 1,5/ 4-ST-3,5",Voltage sensor,"PhoenixContact_MC_1,5_4-G-3.5_1x04_P3.50mm_Horizontal"
+1,X9,"Phoenix Contact MC 1,5/ 4-G-3,5 with plug MC 1,5/ 4-ST-3,5",Welder settings,"PhoenixContact_MC_1,5_4-G-3.5_1x04_P3.50mm_Horizontal"
+4,,Screw M3 x 6 with spacer 10 mm,M3,mounting

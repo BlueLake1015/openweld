@@ -1,6 +1,6 @@
 # Real gantry: Mesa 7I95T over Ethernet. PROVISIONAL, never run on hardware.
-# Pin names follow the hostmot2 driver in LinuxCNC 2.9.9. Input and output numbers
-# are proposals until the cabinet drawings are final. Tune P and FF1 on the machine.
+# Pin names follow the hostmot2 driver in LinuxCNC 2.9.9. Wiring: hardware/gantry/cabinet.
+# Tune P and FF1 on the machine.
 loadrt hostmot2
 loadrt [HOSTMOT2]DRIVER board_ip=[HOSTMOT2]BOARD_IP config="num_encoders=4 num_stepgens=4"
 loadrt pid num_chan=4
@@ -97,17 +97,45 @@ net pos-fb-3 hm2_7i95.0.encoder.03.position => pid.3.feedback
 net speed-3 pid.3.output => hm2_7i95.0.stepgen.03.velocity-cmd
 net enable-3 => pid.3.enable hm2_7i95.0.stepgen.03.enable
 
-# Inputs. Normally closed switches, so a broken wire reads as "at the switch".
+# Inputs. The numbers match hardware/gantry/cabinet/circuit.py (checked by a test).
+# Normally closed switches, so a broken wire reads as "at the switch".
 net home-0 hm2_7i95.0.inmux.00.input-00-not
 net home-1 hm2_7i95.0.inmux.00.input-01-not
 net home-2 hm2_7i95.0.inmux.00.input-02-not
 net home-3 hm2_7i95.0.inmux.00.input-03-not
-# Status contact of the safety relay. The relay itself removes drive power and
-# holds Z without any help from this file.
-net estop-ok hm2_7i95.0.inmux.00.input-04
+# 24 V behind the safety relay, motor contactors pulled in, and the relay's own "off" contact.
+# The relay removes motor power and sets the Z brake without any help from this file.
+# LinuxCNC only turns on if all three agree. A tripped torch coupling also stops the motion.
+loadrt logic count=2 personality=0x104,0x103
+net safe-supply hm2_7i95.0.inmux.00.input-04 => logic.0.in-00
+net trip-ok hm2_7i95.0.inmux.00.input-05 => logic.0.in-01
+net drives-on hm2_7i95.0.inmux.00.input-06 => logic.0.in-02
+net relay-off hm2_7i95.0.inmux.00.input-07-not => logic.0.in-03
+net estop-ok logic.0.and
+addf logic.0 servo-thread
 
-# Outputs
+# Z brake: opens 0.1 s after the motor is under control, closes at once. The motors keep
+# their holding current as long as the safety relay lets them have power.
+loadrt timedelay count=1
+setp timedelay.0.on-delay 0.1
+setp timedelay.0.off-delay 0
+net enable-3 => timedelay.0.in
+net brake-open timedelay.0.out => hm2_7i95.0.ssr.00.out-00
+addf timedelay.0 servo-thread
+
+# Supervisor: "motion is healthy". It stops the arc by itself when this goes away.
+# If this computer stops, the card's watchdog switches the output off after 5 ms.
+net enable-0 => logic.1.in-00
+net enable-1 => logic.1.in-01
+net estop-ok => logic.1.in-02
+net motion-ok logic.1.and => hm2_7i95.0.ssr.00.out-01
+addf logic.1 servo-thread
+
+# The door may be unlocked: nothing moves, and the weld program allows it by setting and2.0.in1.
+loadrt and2 count=1
+net motion-idle motion.in-position => and2.0.in0
+setp and2.0.in1 0
+net door-idle and2.0.out => hm2_7i95.0.ssr.00.out-02
+addf and2.0 servo-thread
+
 setp hm2_7i95.0.ssr.00.rate 1000000
-net enable-0 => hm2_7i95.0.ssr.00.out-00
-# Z brake release. The safety relay must be able to apply the brake on its own.
-net enable-3 => hm2_7i95.0.ssr.00.out-01

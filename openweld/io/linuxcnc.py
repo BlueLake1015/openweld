@@ -215,6 +215,11 @@ class LinuxCNCGantry(Gantry):
     def estop_ok(self) -> bool:
         return not self.stat.estop
 
+    def allow_door(self, allowed: bool) -> None:
+        if self.hal.component_exists("and2"):  # only in the configuration for the real card
+            self.hal.set_p("and2.0.in1", str(int(allowed)))
+
     def close(self) -> None:
+        self.allow_door(False)
         self.release()
         self.comp.exit()

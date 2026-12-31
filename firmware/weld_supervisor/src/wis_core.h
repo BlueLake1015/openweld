@@ -4,9 +4,10 @@
 // wis_core.h - Weld I/O Supervisor (WIS) logic, free of any Arduino code.
 //
 // WHY THIS FILE EXISTS
-//   The WIS sits between the PC, the safety chain and the TIG welder. It owns the
-//   weld-trigger relay K1 and the touch-sense relay K2. Everything that decides
-//   whether K1/K2 may be energised lives here, as plain C++17 with no hardware
+//   The WIS sits between the PC, the safety chain and the MIG welder. It owns the
+//   weld-trigger relay K1, the touch-sense relay K2 and the coil of the welder's
+//   mains contactor KM3. Everything that decides whether they may be energised
+//   lives here, as plain C++17 with no hardware
 //   access and no clock of its own:
 //
 //       Inputs (logical, already de-inverted)  --step(now_ms, in)-->  Outputs
@@ -22,7 +23,8 @@
 //   * This code is NOT the primary safety layer. The hardware already makes the
 //     arc impossible without 24V_SAFE (safety relay), the key switch in LIVE and
 //     K2 released (force-guided NC contact in K1's coil chain). The firmware adds
-//     process supervision (heartbeat, no-arc, arc-lost, door, gas) and clear
+//     process supervision (heartbeat, no-arc, arc-lost, door, gas, fume, torch
+//     coupling, motion controller) and clear
 //     diagnostics on top.
 //   * Default = off. Every fault drops trigger and sense in the same call and
 //     latches until RESET. Unknown input = unsafe value.
@@ -38,16 +40,19 @@
 namespace wis {
 
 // ---------------------------------------------------------------- constants --
-constexpr const char* kFwVersion = "0.1.0";
-constexpr int kProtoVersion = 1;
+constexpr const char* kFwVersion = "0.2.0";
+constexpr int kProtoVersion = 2;
 
 constexpr std::size_t kMaxLine = 80;   // host->WIS line limit, excluding '\n'
-constexpr std::size_t kMaxResp = 200;  // longest reply (STATUS ~130 chars)
+constexpr std::size_t kMaxResp = 320;  // longest reply (STATUS ~230 chars)
 constexpr std::size_t kEvLen = 48;     // longest async event line
 constexpr std::size_t kEvQueue = 16;   // event ring buffer depth
 
-// Sense relay may only close when the welder output is dead: |I| < 2.0 A.
-constexpr int32_t kSenseMaxCurrentDa = 20;
+// Sense relay may only close when the welder output is dead: |I| < 5.0 A. The
+// 400 A sensor needed for MIG cannot tell 2 A from its own offset.
+constexpr int32_t kSenseMaxCurrentDa = 50;
+// Full scale of the two 0..10 V outputs to the welder, in millivolts.
+constexpr int32_t kSetMaxMv = 10000;
 // Relay feedback (force-guided NC aux contact) must agree with the coil command
 // within this time. Force-guided relays operate/release in ~10-25 ms.
 constexpr uint32_t kRelayFbMs = 50;
@@ -73,6 +78,11 @@ enum class Fault : uint8_t {
   GAS,         // gas pressure lost while arc on (only if gas_required)
   INTERLOCK,   // trigger+sense requested together, or relay feedback mismatch
   KEY,         // key switched to DRY while trigger on
+  TRIP,        // torch coupling opened (collision) while armed
+  MOTION,      // motion controller not healthy while trigger on
+  FUME,        // no extraction airflow while trigger on (only if fume_required)
+  STUBBED,     // current but almost no voltage: wire is stuck in the plate
+  ARC_STUCK,   // current still flowing burnback_ms after the trigger went off
 };
 
 const char* state_name(State s);
@@ -87,7 +97,9 @@ struct Inputs {
   bool key_live = false;     // key switch contact 2: true = LIVE
   bool door_closed = false;  // door switch closed
   bool gas_ok = false;       // gas pressure switch closed (pressure OK)
-  bool fume_ok = false;      // fume extractor running (informational only)
+  bool fume_ok = false;      // airflow switch closed: extraction is working
+  bool trip_ok = false;      // torch coupling seated
+  bool motion_ok = false;    // LinuxCNC on and following (output of the motion card)
   bool touch_raw = true;     // opto LED dark: touching, open wire or K2 open
   bool k1_released = true;   // K1 force-guided NC aux closed (= de-energised)
   bool k2_released = true;   // K2 force-guided NC aux closed
@@ -104,8 +116,11 @@ struct Outputs {
   bool lamp_amber = false;  // key in DRY (arc impossible)
   bool lamp_blue = false;   // trigger on (arc requested)
   bool lamp_red = false;    // fault latched or safety chain open
-  bool plc_touch = false;   // to PAROL6 IN1: touch detected (sense settled)
-  bool plc_arc_ok = false;  // to PAROL6 IN2: trigger on and arc current OK
+  bool welder = false;      // KM3 coil: welder mains. Off after ARC_STUCK or INTERLOCK
+  bool fan = false;         // fume fan contactor
+  bool unlock = false;      // door may be unlocked
+  int32_t feed_mv = 0;      // wire feed setting to the welder, 0..10000 mV
+  int32_t volt_mv = 0;      // voltage setting to the welder, 0..10000 mV
 };
 
 // ------------------------------------------------------------------ config --
@@ -118,6 +133,14 @@ struct Config {
   int32_t sense_gap_ms = 50;   // break-before-make gap between K1 and K2
   int32_t gas_required = 0;    // 1 = TRIG needs gas pressure switch closed
   int32_t relay_fb = 1;        // 1 = check K1/K2 feedback contacts
+  int32_t fume_required = 0;   // 1 = TRIG needs airflow, losing it is a fault
+  int32_t welder_ready_ms = 5000;  // start-up time of the welder after KM3 closes
+  int32_t burnback_ms = 1000;  // current must be gone this long after TRIG 0
+  int32_t stub_dv = 0;         // 0.1 V: below this with current flowing = stuck wire, 0 = off
+  int32_t stub_ms = 300;       // ... for longer than this. Normal short circuits last < 20 ms
+  int32_t fan_run_ms = 60000;  // fan keeps running after the last arc
+  int32_t unlock_ms = 10000;   // door stays locked after the last arc
+  int32_t hall_da = 13333;     // current sensor: supply voltage / sensitivity, 0.1 A
 };
 
 // --------------------------------------------------------------- LineReader --
@@ -189,6 +212,7 @@ class Core {
   void cmd_trig(bool on, char* resp, std::size_t n);
   void cmd_sense(bool on, char* resp, std::size_t n);
   void cmd_reset(char* resp, std::size_t n);
+  void cmd_set(char** tok, int ntok, char* resp, std::size_t n);
   void cmd_cfg(char** tok, int ntok, char* resp, std::size_t n);
   void cmd_diag(char* resp, std::size_t n) const;
 
@@ -220,6 +244,14 @@ class Core {
   bool touch_stable_ = true;      // debounced raw touch input
   bool touch_candidate_ = true;
   uint32_t touch_candidate_since_ = 0;
+
+  bool stub_low_ = false;         // current without voltage since stub_since_
+  uint32_t stub_since_ = 0;
+  bool had_arc_ = false;          // last_arc_ is recent enough to matter
+  uint32_t last_arc_ = 0;         // last time current flowed
+  bool welder_powered_ = false;   // KM3 should be closed (key LIVE and output on)
+  uint32_t welder_since_ = 0;
+  int32_t feed_mv_ = 0, volt_mv_ = 0;
 
   bool fb_mismatch_ = false;
   uint32_t fb_mismatch_since_ = 0;

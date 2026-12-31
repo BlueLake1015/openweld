@@ -1,0 +1,34 @@
+id,from,to,type,cores,length_m
+W11,,,,4,measure
+W12,,,,4,measure
+W13,,,,4,measure
+W14,,,,4,measure
+W21,,,,6,measure
+W22,,,,6,measure
+W23,,,,6,measure
+W24,,,,6,measure
+W25,,,,2,measure
+W31,,,,2,measure
+W32,,,,2,measure
+W33,,,,2,measure
+W34,,,,2,measure
+W41,,,,2,measure
+W42,,,,8,measure
+W43,,,,4,measure
+W44,,,,5,measure
+W45,,,,2,measure
+W46,,,,2,measure
+W47,,,,3,measure
+W48,"K0, supervisor",KM3 Welder contactor box,5 x 0.75 mm2 (one spare),4,measure
+W51,,,,2,measure
+W61,,,,1,measure
+W62,,,,1,measure
+W64,Cabinet XW,W1 Welder or feeder control socket,"3 x 2 x 0.5 mm2 shielded pairs, 300 V",6,measure
+W65,A2 Supervisor,B1 Current sensor,4 x 0.25 mm2 shielded,3,measure
+W66,Cabinet XW,"Fuses F41, F42 at the feeder","2 x 0.75 mm2, 600 V",2,measure
+W80,Cabinet XD,Cabinet door,Single wires 0.75 mm2 in a hose,14,measure
+W52,B5 Laser scanner,"PC, second network port",Maker's Ethernet cable,-,measure
+W71,A1 Motion card,"PC, first network port","Ethernet CAT5e or better, shielded, direct",-,measure
+W72,A2 Weld supervisor,PC,"USB cable with an isolator, 5 m at most",-,measure
+W63,E2 Fixture,"W1 Welder minus, through sensor B1",Welding cable 50 mm2,-,measure
+W48L,KM3 Welder contactor,W1 Welder mains input,To suit the welder,-,measure

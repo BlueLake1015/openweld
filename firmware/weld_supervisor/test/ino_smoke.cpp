@@ -51,34 +51,42 @@ int main() {
   // relay feedback closed (released), touch opto dark (HIGH).
   for (uint8_t p : {pin::SAFE_FB, pin::KEY_LIVE, pin::DOOR, pin::GAS, pin::FUME, pin::K1_FB, pin::K2_FB})
     stub::pin_level[p] = LOW;
+  for (uint8_t p : {pin::TRIP, pin::MOTION}) stub::pin_level[p] = LOW;
+  EXPECT(stub::pin_out[pin::WELDER] == LOW);  // no welder mains without the safety relay
   stub::pin_level[pin::TOUCH_N] = HIGH;
   stub::adc_code[pin::ADC_HALL_5V] = code(5.0);
   stub::adc_code[pin::ADC_I] = code(2.5);
   stub::adc_code[pin::ADC_V] = code(0.6);  // 12.0 V
   run(5);
   Serial.tx.clear();
-  Serial.rx = "RESET\nARM\nTRIG 1\n";
+  Serial.rx = "RESET\nCFG welder_ready_ms 0\nARM\nSET 4800 6200\nTRIG 1\n";
   run(1);
-  EXPECT(Serial.tx.find("OK RESET\nOK ARM\nOK TRIG 1\n") != std::string::npos);
+  EXPECT(Serial.tx.find("OK RESET\nOK CFG welder_ready_ms 0\nOK ARM\nOK SET 4800 6200\nOK TRIG 1\n") != std::string::npos);
+  EXPECT(stub::pin_out[pin::WELDER] == HIGH && stub::pin_out[pin::FAN] == HIGH);
+  EXPECT(stub::pin_out[pin::UNLOCK] == LOW);
+  EXPECT(stub::pwm_range == 10000 && stub::pwm[pin::PWM_FEED] == 4800 && stub::pwm[pin::PWM_VOLT] == 6200);
   EXPECT(stub::pin_out[pin::K1_DRV] == HIGH);
   EXPECT(stub::pin_out[pin::LAMP_BLUE] == HIGH);
-  // The relay picks up: its NC aux opens (HIGH). Arc current 120 A = 3.70 V.
+  // The relay picks up: its NC aux opens (HIGH). 150 A at 3.75 mV/A = 2.5 + 0.5625 V.
   stub::pin_level[pin::K1_FB] = HIGH;
-  stub::adc_code[pin::ADC_I] = code(3.7);
+  stub::adc_code[pin::ADC_I] = code(2.5 + 0.5625);
   run(2);
   Serial.tx.clear();
   Serial.rx = "STATUS\n";
   run(1);
   EXPECT(Serial.tx.find("state=ARC") != std::string::npos);
-  EXPECT(Serial.tx.find("arc=1 i=1200 v=120") != std::string::npos ||
-         Serial.tx.find("arc=1 i=1199 v=120") != std::string::npos ||
-         Serial.tx.find("arc=1 i=1201 v=120") != std::string::npos);
-  EXPECT(stub::pin_out[pin::PLC_ARC] == HIGH);
+  {
+    const std::size_t at = Serial.tx.find("arc=1 i=");
+    const int i = at == std::string::npos ? 0 : std::stoi(Serial.tx.substr(at + 8));
+    EXPECT(i > 1490 && i < 1510);  // within 1 A
+  }
   // Safety relay drops (E-stop): K1 off in the very next loop pass.
   stub::pin_level[pin::SAFE_FB] = HIGH;
   run(1);
   EXPECT(stub::pin_out[pin::K1_DRV] == LOW);
   EXPECT(Serial.tx.find("EV FAULT ESTOP") != std::string::npos);
+  EXPECT(stub::pin_out[pin::WELDER] == LOW);
+  EXPECT(stub::pwm[pin::PWM_FEED] == 0 && stub::pwm[pin::PWM_VOLT] == 0);
   // Host stops reading: lines are dropped, the loop never blocks.
   Serial.write_room = 0;
   Serial.rx = "STATUS\nSTATUS\n";

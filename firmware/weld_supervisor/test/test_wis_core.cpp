@@ -92,6 +92,8 @@ struct Rig {
     i.door_closed = true;
     i.gas_ok = true;
     i.fume_ok = true;
+    i.trip_ok = true;
+    i.motion_ok = true;
     i.touch_raw = true;  // K2 open -> opto LED dark -> reads "touch"
     i.k1_released = true;
     i.k2_released = true;
@@ -101,7 +103,14 @@ struct Rig {
     return i;
   }
 
-  explicit Rig(uint32_t t0 = 1000) : in(healthy()), t(t0) { apply(); }
+  explicit Rig(uint32_t t0 = 1000, bool welder_warm = true) : in(healthy()), t(t0) {
+    if (welder_warm) {  // most tests do not want to wait for the welder to start up
+      char r[wis::kMaxResp];
+      c.handle_line("CFG welder_ready_ms 0", t, r, sizeof r);
+    }
+    apply();
+    ev.clear();
+  }
 
   void sync_relays() {
     if (!auto_relays) return;
@@ -200,38 +209,40 @@ TEST(boot_defaults_are_safe) {
 
 TEST(hello_reply) {
   Rig r;
-  CHECK_STR(r.cmd("HELLO"), std::string("OK HELLO openweld-wis ") + wis::kFwVersion + " proto=1");
+  CHECK_STR(r.cmd("HELLO"), std::string("OK HELLO openweld-wis ") + wis::kFwVersion + " proto=2");
 }
 
 TEST(status_format_exact) {
   Rig r(1000);
   CHECK_STR(r.cmd("STATUS"),
             "OK STATUS state=IDLE estop=1 key=LIVE door=1 gas=1 touch=1 arc=0 i=0 v=0 "
-            "trig=0 sense=0 fault=NONE t=1000");
+            "trig=0 sense=0 fault=NONE fume=1 trip=1 motion=1 welder=1 fan=0 unlock=1 feed=0 volt=0 t=1000");
   r.weld();
   r.in.voltage_dv = 112;
   r.in.current_da = -1234;  // reversed clamp: magnitude counts, sign reported
   r.apply();
   CHECK_STR(r.cmd("STATUS"),
             "OK STATUS state=ARC estop=1 key=LIVE door=1 gas=1 touch=1 arc=1 i=-1234 v=112 "
-            "trig=1 sense=0 fault=NONE t=1001");
+            "trig=1 sense=0 fault=NONE fume=1 trip=1 motion=1 welder=1 fan=1 unlock=0 feed=0 volt=0 t=1001");
   r.in.key_live = false;
   r.in.gas_ok = false;
   r.apply();
   CHECK_STR(r.cmd("STATUS"),
             "OK STATUS state=FAULT estop=1 key=DRY door=1 gas=0 touch=1 arc=1 i=-1234 v=112 "
-            "trig=0 sense=0 fault=KEY t=1001");
+            "trig=0 sense=0 fault=KEY fume=1 trip=1 motion=1 welder=1 fan=1 unlock=0 feed=0 volt=0 t=1001");
   // Worst-case length (longest names, extreme numbers) still fits untruncated.
   Rig w(4294967000u);
   w.cmd("ARM");
   w.in.current_da = -2147483647;
   w.in.voltage_dv = -2147483647;
+  w.in.current_valid = false;  // otherwise current without a trigger is a fault of its own
   w.advance(301);  // HB_TIMEOUT: the longest fault name
   const std::string s = w.cmd("STATUS");
   CHECK(s.size() + 1 < wis::kMaxResp);
-  CHECK(s.find("fault=HB_TIMEOUT t=4294967301") == std::string::npos);  // wrapped
+  CHECK(s.find("t=4294967301") == std::string::npos);  // wrapped
   CHECK(s.find("i=-2147483647 v=-2147483647") != std::string::npos);
-  CHECK(s.find("fault=HB_TIMEOUT t=5") != std::string::npos);  // 4294967000+301 wraps to 5
+  CHECK(s.find("fault=HB_TIMEOUT") != std::string::npos);
+  CHECK_STR(s.substr(s.rfind(' ')), " t=5");  // 4294967000+301 wraps to 5
 }
 
 TEST(diag_reply) {
@@ -427,14 +438,14 @@ TEST(sense_refusals) {
     CHECK_STR(r.cmd("SENSE 1"), "ERR SENSE I_SENSOR");
   }
   {
-    Rig r;  // current limit is |I| < 2.0 A, either sign
-    r.in.current_da = 20;
+    Rig r;  // current limit is |I| < 5.0 A, either sign
+    r.in.current_da = 50;
     r.apply();
     CHECK_STR(r.cmd("SENSE 1"), "ERR SENSE CURRENT");
-    r.in.current_da = -20;
+    r.in.current_da = -50;
     r.apply();
     CHECK_STR(r.cmd("SENSE 1"), "ERR SENSE CURRENT");
-    r.in.current_da = -19;
+    r.in.current_da = -49;
     r.apply();
     CHECK_STR(r.cmd("SENSE 1"), "OK SENSE 1");
   }
@@ -874,7 +885,6 @@ TEST(touch_events_settle_and_debounce) {
   r.advance(wis::kSenseSettleMs - 16);  // reach the settle time
   CHECK(r.saw("EV TOUCH 0"));
   CHECK(r.cmd("STATUS").find("touch=0") != std::string::npos);
-  CHECK(!r.c.outputs().plc_touch);
   // A 1 ms glitch is filtered, 2 ms is a touch.
   // Debounce: a new value is accepted when seen at t, t+1 and t+2 (stable
   // for kTouchDebounceMs = 2 ms). A two-sample glitch is filtered.
@@ -889,9 +899,8 @@ TEST(touch_events_settle_and_debounce) {
   CHECK(!r.saw("EV TOUCH 1"));
   r.advance(1);
   CHECK(r.saw("EV TOUCH 1"));
-  CHECK(r.c.outputs().plc_touch);
   CHECK(r.cmd("STATUS").find("touch=1") != std::string::npos);
-  // Sense off: no more touch events, plc output off.
+  // Sense off: no more touch events.
   r.cmd("SENSE 0");
   r.ev.clear();
   r.in.touch_raw = false;
@@ -899,7 +908,6 @@ TEST(touch_events_settle_and_debounce) {
   r.in.touch_raw = true;
   r.advance(10);
   CHECK(r.ev.empty());
-  CHECK(!r.c.outputs().plc_touch);
 }
 
 TEST(touch_open_wire_never_reports_clear) {
@@ -912,8 +920,8 @@ TEST(touch_open_wire_never_reports_clear) {
   CHECK(r.cmd("STATUS").find("touch=1") != std::string::npos);
 }
 
-// ---------------------------------------------------------- lamps & PLC --
-TEST(lamps_and_plc_outputs) {
+// ----------------------------------------------------------------- lamps --
+TEST(lamps) {
   Rig r;
   const auto& o = r.c.outputs();
   CHECK(o.lamp_green && !o.lamp_amber && !o.lamp_blue && !o.lamp_red);
@@ -924,13 +932,198 @@ TEST(lamps_and_plc_outputs) {
   r.apply();
   r.cmd("ARM");
   r.cmd("TRIG 1");
-  CHECK(o.lamp_blue && !o.plc_arc_ok);
+  CHECK(o.lamp_blue);
   r.in.current_da = 1500;
   r.advance(1);
-  CHECK(o.plc_arc_ok);
   r.in.door_closed = false;
   r.apply();
-  CHECK(o.lamp_red && !o.lamp_green && !o.lamp_blue && !o.plc_arc_ok);
+  CHECK(o.lamp_red && !o.lamp_green && !o.lamp_blue);
+}
+
+// -------------------------------------------------------- MIG and the cell --
+TEST(welder_needs_time_to_start) {
+  Rig r(1000, false);  // key LIVE since t = 1000
+  r.cmd("ARM");
+  r.advance_hb(4999);
+  CHECK_STR(r.cmd("TRIG 1"), "ERR TRIG WELDER_START");
+  r.advance(1);
+  CHECK_STR(r.cmd("TRIG 1"), "OK TRIG 1");
+  // Turning the key off and on starts the wait again: KM3 has opened.
+  r.cmd("TRIG 0");
+  r.in.key_live = false;
+  r.apply();
+  r.in.key_live = true;
+  r.apply();
+  r.cmd("ARM");
+  CHECK_STR(r.cmd("TRIG 1"), "ERR TRIG WELDER_START");
+}
+
+TEST(torch_coupling_stops_everything) {
+  Rig r;
+  r.in.trip_ok = false;
+  r.apply();
+  CHECK_STR(r.cmd("ARM"), "ERR ARM TRIP");
+  r.in.trip_ok = true;
+  r.apply();
+  r.weld();
+  r.in.trip_ok = false;
+  r.apply();
+  CHECK_EQ(r.c.fault(), Fault::TRIP);
+  CHECK(r.all_off());
+  Rig d;  // also while armed without an arc, so that a dry run stops too
+  d.in.key_live = false;
+  d.apply();
+  d.cmd("ARM");
+  d.in.trip_ok = false;
+  d.apply();
+  CHECK_EQ(d.c.fault(), Fault::TRIP);
+}
+
+TEST(motion_controller_must_be_healthy) {
+  Rig r;
+  r.cmd("ARM");
+  r.in.motion_ok = false;
+  r.apply();
+  CHECK_EQ(r.c.fault(), Fault::NONE);  // no arc yet: only the trigger is refused
+  CHECK_STR(r.cmd("TRIG 1"), "ERR TRIG MOTION");
+  r.in.motion_ok = true;
+  r.apply();
+  r.cmd("TRIG 1");
+  r.in.motion_ok = false;
+  r.apply();
+  CHECK_EQ(r.c.fault(), Fault::MOTION);
+  CHECK(r.all_off());
+}
+
+TEST(fume_extraction) {
+  Rig r;
+  r.cmd("CFG fume_required 1");
+  r.in.fume_ok = false;
+  r.apply();
+  CHECK(!r.c.outputs().fan);
+  r.cmd("ARM");
+  CHECK(r.c.outputs().fan);  // the fan starts when the machine is armed
+  CHECK_STR(r.cmd("TRIG 1"), "ERR TRIG FUME");
+  r.in.fume_ok = true;
+  r.apply();
+  r.cmd("TRIG 1");
+  r.in.current_da = 1300;
+  r.advance_hb(1000);
+  r.in.fume_ok = false;
+  r.apply();
+  CHECK_EQ(r.c.fault(), Fault::FUME);
+  r.in.current_da = 0;
+  r.advance(1);
+  const uint32_t t0 = r.t;
+  r.advance(59998);
+  CHECK(r.c.outputs().fan);  // runs on
+  r.advance(3);
+  CHECK(!r.c.outputs().fan && r.t - t0 > 60000);
+}
+
+TEST(fan_stays_off_in_a_dry_run) {
+  Rig r;
+  r.in.key_live = false;
+  r.apply();
+  r.cmd("ARM");
+  CHECK(!r.c.outputs().fan);
+}
+
+TEST(door_lock) {
+  Rig r;
+  CHECK(r.c.outputs().unlock);  // nothing has happened yet
+  r.weld();
+  CHECK(!r.c.outputs().unlock);
+  r.cmd("TRIG 0");
+  r.in.current_da = 0;
+  r.advance(1);
+  r.cmd("DISARM");
+  r.advance(9998);
+  CHECK(!r.c.outputs().unlock);  // still hot, still fume
+  r.advance(3);
+  CHECK(r.c.outputs().unlock);
+  r.cmd("SENSE 1");
+  CHECK(!r.c.outputs().unlock);
+}
+
+TEST(stuck_wire) {
+  Rig r;
+  r.weld();
+  r.in.voltage_dv = 30;  // off by default: no voltage sensor, no fault
+  r.advance_hb(2000);
+  CHECK_EQ(r.c.fault(), Fault::NONE);
+  r.cmd("TRIG 0");
+  r.cmd("DISARM");
+  CHECK_STR(r.cmd("CFG stub_dv 100"), "OK CFG stub_dv 100");
+  r.in.current_da = 0;
+  r.advance(60);
+  r.in.voltage_dv = 190;
+  r.weld();
+  for (int k = 0; k < 50; ++k) {  // short circuits of normal length
+    r.in.voltage_dv = 20;
+    r.advance(15);
+    r.in.voltage_dv = 190;
+    r.advance(10);
+    r.cmd("HB 1");
+  }
+  CHECK_EQ(r.c.fault(), Fault::NONE);
+  r.in.voltage_dv = 20;
+  r.advance(1);
+  r.advance(299);
+  r.cmd("HB 1");
+  r.advance(1);
+  CHECK_EQ(r.c.fault(), Fault::NONE);  // exactly stub_ms
+  r.advance(1);
+  CHECK_EQ(r.c.fault(), Fault::STUBBED);
+}
+
+TEST(current_after_trigger_off_takes_the_welder_mains_away) {
+  Rig r;
+  r.weld();
+  r.cmd("TRIG 0");
+  r.advance_hb(1000);
+  CHECK_EQ(r.c.fault(), Fault::NONE);  // burn-back is normal
+  CHECK(r.c.outputs().welder);
+  r.advance(1);
+  CHECK_EQ(r.c.fault(), Fault::ARC_STUCK);
+  CHECK(!r.c.outputs().welder);
+  r.advance(5000);
+  CHECK(!r.c.outputs().welder);  // until somebody resets it
+  r.in.current_da = 0;
+  r.advance(1);
+  CHECK_STR(r.cmd("RESET"), "OK RESET");
+  CHECK(r.c.outputs().welder);
+}
+
+TEST(welded_trigger_relay_takes_the_welder_mains_away) {
+  Rig r;
+  r.weld();
+  r.auto_relays = false;
+  r.cmd("TRIG 0");  // K1 stays pulled in
+  r.advance(50);
+  CHECK_EQ(r.c.fault(), Fault::INTERLOCK);
+  CHECK(!r.c.outputs().welder);
+}
+
+TEST(welder_settings) {
+  Rig r;
+  CHECK_STR(r.cmd("SET 4800 6200"), "ERR SET NOT_ARMED");
+  r.cmd("ARM");
+  CHECK_STR(r.cmd("SET 4800 6200"), "OK SET 4800 6200");
+  CHECK_EQ(r.c.outputs().feed_mv, 4800);
+  CHECK_EQ(r.c.outputs().volt_mv, 6200);
+  CHECK_STR(r.cmd("SET 10001 0"), "ERR SET RANGE");
+  CHECK_STR(r.cmd("SET -1 0"), "ERR SET RANGE");
+  CHECK_STR(r.cmd("SET 1"), "ERR SET ARGS");
+  CHECK_STR(r.cmd("SET a b"), "ERR SET ARGS");
+  CHECK_EQ(r.c.outputs().feed_mv, 4800);
+  r.cmd("DISARM");
+  CHECK_EQ(r.c.outputs().feed_mv, 0);
+  r.cmd("ARM");
+  CHECK_EQ(r.c.outputs().feed_mv, 0);  // not remembered
+  r.cmd("SET 100 100");
+  r.advance(301);  // any fault clears it too
+  CHECK_EQ(r.c.outputs().volt_mv, 0);
 }
 
 // ---------------------------------------------------------------- CFG ---
@@ -963,7 +1156,7 @@ TEST(cfg_get_set_errors) {
 // ---------------------------------------------------- parser robustness --
 TEST(parser_crlf_and_framing) {
   Rig r;
-  CHECK_STR(r.feed("HELLO\r\n"), std::string("OK HELLO openweld-wis ") + wis::kFwVersion + " proto=1");
+  CHECK_STR(r.feed("HELLO\r\n"), std::string("OK HELLO openweld-wis ") + wis::kFwVersion + " proto=2");
   CHECK_STR(r.feed("STATUS\n").substr(0, 9), "OK STATUS");
   CHECK_STR(r.feed("ARM\r\nDISARM\n"), "OK ARM|OK DISARM");
   CHECK_STR(r.feed("\r\n\n\r\n"), "");  // blank lines are ignored
@@ -1098,7 +1291,15 @@ static uint32_t code_of(double v_sensor) {
 }
 
 TEST(hall_scaling_ratiometric) {
+  {  // default: 400 A sensor, 3.75 mV/A. 300 A = 2.5 + 1.125 V
+    wis::HallScale d;
+    int32_t a = 0;
+    CHECK(wis::hall_current_da(code_of(3.625) * 16, code_of(5.0) * 16, 16, d, &a));
+    CHECK(a >= 2990 && a <= 3010);
+    CHECK_EQ(d.vnom_over_s_da, wis::Config{}.hall_da);
+  }
   wis::HallScale hs;
+  hs.vnom_over_s_da = 5000;  // 200 A sensor, 10 mV/A: easier numbers for the rest
   int32_t da = -1;
   const uint32_t n = 16;
   // 0 A at 5.00 V supply: output 2.50 V (codes 1861 / 3723 round independently,
@@ -1154,12 +1355,14 @@ TEST(fuzz_invariants_10k_sequences) {
   auto chance = [&rng](int pct) { return static_cast<int>(rng() % 100u) < pct; };
   auto pick = [&rng](int n) { return static_cast<int>(rng() % static_cast<uint32_t>(n)); };
 
-  const char* cmds[] = {"ARM",      "DISARM",  "SENSE 1", "SENSE 0",  "TRIG 1",   "TRIG 0",
+  const char* cmds[] = {"ARM",      "ARM",     "TRIG 1",  "TRIG 1",   "HB 2",     "RESET",
+                        "ARM",      "DISARM",  "SENSE 1", "SENSE 0",  "TRIG 1",   "TRIG 0",
                         "HB 1",     "HB",      "STATUS",  "RESET",    "DIAG",     "HELLO",
                         "TRIG 1 x", "SENSE",   "garbage", "CFG hb_ms 200", "CFG gas_required 1",
-                        "CFG gas_required 0",  "CFG relay_fb 0", "CFG relay_fb 1",
+                        "CFG gas_required 1",  "CFG gas_required 0", "CFG relay_fb 0", "CFG relay_fb 1",
                         "CFG sense_gap_ms 20", "CFG sense_gap_ms 50", "CFG arc_lost_ms 10",
-                        "CFG arc_start_ms 100", "\x03\x04"};
+                        "CFG arc_start_ms 100", "CFG fume_required 1", "CFG fume_required 0",
+                        "CFG burnback_ms 100", "SET 5000 5000", "SET 0 0", "\x03\x04"};
   const int ncmds = static_cast<int>(sizeof cmds / sizeof cmds[0]);
 
   long checks_before = g_checks;
@@ -1171,7 +1374,11 @@ TEST(fuzz_invariants_10k_sequences) {
     wis::Core c;
     wis::Inputs in = Rig::healthy();
     uint32_t t = rng();  // random epoch: also exercises wrap-around
-    const bool welder_works = chance(85);
+    {
+      char r[wis::kMaxResp];
+      c.handle_line("CFG welder_ready_ms 0", t, r, sizeof r);
+    }
+    const bool welder_works = chance(60);
     int k1_lag = pick(25), k2_lag = pick(25);  // relay operate delays (ms)
     bool k1_stuck = chance(2), k2_stuck = chance(2);
     uint32_t k1_change_at = t, k2_change_at = t;
@@ -1187,8 +1394,12 @@ TEST(fuzz_invariants_10k_sequences) {
       ok &= !(o.trigger && o.sense);
       if (o.trigger) {
         ok &= in.estop_ok && in.key_live && in.door_closed && c.armed() &&
-              c.fault() == Fault::NONE && (!cfg.gas_required || in.gas_ok);
+              c.fault() == Fault::NONE && (!cfg.gas_required || in.gas_ok) &&
+              in.trip_ok && in.motion_ok && (!cfg.fume_required || in.fume_ok) && o.welder && o.fan;
       }
+      ok &= !(o.unlock && (o.trigger || o.sense || c.armed()));
+      if (c.fault() == Fault::ARC_STUCK || c.fault() == Fault::INTERLOCK || !in.estop_ok) ok &= !o.welder;
+      if (!c.armed()) ok &= o.feed_mv == 0 && o.volt_mv == 0;
       if (c.fault() != Fault::NONE) ok &= !o.trigger && !o.sense;
       ok &= (o.trigger == c.trigger_requested());  // gate never had to intervene
       ok &= (o.sense == c.sense_requested());
@@ -1231,15 +1442,17 @@ TEST(fuzz_invariants_10k_sequences) {
         c.handle_line(line, t, resp, sizeof resp);
         check(line);
       } else if (what < 75) {  // an input change
-        switch (pick(9)) {
+        switch (pick(11)) {
           case 0: in.estop_ok = chance(80); break;
           case 1: in.key_live = chance(75); break;
           case 2: in.door_closed = chance(85); break;
-          case 3: in.gas_ok = chance(85); break;
+          case 3: in.gas_ok = chance(70); break;
           case 4: in.touch_raw = chance(50); break;
           case 5: in.current_valid = chance(95); break;
           case 6: k1_stuck = chance(3); break;
           case 7: k2_stuck = chance(3); break;
+          case 8: in.trip_ok = chance(96); break;
+          case 9: in.motion_ok = chance(95); break;
           default: in.fume_ok = chance(50); break;
         }
         c.step(t, in);
@@ -1271,7 +1484,7 @@ TEST(fuzz_invariants_10k_sequences) {
   // Coverage: the fuzz must actually reach the interesting states.
   CHECK(steps_trigger_on > 10000);
   CHECK(steps_sense_on > 10000);
-  for (const char* f : {"ESTOP", "HB_TIMEOUT", "NO_ARC", "ARC_LOST", "DOOR", "GAS", "INTERLOCK", "KEY"})
+  for (const char* f : {"ESTOP", "HB_TIMEOUT", "NO_ARC", "ARC_LOST", "DOOR", "GAS", "INTERLOCK", "KEY", "TRIP", "MOTION", "FUME", "ARC_STUCK"})
     CHECK(faults_seen.count(f) == 1);
   CHECK_EQ(invariant_failures, 0L);
 }

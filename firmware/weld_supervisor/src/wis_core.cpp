@@ -40,6 +40,11 @@ const char* fault_name(Fault f) {
     case Fault::GAS: return "GAS";
     case Fault::INTERLOCK: return "INTERLOCK";
     case Fault::KEY: return "KEY";
+    case Fault::TRIP: return "TRIP";
+    case Fault::MOTION: return "MOTION";
+    case Fault::FUME: return "FUME";
+    case Fault::STUBBED: return "STUBBED";
+    case Fault::ARC_STUCK: return "ARC_STUCK";
   }
   return "?";
 }
@@ -95,6 +100,14 @@ const CfgRow kCfgTable[] = {
     {"sense_gap_ms", &Config::sense_gap_ms, 20, 1000},
     {"gas_required", &Config::gas_required, 0, 1},
     {"relay_fb", &Config::relay_fb, 0, 1},
+    {"fume_required", &Config::fume_required, 0, 1},
+    {"welder_ready_ms", &Config::welder_ready_ms, 0, 60000},
+    {"burnback_ms", &Config::burnback_ms, 100, 5000},
+    {"stub_dv", &Config::stub_dv, 0, 200},
+    {"stub_ms", &Config::stub_ms, 50, 2000},
+    {"fan_run_ms", &Config::fan_run_ms, 0, 600000},
+    {"unlock_ms", &Config::unlock_ms, 0, 600000},
+    {"hall_da", &Config::hall_da, 1000, 60000},
 };
 
 }  // namespace
@@ -183,6 +196,7 @@ void Core::set_trigger(bool on) {
   // Every trigger edge starts a fresh arc supervision cycle.
   arc_established_ = false;
   arc_below_ = false;
+  stub_low_ = false;
 }
 
 void Core::set_sense(bool on) {
@@ -265,6 +279,18 @@ void Core::step(uint32_t now, const Inputs& in) {
     }
   }
 
+  //     Short circuits are normal in MIG and last a few ms. Current without
+  //     voltage for much longer means the wire is stuck in the plate.
+  const bool low = trig_ && cfg_.stub_dv > 0 && arc_ok_ && iabs(in.voltage_dv) < cfg_.stub_dv;
+  if (low && !stub_low_) stub_since_ = now;
+  stub_low_ = low;
+  if (arc_ok_ || trig_) {
+    had_arc_ = true;
+    last_arc_ = now;
+  } else if (had_arc_ && since(last_arc_) > kLongAgoMs) {
+    had_arc_ = false;
+  }
+
   // (d) relay feedback agreement (see track_feedback).
   track_feedback();
 
@@ -290,8 +316,11 @@ void Core::step(uint32_t now, const Inputs& in) {
     const uint32_t hb = static_cast<uint32_t>(cfg_.hb_ms);
     if (active() && !in.estop_ok) f = Fault::ESTOP;
     else if ((armed_ || trig_) && !in.door_closed) f = Fault::DOOR;
+    else if ((armed_ || trig_) && !in.trip_ok) f = Fault::TRIP;
     else if (trig_ && !in.key_live) f = Fault::KEY;
+    else if (trig_ && !in.motion_ok) f = Fault::MOTION;
     else if (trig_ && cfg_.gas_required && !in.gas_ok) f = Fault::GAS;
+    else if (trig_ && cfg_.fume_required && !in.fume_ok) f = Fault::FUME;
     else if (active() && since(last_cmd_) > hb) f = Fault::HB_TIMEOUT;
     else if (trig_ && !arc_established_ &&
              since(trig_on_since_) >= static_cast<uint32_t>(cfg_.arc_start_ms))
@@ -299,6 +328,10 @@ void Core::step(uint32_t now, const Inputs& in) {
     else if (trig_ && arc_below_ &&
              since(arc_below_since_) > static_cast<uint32_t>(cfg_.arc_lost_ms))
       f = Fault::ARC_LOST;
+    else if (stub_low_ && since(stub_since_) > static_cast<uint32_t>(cfg_.stub_ms))
+      f = Fault::STUBBED;
+    else if (!trig_ && arc_ok_ && since(trig_off_since_) > static_cast<uint32_t>(cfg_.burnback_ms))
+      f = Fault::ARC_STUCK;
     else if (fb_mismatch_ && since(fb_mismatch_since_) >= kRelayFbMs)
       f = Fault::INTERLOCK;
     if (f != Fault::NONE) latch(f);
@@ -402,6 +435,8 @@ bool Core::handle_line(const char* line, uint32_t now, char* resp, std::size_t n
     set_sense(false);
     armed_ = false;
     reply(resp, n, "OK DISARM");
+  } else if (is("SET") && ntok == 3) {
+    cmd_set(tok, ntok, resp, n);
   } else if (is("SENSE") && arg01) {
     cmd_sense(tok[1][0] == '1', resp, n);
   } else if (is("TRIG") && arg01) {
@@ -411,7 +446,7 @@ bool Core::handle_line(const char* line, uint32_t now, char* resp, std::size_t n
   } else if (is("CFG") && (ntok == 2 || ntok == 3)) {
     cmd_cfg(tok, ntok, resp, n);
   } else if (is("HELLO") || is("HB") || is("STATUS") || is("DIAG") || is("ARM") ||
-             is("DISARM") || is("SENSE") || is("TRIG") || is("RESET") || is("CFG")) {
+             is("DISARM") || is("SET") || is("SENSE") || is("TRIG") || is("RESET") || is("CFG")) {
     valid = false;
     reply2(resp, n, "ERR", cmd);  // known command, bad arguments
     std::size_t l = std::strlen(resp);
@@ -432,6 +467,7 @@ void Core::cmd_arm(char* resp, std::size_t n) {
   if (fault_ != Fault::NONE) why = "FAULT";
   else if (!in_.estop_ok) why = "ESTOP";
   else if (!in_.door_closed) why = "DOOR";
+  else if (!in_.trip_ok) why = "TRIP";
   if (why) {
     reply2(resp, n, "ERR ARM", why);
     return;
@@ -459,7 +495,10 @@ void Core::cmd_trig(bool on, char* resp, std::size_t n) {
   else if (!in_.door_closed) why = "DOOR";  // (ARMED + door open is a DOOR fault)
   else if (!armed_) why = "NOT_ARMED";
   else if (!in_.key_live) why = "KEY_DRY";
+  else if (since(welder_since_) < static_cast<uint32_t>(cfg_.welder_ready_ms)) why = "WELDER_START";
+  else if (!in_.motion_ok) why = "MOTION";
   else if (cfg_.gas_required && !in_.gas_ok) why = "GAS";
+  else if (cfg_.fume_required && !in_.fume_ok) why = "FUME";
   else if (!in_.current_valid) why = "I_SENSOR";  // could not detect the arc
   else if (since(sense_off_since_) < static_cast<uint32_t>(cfg_.sense_gap_ms)) why = "SENSE_GAP";
   else if (cfg_.relay_fb && !in_.k2_released) why = "RELAY_FB";
@@ -512,6 +551,21 @@ void Core::cmd_reset(char* resp, std::size_t n) {
   }
 }
 
+void Core::cmd_set(char** tok, int ntok, char* resp, std::size_t n) {
+  int32_t feed = 0, volt = 0;
+  if (ntok != 3 || !parse_int(tok[1], &feed) || !parse_int(tok[2], &volt)) {
+    reply(resp, n, "ERR SET ARGS");
+  } else if (feed < 0 || feed > kSetMaxMv || volt < 0 || volt > kSetMaxMv) {
+    reply(resp, n, "ERR SET RANGE");
+  } else if (!armed_) {
+    reply(resp, n, "ERR SET NOT_ARMED");
+  } else {
+    feed_mv_ = feed;
+    volt_mv_ = volt;
+    std::snprintf(resp, n, "OK SET %ld %ld", static_cast<long>(feed), static_cast<long>(volt));
+  }
+}
+
 void Core::cmd_cfg(char** tok, int ntok, char* resp, std::size_t n) {
   const CfgRow* row = nullptr;
   for (const CfgRow& r : kCfgTable)
@@ -554,12 +608,16 @@ void Core::cmd_diag(char* resp, std::size_t n) const {
 void Core::format_status(char* out, std::size_t len) const {
   std::snprintf(out, len,
                 "OK STATUS state=%s estop=%d key=%s door=%d gas=%d touch=%d arc=%d "
-                "i=%ld v=%ld trig=%d sense=%d fault=%s t=%lu",
+                "i=%ld v=%ld trig=%d sense=%d fault=%s fume=%d trip=%d motion=%d "
+                "welder=%d fan=%d unlock=%d feed=%ld volt=%ld t=%lu",
                 state_name(state()), in_.estop_ok ? 1 : 0, in_.key_live ? "LIVE" : "DRY",
                 in_.door_closed ? 1 : 0, in_.gas_ok ? 1 : 0, touch_reported() ? 1 : 0,
                 arc_ok_ ? 1 : 0, static_cast<long>(in_.current_da),
                 static_cast<long>(in_.voltage_dv), out_.trigger ? 1 : 0, out_.sense ? 1 : 0,
-                fault_name(fault_), static_cast<unsigned long>(now_));
+                fault_name(fault_), in_.fume_ok ? 1 : 0, in_.trip_ok ? 1 : 0,
+                in_.motion_ok ? 1 : 0, out_.welder ? 1 : 0, out_.fan ? 1 : 0,
+                out_.unlock ? 1 : 0, static_cast<long>(out_.feed_mv),
+                static_cast<long>(out_.volt_mv), static_cast<unsigned long>(now_));
 }
 
 // ------------------------------------------------------ 5. output gate -----
@@ -569,15 +627,31 @@ void Core::update_outputs() {
   // checks that it never has to).
   const bool healthy = fault_ == Fault::NONE && in_.estop_ok;
   out_.trigger = trig_ && !sense_ && armed_ && healthy && in_.key_live && in_.door_closed &&
-                 (!cfg_.gas_required || in_.gas_ok);
+                 in_.trip_ok && in_.motion_ok && (!cfg_.gas_required || in_.gas_ok) &&
+                 (!cfg_.fume_required || in_.fume_ok);
   out_.sense = sense_ && !trig_ && healthy;
 
   out_.lamp_red = fault_ != Fault::NONE || !in_.estop_ok;
   out_.lamp_amber = !in_.key_live;
   out_.lamp_blue = out_.trigger;
   out_.lamp_green = fault_ == Fault::NONE && in_.estop_ok && in_.door_closed;
-  out_.plc_touch = out_.sense && touch_reported();
-  out_.plc_arc_ok = out_.trigger && arc_ok_;
+
+  // Second way to stop the arc: if the trigger relay or the welder does not obey,
+  // take the welder's mains away. Stays off until RESET.
+  out_.welder = in_.estop_ok && fault_ != Fault::ARC_STUCK && fault_ != Fault::INTERLOCK;
+  const bool powered = out_.welder && in_.key_live;
+  if (powered && !welder_powered_) welder_since_ = now_;
+  welder_powered_ = powered;
+
+  if (!armed_ || !healthy) feed_mv_ = volt_mv_ = 0;
+  out_.feed_mv = feed_mv_;
+  out_.volt_mv = volt_mv_;
+
+  const uint32_t quiet = since(last_arc_);
+  out_.fan = trig_ || (armed_ && in_.key_live) ||
+             (had_arc_ && quiet < static_cast<uint32_t>(cfg_.fan_run_ms));
+  out_.unlock = !armed_ && !trig_ && !sense_ && !arc_ok_ &&
+                (!had_arc_ || quiet >= static_cast<uint32_t>(cfg_.unlock_ms));
 }
 
 }  // namespace wis

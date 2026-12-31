@@ -43,3 +43,16 @@ tracking:
   guard_mm: 5          # corrections must stay this far ahead of the torch
   lag_mm: 0.5          # allowed gap between requested and applied correction
   host_timeout_ms: 100
+
+welder:                # MIG power source and the sensors around it
+  settings: manual     # manual: the program asks the operator to set feed and voltage. analog: 0 to 10 V outputs
+  feed_at_10v: null    # m/min at 10 V, from the welder's manual, then measured
+  voltage_at_10v: null # V at 10 V
+  start_s: 8           # from mains on to ready. Measure
+  burnback_s: 1.0      # current must be gone this long after the trigger opens
+  sensor_a: 1333.3     # current sensor: supply voltage divided by volts per ampere. 400 A sensor, 3.75 mV/A
+  voltage_sensor: true # finds a wire that is stuck in the plate
+  gas_switch: true
+  fume_switch: true
+  fan_after_s: 60      # fan runs on after the last arc
+  door_after_s: 60     # door stays locked after the last arc

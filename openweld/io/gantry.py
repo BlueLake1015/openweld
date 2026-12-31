@@ -1,7 +1,7 @@
 """Interfaces between the welding sequence and the gantry, scanner and joint path.
 
-The simulation implements these today. The LinuxCNC driver will implement the
-same ones, so the welding sequence does not change. All positions are the torch
+The simulation and the LinuxCNC driver both implement these, so the welding
+sequence is the same for both. All positions are the torch
 tip in machine millimetres.
 """
 
@@ -97,6 +97,9 @@ class Gantry(abc.ABC):
 
     @abc.abstractmethod
     def estop_ok(self) -> bool: ...
+
+    def allow_door(self, allowed: bool) -> None:  # noqa: B027 - the simulation has no lock
+        """Tell the machine that nothing will move, so the door may be unlocked."""
 
     def close(self) -> None:  # pragma: no cover - optional
         pass

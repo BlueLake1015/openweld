@@ -1,8 +1,8 @@
 """Welding sequence for the gantry: scan, check, then weld each pass.
 
-    PREFLIGHT  ARM  SCAN  TOUCH_CHECK
-    first pass:   RUN_UP  LOWER  ARC_START  DWELL  TRAVEL (live tracking)  CRATER  ARC_OFF  LIFT
-    later passes: LOWER  ARC_START  DWELL  TRAVEL (path of the first pass)  CRATER  ARC_OFF  LIFT
+    PREPARE  PREFLIGHT  ARM  SCAN  TOUCH_CHECK
+    first pass:   RUN_UP  LOWER  ARC_START  DWELL  TRAVEL (live tracking)  CRATER  ARC_OFF  WIRE_CHECK  LIFT
+    later passes: INTERPASS  LOWER  ARC_START  DWELL  TRAVEL (path of the first pass)  CRATER  ARC_OFF  WIRE_CHECK  LIFT
     PARK  DISARM
 
 Modes
@@ -24,7 +24,7 @@ from enum import Enum
 
 import numpy as np
 
-from .io.base import Clock, WeldIO
+from .io.base import Clock, Operator, WeldIO
 from .io.gantry import FAULTS, Gantry, ProfileScanner
 from .machine import Machine
 from .process.wps import WeldPass, WeldProcedure
@@ -123,10 +123,12 @@ class WeldSequence:
         machine: Machine,
         mode: Mode = Mode.DRY_RUN,
         operator_ack: bool = False,
+        operator: Operator | None = None,
     ):
         self.gantry, self.io, self.scanner, self.clock, self.machine = gantry, io, scanner, clock, machine
         self.mode = Mode(mode)
         self.operator_ack = operator_ack
+        self.operator = operator or Operator()
         self.phase = "IDLE"
         self.events: list[dict] = []
         self.tracker: LiveTracker | None = None
@@ -137,6 +139,7 @@ class WeldSequence:
         self._watch_contact = False
         self._arc_low: float | None = None
         self._currents: list[float] | None = None
+        self._welded = False  # an arc has burnt in this job, so the wire length is unknown
 
     # ------------------------------------------------------------ logging
     def _log(self, event: str, **data) -> None:
@@ -176,10 +179,17 @@ class WeldSequence:
         if self._currents is not None:
             self._currents.append(st.current_a)
 
+    def _frames(self, code: str) -> list:
+        """A lost scanner is no reason to leave the torch in the weld: it ends like lost tracking."""
+        try:
+            return self.scanner.poll()
+        except Exception as e:  # noqa: BLE001
+            raise WeldFault(code, f"scanner: {e}") from None
+
     def _track(self) -> None:
         now = self.clock.now()
         offset = self.machine.scanner.clock_offset_s
-        for p in self.scanner.poll():
+        for p in self._frames("TRACKING"):
             pose = self.gantry.pose_at(p.capture_s - offset)
             if pose is not None:
                 self.tracker.frame(p, pose, now + offset)
@@ -220,6 +230,35 @@ class WeldSequence:
                 return
             if self.clock.now() > end:
                 raise WeldFault("MOTION", "position did not settle")
+
+    # ----------------------------------------------------------- operator
+    def _ask(self, question: str) -> None:
+        """Wait for the operator. Before arming nothing is supervised, so the door may be open."""
+        armed = self.phase != "PREPARE"
+        self._log("question", text=question)
+        self.operator.ask(question)
+        while (answer := self.operator.answer()) is None:
+            if armed:
+                self._tick()
+            else:
+                self.gantry.heartbeat()
+                self.clock.sleep(0.05)
+        self._log("answer", yes=answer)
+        if not answer:
+            raise WeldFault("OPERATOR", "stopped by the operator")
+
+    def _settings(self, wp: WeldPass) -> str:
+        return f"Set the welder for pass '{wp.name}': wire feed {wp.wire_feed_m_min} m/min, {wp.voltage_v} V."
+
+    def _prepare(self) -> None:
+        self._enter("PREPARE")
+        wps, dry = self.job.wps, self.mode == Mode.DRY_RUN
+        self._ask(f"Plates clamped and return cable connected? Wire cut to {wps.stickout_mm:.0f} mm from the contact tip?")
+        if not dry:
+            self._ask("Gas open? Nothing flammable near the cell?")
+            if self.machine.welder.settings == "manual":
+                self._ask(self._settings(wps.passes[0]))
+        self._ask("Nobody in the cell, door closed, reset pressed?")
 
     # ------------------------------------------------------------- motion
     def _run(self, points, speed: float, each=None) -> bool:
@@ -266,11 +305,11 @@ class WeldSequence:
         a, b = np.array(seam.start), np.array(seam.end)
         a_scan, b_scan = a - [lead + 3, 0, 0], b - [lead - 3, 0, 0]
         self._above(a_scan[0], a_scan[1], seam.start[2])
-        self.scanner.poll()  # drop frames from before the scan
+        self._frames("SCAN")  # drop frames from before the scan
         readings, rejected = [], Counter()
 
         def collect():
-            for p in self.scanner.poll():
+            for p in self._frames("SCAN"):
                 pose = self.gantry.pose_at(p.capture_s - self.machine.scanner.clock_offset_s)
                 if pose is None:
                     continue
@@ -328,19 +367,40 @@ class WeldSequence:
             raise WeldFault("TOUCH_MISMATCH", f"scanner and touch differ by {result.touch_error_mm:.2f} mm")
 
     def _arc_start(self) -> None:
-        wps = self.job.wps
+        wps, welder = self.job.wps, self.machine.welder
         self._enter("ARC_START")
         if self.mode == Mode.DRY_RUN:
             self._log("dry: arc would start here")
             return
+        if welder.settings == "analog":
+            mv = welder.millivolts(self.wp.wire_feed_m_min, self.wp.voltage_v)
+            if not self.io.set_welder(*mv):
+                raise WeldFault("WELDER", "supervisor refused the welder settings")
+            self._log("welder settings", feed_mv=mv[0], volt_mv=mv[1])
+            self._wait(0.2)  # the outputs are filtered
         if not self.io.set_trigger(True):
-            raise WeldFault("TRIGGER_REFUSED", "supervisor refused the trigger")
+            why = getattr(self.io, "last_error", None) or "no reason given"
+            raise WeldFault("TRIGGER_REFUSED", f"supervisor refused the trigger: {why}")
+        self._welded = True
         end = self.clock.now() + wps.preflow_s + wps.arc_start_timeout_s
         while not self.io.status().arc_ok:
             self._tick()
             if self.clock.now() > end:
                 raise WeldFault("NO_ARC", "arc did not start")
         self._arc_expected = True
+
+    def _wire_check(self) -> None:
+        """A wire frozen into the crater would bend the torch when it lifts."""
+        self._enter("WIRE_CHECK")
+        if not self.io.set_sense(True):
+            raise WeldFault("TOUCH_CIRCUIT", "supervisor refused the touch circuit after the weld")
+        end = self.clock.now() + 0.5
+        while self.io.status().touch:
+            if self.clock.now() > end:
+                raise WeldFault("WIRE_STUCK", "the wire touches the plate after the weld. Cut it before moving the torch")
+            self._tick()
+        self.io.set_sense(False)
+        self._wait(0.1)
 
     def _weld_pass(self, seam: Seam, number: int, wp: WeldPass, result: SeamResult) -> None:
         tracked = number == 0 and self.job.live_tracking
@@ -358,7 +418,7 @@ class WeldSequence:
             lead = self.machine.scanner.lead_mm
             y, surface = path.at(path.x[0])
             self._above(first[0] - lead - 3, y, surface)
-            self.scanner.poll()
+            self._frames("SCAN")
             self.gantry.track(path.x[0], path.x[-1])
             offset = self.machine.scanner.clock_offset_s
             self.tracker = LiveTracker(path, self.machine, wps.groove, self.clock.now() + offset)
@@ -393,6 +453,8 @@ class WeldSequence:
         self._wait(wps.postflow_hold_s)
         self._watch_contact = False
         self.io.set_sense(False)
+        if not dry:
+            self._wire_check()
         self._enter("LIFT")
         self._to(z=self.gantry.state().nominal[2] + self.machine.safe_lift_mm)
         if tracked:
@@ -415,6 +477,12 @@ class WeldSequence:
     def preflight(self, job: Job) -> list[str]:
         out = [p for p in job.wps.check() if p.startswith("ERROR")]
         m, lead = self.machine, self.machine.scanner.lead_mm
+        if m.welder.settings == "analog":
+            for wp in job.wps.passes:
+                try:
+                    m.welder.millivolts(wp.wire_feed_m_min, wp.voltage_v)
+                except ValueError as e:
+                    out.append(f"ERROR: {wp.name}: {e}")
         for s in job.seams:
             dx, dy, dz = np.subtract(s.end, s.start)
             if dx < 20 or abs(dy) > 0.1 * dx or abs(dz) > 0.05 * dx:
@@ -444,7 +512,14 @@ class WeldSequence:
 
     def run(self, job: Job) -> JobResult:
         self.job, self.events, self._t0 = job, [], self.clock.now()
+        self._welded = False
         seams: list[SeamResult] = []
+        self.gantry.allow_door(True)
+        try:
+            self._prepare()
+        except Exception as e:  # noqa: BLE001 - nothing is armed yet
+            code, detail = (e.code, e.detail) if isinstance(e, WeldFault) else ("DEVICE", f"{type(e).__name__}: {e}")
+            return JobResult(job.name, self.mode.value, False, code, detail, seams, self.events, 0.0)
         self._enter("PREFLIGHT")
         problems = self.preflight(job)
         if problems:
@@ -453,18 +528,23 @@ class WeldSequence:
         fault = None
         try:
             self._enter("ARM")
+            self.gantry.allow_door(False)
             self._configure(job.wps)
             if not self.io.arm():
                 raise WeldFault("ARM_REFUSED", "supervisor refused to arm")
+            if self.mode != Mode.DRY_RUN and self.machine.welder.fume_switch:
+                self._wait_for_air()
             for seam in job.seams:
                 result = SeamResult(seam.name)
                 seams.append(result)
                 self.path = self._scan(seam, result)
-                if job.touch_check:
+                if job.touch_check and not self._welded:  # later seams: same scanner, but unknown wire length
                     self._touch(seam, self.path, result)
                 for i, wp in enumerate(job.wps.passes):
                     if i:
                         self._enter("INTERPASS")
+                        if self.mode != Mode.DRY_RUN and self.machine.welder.settings == "manual":
+                            self._ask(self._settings(wp))
                         self._wait(job.wps.interpass_wait_s)
                     self._weld_pass(seam, i, wp, result)
             self._enter("PARK")
@@ -473,6 +553,7 @@ class WeldSequence:
             self._to(x=px, y=py)
             self._enter("DISARM")
             self.io.disarm()
+            self.gantry.allow_door(True)
         except WeldFault as f:
             fault = f
         except Exception as e:  # noqa: BLE001 - every device error must end safely
@@ -484,10 +565,27 @@ class WeldSequence:
         code, detail = (fault.code, fault.detail) if fault else (None, "")
         return JobResult(job.name, self.mode.value, fault is None, code, detail, seams, self.events, cycle)
 
+    def _wait_for_air(self) -> None:
+        end = self.clock.now() + 10
+        self._tick()
+        while not self.st.fume_ok:
+            self._tick()
+            if self.clock.now() > end:
+                raise WeldFault("FUME", "the fan is on, but the airflow switch does not close")
+
     def _configure(self, wps: WeldProcedure) -> None:
         """The supervisor and this sequence judge the arc by the same numbers."""
         self.io.disarm()
+        w = self.machine.welder
         for key, value in (
+            ("hall_da", round(w.sensor_a * 10)),
+            ("welder_ready_ms", round(w.start_s * 1000)),
+            ("burnback_ms", round(w.burnback_s * 1000)),
+            ("stub_dv", 100 if w.voltage_sensor else 0),
+            ("gas_required", int(w.gas_switch)),
+            ("fume_required", int(w.fume_switch)),
+            ("fan_run_ms", round(w.fan_after_s * 1000)),
+            ("unlock_ms", round(w.door_after_s * 1000)),
             ("arc_on_da", round(wps.arc_on_a * 10)),
             ("arc_start_ms", round((wps.preflow_s + wps.arc_start_timeout_s) * 1000)),
             ("arc_lost_ms", round(wps.arc_lost_timeout_s * 1000)),
@@ -529,6 +627,10 @@ class WeldSequence:
             self.io.disarm()
         except Exception as e:  # noqa: BLE001
             self._log("disarm failed", error=str(e))
+        try:
+            self.gantry.allow_door(True)  # the supervisor still waits for the arc and the fume
+        except Exception as e:  # noqa: BLE001
+            self._log("door stays locked", error=str(e))
 
     def _quiet(self, busy, limit: float) -> None:
         """Wait without raising new faults, while keeping both heartbeats alive."""

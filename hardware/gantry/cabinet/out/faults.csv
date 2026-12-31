@@ -1,0 +1,146 @@
+fault,before,motion,brake,arc,dry,noticed
+KM1 contacts welded,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+KM1 does not pull in,does not run,stops,sets,stops,no arc,does not run
+KM2 contacts welded,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+KM2 does not pull in,does not run,stops,sets,stops,no arc,does not run
+KM3 contacts welded,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+KM3 does not pull in,does not run,stops,sets,stops,no arc,does not run
+KM4 contacts welded,runs,stops,sets,stops,no arc,no
+KM4 does not pull in,runs,stops,sets,stops,no arc,no
+K1 contacts welded,runs,stops,sets,stops,no arc,supervisor sees K1 disagree
+K1 does not pull in,does not run,stops,sets,stops,no arc,does not run; supervisor sees K1 disagree
+K2 contacts welded,does not run,stops,sets,stops,no arc,does not run; supervisor sees K2 disagree
+K2 does not pull in,runs,stops,sets,stops,no arc,no
+K5 contacts welded,runs,stops,sets,stops,no arc,no
+K5 does not pull in,does not run,stops,sets,stops,no arc,does not run
+"F11 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F12 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F13 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F14 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"KM4 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"KM4 3-4 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F20 1-2 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM1 1-2 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM1 3-4 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM1 5-6 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM2 1-2 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM2 3-4 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM2 5-6 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"F21 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F22 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F23 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F24 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F31 1-2 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+"F32 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,supervisor sees K1 disagree; supervisor sees K2 disagree
+"F33 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F34 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F35 1-2 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+S1 contact 11-12 stays closed,runs,stops,sets,stops,no arc,safety relay refuses the restart
+"S1 11-12 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+S2 contact 11-12 stays closed,runs,stops,sets,stops,no arc,safety relay refuses the restart
+"S2 11-12 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+S3 contact 1-2 stays closed,runs,stops,sets,stops,no arc,safety relay refuses the restart
+"S3 1-2 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+S1 contact 21-22 stays closed,runs,stops,sets,stops,no arc,safety relay refuses the restart
+"S1 21-22 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+S2 contact 21-22 stays closed,runs,stops,sets,stops,no arc,safety relay refuses the restart
+"S2 21-22 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+S3 contact 3-4 stays closed,runs,stops,sets,stops,no arc,safety relay refuses the restart
+"S3 3-4 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+S5 contact 13-14 stays closed,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+"S5 13-14 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+"KM1 21-22 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+"KM2 21-22 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+"KM3 21-22 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+K0 contact 13-14 stays closed,runs,stops,sets,stops,no arc,controller sees the safe supply on although the relay is off
+"K0 13-14 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+K0 contact 23-24 stays closed,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+"K0 23-24 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+S4 contact 33-34 stays closed,runs,stops,sets,stops,no arc,no
+"S4 33-34 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+K0 contact 33-34 stays closed,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+"K0 33-34 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM1 13-14 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM2 13-14 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"K5 11-14 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"KM2 53-54 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+K0 contact 41-42 stays closed,runs,stops,sets,stops,no arc,controller sees the safe supply on although the relay is off
+"K0 41-42 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S4 contact 13-14 stays closed,runs,stops,sets,stops,no arc,no
+"S4 13-14 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"K2 11-12 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"K1 11-12 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"K1 33-34 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"K1 43-44 open (contact, fuse or wire)",does not run,stops,sets,stops,no arc,does not run
+"K2 33-34 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"K2 43-44 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S4 contact 23-24 stays closed,runs,stops,sets,stops,no arc,no
+"S4 23-24 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S3 contact 5-6 stays closed,runs,stops,sets,stops,no arc,no
+"S3 5-6 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S8 contact 1-2 stays closed,runs,stops,sets,stops,no arc,no
+"S8 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S9 contact 1-2 stays closed,runs,stops,sets,stops,no arc,no
+"S9 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"K1 21-22 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,supervisor sees K1 disagree
+"K2 21-22 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,supervisor sees K2 disagree
+S10 contact 1-2 stays closed,runs,stops,sets,stops,no arc,no
+"S10 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S6 contact 13-14 stays closed,runs,stops,sets,stops,no arc,no
+"S6 13-14 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F41 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+"F42 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S11 contact 1-2 stays closed,runs,stops,sets,stops,no arc,no
+"S11 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S12 contact 1-2 stays closed,runs,stops,sets,stops,no arc,no
+"S12 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S13 contact 1-2 stays closed,runs,stops,sets,stops,no arc,no
+"S13 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+S14 contact 1-2 stays closed,runs,stops,sets,stops,no arc,no
+"S14 1-2 open (contact, fuse or wire)",runs,stops,sets,stops,no arc,no
+output 'trigger' stays on,runs,stops,sets,stops,no arc,no
+output 'sense' stays on,does not run,stops,sets,stops,no arc,does not run; supervisor sees K2 disagree
+output 'welder' stays on,runs,stops,sets,stops,no arc,no
+output 'fan' stays on,runs,stops,sets,stops,no arc,no
+output 'unlock' stays on,runs,stops,sets,stops,no arc,no
+output 'brake' stays on,runs,stops,sets,stops,no arc,no
+output 'motion-ok' stays on,runs,stops,sets,stops,no arc,no
+output 'door-idle' stays on,runs,stops,sets,stops,no arc,no
+wire 24V_SAFE touches +24 V,runs,stops,sets,stops,no arc,controller sees the safe supply on although the relay is off
+wire 24V_SAFE touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire SAFE_KM touches +24 V,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+wire SAFE_KM touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire DRIVES_ON touches +24 V,runs,stops,sets,stops,no arc,controller sees the motor contactors on without the safe supply
+wire DRIVES_ON touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire BRAKE+ touches +24 V,runs,stops,sets,stops,no arc,controller sees the motor contactors on without the safe supply
+wire BRAKE+ touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire BRAKE- touches +24 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire BRAKE- touches 0 V,runs,stops,sets,stops,no arc,no
+wire S12 touches +24 V,runs,stops,sets,stops,no arc,no
+wire S12 touches 0 V,runs,stops,sets,stops,no arc,no
+wire LOCK+ touches +24 V,runs,stops,sets,stops,no arc,no
+wire LOCK+ touches 0 V,runs,stops,sets,stops,no arc,no
+wire TRIP touches +24 V,runs,stops,sets,stops,no arc,no
+wire TRIP touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire K1:A1 touches +24 V,runs,stops,sets,stops,no arc,controller sees the safe supply on although the relay is off
+wire K1:A1 touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire K1:A2 touches +24 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire K1:A2 touches 0 V,runs,stops,sets,stops,no arc,no
+wire K2:A1 touches +24 V,runs,stops,sets,stops,no arc,no
+wire K2:A1 touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire KM2:A1 touches +24 V,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+wire KM2:A1 touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire KM3:A1 touches +24 V,does not run,stops,sets,stops,no arc,does not run; safety relay refuses the restart
+wire KM3:A1 touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire KM3:A2 touches +24 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire KM3:A2 touches 0 V,runs,stops,sets,stops,no arc,no
+wire K5:A1 touches +24 V,runs,stops,sets,stops,no arc,no
+wire K5:A1 touches 0 V,fuse blows,safe,,safe,,24 V shorted to 0 V: the fuse blows
+wire K0:S11 touches +24 V,runs,stops,sets,stops,no arc,no
+wire K0:S11 touches 0 V,runs,stops,sets,stops,no arc,no
+wire K0:S21 touches +24 V,runs,stops,sets,stops,no arc,no
+wire K0:S21 touches 0 V,runs,stops,sets,stops,no arc,no
+wire K0:S22 touches +24 V,runs,stops,sets,stops,no arc,no
+wire K0:S22 touches 0 V,runs,stops,sets,stops,no arc,no
+wire K0:S34 touches +24 V,runs,stops,sets,stops,no arc,no
+wire K0:S34 touches 0 V,runs,stops,sets,stops,no arc,no

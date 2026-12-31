@@ -21,7 +21,8 @@
 //   code_out/code_sup = 1/2 + S*I/Vnom
 //   I = (2*code_out - code_sup) / (2*code_sup) * (Vnom/S)
 //
-// With S = 10 mV/A and Vnom = 5 V: Vnom/S = 500 A = 5000 dA.
+// A 400 A sensor with 2.5 V +- 1.5 V has S = 3.75 mV/A: Vnom/S = 1333 A = 13333 dA.
+// MIG short circuits reach 300 to 400 A, so a 200 A sensor would hit its limit.
 #pragma once
 
 #include <cstdint>
@@ -29,7 +30,7 @@
 namespace wis {
 
 struct HallScale {
-  int32_t vnom_over_s_da = 5000;  // Vnom / S in 0.1 A (5 V / 0.010 V/A = 500 A)
+  int32_t vnom_over_s_da = 13333;  // Vnom / S in 0.1 A (5 V / 3.75 mV/A = 1333 A), CFG hall_da
   // Supply plausibility window, as code per sample (12-bit, k = 0.6, 3.3 V ref):
   // 4.0 V -> 2978, 5.0 V -> 3723, 5.37 V -> 4000.
   uint32_t sup_min_code = 3000;

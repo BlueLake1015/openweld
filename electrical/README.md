@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: CERN-OHL-S-2.0 -->
 
-> This circuit was designed on the PAROL6 arm. The supervisor part carries over to the gantry. The robot stop wiring does not: the gantry needs its own safety circuit and a Z brake. See [safety](../docs/build/06-safety.md).
+> **Do not build this.** It is the older TIG design for the PAROL6 arm, kept as a course on how such circuits work. The gantry uses the [OW-WS1 board and its cabinet](../docs/build/24-electrical.md), with other pins, other relay contacts and the opposite touch polarity.
 
 # OpenWeld electrical design: the Weld I/O Supervisor (WIS)
 

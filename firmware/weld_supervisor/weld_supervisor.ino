@@ -18,7 +18,7 @@
 // the chip within 100 ms; during and after reset all GPIOs are inputs and the
 // 100 k gate pull-downs hold every MOSFET - and therefore K1/K2 - OFF.
 //
-// Pin map: must match electrical/pinout.md and electrical/netlist.csv.
+// Pin map: must match hardware/gantry/board/schematic.py (checked by tests/test_cabinet.py).
 
 #include <hardware/watchdog.h>  // watchdog_caused_reboot() (Pico SDK)
 
@@ -33,7 +33,7 @@ constexpr uint8_t SAFE_FB = 2;   // 24V_SAFE present (safety relay closed)
 constexpr uint8_t KEY_LIVE = 3;  // key switch contact 2 closed = LIVE
 constexpr uint8_t DOOR = 4;      // door switch closed
 constexpr uint8_t GAS = 5;       // gas pressure switch closed
-constexpr uint8_t FUME = 6;      // fume extractor running (informational)
+constexpr uint8_t FUME = 6;      // airflow switch closed = extraction works
 constexpr uint8_t K1_FB = 7;     // K1 force-guided NC aux closed = released
 constexpr uint8_t K2_FB = 8;     // K2 force-guided NC aux closed = released
 constexpr uint8_t TOUCH_N = 9;   // touch opto: LOW = LED lit = NOT touching
@@ -45,8 +45,13 @@ constexpr uint8_t LAMP_GREEN = 12;
 constexpr uint8_t LAMP_AMBER = 13;
 constexpr uint8_t LAMP_BLUE = 14;
 constexpr uint8_t LAMP_RED = 15;
-constexpr uint8_t PLC_TOUCH = 16;  // PhotoMOS LED -> PAROL6 IN1
-constexpr uint8_t PLC_ARC = 17;    // PhotoMOS LED -> PAROL6 IN2
+constexpr uint8_t FAN = 16;        // fume fan contactor KM4
+constexpr uint8_t UNLOCK = 17;     // return wire of the door lock coil
+constexpr uint8_t TRIP = 18;       // input: torch coupling seated
+constexpr uint8_t MOTION = 19;     // input: motion controller healthy
+constexpr uint8_t PWM_FEED = 20;   // 0..10 V wire feed setting, isolated
+constexpr uint8_t PWM_VOLT = 21;   // 0..10 V voltage setting, isolated
+constexpr uint8_t WELDER = 22;     // return wire of the welder contactor KM3
 
 // Analog (ADC0..2), each behind a 10k/15k divider and 100 nF.
 constexpr uint8_t ADC_I = 26;        // Hall transducer output
@@ -56,9 +61,11 @@ constexpr uint8_t ADC_V = 28;        // arc voltage transducer (optional)
 
 constexpr uint8_t kOutputs[] = {pin::K1_DRV,     pin::K2_DRV,    pin::LAMP_GREEN,
                                 pin::LAMP_AMBER, pin::LAMP_BLUE, pin::LAMP_RED,
-                                pin::PLC_TOUCH,  pin::PLC_ARC};
+                                pin::FAN,        pin::UNLOCK,    pin::WELDER,
+                                pin::PWM_FEED,   pin::PWM_VOLT};
 constexpr uint8_t kInputs[] = {pin::SAFE_FB, pin::KEY_LIVE, pin::DOOR,  pin::GAS,
-                               pin::FUME,    pin::K1_FB,    pin::K2_FB, pin::TOUCH_N};
+                               pin::FUME,    pin::K1_FB,    pin::K2_FB, pin::TOUCH_N,
+                               pin::TRIP,    pin::MOTION};
 
 constexpr uint32_t kWatchdogMs = 100;   // RP2040 hardware watchdog
 constexpr uint32_t kAdcSamples = 16;    // oversampling per channel per ms
@@ -66,7 +73,7 @@ constexpr uint32_t kSerialBudget = 64;  // max bytes parsed per loop pass
 
 wis::Core core;
 wis::HallScale hall;
-int32_t hall_zero_da = 0;  // offset measured at boot (relays are off then)
+int32_t hall_zero_ppm = 0;  // offset measured at boot (relays are off then), as a share of full scale
 uint32_t tx_dropped = 0;
 bool boot_by_watchdog = false;
 
@@ -93,8 +100,10 @@ static void read_hall(int32_t* da, bool* ok) {
     sup_sum += analogRead(pin::ADC_HALL_5V);
   }
   int32_t raw = 0;
+  hall.vnom_over_s_da = core.config().hall_da;
   *ok = wis::hall_current_da(out_sum, sup_sum, kAdcSamples, hall, &raw);
-  *da = *ok ? raw - hall_zero_da : 0;
+  const int64_t zero = static_cast<int64_t>(hall_zero_ppm) * hall.vnom_over_s_da / 1000000;
+  *da = *ok ? raw - static_cast<int32_t>(zero) : 0;
 }
 
 static int32_t read_arc_voltage() {
@@ -112,6 +121,8 @@ static wis::Inputs read_inputs() {
   in.fume_ok = low(pin::FUME);
   in.k1_released = low(pin::K1_FB);
   in.k2_released = low(pin::K2_FB);
+  in.trip_ok = low(pin::TRIP);
+  in.motion_ok = low(pin::MOTION);
   in.touch_raw = !low(pin::TOUCH_N);  // LED dark (HIGH) = touch / open / K2 off
   read_hall(&in.current_da, &in.current_valid);
   in.voltage_dv = read_arc_voltage();
@@ -125,8 +136,11 @@ static void write_outputs(const wis::Outputs& o) {
   digitalWrite(pin::LAMP_AMBER, o.lamp_amber ? HIGH : LOW);
   digitalWrite(pin::LAMP_BLUE, o.lamp_blue ? HIGH : LOW);
   digitalWrite(pin::LAMP_RED, o.lamp_red ? HIGH : LOW);
-  digitalWrite(pin::PLC_TOUCH, o.plc_touch ? HIGH : LOW);
-  digitalWrite(pin::PLC_ARC, o.plc_arc_ok ? HIGH : LOW);
+  digitalWrite(pin::FAN, o.fan ? HIGH : LOW);
+  digitalWrite(pin::UNLOCK, o.unlock ? HIGH : LOW);
+  digitalWrite(pin::WELDER, o.welder ? HIGH : LOW);
+  analogWrite(pin::PWM_FEED, o.feed_mv);  // range is set to 10000, so 1 count = 1 mV
+  analogWrite(pin::PWM_VOLT, o.volt_mv);
 }
 
 // --------------------------------------------------------------------- setup --
@@ -143,6 +157,8 @@ void setup() {
 
   boot_by_watchdog = watchdog_caused_reboot();
   analogReadResolution(12);
+  analogWriteFreq(10000);
+  analogWriteRange(wis::kSetMaxMv);
   Serial.begin(115200);  // USB CDC: the baud rate is nominal
 
   // 2. Hall zero offset: K1 is guaranteed off now, so the true current is 0.
@@ -155,7 +171,11 @@ void setup() {
     read_hall(&da, &ok);
     if (ok) { acc += da; ++n_ok; }
   }
-  if (n_ok == 16 && acc / 16 > -100 && acc / 16 < 100) hall_zero_da = acc / 16;  // +-10 A
+  // +-20 A with the default 400 A sensor (1.5 % of full scale).
+  const int32_t mean = acc / 16;
+  if (n_ok == 16 && mean > -200 && mean < 200) {
+    hall_zero_ppm = static_cast<int32_t>(static_cast<int64_t>(mean) * 1000000 / hall.vnom_over_s_da);
+  }
 
   // 3. Start the hardware watchdog last (USB set-up above may take a while).
   rp2040.wdt_begin(kWatchdogMs);

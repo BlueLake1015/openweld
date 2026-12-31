@@ -1,0 +1,11 @@
+{
+ "heat_w": 74.2,
+ "rise_k": 10.9,
+ "load_24v_w": 50.9,
+ "load_24v_a": 2.12,
+ "supply_24v_a": 5.0,
+ "load_36v_w": 127.0,
+ "load_36v_a": 3.53,
+ "supply_36v_a": 9.7,
+ "mains_a": 2.9
+}

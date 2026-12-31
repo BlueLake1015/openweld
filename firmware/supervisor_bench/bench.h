@@ -17,7 +17,10 @@ inline wis::Inputs decode(uint32_t asserted, const uint32_t sums[3]) {
     in.k1_released=asserted & 32;
     in.k2_released=asserted & 64;
     in.touch_raw=!(asserted & 128);
-    in.current_valid=wis::hall_current_da(sums[0],sums[1],samples,wis::HallScale{},&in.current_da);
+    in.trip_ok=in.motion_ok=true;  // this older test board has no such inputs
+    wis::HallScale scale;
+    scale.vnom_over_s_da=5000;     // 10 mV/A bench stimulus
+    in.current_valid=wis::hall_current_da(sums[0],sums[1],samples,scale,&in.current_da);
     in.voltage_dv=wis::arc_voltage_dv(sums[2],samples);
     return in;
 }
@@ -30,6 +33,10 @@ class Shadow {
     uint32_t previous=0, peak_gap=0, scans=0, invalid_current=0, changes=0, last_mask=0;
     wis::LineReader line;
 public:
+    Shadow() {
+        char reply[wis::kMaxResp];
+        core.handle_line("CFG welder_ready_ms 0",0,reply,sizeof reply);
+    }
     void step(uint32_t now, uint32_t mask, const uint32_t adc[3]) {
         auto inputs=decode(mask,adc);
         if (started) {

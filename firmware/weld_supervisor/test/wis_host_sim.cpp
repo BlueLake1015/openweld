@@ -14,12 +14,12 @@
 //
 //   @T +<ms>         advance time by <ms>, stepping the core every 1 ms
 //   @T <abs_ms>      advance to an absolute time (never backwards)
-//   @IN k=v ...      set inputs. keys: estop door gas fume touch iok (0/1),
+//   @IN k=v ...      set inputs. keys: estop door gas fume trip motion touch iok (0/1),
 //                    key (DRY|LIVE|0|1), k1fb k2fb (1 = relay released),
 //                    i (deciamps), v (decivolts)
 //   @RELAYS auto|manual   auto: K1/K2 feedback follows the coils (default)
 //   @OUT             print "@OUT trig=.. sense=.. green=.. amber=.. blue=..
-//                    red=.. plc_touch=.. plc_arc=.. t=.."
+//                    red=.. welder=.. fan=.. unlock=.. feed=.. volt=.. t=.."
 //   @QUIT            exit
 //
 // Start-up state: t = 1000 ms, healthy cell with the key in DRY.
@@ -96,6 +96,8 @@ bool set_input(const std::string& kv) {
   else if (k == "door") target = &g_in.door_closed;
   else if (k == "gas") target = &g_in.gas_ok;
   else if (k == "fume") target = &g_in.fume_ok;
+  else if (k == "trip") target = &g_in.trip_ok;
+  else if (k == "motion") target = &g_in.motion_ok;
   else if (k == "touch") target = &g_in.touch_raw;
   else if (k == "iok") target = &g_in.current_valid;
   else if (k == "k1fb") target = &g_in.k1_released;
@@ -131,10 +133,11 @@ void control(const std::string& line) {
     const wis::Outputs& o = g_core.outputs();
     char buf[200];
     std::snprintf(buf, sizeof buf,
-                  "@OUT trig=%d sense=%d green=%d amber=%d blue=%d red=%d plc_touch=%d "
-                  "plc_arc=%d t=%lu",
+                  "@OUT trig=%d sense=%d green=%d amber=%d blue=%d red=%d welder=%d "
+                  "fan=%d unlock=%d feed=%ld volt=%ld t=%lu",
                   o.trigger, o.sense, o.lamp_green, o.lamp_amber, o.lamp_blue, o.lamp_red,
-                  o.plc_touch, o.plc_arc_ok, static_cast<unsigned long>(g_t));
+                  o.welder, o.fan, o.unlock, static_cast<long>(o.feed_mv),
+                  static_cast<long>(o.volt_mv), static_cast<unsigned long>(g_t));
     print_line(buf);
   } else if (cmd == "@QUIT") {
     std::fflush(stdout);
@@ -153,6 +156,8 @@ int main() {
   g_in.door_closed = true;
   g_in.gas_ok = true;
   g_in.fume_ok = true;
+  g_in.trip_ok = true;
+  g_in.motion_ok = true;
   g_in.touch_raw = true;
   g_in.k1_released = true;
   g_in.k2_released = true;

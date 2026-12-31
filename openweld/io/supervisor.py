@@ -44,12 +44,13 @@ from typing import Any, Deque, Dict, List, Optional, Tuple, Union
 
 from .base import WeldIO, WeldIOStatus
 
-PROTO_VERSION = 1
+PROTO_VERSION = 2
 DEFAULT_BAUD = 115200
 MAX_LINE = 80  # host->WIS line limit enforced by the firmware
 
 _STATES = {"IDLE", "ARMED", "SENSE", "ARC", "FAULT"}
-_STATUS_KEYS = ("state", "estop", "key", "door", "gas", "touch", "arc", "i", "v", "trig", "sense", "fault", "t")
+_STATUS_KEYS = ("state", "estop", "key", "door", "gas", "touch", "arc", "i", "v", "trig", "sense", "fault", "t",
+                "fume", "trip", "motion", "unlock")
 
 
 class SupervisorError(RuntimeError):
@@ -120,6 +121,10 @@ def parse_status(line: str) -> WeldIOStatus:
         sense_on=_flag(kv["sense"], "sense"),
         fault=kv["fault"],
         t_ms=t_ms,
+        fume_ok=_flag(kv["fume"], "fume"),
+        trip_ok=_flag(kv["trip"], "trip"),
+        motion_ok=_flag(kv["motion"], "motion"),
+        unlock=_flag(kv["unlock"], "unlock"),
         extra=extra,
     )
 
@@ -135,7 +140,7 @@ class SupervisorWeldIO(WeldIO):
             :meth:`close`.
         baudrate: nominal baud rate (USB CDC ignores it).
         timeout: seconds to wait for each command's reply.
-        check_hello: send ``HELLO`` on connect and verify ``proto=1``.
+        check_hello: send ``HELLO`` on connect and verify ``proto=2``.
         read_timeout: pyserial read timeout. It only sets how quickly the
             reader thread notices :meth:`close`.
     """
@@ -377,6 +382,9 @@ class SupervisorWeldIO(WeldIO):
             self._require_ok("TRIG 0")
             return True
         return self._ok_or_refused("TRIG 1")
+
+    def set_welder(self, feed_mv: int, volt_mv: int) -> bool:
+        return self._ok_or_refused(f"SET {int(feed_mv)} {int(volt_mv)}")
 
     def heartbeat(self) -> None:
         self._hb_seq = (self._hb_seq + 1) % 1_000_000_000  # <= 9 digits

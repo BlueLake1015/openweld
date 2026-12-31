@@ -109,6 +109,16 @@ for name, way in (("emc-enable-in", hal.HAL_IN), ("tool-prepare", hal.HAL_OUT), 
     io.newpin(name, hal.HAL_BIT, way)
 io.ready()
 c.ready()
+time.sleep(1.5)
+# Play the cabinet: which inputs let LinuxCNC out of E-stop, and what the outputs do.
+names = {"safe": "04", "trip": "05", "drives": "06"}
+good = {"04": 1, "05": 1, "06": 1, "07-not": 1}
+log = open("log.txt", "w")
+for case in ("ok", "04", "05", "06", "07-not", "ok"):
+    for pin, value in good.items():
+        c["inmux.00.input-" + pin] = 0 if pin == case else value
+    time.sleep(0.2)
+    print(case, int(hal.get_value("estop-ok")), int(c["ssr.00.out-00"]), int(c["ssr.00.out-01"]), int(c["ssr.00.out-02"]), file=log, flush=True)
 time.sleep(60)
 """
 
@@ -124,7 +134,7 @@ def test_card_configuration_loads_with_a_stand_in(tmp_path):
     assert len(text) - len(kept) == 4
     core = (tmp_path / "core.hal").read_text()
     card = f"loadusr -Wn hm2_7i95.0 {sys.executable} card.py\n"
-    (tmp_path / "all.hal").write_text("loadrt tpmod\nloadrt homemod\n" + card + core + "\n".join(kept) + "\nshow sig\nshow thread\n")
+    (tmp_path / "all.hal").write_text("loadrt tpmod\nloadrt homemod\n" + card + core + "\n".join(kept) + "\nshow sig\nshow thread\nstart\nloadusr -w sleep 4\n")
     shell = (BUILD / "run.sh").read_text().replace("linuxcnc gantry.ini", "halrun -i gantry.ini -f all.hal")
     (tmp_path / "run.sh").write_text(shell)
     p = subprocess.run(["bash", tmp_path / "run.sh", tmp_path], capture_output=True, text=True, timeout=60)
@@ -132,6 +142,9 @@ def test_card_configuration_loads_with_a_stand_in(tmp_path):
     assert p.returncode == 0, out[-2000:]
     order = [x.split()[-1] for x in out.splitlines() if re.match(r"\s+\d+ (motion|ow-seam|pid)", x)]
     assert order[:3] == ["motion-command-handler", "motion-controller", "ow-seam"] and len(order) == 7, out[-1500:]
+    # Machine off: brake shut, no "motion healthy", door locked. E-stop clears only if every input agrees.
+    seen = [x.split() for x in (tmp_path / "log.txt").read_text().splitlines()]
+    assert seen == [["ok", "1", "0", "0", "0"], *([pin, "0", "0", "0", "0"] for pin in ("04", "05", "06", "07-not")), ["ok", "1", "0", "0", "0"]], seen
 
 
 # --------------------------------------------------------------- real jobs

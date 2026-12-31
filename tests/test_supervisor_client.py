@@ -88,6 +88,7 @@ def sim(client: SupervisorWeldIO, *lines: str) -> None:
 
 
 def go_live_and_arm(c: SupervisorWeldIO) -> None:
+    c.configure("welder_ready_ms", 0)
     sim(c, "@IN key=LIVE")
     assert c.arm()
 
@@ -106,8 +107,8 @@ def touch_cycle(c: SupervisorWeldIO) -> None:
 # ------------------------------------------------------- end-to-end tests --
 def test_is_a_weldio_and_says_hello(wis):
     assert isinstance(wis, WeldIO)
-    assert wis.firmware == "0.1.0"
-    assert wis.hello() == "0.1.0"
+    assert wis.firmware == "0.2.0"
+    assert wis.hello() == "0.2.0"
 
 
 def test_status_maps_onto_weldiostatus(wis):
@@ -124,6 +125,19 @@ def test_status_maps_onto_weldiostatus(wis):
     st = wis.status()
     assert st.current_a == pytest.approx(-123.4)
     assert st.voltage_v == pytest.approx(11.2)
+
+
+def test_welder_settings_and_new_inputs(wis):
+    assert wis.set_welder(4800, 6200) is False and wis.last_error == "NOT_ARMED"
+    go_live_and_arm(wis)
+    assert wis.set_welder(4800, 6200)
+    assert wis.status().extra["feed"] == "4800"
+    sim(wis, "@IN motion=0 fume=0")
+    st = wis.status()
+    assert not st.motion_ok and not st.fume_ok and st.trip_ok
+    assert wis.set_trigger(True) is False and wis.last_error == "MOTION"
+    sim(wis, "@IN trip=0")
+    assert wis.status().fault == "TRIP"
 
 
 def test_dry_run_cycle_never_triggers(wis):
@@ -309,13 +323,13 @@ class FakeSerial:
 
 GOOD_STATUS = (
     b"OK STATUS state=ARMED estop=1 key=LIVE door=1 gas=0 touch=0 arc=0 i=15 v=-3 "
-    b"trig=0 sense=1 fault=NONE t=42 extra=7\n"
+    b"trig=0 sense=1 fault=NONE fume=1 trip=1 motion=0 unlock=0 t=42 extra=7\n"
 )
 
 
 def basic_responder(line: str) -> list[bytes]:
     if line == "HELLO":
-        return [b"OK HELLO openweld-wis 9.9.9 proto=1\n"]
+        return [b"OK HELLO openweld-wis 9.9.9 proto=2\n"]
     if line == "STATUS":
         return [GOOD_STATUS]
     return []
@@ -340,7 +354,7 @@ def test_fake_timeout_raises():
 
 def test_fake_protocol_mismatch_raises():
     def resp(line):
-        return [b"OK HELLO openweld-wis 2.0.0 proto=2\n"] if line == "HELLO" else []
+        return [b"OK HELLO openweld-wis 2.0.0 proto=3\n"] if line == "HELLO" else []
 
     with pytest.raises(SupervisorError, match="protocol mismatch"):
         SupervisorWeldIO(FakeSerial(resp), timeout=0.3)
@@ -424,10 +438,10 @@ def test_fake_heartbeat_sequence_numbers():
     "line",
     [
         "OK STATUS state=IDLE",  # missing fields
-        "OK STATUS state=NAP estop=1 key=DRY door=1 gas=1 touch=1 arc=0 i=0 v=0 trig=0 sense=0 fault=NONE t=0",
-        "OK STATUS state=IDLE estop=2 key=DRY door=1 gas=1 touch=1 arc=0 i=0 v=0 trig=0 sense=0 fault=NONE t=0",
-        "OK STATUS state=IDLE estop=1 key=DRY door=1 gas=1 touch=1 arc=0 i=x v=0 trig=0 sense=0 fault=NONE t=0",
-        "OK STATUS state=IDLE estop=1 key=WET door=1 gas=1 touch=1 arc=0 i=0 v=0 trig=0 sense=0 fault=NONE t=0",
+        "OK STATUS state=NAP estop=1 key=DRY door=1 gas=1 touch=1 arc=0 i=0 v=0 trig=0 sense=0 fault=NONE fume=1 trip=1 motion=1 unlock=1 t=0",
+        "OK STATUS state=IDLE estop=2 key=DRY door=1 gas=1 touch=1 arc=0 i=0 v=0 trig=0 sense=0 fault=NONE fume=1 trip=1 motion=1 unlock=1 t=0",
+        "OK STATUS state=IDLE estop=1 key=DRY door=1 gas=1 touch=1 arc=0 i=x v=0 trig=0 sense=0 fault=NONE fume=1 trip=1 motion=1 unlock=1 t=0",
+        "OK STATUS state=IDLE estop=1 key=WET door=1 gas=1 touch=1 arc=0 i=0 v=0 trig=0 sense=0 fault=NONE fume=1 trip=1 motion=1 unlock=1 t=0",
         "OK STATUS junk estop=1",
         "OK HELLO",
     ],

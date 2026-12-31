@@ -81,7 +81,8 @@ def test_dry_run_and_repeatability():
 CODES = {
     "estop": "ESTOP", "door": "DOOR", "key_dry": "KEY", "arc_lost": "ARC_LOST", "no_arc": "NO_ARC",
     "scanner_dead": "TRACKING", "seam_hidden": "TRACKING", "seam_jump": "TRACKING", "scanner_late": "TRACKING",
-    "y_stall": "MOTION", "skew": "MOTION", "link_lost": "DEVICE",
+    "y_stall": "MOTION", "skew": "MOTION", "link_lost": "DEVICE", "trip": "TRIP", "motion_lost": "MOTION",
+    "fume_lost": "FUME", "gas_lost": "GAS", "stubbed": "STUBBED", "arc_stuck": "ARC_STUCK", "wire_stuck": "WIRE_STUCK",
 }  # fmt: skip
 
 
@@ -93,6 +94,11 @@ def test_faults_turn_the_arc_off(kind):
     log = c.welder.arc_log
     if kind == "no_arc":
         assert not log
+    elif kind in ("arc_stuck", "wire_stuck"):  # only visible once the trigger is off
+        off = next(e["t"] for e in r.events if e.get("phase") == "ARC_OFF")
+        assert t > off and not c.welder.arc
+        if kind == "arc_stuck":  # the supervisor has taken the welder's mains away
+            assert not c.welder.mains
     else:
         # The supervisor's own watchdog covers a lost link. Everything else is immediate.
         assert log[-1][0] <= t + (0.35 if kind == "link_lost" else 0.02)
@@ -105,6 +111,44 @@ def test_faults_turn_the_arc_off(kind):
 def test_dry_run_faults(kind):
     r, _, _ = run(DRY, fault=kind)
     assert r.fault == CODES[kind]
+
+
+def test_operator_questions_and_welder_settings():
+    from openweld.io.base import Operator
+
+    class Person(Operator):
+        def __init__(self, no=""):
+            self.no, self.asked, self.wait = no, [], 0
+
+        def ask(self, question):
+            self.asked.append(question)
+            self.wait = 40
+
+        def answer(self):
+            self.wait -= 1
+            return None if self.wait > 0 else not (self.no and self.no in self.asked[-1])
+
+    def go(mode, person, machine=M):
+        with SimCell(machine, job(2), mode) as c:
+            c.sequence.operator = person
+            return c.run(), c
+
+    r, _ = go(ARC, you := Person())
+    assert r.success and [q for q in you.asked if "4.8 m/min, 18.5 V" in q] and "24" in you.asked[-1]
+    assert len(you.asked) == 5
+    r, _ = go(DRY, you := Person())
+    assert r.success and len(you.asked) == 2  # nothing about gas or welder settings
+    r, c = go(ARC, Person(no="Gas"))
+    assert r.fault == "OPERATOR" and not c.welder.arc_log
+    r, c = go(ARC, Person(no="cap"))  # between the passes: safe stop, only the root is welded
+    assert r.fault == "OPERATOR" and [p.completed for p in r.seams[0].passes] == [True]
+    analog = replace(M, welder=replace(M.welder, settings="analog", feed_at_10v=20.0, voltage_at_10v=40.0))
+    r, c = go(ARC, you := Person(), analog)
+    sent = [(e["feed_mv"], e["volt_mv"]) for e in r.events if e["event"] == "welder settings"]
+    assert r.success and sent == [(2400, 4625), (4000, 6000)] and len(you.asked) == 3
+    weak = replace(M, welder=replace(analog.welder, voltage_at_10v=20.0))
+    r, _ = go(ARC, Person(), weak)
+    assert r.fault == "PREFLIGHT" and "outside the welder" in r.detail
 
 
 def test_program_hang_stops_motion_and_arc():
@@ -203,7 +247,7 @@ def test_machine_file(tmp_path):
     assert not replace(M, confirmed=everything, screw_lead_mm=8).unconfirmed()
     for section, key, value in [
         ("scanner", "lead_mm", 7), ("scanner", "rate_hz", float("nan")), ("tracking", "max_y_mm", 0),
-        ("tracking", "extra", 1), ("axes", "X", {"min": 5, "max": 1, "speed": 1, "accel": 1}),
+        ("tracking", "extra", 1), ("welder", "settings", "analog"), ("welder", "start_s", 100), ("welder", "gas_switch", 1), ("axes", "X", {"min": 5, "max": 1, "speed": 1, "accel": 1}),
     ]:  # fmt: skip
         bad = yaml.safe_load(yaml.safe_dump(data))
         bad[section][key] = value
